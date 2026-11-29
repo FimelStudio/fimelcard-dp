@@ -1,6 +1,9 @@
 function guandan:game/validate_actor
 execute unless score #ok gd_ctx matches 1 run return 0
 execute if score @s gd_lastkind matches 0 run return run function guandan:game/reject
+# 过牌清除本人的选牌，不影响其他玩家尚未提交的选择。
+execute as @e[tag=gd.cards] if score @s gd_owner = #actor gd_ctx run scoreboard players set @s gd_sel 0
+execute as @e[tag=gd.cards] if score @s gd_owner = #actor gd_ctx run tag @s remove gd.selected
 scoreboard players add @s gd_passes 1
 scoreboard players set #remaining gd_ctx 0
 execute as @e[tag=gd.board,scores={gd_rank=0}] run scoreboard players add #remaining gd_ctx 1

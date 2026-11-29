@@ -1272,6 +1272,8 @@ scoreboard objectives remove xq_undo
 scoreboard objectives remove xq_variant
 scoreboard objectives remove xq_weight
 scoreboard objectives remove ct_ui_close
+scoreboard objectives remove dd_fastpass
+scoreboard objectives remove gd_fastpass
 scoreboard objectives remove ct_ctx
 data remove storage cardtable:uninstall queue
 data remove storage cardtable:uninstall scan
