@@ -39,4 +39,7 @@ function guandan:settings/choice {"key":"limit","value":120,"code":6120,"label":
 data modify storage guandan:settings audio_row set value {"text":"游戏音乐\n","color":"white","extra":[]}
 function guandan:settings/choice {"key":"audio","value":1,"code":7001,"label":"开启"}
 function guandan:settings/choice {"key":"audio","value":0,"code":7000,"label":"关闭"}
+data modify storage guandan:settings fastpass_row set value {"text":"要不起时5秒自动过牌\n","color":"white","extra":[]}
+function guandan:settings/choice {"key":"fastpass","value":1,"code":8001,"label":"开启"}
+function guandan:settings/choice {"key":"fastpass","value":0,"code":8000,"label":"关闭"}
 function guandan:settings/show with storage guandan:settings
