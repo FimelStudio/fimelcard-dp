@@ -213,7 +213,7 @@ function guandan:ui/status
 function guandan:ui/last_play
 execute if entity @e[tag=gd.current,scores={gd_state=3,gd_anim=0},limit=1] if score @s gd_seat = @e[tag=gd.current,limit=1] gd_turn run function guandan:ui/play_buttons
 execute if entity @e[tag=gd.current,scores={gd_state=2,gd_anim=0},limit=1] run function guandan:ui/tribute_buttons
-function guandan:ui/button {code:22,label:"取消所选",color:"gray"}
+function guandan:ui/button {code:22,label:"清空所选",color:"white"}
 function guandan:ui/button {code:2,label:"对局菜单",color:"gray"}
 function guandan:hud/update
 function guandan:ui/normalize
@@ -302,7 +302,7 @@ $data modify storage guandan:ui fragment.hover_event.value.text set from storage
 data modify storage guandan:ui grid.extra append from storage guandan:ui fragment
 data modify storage guandan:ui grid.extra append value {text:"'''+chr(0xEBF1)+'''",font:"card:guandan/stack_spacing"}
 ''')
-    put('ui/play_buttons','function guandan:ui/button {code:20,label:"出牌",color:"green"}\nexecute unless score @e[tag=gd.current,limit=1] gd_lastkind matches 0 run function guandan:ui/button {code:21,label:"不出",color:"yellow"}')
+    put('ui/play_buttons','function guandan:ui/button {code:20,label:"出牌",color:"aqua"}\nexecute unless score @e[tag=gd.current,limit=1] gd_lastkind matches 0 run function guandan:ui/button {code:21,label:"不出",color:"red"}')
     put('ui/tribute_buttons','''
 execute if entity @e[tag=gd.current,scores={gd_phase=1},limit=1] if entity @e[tag=gd.me,scores={gd_tribute=1},limit=1] run function guandan:ui/button {code:23,label:"确定贡牌",color:"green"}
 execute if entity @e[tag=gd.current,scores={gd_phase=2},limit=1] if entity @e[tag=gd.me,scores={gd_return=1},limit=1] run function guandan:ui/button {code:23,label:"确定还牌",color:"green"}

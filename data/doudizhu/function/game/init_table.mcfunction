@@ -1,3 +1,4 @@
+execute unless score @s dd_fastpass matches 0..1 run scoreboard players set @s dd_fastpass 1
 # 设置保存在控制器上，切换游戏和结束比赛不清除。
 execute unless score @s dd_mode matches 0..2 run scoreboard players set @s dd_mode 0
 execute unless score @s dd_max matches 1..32 run scoreboard players set @s dd_max 1
