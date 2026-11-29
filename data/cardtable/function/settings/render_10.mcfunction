@@ -86,4 +86,11 @@ function cardtable:settings/choice {field:10,value:30,label:"30秒"}
 function cardtable:settings/choice {field:10,value:60,label:"60秒"}
 function cardtable:settings/choice {field:10,value:90,label:"90秒"}
 function cardtable:settings/choice {field:10,value:120,label:"120秒"}
+execute unless score @s dd_fastpass matches 0..1 run scoreboard players set @s dd_fastpass 1
+scoreboard players operation #setting_current ct_ctx = @s dd_fastpass
+data modify storage cardtable:settings field11 set value {text:"要不起时5秒自动过牌：",color:"gray",extra:[]}
+scoreboard players set #setting_fieldbase ct_ctx 11000
+scoreboard players operation #setting_fieldbase ct_ctx += #setting_base ct_ctx
+function cardtable:settings/choice {field:11,value:1,label:"开启"}
+function cardtable:settings/choice {field:11,value:0,label:"关闭"}
 function cardtable:settings/show_10 with storage cardtable:settings
