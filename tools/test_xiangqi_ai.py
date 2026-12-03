@@ -4,6 +4,10 @@ from test_xiangqi import A, B, square
 
 
 class Suite(base.Suite):
+    # This suite drives AI jobs only; GUI macros are checked by test_xiangqi.py.
+    # Requiring unopened dialogs made even the unmodified baseline exit failed.
+    dialog_macro_requirements = {}
+
     def search(self, name, commands, checks, tables=(101,), side=1, limit=300):
         self.cases.append(name)
         commands += ['scoreboard players set #aiticks xg 0']

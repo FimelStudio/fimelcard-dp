@@ -65,9 +65,9 @@ class Suite(base.Suite):
         # Levels use different scoring; only temporary cache fields change.
         center=7*19+7
         pieces={center-1:1,center-2:1,center-19:1,center-38:1,0:-1}
-        c=self.setup(19,pieces)+self.call('engine/cache')+[f'scoreboard players set {C} gm_level 1']+self.call(f'ai/score/{center}')
-        c+=self.score('#score','gm_ctx','0..100','easy_random_score')+[f'scoreboard players set {C} gm_level 2']+self.call(f'ai/score/{center}')
-        c+=self.score('#score','gm_ctx','48000..','normal_shape_score')+['scoreboard players operation #normal ge = #score gm_ctx',f'scoreboard players set {C} gm_level 3']+self.call(f'ai/score/{center}')
+        c=self.setup(19,pieces)+self.call('engine/cache')+[f'scoreboard players set {C} gm_level 1']+self.call(f'ai/score {{sq:{center}}}')
+        c+=self.score('#score','gm_ctx','0..100','easy_random_score')+[f'scoreboard players set {C} gm_level 2']+self.call(f'ai/score {{sq:{center}}}')
+        c+=self.score('#score','gm_ctx','48000..','normal_shape_score')+['scoreboard players operation #normal ge = #score gm_ctx',f'scoreboard players set {C} gm_level 3']+self.call(f'ai/score {{sq:{center}}}')
         c+=self.check('score #score gm_ctx > #normal ge','hard_fork_bonus')+self.score(cell(center),'gm_piece',0,'score_does_not_place')+self.score(C,'gm_moves',5,'score_keeps_move_count')
         self.case('difficulty_scores',c)
         # Verify real hard search has entered reply analysis after the first pass,

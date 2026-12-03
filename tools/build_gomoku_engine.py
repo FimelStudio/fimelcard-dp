@@ -3,6 +3,7 @@ from build_table_pause_guards import write_guarded
 from pathlib import Path
 from textwrap import dedent
 import re
+from generated_function_cleanup import prune_functions
 
 PACK = Path(__file__).resolve().parents[1]
 DIRECTIONS = ((1, 0), (0, 1), (1, 1), (1, -1))
@@ -12,10 +13,16 @@ def build(root=PACK):
     root = Path(root)
     if root.name != 'function':
         root = root / 'data/gomoku/function'
+    written = set()
     def put(name, body):
         path = root / 'engine' / (name + '.mcfunction')
         path.parent.mkdir(parents=True, exist_ok=True)
         write_guarded(path, '\n'.join(re.sub(r' {2,}', ' ', x.strip()) for x in dedent(body).strip().splitlines()) + '\n', encoding='utf-8')
+        written.add(path)
+
+    def ray_call(name, key, ray):
+        args = ','.join([f'key:"{key}"'] + [f's{d}:{cell}' for d, cell in enumerate(ray)])
+        return f'function gomoku:engine/{name}/{len(ray)} {{{args}}}'
 
     put('init_board', '''
         function gomoku:system/context
@@ -51,13 +58,13 @@ def build(root=PACK):
         f, r = i % 19, i // 19
         selector = f'@e[type=minecraft:marker,tag=gm.board,scores={{gm_sq={i}}}]'
         cache += f'\nscoreboard players set #b{i} gm_ctx -2\n'
-        cache += f'execute if score #size gm_ctx matches {max(f,r)+1}.. run function gomoku:engine/cache_cell/{i}\n'
-        put(f'cache_cell/{i}', f'''
-            execute store result score #cell_count gm_ctx if entity {selector}
-            execute unless score #cell_count gm_ctx matches 1 run scoreboard players set #cache_ok gm_ctx 0
-            execute if score #cell_count gm_ctx matches 1 run scoreboard players operation #b{i} gm_ctx = {selector[:-1]},limit=1] gm_piece
-        ''')
+        cache += f'execute if score #size gm_ctx matches {max(f,r)+1}.. run function gomoku:engine/cache_cell {{sq:{i}}}\n'
     put('cache', cache)
+    put('cache_cell', '''
+        $execute store result score #cell_count gm_ctx if entity @e[type=minecraft:marker,tag=gm.board,scores={gm_sq=$(sq)}]
+        execute unless score #cell_count gm_ctx matches 1 run scoreboard players set #cache_ok gm_ctx 0
+        $execute if score #cell_count gm_ctx matches 1 run scoreboard players operation #b$(sq) gm_ctx = @e[type=minecraft:marker,tag=gm.board,scores={gm_sq=$(sq)},limit=1] gm_piece
+    ''')
     put('check_move', '''
         scoreboard players set #legal gm_ctx 0
         execute unless score @s gm_size matches 13 unless score @s gm_size matches 15 unless score @s gm_size matches 19 run return 0
@@ -124,6 +131,19 @@ def build(root=PACK):
         scoreboard players set @s gm_reason 2
     ''')
     put('invalid', 'scoreboard players set @s gm_result 3\nscoreboard players set @s gm_reason 11')
+    # Share short macro bodies rather than storing the same ray scan for every
+    # starting square. The expansion keeps the old full-length/long-line rules.
+    for length in range(1, 19):
+        count = ['scoreboard players set #run gm_ctx 1']
+        win = []
+        for d in range(length):
+            count += [
+                f'$execute if score #run gm_ctx matches 1 if score #b$(s{d}) gm_ctx = #mover gm_ctx run scoreboard players add #$(key) gm_ctx 1',
+                f'$execute unless score #b$(s{d}) gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0',
+            ]
+            win += [f'$execute if score #$(key) gm_ctx matches {d+1}.. unless data entity @s data.gomoku{{win:[$(s{d})]}} run data modify entity @s data.gomoku.win append value $(s{d})']
+        put(f'ray_count/{length}', '\n'.join(count))
+        put(f'ray_win/{length}', '\n'.join(win))
     for i in range(361):
         f, r = i % 19, i // 19
         lines = [f'execute unless score #b{i} gm_ctx = #mover gm_ctx run return 0']
@@ -132,22 +152,22 @@ def build(root=PACK):
             lines.append('scoreboard players set #length gm_ctx 1')
             for sign, key in ((-1,'left'),(1,'right')):
                 ray = []
-                lines += [f'scoreboard players set #{key} gm_ctx 0','scoreboard players set #run gm_ctx 1']
+                lines += [f'scoreboard players set #{key} gm_ctx 0']
                 for step in range(1,19):
                     tf,tr = f+df*step*sign,r+dr*step*sign
                     if not (0<=tf<19 and 0<=tr<19): break
                     dest = tr*19+tf
                     ray.append(dest)
-                    lines += [f'execute if score #run gm_ctx matches 1 if score #b{dest} gm_ctx = #mover gm_ctx run scoreboard players add #{key} gm_ctx 1',f'execute unless score #b{dest} gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0']
                 rays.append((key,ray))
+                if ray:
+                    lines.append(ray_call('ray_count', key, ray))
                 lines.append(f'scoreboard players operation #length gm_ctx += #{key} gm_ctx')
-            lines.append(f'execute if score #length gm_ctx matches 5.. run function gomoku:engine/win/{i}_{direction}')
-            add = [f'execute unless data entity @s data.gomoku{{win:[{i}]}} run data modify entity @s data.gomoku.win append value {i}']
+            lines.append(f'execute if score #length gm_ctx matches 5.. unless data entity @s data.gomoku{{win:[{i}]}} run data modify entity @s data.gomoku.win append value {i}')
             for key,ray in rays:
-                for distance,dest in enumerate(ray,1):
-                    add.append(f'execute if score #{key} gm_ctx matches {distance}.. unless data entity @s data.gomoku{{win:[{dest}]}} run data modify entity @s data.gomoku.win append value {dest}')
-            put(f'win/{i}_{direction}', '\n'.join(add))
+                if ray:
+                    lines.append('execute if score #length gm_ctx matches 5.. run '+ray_call('ray_win', key, ray))
         put(f'lines/{i}', '\n'.join(lines))
+    prune_functions(root, ('engine/cache_cell','engine/win','engine/lines','engine/ray_count','engine/ray_win'), written)
 
 
 if __name__ == '__main__':

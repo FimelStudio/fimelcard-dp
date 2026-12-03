@@ -1,85 +1,17 @@
-scoreboard players operation #from xq_ctx = #hint_from xq_ctx
-scoreboard players set #to xq_ctx 4
-function xiangqi:engine/check_move
-execute if score #legal xq_ctx matches 1 run scoreboard players set #vis_sq xq_ctx 4
-execute if score #legal xq_ctx matches 1 positioned ~ ~1.035 ~ summon minecraft:item_display run function xiangqi:hints/display
-scoreboard players operation #from xq_ctx = #hint_from xq_ctx
-scoreboard players set #to xq_ctx 13
-function xiangqi:engine/check_move
-execute if score #legal xq_ctx matches 1 run scoreboard players set #vis_sq xq_ctx 13
-execute if score #legal xq_ctx matches 1 positioned ~ ~1.035 ~ summon minecraft:item_display run function xiangqi:hints/display
-scoreboard players operation #from xq_ctx = #hint_from xq_ctx
-scoreboard players set #to xq_ctx 22
-function xiangqi:engine/check_move
-execute if score #legal xq_ctx matches 1 run scoreboard players set #vis_sq xq_ctx 22
-execute if score #legal xq_ctx matches 1 positioned ~ ~1.035 ~ summon minecraft:item_display run function xiangqi:hints/display
-scoreboard players operation #from xq_ctx = #hint_from xq_ctx
-scoreboard players set #to xq_ctx 31
-function xiangqi:engine/check_move
-execute if score #legal xq_ctx matches 1 run scoreboard players set #vis_sq xq_ctx 31
-execute if score #legal xq_ctx matches 1 positioned ~ ~1.035 ~ summon minecraft:item_display run function xiangqi:hints/display
-scoreboard players operation #from xq_ctx = #hint_from xq_ctx
-scoreboard players set #to xq_ctx 40
-function xiangqi:engine/check_move
-execute if score #legal xq_ctx matches 1 run scoreboard players set #vis_sq xq_ctx 40
-execute if score #legal xq_ctx matches 1 positioned ~ ~1.035 ~ summon minecraft:item_display run function xiangqi:hints/display
-scoreboard players operation #from xq_ctx = #hint_from xq_ctx
-scoreboard players set #to xq_ctx 49
-function xiangqi:engine/check_move
-execute if score #legal xq_ctx matches 1 run scoreboard players set #vis_sq xq_ctx 49
-execute if score #legal xq_ctx matches 1 positioned ~ ~1.035 ~ summon minecraft:item_display run function xiangqi:hints/display
-scoreboard players operation #from xq_ctx = #hint_from xq_ctx
-scoreboard players set #to xq_ctx 58
-function xiangqi:engine/check_move
-execute if score #legal xq_ctx matches 1 run scoreboard players set #vis_sq xq_ctx 58
-execute if score #legal xq_ctx matches 1 positioned ~ ~1.035 ~ summon minecraft:item_display run function xiangqi:hints/display
-scoreboard players operation #from xq_ctx = #hint_from xq_ctx
-scoreboard players set #to xq_ctx 67
-function xiangqi:engine/check_move
-execute if score #legal xq_ctx matches 1 run scoreboard players set #vis_sq xq_ctx 67
-execute if score #legal xq_ctx matches 1 positioned ~ ~1.035 ~ summon minecraft:item_display run function xiangqi:hints/display
-scoreboard players operation #from xq_ctx = #hint_from xq_ctx
-scoreboard players set #to xq_ctx 76
-function xiangqi:engine/check_move
-execute if score #legal xq_ctx matches 1 run scoreboard players set #vis_sq xq_ctx 76
-execute if score #legal xq_ctx matches 1 positioned ~ ~1.035 ~ summon minecraft:item_display run function xiangqi:hints/display
-scoreboard players operation #from xq_ctx = #hint_from xq_ctx
-scoreboard players set #to xq_ctx 81
-function xiangqi:engine/check_move
-execute if score #legal xq_ctx matches 1 run scoreboard players set #vis_sq xq_ctx 81
-execute if score #legal xq_ctx matches 1 positioned ~ ~1.035 ~ summon minecraft:item_display run function xiangqi:hints/display
-scoreboard players operation #from xq_ctx = #hint_from xq_ctx
-scoreboard players set #to xq_ctx 82
-function xiangqi:engine/check_move
-execute if score #legal xq_ctx matches 1 run scoreboard players set #vis_sq xq_ctx 82
-execute if score #legal xq_ctx matches 1 positioned ~ ~1.035 ~ summon minecraft:item_display run function xiangqi:hints/display
-scoreboard players operation #from xq_ctx = #hint_from xq_ctx
-scoreboard players set #to xq_ctx 83
-function xiangqi:engine/check_move
-execute if score #legal xq_ctx matches 1 run scoreboard players set #vis_sq xq_ctx 83
-execute if score #legal xq_ctx matches 1 positioned ~ ~1.035 ~ summon minecraft:item_display run function xiangqi:hints/display
-scoreboard players operation #from xq_ctx = #hint_from xq_ctx
-scoreboard players set #to xq_ctx 84
-function xiangqi:engine/check_move
-execute if score #legal xq_ctx matches 1 run scoreboard players set #vis_sq xq_ctx 84
-execute if score #legal xq_ctx matches 1 positioned ~ ~1.035 ~ summon minecraft:item_display run function xiangqi:hints/display
-scoreboard players operation #from xq_ctx = #hint_from xq_ctx
-scoreboard players set #to xq_ctx 86
-function xiangqi:engine/check_move
-execute if score #legal xq_ctx matches 1 run scoreboard players set #vis_sq xq_ctx 86
-execute if score #legal xq_ctx matches 1 positioned ~ ~1.035 ~ summon minecraft:item_display run function xiangqi:hints/display
-scoreboard players operation #from xq_ctx = #hint_from xq_ctx
-scoreboard players set #to xq_ctx 87
-function xiangqi:engine/check_move
-execute if score #legal xq_ctx matches 1 run scoreboard players set #vis_sq xq_ctx 87
-execute if score #legal xq_ctx matches 1 positioned ~ ~1.035 ~ summon minecraft:item_display run function xiangqi:hints/display
-scoreboard players operation #from xq_ctx = #hint_from xq_ctx
-scoreboard players set #to xq_ctx 88
-function xiangqi:engine/check_move
-execute if score #legal xq_ctx matches 1 run scoreboard players set #vis_sq xq_ctx 88
-execute if score #legal xq_ctx matches 1 positioned ~ ~1.035 ~ summon minecraft:item_display run function xiangqi:hints/display
-scoreboard players operation #from xq_ctx = #hint_from xq_ctx
-scoreboard players set #to xq_ctx 89
-function xiangqi:engine/check_move
-execute if score #legal xq_ctx matches 1 run scoreboard players set #vis_sq xq_ctx 89
-execute if score #legal xq_ctx matches 1 positioned ~ ~1.035 ~ summon minecraft:item_display run function xiangqi:hints/display
+function xiangqi:hints/probe/s4
+function xiangqi:hints/probe/s13
+function xiangqi:hints/probe/s22
+function xiangqi:hints/probe/s31
+function xiangqi:hints/probe/s40
+function xiangqi:hints/probe/s49
+function xiangqi:hints/probe/s58
+function xiangqi:hints/probe/s67
+function xiangqi:hints/probe/s76
+function xiangqi:hints/probe/s81
+function xiangqi:hints/probe/s82
+function xiangqi:hints/probe/s83
+function xiangqi:hints/probe/s84
+function xiangqi:hints/probe/s86
+function xiangqi:hints/probe/s87
+function xiangqi:hints/probe/s88
+function xiangqi:hints/probe/s89

@@ -9,14 +9,17 @@ from build_table_pause_guards import write_guarded
 from pathlib import Path
 from textwrap import dedent
 import re
+from generated_function_cleanup import prune_functions
 
 ROOT = Path(__file__).resolve().parents[1] / 'data/xiangqi/function/engine'
+WRITTEN = set()
 
 
 def put(name, text):
     path = ROOT / (name + '.mcfunction')
     path.parent.mkdir(parents=True, exist_ok=True)
     write_guarded(path, '\n'.join(re.sub(r' {2,}', ' ', s.strip()) for s in dedent(text).strip().splitlines())+'\n', encoding='utf-8')
+    WRITTEN.add(path)
 
 
 def sq(f, r):
@@ -56,6 +59,12 @@ def shapes(start, kind, side, revealed=False):
 
 def free(path):
     return ' '.join(f'if score #b{x} xq_ctx matches 0' for x in path)
+
+
+def rays(start):
+    f,r=start%9,start//9
+    for df,dr in ((1,0),(-1,0),(0,1),(0,-1)):
+        yield [sq(f+df*d,r+dr*d) for d in range(1,10) if sq(f+df*d,r+dr*d) is not None], dr!=0
 
 
 put('cache', '''
@@ -159,13 +168,17 @@ put('check_move','''
 ''')
 put('get_pieces','$scoreboard players operation #piece xq_ctx = #b$(from) xq_ctx\n$scoreboard players operation #target xq_ctx = #b$(to) xq_ctx\n$scoreboard players operation #covered xq_ctx = #q$(from) xq_ctx\n$scoreboard players operation #target_covered xq_ctx = #q$(to) xq_ctx')
 put('dispatch_shape','''
-$execute if score #variant xq_ctx matches 1 if score #covered xq_ctx matches 0 if score #kind xq_ctx matches 3 run return run function xiangqi:engine/revealed/side$(side)/p3/s$(from)
-$execute if score #variant xq_ctx matches 1 if score #covered xq_ctx matches 0 if score #kind xq_ctx matches 7 run return run function xiangqi:engine/revealed/side$(side)/p7/s$(from)
+$execute if score #variant xq_ctx matches 1 if score #covered xq_ctx matches 0 if score #kind xq_ctx matches 3 run return run function xiangqi:engine/revealed/p3/s$(from)
+$execute if score #variant xq_ctx matches 1 if score #covered xq_ctx matches 0 if score #kind xq_ctx matches 7 run return run function xiangqi:engine/revealed/p7/s$(from)
+$execute if score #kind xq_ctx matches 2 run return run function xiangqi:engine/shape/common/p2/s$(from)
+$execute if score #kind xq_ctx matches 4 run return run function xiangqi:engine/shape/common/p4/s$(from)
+$execute if score #kind xq_ctx matches 5 run return run function xiangqi:engine/shape/common/p5/s$(from)
 $function xiangqi:engine/shape/side$(side)/p$(kind)/s$(from)
 ''')
 for side in (1,-1):
     for kind in range(1,8):
         for start in range(90):
+            if side==-1 and kind in (2,4,5):continue
             lines=[]
             for to,path,count in shapes(start,kind,side):
                 condition=f'execute if score #to xq_ctx matches {to}'
@@ -180,11 +193,21 @@ for side in (1,-1):
             # 一个源格/目标格只可能有一条合法形状；命中后不再扫描无关目标。
             lines=[line.replace('run scoreboard players set #shape xq_ctx 1',
                                 'run return run scoreboard players set #shape xq_ctx 1') for line in lines]
-            put(f'shape/side{side}/p{kind}/s{start}', '\n'.join(lines) or 'return 0')
+            if kind==5:
+                # Count screens once while walking each ray, instead of emitting
+                # every possible screen together with all other empty squares.
+                lines=[]
+                for ray,_ in rays(start):
+                    lines.append('scoreboard players set #screens xq_ctx 0')
+                    for to in ray:
+                        condition=f'execute if score #to xq_ctx matches {to}'
+                        lines += [condition+' if score #target xq_ctx matches 0 if score #screens xq_ctx matches 0 run return run scoreboard players set #shape xq_ctx 1',condition+' unless score #target xq_ctx matches 0 if score #screens xq_ctx matches 1 run return run scoreboard players set #shape xq_ctx 1',condition+' run return 0',f'execute unless score #b{to} xq_ctx matches 0 run scoreboard players add #screens xq_ctx 1']
+            group='common' if kind in (2,4,5) else f'side{side}'
+            put(f'shape/{group}/p{kind}/s{start}', '\n'.join(lines) or 'return 0')
             if kind in (3, 7):
                 extended = [f'execute if score #to xq_ctx matches {to} '+free(path)+' run return run scoreboard players set #shape xq_ctx 1'
                             for to,path,_ in shapes(start,kind,side,revealed=True)]
-                put(f'revealed/side{side}/p{kind}/s{start}', '\n'.join(extended) or 'return 0')
+                if side==1:put(f'revealed/p{kind}/s{start}', '\n'.join(extended) or 'return 0')
 
 put('attack','''
     scoreboard players set #attacked xq_ctx 0
@@ -199,6 +222,7 @@ put('attack_dispatch','$function xiangqi:engine/attack/side$(side)/s$(sq)')
 attacks={(side,t):[] for side in (1,-1) for t in range(90)}
 for side in (1,-1):
     for kind in range(1,8):
+        if kind in (4,5):continue
         for start in range(90):
             for target,path,count in shapes(start,kind,side):
                 prefix=f'execute if score #b{start} xq_ctx matches {side*kind}'
@@ -212,14 +236,15 @@ for side in (1,-1):
                 for target,path,_ in shapes(start,kind,side,revealed=True):
                     if target not in ordinary:
                         attacks[side,target].append(f'execute if score #variant xq_ctx matches 1 if score #q{start} xq_ctx matches 0 if score #b{start} xq_ctx matches {side*kind} '+free(path)+' run return run scoreboard players set #attacked xq_ctx 1')
-    # 将帅同一纵线且无其他棋子时相互攻击，不能以普通吃子来吃掉对方将帅。
+    # Rook, cannon and flying-general attacks share the ray's screen count.
+    # Non-sliding geometry above remains the exact standard/covered rules.
     for target in range(90):
-        f,r=target%9,target//9
-        for kr in range(10):
-            start=sq(f,kr)
-            if start==target: continue
-            path=[sq(f,k) for k in range(min(r,kr)+1,max(r,kr))]
-            attacks[side,target].append(f'execute if score #b{start} xq_ctx matches {side*6} if score #b{target} xq_ctx matches {-side*6} '+free(path)+' run return run scoreboard players set #attacked xq_ctx 1')
+        for ray,vertical in rays(target):
+            attacks[side,target].append('scoreboard players set #screens xq_ctx 0')
+            for start in ray:
+                attacks[side,target] += [f'execute if score #screens xq_ctx matches 0 if score #b{start} xq_ctx matches {side*4} run return run scoreboard players set #attacked xq_ctx 1',f'execute if score #screens xq_ctx matches 1 if score #b{start} xq_ctx matches {side*5} run return run scoreboard players set #attacked xq_ctx 1']
+                if vertical:attacks[side,target].append(f'execute if score #screens xq_ctx matches 0 if score #b{start} xq_ctx matches {side*6} if score #b{target} xq_ctx matches {-side*6} run return run scoreboard players set #attacked xq_ctx 1')
+                attacks[side,target].append(f'execute unless score #b{start} xq_ctx matches 0 run scoreboard players add #screens xq_ctx 1')
 for (side,target),lines in attacks.items(): put(f'attack/side{side}/s{target}','\n'.join(lines))
 for target in range(90):
     # 保留早期直接探测路径；正常 attack 分派只进入已确定的攻击方。
@@ -261,11 +286,13 @@ put('has_move','scoreboard players set #found xq_ctx 0\n'+'\n'.join(
     for start in range(90) for side in (1,-1))+'\nreturn run scoreboard players get #found xq_ctx')
 for start in range(90):
     put(f'search/s{start}', f'scoreboard players set #from xq_ctx {start}\n'+'\n'.join(
-        f'execute if score #found xq_ctx matches 0 if score #b{start} xq_ctx matches {side*kind} run function xiangqi:engine/search/side{side}/p{kind}/s{start}' for side in (1,-1) for kind in range(1,8)))
+        f'execute if score #found xq_ctx matches 0 if score #b{start} xq_ctx matches {side*kind} run function xiangqi:engine/search/{"common" if kind not in (1,6) else "side"+str(side)}/p{kind}/s{start}' for side in (1,-1) for kind in range(1,8)))
     for side in (1,-1):
         for kind in range(1,8):
+            if side==-1 and kind not in (1,6):continue
             targets=sorted({t for t,_,_ in shapes(start,kind,side,revealed=(kind in (3,7)))},key=lambda t:(abs(t%9-start%9)+abs(t//9-start//9),t))
-            put(f'search/side{side}/p{kind}/s{start}', '\n'.join(f'execute if score #found xq_ctx matches 0 run function xiangqi:engine/probe {{to:{to}}}' for to in targets) or 'return 0')
+            group='common' if kind not in (1,6) else f'side{side}'
+            put(f'search/{group}/p{kind}/s{start}', '\n'.join(f'execute if score #found xq_ctx matches 0 run function xiangqi:engine/probe {{to:{to}}}' for to in targets) or 'return 0')
 put('probe','$scoreboard players set #to xq_ctx $(to)\nfunction xiangqi:engine/check_move\nexecute if score #legal xq_ctx matches 1 run scoreboard players set #found xq_ctx 1')
 put('evaluate','''
     function xiangqi:system/context
@@ -402,4 +429,5 @@ for path,score in [('material','#dead'),('can_mate','#can_mate')]:
             for kind in (3,7):
                 extra.append(f'execute if score #variant xq_ctx matches 1 {side_guard}if score #b{i} xq_ctx matches {kind*side} run scoreboard players set {score} xq_ctx {0 if path=="material" else 1}')
     put(path,'\n'.join(original[:-1]+extra+original[-1:]))
+prune_functions(ROOT, ('shape','revealed','search','attack'), WRITTEN)
 print(f'Generated {len(list(ROOT.rglob("*.mcfunction")))} Xiangqi engine functions.')

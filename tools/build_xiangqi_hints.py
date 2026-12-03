@@ -3,15 +3,20 @@ from build_table_pause_guards import write_guarded
 
 from pathlib import Path
 from build_xiangqi_ai import candidates
+from generated_function_cleanup import prune_functions
 
 
 def build(root: Path):
     target = root / 'data/xiangqi/function/hints'
     target.mkdir(parents=True, exist_ok=True)
+    written=set()
 
     def put(name, lines):
-        write_guarded(target / (name + '.mcfunction'),
+        path=target / (name + '.mcfunction')
+        path.parent.mkdir(parents=True,exist_ok=True)
+        write_guarded(path,
             ('\n'.join(lines) if isinstance(lines, list) else lines).strip() + '\n', encoding='utf-8')
+        written.add(path)
 
     put('clear', '''
 scoreboard players operation #hint_table xq_ctx = @s ct_id
@@ -47,20 +52,20 @@ scoreboard players operation #hint_kind xq_ctx *= #side xq_ctx
     # verifies ownership, blockers, horse legs, river/palace and king safety.
     # A cannon/rook now requires at most 17 rule probes instead of all 90.
     destinations = []
+    for square in range(90):
+        put(f'probe/s{square}', ['scoreboard players operation #from xq_ctx = #hint_from xq_ctx',f'scoreboard players set #to xq_ctx {square}','function xiangqi:engine/check_move',f'execute if score #legal xq_ctx matches 1 run scoreboard players set #vis_sq xq_ctx {square}','execute if score #legal xq_ctx matches 1 positioned ~ ~1.035 ~ summon minecraft:item_display run function xiangqi:hints/display'])
     for source in range(90):
         destinations.append(f'execute if score #hint_from xq_ctx matches {source} run function xiangqi:hints/route/s{source}')
         routes=[]
         for kind in range(1,8):
-            routes.append(f'execute if score #hint_kind xq_ctx matches {kind} run function xiangqi:hints/candidates/s{source}_k{kind}')
+            shared_kind={6:1,5:4}.get(kind,kind)
+            routes.append(f'execute if score #hint_kind xq_ctx matches {kind} run function xiangqi:hints/candidates/s{source}_k{shared_kind}')
+            if shared_kind!=kind:continue
             lines=[]
             for square in candidates(source,kind):
-                lines += ['scoreboard players operation #from xq_ctx = #hint_from xq_ctx',
-                          f'scoreboard players set #to xq_ctx {square}',
-                          'function xiangqi:engine/check_move',
-                          f'execute if score #legal xq_ctx matches 1 run scoreboard players set #vis_sq xq_ctx {square}',
-                          'execute if score #legal xq_ctx matches 1 positioned ~ ~1.035 ~ summon minecraft:item_display run function xiangqi:hints/display']
-            path=target/f'candidates/s{source}_k{kind}.mcfunction';path.parent.mkdir(parents=True,exist_ok=True);write_guarded(path, '\n'.join(lines)+'\n',encoding='utf-8')
-        path=target/f'route/s{source}.mcfunction';path.parent.mkdir(parents=True,exist_ok=True);write_guarded(path, '\n'.join(routes)+'\n',encoding='utf-8')
+                lines += [f'function xiangqi:hints/probe/s{square}']
+            put(f'candidates/s{source}_k{kind}',lines)
+        put(f'route/s{source}',routes)
     put('destinations', destinations)
     put('display', '''
 tag @s add xq.visual
@@ -78,6 +83,7 @@ execute if score #vis_cap xq_ctx matches 8 run data modify storage xiangqi:visua
 function xiangqi:hints/pose with storage xiangqi:visual
 ''')
     put('pose', '$data merge entity @s {transformation:{translation:[$(x)f,$(lift)f,$(z)f],scale:[$(scale)f,$(scale)f,$(scale)f]}}')
+    prune_functions(target, ('candidates','route','probe'), written)
 
 
 if __name__ == '__main__':
