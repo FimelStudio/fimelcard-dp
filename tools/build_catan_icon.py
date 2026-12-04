@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """生成卡坦岛21的原创SVG/PNG图标，并同步选游字体、物品模型和文档图片。"""
 from __future__ import annotations
+from i18n import read_text as i18n_read_text
 
 import argparse
 import hashlib
@@ -19,7 +20,7 @@ SVG_SOURCE = Path(__file__).with_name('catan_icon.svg')
 
 def register_font(image: Image.Image) -> None:
     path = CARD/'font/game_icons.json'
-    body = json.loads(path.read_text(encoding='utf-8'))
+    body = json.loads(i18n_read_text(path, encoding='utf-8'))
     provider = {'type': 'bitmap', 'file': 'card:gui/game_icons/21.png', 'ascent': 8, 'height': 9,
                 'chars': [chr(0xe600+21*8+i) for i in range(8)]}
     previous = next((i for i, entry in enumerate(body['providers']) if entry.get('file') == provider['file']), None)
@@ -42,7 +43,7 @@ def build(publish_dir: Path | None = None, force_render: bool = False, refresh_p
     digest = hashlib.sha256(encoded).hexdigest()
     svg_path, png_path, meta_path = SOURCE/'icon.svg', SOURCE/'icon.png', SOURCE/'icon.json'
     write(svg_path, encoded)
-    metadata = json.loads(meta_path.read_text(encoding='utf-8')) if meta_path.exists() else {}
+    metadata = json.loads(i18n_read_text(meta_path, encoding='utf-8')) if meta_path.exists() else {}
     cached = (not force_render and png_path.exists() and metadata.get('svg_sha256') == digest
               and metadata.get('png_sha256') == hashlib.sha256(png_path.read_bytes()).hexdigest())
     if cached:

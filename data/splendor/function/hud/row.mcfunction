@@ -1,7 +1,8 @@
 $data modify storage splendor:hud anchor set value {x:$(x),origin:"$(origin)",align:"$(align)"}
 $scoreboard players set #hud_y sp_ctx $(y)
 $data modify storage splendor:hud player set from entity @e[tag=sp.current,limit=1] data.splendor.p$(side)
-data modify storage splendor:hud row set value {name:{text:"玩家"},vp:0,cards:0,nobles:0,reserved:0,marker:"  ",color:"white"}
+# 原中文：["玩家"]
+data modify storage splendor:hud row set value {name:{"translate":"fimel_card.game.22.splendor.hud.row.text_001","fallback":"玩家"},vp:0,cards:0,nobles:0,reserved:0,marker:"  ",color:"white"}
 data modify storage splendor:hud row.name set from storage splendor:hud player.name
 data modify storage splendor:hud row.vp set from storage splendor:hud player.vp
 execute store result storage splendor:hud row.cards int 1 run data get storage splendor:hud player.cards

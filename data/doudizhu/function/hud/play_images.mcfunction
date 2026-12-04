@@ -1,7 +1,8 @@
 # 图片字形不指定子组件字体，正向和回退字体由title统一切换。
 data modify storage fimel_title:io font set value "card:doudizhu/hud"
 data modify storage fimel_title:io neg_font set value "card:doudizhu/hud_neg"
-data modify storage fimel_title:io text set value {text:"本轮：",color:"gray",shadow_color:0,extra:[]}
+# 原中文：["本轮："]
+data modify storage fimel_title:io text set value {"translate":"fimel_card.game.10.doudizhu.hud.play_images.text_001","fallback":"本轮：",color:"gray",shadow_color:0,extra:[]}
 execute unless data storage doudizhu:hud shown_play.extra[0] run data modify storage fimel_title:io text.extra append from storage doudizhu:hud shown_play
 execute if data storage doudizhu:hud shown_play.extra[0] run data modify storage fimel_title:io text.extra append from storage doudizhu:hud shown_play.extra[0]
 execute if data storage doudizhu:hud shown_play.extra[1] run data modify storage fimel_title:io text.extra append from storage doudizhu:hud shown_play.extra[1]

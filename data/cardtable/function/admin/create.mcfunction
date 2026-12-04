@@ -2,7 +2,8 @@
 execute unless entity @s[type=minecraft:player] run return fail
 
 # 防止两张牌桌过近而导致座位和菜单交互范围重叠
-execute if entity @e[type=minecraft:marker,tag=ct.controller,distance=..5.99] run tellraw @s [{text:'[牌桌] ',color:'dark_aqua'},{text:'附近已有牌桌，请至少间隔6格。',color:'red'}]
+# 原中文：["[牌桌] ","附近已有牌桌，请至少间隔6格。"]
+execute if entity @e[type=minecraft:marker,tag=ct.controller,distance=..5.99] run tellraw @s [{"translate":"fimel_card.common.cardtable.admin.create.text_001","fallback":"[牌桌] ",color:'dark_aqua'},{"translate":"fimel_card.common.cardtable.admin.create.text_002","fallback":"附近已有牌桌，请至少间隔6格。",color:'red'}]
 execute if entity @e[type=minecraft:marker,tag=ct.controller,distance=..5.99] run return fail
 
 # 用临时标签保留创建者，并把5×5结构的中心对齐到方块中央

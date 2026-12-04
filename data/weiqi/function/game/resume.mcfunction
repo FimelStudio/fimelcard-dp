@@ -8,4 +8,5 @@ function weiqi:game/clear_requests
 function weiqi:visual/refresh
 function weiqi:clock/update
 function weiqi:ui/refresh
-tellraw @a[tag=go.audience] {"text": "[围棋] 已恢复对局，死子标记与确认已清除，保留当前棋形、轮次和超级劫历史。", "color": "yellow"}
+# 原中文：["[围棋] 已恢复对局，死子标记与确认已清除，保留当前棋形、轮次和超级劫历史。"]
+tellraw @a[tag=go.audience] {"translate":"fimel_card.game.20.weiqi.game.resume.text_001","fallback":"[围棋] 已恢复对局，死子标记与确认已清除，保留当前棋形、轮次和超级劫历史。", "color": "yellow"}

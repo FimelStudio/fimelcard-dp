@@ -1,4 +1,5 @@
-$data modify storage cardtable:chairs option set value {text:" [$(count)] ",color:"aqua"}
+# 原中文：[" [$(count)] "]
+$data modify storage cardtable:chairs option set value {"translate":"fimel_card.common.cardtable.chairs.settings.choice.text_001","fallback":" [%1$s] ","with":[{"translate":"$(count)","fallback":"$(count)"}],color:"aqua"}
 $scoreboard players set #chair_code ct_ctx $(count)
 scoreboard players operation #chair_code ct_ctx += #chair_base ct_ctx
 execute store result storage cardtable:chairs code int 1 run scoreboard players get #chair_code ct_ctx

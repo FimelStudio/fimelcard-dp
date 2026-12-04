@@ -4,7 +4,8 @@ execute unless score #version ct_ctx matches 1.. run return 0
 # uninstall-guard: end
 advancement revoke @s only cardtable:click/switch_game
 advancement revoke @s only cardtable:click/switch_game_attack
-execute unless entity @s[tag=ct.player] run tellraw @s [{text:'[牌桌] ',color:'dark_aqua'},{text:'请先右键一把空座椅入座。',color:'red'}]
+# 原中文：["[牌桌] ","请先右键一把空座椅入座。"]
+execute unless entity @s[tag=ct.player] run tellraw @s [{"translate":"fimel_card.common.cardtable.click.switch_game.text_001","fallback":"[牌桌] ",color:'dark_aqua'},{"translate":"fimel_card.common.cardtable.click.switch_game.text_002","fallback":"请先%1$s一把空座椅入座。","with":[{"keybind":"key.use"}],color:'red'}]
 execute unless entity @s[tag=ct.player] run return fail
 
 scoreboard players operation #ctx_id ct_ctx = @s ct_id

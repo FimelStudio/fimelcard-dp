@@ -30,4 +30,5 @@ function skull:ui/bid_button {number:21,choice:71}
 function skull:ui/bid_button {number:22,choice:72}
 function skull:ui/bid_button {number:23,choice:73}
 function skull:ui/bid_button {number:24,choice:74}
-execute if score @s sk_state matches 3 run function skull:ui/button {choice:30,label:"放弃竞标"}
+# 原中文：["放弃竞标"]
+execute if score @s sk_state matches 3 run function skull:ui/button {choice:30,label:{"translate":"fimel_card.game.09.skull.ui.bids.label_001","fallback":"放弃竞标"}}

@@ -1,23 +1,37 @@
 function gomoku:system/context
-data modify storage gomoku:runtime clock.poslabel set value "黑"
-data modify storage gomoku:runtime clock.neglabel set value "白"
+# 原中文：["黑"]
+data modify storage gomoku:runtime clock.poslabel set value "fimel_card.game.14.gomoku.clock.update.value_001"
+# 原中文：["白"]
+data modify storage gomoku:runtime clock.neglabel set value "fimel_card.game.14.gomoku.clock.update.value_002"
 data modify storage gomoku:runtime clock.poscolor set value "white"
 data modify storage gomoku:runtime clock.negcolor set value "gray"
 execute if score @s gm_turn matches 1 run data modify storage gomoku:runtime clock.poscolor set value "green"
 execute if score @s gm_turn matches -1 run data modify storage gomoku:runtime clock.negcolor set value "green"
-data modify storage gomoku:runtime clock.status set value "黑方落子"
-execute if score @s gm_turn matches -1 run data modify storage gomoku:runtime clock.status set value "白方落子"
-execute if score @s gm_state matches 2 run data modify storage gomoku:runtime clock.status set value "落子中"
+# 原中文：["黑方落子"]
+data modify storage gomoku:runtime clock.status set value "fimel_card.game.14.gomoku.clock.update.value_003"
+# 原中文：["白方落子"]
+execute if score @s gm_turn matches -1 run data modify storage gomoku:runtime clock.status set value "fimel_card.game.14.gomoku.clock.update.value_004"
+# 原中文：["落子中"]
+execute if score @s gm_state matches 2 run data modify storage gomoku:runtime clock.status set value "fimel_card.game.14.gomoku.clock.update.value_005"
 execute if score @s gm_state matches 4 run data modify storage gomoku:runtime clock.status set from entity @s data.gomoku.result
-execute if score @s gm_bot matches 1 if score @s gm_level matches 1 run data modify storage gomoku:runtime clock.poslabel set value "黑·简单人机"
-execute if score @s gm_bot matches -1 if score @s gm_level matches 1 run data modify storage gomoku:runtime clock.neglabel set value "白·简单人机"
-execute unless score @s gm_bot matches 0 if score @s gm_level matches 1 if score @s gm_state matches 1 if score @s gm_turn = @s gm_bot run data modify storage gomoku:runtime clock.status set value "简单人机思考中"
-execute if score @s gm_bot matches 1 if score @s gm_level matches 2 run data modify storage gomoku:runtime clock.poslabel set value "黑·普通人机"
-execute if score @s gm_bot matches -1 if score @s gm_level matches 2 run data modify storage gomoku:runtime clock.neglabel set value "白·普通人机"
-execute unless score @s gm_bot matches 0 if score @s gm_level matches 2 if score @s gm_state matches 1 if score @s gm_turn = @s gm_bot run data modify storage gomoku:runtime clock.status set value "普通人机思考中"
-execute if score @s gm_bot matches 1 if score @s gm_level matches 3 run data modify storage gomoku:runtime clock.poslabel set value "黑·困难人机"
-execute if score @s gm_bot matches -1 if score @s gm_level matches 3 run data modify storage gomoku:runtime clock.neglabel set value "白·困难人机"
-execute unless score @s gm_bot matches 0 if score @s gm_level matches 3 if score @s gm_state matches 1 if score @s gm_turn = @s gm_bot run data modify storage gomoku:runtime clock.status set value "困难人机思考中"
+# 原中文：["黑·简单人机"]
+execute if score @s gm_bot matches 1 if score @s gm_level matches 1 run data modify storage gomoku:runtime clock.poslabel set value "fimel_card.game.14.gomoku.clock.update.value_006"
+# 原中文：["白·简单人机"]
+execute if score @s gm_bot matches -1 if score @s gm_level matches 1 run data modify storage gomoku:runtime clock.neglabel set value "fimel_card.game.14.gomoku.clock.update.value_007"
+# 原中文：["简单人机思考中"]
+execute unless score @s gm_bot matches 0 if score @s gm_level matches 1 if score @s gm_state matches 1 if score @s gm_turn = @s gm_bot run data modify storage gomoku:runtime clock.status set value "fimel_card.game.14.gomoku.clock.update.value_008"
+# 原中文：["黑·普通人机"]
+execute if score @s gm_bot matches 1 if score @s gm_level matches 2 run data modify storage gomoku:runtime clock.poslabel set value "fimel_card.game.14.gomoku.clock.update.value_009"
+# 原中文：["白·普通人机"]
+execute if score @s gm_bot matches -1 if score @s gm_level matches 2 run data modify storage gomoku:runtime clock.neglabel set value "fimel_card.game.14.gomoku.clock.update.value_010"
+# 原中文：["普通人机思考中"]
+execute unless score @s gm_bot matches 0 if score @s gm_level matches 2 if score @s gm_state matches 1 if score @s gm_turn = @s gm_bot run data modify storage gomoku:runtime clock.status set value "fimel_card.game.14.gomoku.clock.update.value_011"
+# 原中文：["黑·困难人机"]
+execute if score @s gm_bot matches 1 if score @s gm_level matches 3 run data modify storage gomoku:runtime clock.poslabel set value "fimel_card.game.14.gomoku.clock.update.value_012"
+# 原中文：["白·困难人机"]
+execute if score @s gm_bot matches -1 if score @s gm_level matches 3 run data modify storage gomoku:runtime clock.neglabel set value "fimel_card.game.14.gomoku.clock.update.value_013"
+# 原中文：["困难人机思考中"]
+execute unless score @s gm_bot matches 0 if score @s gm_level matches 3 if score @s gm_state matches 1 if score @s gm_turn = @s gm_bot run data modify storage gomoku:runtime clock.status set value "fimel_card.game.14.gomoku.clock.update.value_014"
 scoreboard players operation #seconds gm_ctx = @s gm_btime
 scoreboard players add #seconds gm_ctx 19
 scoreboard players operation #seconds gm_ctx /= #twenty gm_ctx

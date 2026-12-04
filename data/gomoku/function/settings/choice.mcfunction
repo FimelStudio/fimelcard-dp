@@ -1,5 +1,6 @@
 $execute store result score #ui_setting_current gm_ctx run data get storage gomoku:settings $(key)
-$data modify storage gomoku:settings option set value {text:" [$(label)] ",color:"aqua"}
+# 原中文：[" [$(label)] "]
+$data modify storage gomoku:settings option set value {"translate":"fimel_card.game.14.gomoku.settings.choice.text_001","fallback":" [%1$s] ","with":[$(label)],color:"aqua"}
 $scoreboard players set #ui_setting_code gm_ctx $(code)
 scoreboard players operation #ui_setting_code gm_ctx += #ui_setting_base gm_ctx
 execute store result storage gomoku:settings code int 1 run scoreboard players get #ui_setting_code gm_ctx

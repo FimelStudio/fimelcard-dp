@@ -1,4 +1,6 @@
 """卡坦岛和运动会：按桌隔离的公开记录、本人提醒、持续指引与目标提示。"""
+from i18n import read_text as i18n_read_text
+from i18n import write_text as i18n_write_text, write_bytes as i18n_write_bytes
 import json
 from pathlib import Path
 
@@ -14,9 +16,9 @@ class Writer:
         path=self.root/(name+'.mcfunction');path.parent.mkdir(parents=True,exist_ok=True)
         lines=body if isinstance(body,list) else body.strip().splitlines()
         lines=[('$'+line if '$(' in line and not line.startswith(('$','#')) else line[1:] if line.startswith('$') and '$(' not in line else line) for line in lines]
-        path.write_text('\n'.join(lines).strip()+'\n',encoding='utf-8')
+        i18n_write_text(path, '\n'.join(lines).strip()+'\n',encoding='utf-8')
     def hook(self,name,body,after=None):
-        path=self.root/(name+'.mcfunction');text=path.read_text(encoding='utf-8')
+        path=self.root/(name+'.mcfunction');text=i18n_read_text(path, encoding='utf-8')
         # 每次从旧生成器产物重建；独立标记便于单独重建本层。
         text=text.split('# feedback-v1')[0].rstrip()
         if after:

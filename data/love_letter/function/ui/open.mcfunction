@@ -13,13 +13,18 @@ scoreboard players operation #ui_card ll_ctx = @e[tag=ll.me,limit=1] ll_hand
 function love_letter:ui/card {slot:0,offset:10}
 scoreboard players operation #ui_card ll_ctx = @e[tag=ll.me,limit=1] ll_extra
 function love_letter:ui/card {slot:1,offset:11}
-execute if entity @e[tag=ll.me,scores={ll_alive=0},limit=1] run data modify storage love_letter:ui phase set value {text:"本轮已淘汰，下一轮重新参加。",color:"gray"}
-execute if entity @e[tag=ll.current,scores={ll_state=1},limit=1] run data modify storage love_letter:ui phase set value {text:"正在发牌。",color:"gray"}
-execute if entity @e[tag=ll.current,scores={ll_state=3..4},limit=1] run data modify storage love_letter:ui phase set value {text:"本轮已结束。",color:"gold"}
+# 原中文：["本轮已淘汰，下一轮重新参加。"]
+execute if entity @e[tag=ll.me,scores={ll_alive=0},limit=1] run data modify storage love_letter:ui phase set value {"translate":"fimel_card.game.17.love_letter.ui.open.text_001","fallback":"本轮已淘汰，下一轮重新参加。",color:"gray"}
+# 原中文：["正在发牌。"]
+execute if entity @e[tag=ll.current,scores={ll_state=1},limit=1] run data modify storage love_letter:ui phase set value {"translate":"fimel_card.game.17.love_letter.ui.open.text_002","fallback":"正在发牌。",color:"gray"}
+# 原中文：["本轮已结束。"]
+execute if entity @e[tag=ll.current,scores={ll_state=3..4},limit=1] run data modify storage love_letter:ui phase set value {"translate":"fimel_card.game.17.love_letter.ui.open.text_003","fallback":"本轮已结束。",color:"gold"}
 scoreboard players set #ui_active ll_ctx 0
 execute if entity @e[tag=ll.current,scores={ll_state=2,ll_anim=0},limit=1] if entity @e[tag=ll.me,scores={ll_alive=1},limit=1] run function love_letter:ui/active
 execute if score #ui_active ll_ctx matches 1 run function love_letter:ui/choices
-function love_letter:ui/button {code:3,label:"公开牌与积分",color:"aqua"}
-function love_letter:ui/button {code:2,label:"对局菜单",color:"gray"}
+# 原中文：["公开牌与积分"]
+function love_letter:ui/button {code:3,label:{"translate":"fimel_card.game.17.love_letter.ui.open.label_002","fallback":"公开牌与积分"},color:"aqua"}
+# 原中文：["对局菜单"]
+function love_letter:ui/button {code:2,label:{"translate":"fimel_card.game.17.love_letter.ui.open.label_001","fallback":"对局菜单"},color:"gray"}
 function love_letter:ui/normalize
 function love_letter:ui/show with storage love_letter:ui

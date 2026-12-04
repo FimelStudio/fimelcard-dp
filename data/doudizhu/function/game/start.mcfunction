@@ -7,7 +7,8 @@ scoreboard players set #blocked dd_ctx 0
 execute as @a[tag=ct.player] if score @s ct_id = #ctx dd_ctx run scoreboard players add #online dd_ctx 1
 execute as @a[tag=ct.player] if score @s ct_id = #ctx dd_ctx if items entity @s hotbar.8 * run scoreboard players set #blocked dd_ctx 1
 execute unless score #online dd_ctx = @s ct_joined run return fail
-execute if score #blocked dd_ctx matches 1 run tellraw @a[tag=ct.start_actor,limit=1] {text:"请所有玩家腾空快捷栏第9格，用于打开手牌。",color:"red"}
+# 原中文：["请所有玩家腾空快捷栏第9格，用于打开手牌。"]
+execute if score #blocked dd_ctx matches 1 run tellraw @a[tag=ct.start_actor,limit=1] {"translate":"fimel_card.game.10.doudizhu.game.start.text_002","fallback":"请所有玩家腾空快捷栏第9格，用于打开手牌。",color:"red"}
 execute if score #blocked dd_ctx matches 1 run return fail
 execute if score @s dd_mode matches 1 unless function doudizhu:team/validate_fixed run return fail
 scoreboard players set @s dd_lane 0

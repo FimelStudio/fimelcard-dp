@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """复用五子棋几何，生成独立围棋展示、提子动画和按行合并的占地标记。"""
+from i18n import read_text as i18n_read_text
 import json
 from PIL import Image, ImageDraw, ImageFont
 import build_gomoku_visual as base
@@ -67,7 +68,7 @@ def functions():
         base.put=inherited
         base.functions()
     finally:base.put=original
-    load=(ROOT/'load.mcfunction').read_text(encoding='utf8')
+    load=i18n_read_text(ROOT/'load.mcfunction', encoding='utf8')
     put('load',[f'scoreboard objectives add {n} {t}' for n,t in OBJECTIVES.items()]+[load])
     put('context',r'''
 execute unless data storage weiqi:layout s19c8o1 run function weiqi:visual/load

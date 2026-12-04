@@ -1,4 +1,5 @@
-execute if score @s ct_meme_cd matches 1.. run return run tellraw @s {text:"表情包冷却中，请稍后再发（每5秒一次）。",color:"gray"}
+# 原中文：["表情包冷却中，请稍后再发（每5秒一次）。"]
+execute if score @s ct_meme_cd matches 1.. run return run tellraw @s {"translate":"fimel_card.common.cardtable.meme.picture.text_001","fallback":"表情包冷却中，请稍后再发（每5秒一次）。",color:"gray"}
 scoreboard players set @s ct_meme_cd 100
 execute if score #meme ct_ctx matches 1 run tellraw @a [{"text":"<"},{"selector":"@s"},{"text":">\n"},{"text":"","shadow_color":0,"font":"meme:chat"},{"text":"\n\n\n\n\n\n","font":"minecraft:default"}]
 execute if score #meme ct_ctx matches 2 run tellraw @a [{"text":"<"},{"selector":"@s"},{"text":">\n"},{"text":"","shadow_color":0,"font":"meme:chat"},{"text":"\n\n\n\n\n\n","font":"minecraft:default"}]

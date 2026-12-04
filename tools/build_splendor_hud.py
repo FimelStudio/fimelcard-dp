@@ -1,5 +1,6 @@
 """璀璨宝石全员资产 HUD；普通操作提示与面板共享 actionbar。"""
 from __future__ import annotations
+from i18n import read_text as i18n_read_text
 
 import json
 from boardgame_assets import PACK, RP, text_file, json_file
@@ -151,7 +152,7 @@ def build():
 def fonts():
     # BetterTitle每行输出两遍负字距，每遍必须为原宽度的一半。
     from PIL import Image
-    font = json.loads((RP/'assets/card/font/splendor/small.json').read_text(encoding='utf-8'))
+    font = json.loads(i18n_read_text(RP/'assets/card/font/splendor/small.json', encoding='utf-8'))
     advances = {}
     for provider in font['providers']:
         if provider['type'] != 'bitmap':

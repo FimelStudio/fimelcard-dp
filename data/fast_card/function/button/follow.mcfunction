@@ -19,7 +19,8 @@ execute if score @s fc_mode matches 1 if score @s fc_press matches 4 run scorebo
 execute if score @s fc_mode matches 2 if score @s fc_press matches 3..4 run scoreboard players remove @a[tag=fc.clicker,limit=1] fc_score 1
 execute if score @s fc_mode matches 3 if score @s fc_press matches 2..4 run scoreboard players remove @a[tag=fc.clicker,limit=1] fc_score 1
 
-execute as @a[tag=fc.player] if score @s fc_id = #ctx_id fc_ctx run tellraw @s [{text:'[Fast Card] ',color:'gold'},{selector:'@a[tag=fc.clicker,limit=1]',color:'yellow'},{text:' 第 ',color:'gray'},{score:{name:'@a[tag=fc.clicker,limit=1]',objective:'fc_order'}},{text:' 个按下按钮。',color:'gray'}]
+# 原中文：[" 第 "," 个按下按钮。"]
+execute as @a[tag=fc.player] if score @s fc_id = #ctx_id fc_ctx run tellraw @s [{text:'[Fast Card] ',color:'gold'},{selector:'@a[tag=fc.clicker,limit=1]',color:'yellow'},{"translate":"fimel_card.game.01.fast_card.button.follow.text_001","fallback":" 第 ",color:'gray'},{score:{name:'@a[tag=fc.clicker,limit=1]',objective:'fc_order'}},{"translate":"fimel_card.game.01.fast_card.button.follow.text_002","fallback":" 个按下按钮。",color:'gray'}]
 execute as @a[tag=fc.player] if score @s fc_id = #ctx_id fc_ctx at @s run playsound minecraft:block.stone_button.click_on master @s ~ ~ ~ 0.7 1.2
 
 # 四人全部响应后进入结算

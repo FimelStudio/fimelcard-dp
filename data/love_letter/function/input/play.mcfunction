@@ -12,7 +12,11 @@ execute if score #ok ll_ctx matches 1 run return 1
 execute if score #error ll_ctx matches 5 run return run function love_letter:input/give
 scoreboard players set @s ll_hintwait 40
 # selection: end
-execute if score #error ll_ctx matches 2 run return run title @s actionbar {text:"持有女爵和王子或国王时，必须打出女爵。",color:"yellow"}
-execute if score #error ll_ctx matches 3 run return run title @s actionbar {text:"请朝向一名可选玩家，再按 Q 出牌。",color:"yellow"}
-execute if score #error ll_ctx matches 4 run return run title @s actionbar {text:"目标已出局或受侍女保护，请重新选择。",color:"yellow"}
-title @s actionbar {text:"当前不能出这张牌，请确认轮到你且已选中手牌。",color:"yellow"}
+# 原中文：["持有女爵和王子或国王时，必须打出女爵。"]
+execute if score #error ll_ctx matches 2 run return run title @s actionbar {"translate":"fimel_card.game.17.love_letter.input.play.text_001","fallback":"持有女爵和王子或国王时，必须打出女爵。",color:"yellow"}
+# 原中文：["请朝向一名可选玩家，再按 Q 出牌。"]
+execute if score #error ll_ctx matches 3 run return run title @s actionbar {"translate":"fimel_card.game.17.love_letter.input.play.text_002","fallback":"请朝向一名可选玩家，再按 %1$s 出牌。","with":[{"keybind":"key.drop"}],color:"yellow"}
+# 原中文：["目标已出局或受侍女保护，请重新选择。"]
+execute if score #error ll_ctx matches 4 run return run title @s actionbar {"translate":"fimel_card.game.17.love_letter.input.play.text_003","fallback":"目标已出局或受侍女保护，请重新选择。",color:"yellow"}
+# 原中文：["当前不能出这张牌，请确认轮到你且已选中手牌。"]
+title @s actionbar {"translate":"fimel_card.game.17.love_letter.input.play.text_004","fallback":"当前不能出这张牌，请确认轮到你且已选中手牌。",color:"yellow"}

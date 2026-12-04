@@ -8,8 +8,12 @@ scoreboard players operation @s it_window = #window_serial it_ctx
 execute store result storage ito:form table int 1 run scoreboard players get @s it_table
 execute store result storage ito:form epoch int 1 run scoreboard players get @e[tag=it.current,limit=1] it_epoch
 execute store result storage ito:form token int 1 run scoreboard players get @s it_window
-data modify storage ito:form dialog set value {type:"minecraft:confirmation",title:{text:"命悬一线 · 本轮答案",color:"gold"},body:[{type:"minecraft:plain_message",width:440,contents:{text:"本轮问题：",color:"gold",extra:[{text:""}]}},{type:"minecraft:plain_message",width:440,contents:{text:"为每张数字牌填写1至80字。提交后仍可修改；拿数字牌按Q出牌。对话框提交需要OP。",color:"gray"}}],inputs:[],yes:{label:{text:"提交全部答案"},action:{type:"minecraft:dynamic/run_command",template:""}},no:{label:{text:"关闭"}},pause:false,after_action:"close"}
-data modify storage ito:form dialog.body[0].contents.extra[0].text set from entity @e[tag=it.current,limit=1] data.ito.theme.text
+# 原中文：["命悬一线 · 本轮答案","本轮问题：","为每张数字牌填写1至80字。提交后仍可修改；拿数字牌按Q出牌。对话框提交需要OP。","提交全部答案","关闭"]
+data modify storage ito:form dialog set value {type:"minecraft:confirmation",title:{"translate":"fimel_card.game.19.ito.form.open.text_001","fallback":"命悬一线 · 本轮答案",color:"gold"},body:[{type:"minecraft:plain_message",width:440,contents:{"translate":"fimel_card.game.19.ito.form.open.text_002","fallback":"本轮问题：",color:"gold",extra:[{text:""}]}},{type:"minecraft:plain_message",width:440,contents:{"translate":"fimel_card.game.19.ito.form.open.text_003","fallback":"为每张数字牌填写1至80字。提交后仍可修改；拿数字牌按%1$s出牌。对话框提交需要OP。","with":[{"keybind":"key.drop"}],color:"gray"}}],inputs:[],yes:{label:{"translate":"fimel_card.game.19.ito.form.open.text_004","fallback":"提交全部答案"},action:{type:"minecraft:dynamic/run_command",template:""}},no:{label:{"translate":"fimel_card.game.19.ito.form.open.text_005","fallback":"关闭"}},pause:false,after_action:"close"}
+data modify storage cardtable:i18n value set from entity @e[tag=it.current,limit=1] data.ito.theme.text
+function cardtable:i18n/coerce
+data remove storage ito:form dialog.body[0].contents.extra[0].text
+data modify storage ito:form dialog.body[0].contents.extra[0] merge from storage cardtable:i18n component
 data modify storage ito:form a1 set value ""
 data modify storage ito:form a2 set value ""
 data modify storage ito:form a3 set value ""

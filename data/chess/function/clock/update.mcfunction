@@ -1,24 +1,39 @@
 function chess:system/context
-data modify storage chess:runtime clock.wlabel set value "白"
-data modify storage chess:runtime clock.blabel set value "黑"
+# 原中文：["白"]
+data modify storage chess:runtime clock.wlabel set value "fimel_card.game.12.chess.clock.update.value_001"
+# 原中文：["黑"]
+data modify storage chess:runtime clock.blabel set value "fimel_card.game.12.chess.clock.update.value_002"
 data modify storage chess:runtime clock.wcolor set value "white"
 data modify storage chess:runtime clock.bcolor set value "gray"
 execute if score @s ch_turn matches 1 run data modify storage chess:runtime clock.wcolor set value "green"
 execute if score @s ch_turn matches -1 run data modify storage chess:runtime clock.bcolor set value "green"
-data modify storage chess:runtime clock.status set value "白方行棋"
-execute if score @s ch_turn matches -1 run data modify storage chess:runtime clock.status set value "黑方行棋"
-execute if score @s ch_state matches 2 run data modify storage chess:runtime clock.status set value "走子中"
-execute if score @s ch_state matches 3 run data modify storage chess:runtime clock.status set value "选择升变棋子"
+# 原中文：["白方行棋"]
+data modify storage chess:runtime clock.status set value "fimel_card.game.12.chess.clock.update.value_003"
+# 原中文：["黑方行棋"]
+execute if score @s ch_turn matches -1 run data modify storage chess:runtime clock.status set value "fimel_card.game.12.chess.clock.update.value_004"
+# 原中文：["走子中"]
+execute if score @s ch_state matches 2 run data modify storage chess:runtime clock.status set value "fimel_card.game.12.chess.clock.update.value_005"
+# 原中文：["选择升变棋子"]
+execute if score @s ch_state matches 3 run data modify storage chess:runtime clock.status set value "fimel_card.game.12.chess.clock.update.value_006"
 execute if score @s ch_state matches 4 run data modify storage chess:runtime clock.status set from entity @s data.chess.result
-execute if score @s ch_bot matches 1 if score @s ch_level matches 1 run data modify storage chess:runtime clock.wlabel set value "白·简单人机"
-execute if score @s ch_bot matches -1 if score @s ch_level matches 1 run data modify storage chess:runtime clock.blabel set value "黑·简单人机"
-execute unless score @s ch_bot matches 0 if score @s ch_level matches 1 if score @s ch_state matches 1 if score @s ch_turn = @s ch_bot run data modify storage chess:runtime clock.status set value "简单人机思考中"
-execute if score @s ch_bot matches 1 if score @s ch_level matches 2 run data modify storage chess:runtime clock.wlabel set value "白·普通人机"
-execute if score @s ch_bot matches -1 if score @s ch_level matches 2 run data modify storage chess:runtime clock.blabel set value "黑·普通人机"
-execute unless score @s ch_bot matches 0 if score @s ch_level matches 2 if score @s ch_state matches 1 if score @s ch_turn = @s ch_bot run data modify storage chess:runtime clock.status set value "普通人机思考中"
-execute if score @s ch_bot matches 1 if score @s ch_level matches 3 run data modify storage chess:runtime clock.wlabel set value "白·困难人机"
-execute if score @s ch_bot matches -1 if score @s ch_level matches 3 run data modify storage chess:runtime clock.blabel set value "黑·困难人机"
-execute unless score @s ch_bot matches 0 if score @s ch_level matches 3 if score @s ch_state matches 1 if score @s ch_turn = @s ch_bot run data modify storage chess:runtime clock.status set value "困难人机思考中"
+# 原中文：["白·简单人机"]
+execute if score @s ch_bot matches 1 if score @s ch_level matches 1 run data modify storage chess:runtime clock.wlabel set value "fimel_card.game.12.chess.clock.update.value_007"
+# 原中文：["黑·简单人机"]
+execute if score @s ch_bot matches -1 if score @s ch_level matches 1 run data modify storage chess:runtime clock.blabel set value "fimel_card.game.12.chess.clock.update.value_008"
+# 原中文：["简单人机思考中"]
+execute unless score @s ch_bot matches 0 if score @s ch_level matches 1 if score @s ch_state matches 1 if score @s ch_turn = @s ch_bot run data modify storage chess:runtime clock.status set value "fimel_card.game.12.chess.clock.update.value_009"
+# 原中文：["白·普通人机"]
+execute if score @s ch_bot matches 1 if score @s ch_level matches 2 run data modify storage chess:runtime clock.wlabel set value "fimel_card.game.12.chess.clock.update.value_010"
+# 原中文：["黑·普通人机"]
+execute if score @s ch_bot matches -1 if score @s ch_level matches 2 run data modify storage chess:runtime clock.blabel set value "fimel_card.game.12.chess.clock.update.value_011"
+# 原中文：["普通人机思考中"]
+execute unless score @s ch_bot matches 0 if score @s ch_level matches 2 if score @s ch_state matches 1 if score @s ch_turn = @s ch_bot run data modify storage chess:runtime clock.status set value "fimel_card.game.12.chess.clock.update.value_012"
+# 原中文：["白·困难人机"]
+execute if score @s ch_bot matches 1 if score @s ch_level matches 3 run data modify storage chess:runtime clock.wlabel set value "fimel_card.game.12.chess.clock.update.value_013"
+# 原中文：["黑·困难人机"]
+execute if score @s ch_bot matches -1 if score @s ch_level matches 3 run data modify storage chess:runtime clock.blabel set value "fimel_card.game.12.chess.clock.update.value_014"
+# 原中文：["困难人机思考中"]
+execute unless score @s ch_bot matches 0 if score @s ch_level matches 3 if score @s ch_state matches 1 if score @s ch_turn = @s ch_bot run data modify storage chess:runtime clock.status set value "fimel_card.game.12.chess.clock.update.value_015"
 scoreboard players operation #seconds ch_ctx = @s ch_wtime
 scoreboard players add #seconds ch_ctx 19
 scoreboard players operation #seconds ch_ctx /= #twenty ch_ctx

@@ -30,4 +30,5 @@ scoreboard players operation @s ca_confirm = #code ca_ctx
 scoreboard players operation @s ca_cmode = @s ca_mode
 scoreboard players operation @s ca_cepoch = @e[tag=ca.current,limit=1] ca_epoch
 execute as @e[tag=ca.current,limit=1] at @s run function catan:input/preview
-function catan:hud/notice {"text":{"text":"已预览位置：再次右键或按Q确认，左键取消。","color":"aqua"}}
+# 原中文：["已预览位置：再次右键或按Q确认，左键取消。"]
+function catan:hud/notice {"text":{"translate":"fimel_card.game.21.catan.input.aim.text_001","fallback":"已预览位置：再次%1$s或按%2$s确认，%3$s取消。","with":[{"keybind":"key.use"},{"keybind":"key.drop"},{"keybind":"key.attack"}],"color":"aqua"}}

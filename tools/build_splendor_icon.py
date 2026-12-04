@@ -1,5 +1,7 @@
 """重建璀璨宝石22的矢量图标；仅修改22，桌面导出使用可选 --publish-dir。"""
 from __future__ import annotations
+from i18n import read_text as i18n_read_text
+from i18n import write_text as i18n_write_text, write_bytes as i18n_write_bytes
 
 import argparse
 import hashlib
@@ -40,7 +42,7 @@ def make_svg():
         for (r,g,b,a), segments in colors.items():
             paths.append(f'<path fill="#{r:02x}{g:02x}{b:02x}" fill-opacity="{a/255:.4f}" d="'+''.join(segments)+'"/>')
         sprites.append(f'<g id="{name}" shape-rendering="crispEdges">'+''.join(paths)+'</g>')
-    template = Path(__file__).with_name('splendor_icon.svg').read_text(encoding='utf-8')
+    template = i18n_read_text(Path(__file__).with_name('splendor_icon.svg'), encoding='utf-8')
     assert template.count('<!-- sprites -->') == 1
     return template.replace('<!-- sprites -->', '\n'.join(sprites))
 
@@ -49,7 +51,7 @@ def make_svg():
 def write(path, content):
     path.parent.mkdir(parents=True, exist_ok=True)
     if not path.exists() or path.read_bytes() != content:
-        path.write_bytes(content)
+        i18n_write_bytes(path, content)
 
 
 def find_browser():
@@ -101,7 +103,7 @@ def preview(folder):
 
 def register_font(image):
     path = CARD/'font/game_icons.json'
-    body = json.loads(path.read_text(encoding='utf-8'))
+    body = json.loads(i18n_read_text(path, encoding='utf-8'))
     provider = {'type': 'bitmap', 'file': 'card:gui/game_icons/22.png', 'ascent': 8, 'height': 9,
                 'chars': [chr(0xe600+22*8+i) for i in range(8)]}
     previous = next((i for i, entry in enumerate(body['providers']) if entry.get('file') == provider['file']), None)
@@ -124,7 +126,7 @@ def build(publish_dir=None, force_render=False, refresh_preview=True):
     digest = hashlib.sha256(encoded).hexdigest()
     svg_path, png_path, meta_path = SOURCE/'icon.svg', SOURCE/'icon.png', SOURCE/'icon.json'
     write(svg_path, encoded)
-    metadata = json.loads(meta_path.read_text(encoding='utf-8')) if meta_path.exists() else {}
+    metadata = json.loads(i18n_read_text(meta_path, encoding='utf-8')) if meta_path.exists() else {}
     cached = (not force_render and png_path.exists() and metadata.get('svg_sha256') == digest
               and metadata.get('png_sha256') == hashlib.sha256(png_path.read_bytes()).hexdigest())
     if cached:

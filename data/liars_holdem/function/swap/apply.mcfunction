@@ -52,7 +52,8 @@ tag @e[tag=lh.swap_choice] remove lh.swap_choice
 scoreboard players set @s lh_swap_pending 0
 dialog clear @s
 function liars_holdem:sound/swap_complete
-tellraw @s [{text:'[赌命德州扑克] ',color:'red'},{text:'换牌完成；你仍需选择跟注、ALL IN或弃牌。',color:'green'}]
+# 原中文：["[赌命德州扑克] ","换牌完成；你仍需选择跟注、ALL IN或弃牌。"]
+tellraw @s [{"translate":"fimel_card.game.02.liars_holdem.swap.apply.text_002","fallback":"[赌命德州扑克] ",color:'red'},{"translate":"fimel_card.game.02.liars_holdem.swap.apply.text_001","fallback":"换牌完成；你仍需选择跟注、ALL IN或弃牌。",color:'green'}]
 execute as @e[tag=lh.action_controller,limit=1] at @s run function liars_holdem:log {text:"当前玩家完成三选一换牌"}
 tag @e[tag=lh.action_controller] remove lh.action_controller
 tag @s remove lh.swap_actor

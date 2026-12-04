@@ -1,4 +1,5 @@
 """原创飞行棋棋盘、飞机、真实六面骰，以及两桌型的逐段插值动画。"""
+from i18n import read_text as i18n_read_text
 from build_table_pause_guards import write_guarded
 import json
 import math
@@ -6,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageColor
 from boardgame_assets import PACK, RP, CARD, text_file, export_texture, export_model, flat_board, cube, outline
 
 ROOT = PACK/'data/aeroplane_chess/function/visual'
-PATH = json.loads((PACK/'tools/aeroplane_path.json').read_text(encoding='utf-8'))
+PATH = json.loads(i18n_read_text(PACK/'tools/aeroplane_path.json', encoding='utf-8'))
 PALETTES = {
     'classic': ('#db514c', '#3c83bf', '#42a477', '#edbd42'),
 }
@@ -156,7 +157,7 @@ def resources():
     for palette in PALETTES:
         for color in COLORS:
             name=f'plane/{palette}_{color}'
-            export_blockbench('aeroplane_chess',name,json.loads((CARD/f'models/item/aeroplane_chess/{name}.json').read_text(encoding='utf-8')))
+            export_blockbench('aeroplane_chess',name,json.loads(i18n_read_text(CARD/f'models/item/aeroplane_chess/{name}.json', encoding='utf-8')))
     patterns={1:[(1,1)],2:[(0,0),(2,2)],3:[(0,0),(1,1),(2,2)],
               4:[(0,0),(2,0),(0,2),(2,2)],5:[(0,0),(2,0),(1,1),(0,2),(2,2)],
               6:[(0,0),(0,1),(0,2),(2,0),(2,1),(2,2)]}
@@ -179,7 +180,7 @@ def resources():
     apply(die_model,True)
     export_model('aeroplane_chess','dice',die_model)
     source=RP/'.source/aeroplane_chess/models/dice.bbmodel'
-    source_model=json.loads(source.read_text(encoding='utf-8'))
+    source_model=json.loads(i18n_read_text(source, encoding='utf-8'))
     source_model['display']=die_model['display']
     write_guarded(source, json.dumps(source_model,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     export_texture('aeroplane_chess','selection',Image.new('RGB',(16,16),'#fff0a3'))

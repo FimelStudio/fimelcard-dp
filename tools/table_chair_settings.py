@@ -1,4 +1,6 @@
 """公共椅子设置行；游戏生成器与已维护的手写设置页共用，重复执行不叠加。"""
+from i18n import read_text as i18n_read_text
+from i18n import write_text as i18n_write_text, write_bytes as i18n_write_bytes
 from pathlib import Path
 import json
 import re
@@ -89,10 +91,10 @@ def normalize_settings_file(path, text):
 def patch_existing():
     changed = []
     for path in sorted((PACK / 'data').glob('*/function/settings/*.mcfunction')):
-        old = path.read_text(encoding='utf-8')
+        old = i18n_read_text(path, encoding='utf-8')
         new = normalize_settings_file(path, old).rstrip() + '\n'
         if old != new:
-            path.write_bytes(new.encode('utf-8'))
+            i18n_write_bytes(path, new.encode('utf-8'))
             changed.append(str(path.relative_to(PACK)))
     return changed
 

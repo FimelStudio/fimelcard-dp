@@ -1,4 +1,5 @@
 """生成22号璀璨宝石的原子NBT规则引擎；不依赖玩家实体或外部进程。"""
+from i18n import read_text as i18n_read_text
 from pathlib import Path
 from textwrap import dedent
 import json
@@ -6,7 +7,7 @@ from build_table_pause_guards import write_guarded
 
 PACK = Path(__file__).resolve().parents[1]
 ROOT = PACK / 'data/splendor/function/engine'
-DATA = json.loads((PACK / 'tools/splendor_cards.json').read_text(encoding='utf-8'))
+DATA = json.loads(i18n_read_text(PACK / 'tools/splendor_cards.json', encoding='utf-8'))
 
 
 def js(value):

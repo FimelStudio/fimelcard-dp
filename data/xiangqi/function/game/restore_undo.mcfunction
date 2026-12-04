@@ -565,5 +565,7 @@ scoreboard players add @s xq_epoch 1
 function xiangqi:visual/refresh
 function xiangqi:clock/update
 function xiangqi:ui/refresh
-execute if score @s xq_bot matches 0 run tellraw @a[tag=xq.audience] {"text": "[中国象棋] 对手同意悔棋，已撤回最后一步，并恢复该步之前的局面与时钟。", "color": "yellow"}
-execute unless score @s xq_bot matches 0 run tellraw @a[tag=xq.audience] {"text": "[中国象棋] 人机同意悔棋，已恢复到你上次走子之前的局面与时钟。", "color": "yellow"}
+# 原中文：["[中国象棋] 对手同意悔棋，已撤回最后一步，并恢复该步之前的局面与时钟。"]
+execute if score @s xq_bot matches 0 run tellraw @a[tag=xq.audience] {"translate":"fimel_card.game.13.xiangqi.game.restore_undo.text_001","fallback":"[中国象棋] 对手同意悔棋，已撤回最后一步，并恢复该步之前的局面与时钟。", "color": "yellow"}
+# 原中文：["[中国象棋] 人机同意悔棋，已恢复到你上次走子之前的局面与时钟。"]
+execute unless score @s xq_bot matches 0 run tellraw @a[tag=xq.audience] {"translate":"fimel_card.game.13.xiangqi.game.restore_undo.text_002","fallback":"[中国象棋] 人机同意悔棋，已恢复到你上次走子之前的局面与时钟。", "color": "yellow"}

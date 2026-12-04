@@ -4,6 +4,7 @@
 重复规则采用完整局面键；三次同局面判和，只有一方全程连续将军则该方负。
 复杂长捉与一将一捉不自动裁判，非吃子 120 半回合采用明确的休闲简化规则。
 """
+from i18n import read_text as i18n_read_text
 from build_table_pause_guards import write_guarded
 
 from pathlib import Path
@@ -421,7 +422,7 @@ $scoreboard players set @e[type=minecraft:marker,tag=xq.board,scores={xq_sq=$(to
 # 揭棋的士、象可以越宫过河；不能沿用标准象棋的“仅防守子即和棋”。
 for path,score in [('material','#dead'),('can_mate','#can_mate')]:
     target=ROOT/(path+'.mcfunction')
-    original=target.read_text(encoding='utf-8').splitlines()
+    original=i18n_read_text(target, encoding='utf-8').splitlines()
     extra=[]
     for i in range(90):
         for side in (1,-1):

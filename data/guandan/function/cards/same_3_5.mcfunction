@@ -5,5 +5,6 @@ scoreboard players set #high gd_ctx 5
 scoreboard players set #power gd_ctx 0
 scoreboard players set #suit gd_ctx -1
 execute if score #level gd_ctx matches 5 run scoreboard players set #high gd_ctx 15
-data modify storage guandan:cards candidate set value {"label":"三同张 5"}
+# 原中文：["三同张 5"]
+data modify storage guandan:cards candidate set value {"label":{"translate":"fimel_card.game.18.guandan.cards.same_3_5.label_001","fallback":"三同张 5"}}
 function guandan:cards/append

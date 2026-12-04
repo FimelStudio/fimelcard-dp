@@ -10,15 +10,19 @@ data modify storage fimel_title:io panel_buffer set value []
 data modify storage fimel_title:io text_buffer set value []
 data modify storage fimel_title:io neg_text_buffer set value []
 function doudizhu:hud/bottom
-data modify storage doudizhu:hud label set value "上家 "
+# 原中文：["上家 "]
+data modify storage doudizhu:hud label set value {"translate":"fimel_card.game.10.doudizhu.hud.build.label_001","fallback":"上家 "}
 data modify storage fimel_title:io y set value -48.0d
 execute as @e[tag=dd.actor] if score @s dd_id = #hud_table dd_ctx unless score @s dd_seat = #hud_out dd_ctx if score @s dd_seat = #hud_up dd_ctx at @s run function doudizhu:hud/row
-data modify storage doudizhu:hud label set value "自己 "
+# 原中文：["自己 "]
+data modify storage doudizhu:hud label set value {"translate":"fimel_card.game.10.doudizhu.hud.build.label_002","fallback":"自己 "}
 data modify storage fimel_title:io y set value -126.0d
-execute unless score #hud_viewer dd_ctx = #hud_pov dd_ctx run data modify storage doudizhu:hud label set value "观战 "
+# 原中文：["观战 "]
+execute unless score #hud_viewer dd_ctx = #hud_pov dd_ctx run data modify storage doudizhu:hud label set value {"translate":"fimel_card.game.10.doudizhu.hud.build.label_003","fallback":"观战 "}
 execute unless score #hud_pov dd_ctx = #hud_out dd_ctx as @e[tag=dd.actor] if score @s dd_id = #hud_table dd_ctx if score @s dd_seat = #hud_pov dd_ctx at @s run function doudizhu:hud/row
 execute if score #hud_pov dd_ctx = #hud_out dd_ctx run function doudizhu:hud/spectator
-data modify storage doudizhu:hud label set value "下家 "
+# 原中文：["下家 "]
+data modify storage doudizhu:hud label set value {"translate":"fimel_card.game.10.doudizhu.hud.build.label_004","fallback":"下家 "}
 data modify storage fimel_title:io y set value -48.0d
 execute as @e[tag=dd.actor] if score @s dd_id = #hud_table dd_ctx unless score @s dd_seat = #hud_out dd_ctx if score @s dd_seat = #hud_down dd_ctx at @s run function doudizhu:hud/row
 execute if entity @e[tag=dd.current,scores={dd_counter=1,dd_state=3..4},limit=1] run function doudizhu:hud/counter

@@ -1,3 +1,5 @@
+from i18n import read_text as i18n_read_text
+from i18n import write_text as i18n_write_text, write_bytes as i18n_write_bytes
 from build_ito import *
 
 def build():
@@ -97,9 +99,9 @@ scoreboard players operation @s it_seat = #join_seat it_ctx
 scoreboard players operation @s it_order = #order it_ctx
 data modify entity @s data.name set from storage ito:name resolved
 ''')
- source=(P/'data/guandan/function/name/resolve.mcfunction').read_text(encoding='utf8').replace('guandan:','ito:').replace('gd.name_resolver','it.name_resolver')
+ source=i18n_read_text(P/'data/guandan/function/name/resolve.mcfunction', encoding='utf8').replace('guandan:','ito:').replace('gd.name_resolver','it.name_resolver')
  put('name/resolve',source)
- loot=P/'data/ito/loot_table/player_name.json';loot.parent.mkdir(parents=True,exist_ok=True);loot.write_bytes((P/'data/guandan/loot_table/player_name.json').read_bytes())
+ loot=P/'data/ito/loot_table/player_name.json';loot.parent.mkdir(parents=True,exist_ok=True);i18n_write_bytes(loot, (P/'data/guandan/loot_table/player_name.json').read_bytes())
  put('game/tick','''scoreboard players add @s it_pulse 1
 execute if score @s it_state matches 3..4 run scoreboard players remove @s it_timer 1
 execute if score @s it_state matches 3 if score @s it_timer matches ..0 run function ito:round/next

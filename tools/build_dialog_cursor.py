@@ -1,4 +1,6 @@
 """保留连续交互Dialog的鼠标位置，并给无回调的退出按钮补充自身关窗动作。"""
+from i18n import read_text as i18n_read_text
+from i18n import write_text as i18n_write_text, write_bytes as i18n_write_bytes
 from pathlib import Path
 import re
 
@@ -95,12 +97,12 @@ def install_runtime():
     for name, body in [('load', 'scoreboard objectives add ct_ui_close trigger'),
                        ('tick', 'execute as @a[scores={ct_ui_close=1..}] run function cardtable:dialog/close')]:
         path = root / (name + '.mcfunction')
-        text = path.read_text(encoding='utf-8')
+        text = i18n_read_text(path, encoding='utf-8')
         if body not in text:
-            path.write_text(text.rstrip() + '\n# dialog-cursor: explicit self-close\n' + body + '\n', encoding='utf-8')
+            i18n_write_text(path, text.rstrip() + '\n# dialog-cursor: explicit self-close\n' + body + '\n', encoding='utf-8')
     path = root / 'dialog/close.mcfunction'
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text('# 仅关闭提交者自己的窗口，不分派游戏动作或改变选择。\nscoreboard players reset @s ct_ui_close\ndialog clear @s\n', encoding='utf-8')
+    i18n_write_text(path, '# 仅关闭提交者自己的窗口，不分派游戏动作或改变选择。\nscoreboard players reset @s ct_ui_close\ndialog clear @s\n', encoding='utf-8')
 
 
 def main():
@@ -109,10 +111,10 @@ def main():
     for namespace, names in PATHS.items():
         for name in sorted(names):
             path = PACK / 'data' / namespace / 'function' / (name + '.mcfunction')
-            before = path.read_text(encoding='utf-8')
+            before = i18n_read_text(path, encoding='utf-8')
             after = normalize_dialog(namespace, name, before)
             if before != after:
-                path.write_text(after, encoding='utf-8')
+                i18n_write_text(path, after, encoding='utf-8')
                 changed.append(f'{namespace}:{name}')
     print('Updated continuous dialog paths: ' + ', '.join(changed))
 

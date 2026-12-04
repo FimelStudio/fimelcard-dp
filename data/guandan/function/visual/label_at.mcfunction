@@ -1,1 +1,1 @@
-$execute positioned ~$(lx) ~1.075 ~$(lz) summon minecraft:text_display run function guandan:visual/label with storage guandan:visual seat_data
+$execute positioned ~$(lx) ~1.075 ~$(lz) summon minecraft:text_display run function cardtable:i18n/call {"fn":"guandan:visual/label","source":"storage","target":"guandan:visual","path":"seat_data","prefix":"seat_data.","label":0,"line_count":0,"count_text":1,"name":0,"estimate_note":0}

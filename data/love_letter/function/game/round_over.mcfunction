@@ -7,7 +7,8 @@ scoreboard players set @s ll_timer 120
 scoreboard players set @s ll_anim 0
 scoreboard players set @s ll_clock 0
 function love_letter:game/bump_epoch
-tellraw @a[tag=ll.audience] {text:"[情书] 本轮结束。",color:"gold"}
+# 原中文：["[情书] 本轮结束。"]
+tellraw @a[tag=ll.audience] {"translate":"fimel_card.game.17.love_letter.game.round_over.text_001","fallback":"[情书] 本轮结束。",color:"gold"}
 execute as @e[tag=ll.board,scores={ll_won=1}] run function love_letter:game/round_winner
 execute as @e[tag=ll.board,scores={ll_bonus=1}] run function love_letter:game/spy_winner
 execute as @e[tag=ll.board] run function love_letter:game/showdown

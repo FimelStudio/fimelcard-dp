@@ -8,7 +8,8 @@ execute if score #side_team dd_ctx matches 2 run scoreboard players operation @s
 scoreboard players operation #music_winner dd_ctx = #side_team dd_ctx
 function doudizhu:music/team_result
 execute unless score @s dd_hide_score matches 1 run function doudizhu:duplicate/announce_side
-execute if score @s dd_hide_score matches 1 run tellraw @a[tag=dd.audience] {text:"本桌已结束，等待另一桌完成。",color:"yellow"}
+# 原中文：["本桌已结束，等待另一桌完成。"]
+execute if score @s dd_hide_score matches 1 run tellraw @a[tag=dd.audience] {"translate":"fimel_card.game.10.doudizhu.duplicate.finish_side.text_001","fallback":"本桌已结束，等待另一桌完成。",color:"yellow"}
 execute as @a[tag=dd.audience] run dialog clear @s
 function doudizhu:input/sync
 tag @a[tag=dd.audience] remove dd.audience

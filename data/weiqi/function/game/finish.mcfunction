@@ -9,9 +9,12 @@ scoreboard players set @s go_sel -1
 scoreboard players set @s go_undo 0
 scoreboard players add @s go_epoch 1
 execute store result entity @s data.weiqi.finalresult int 1 run scoreboard players get @s go_result
-data modify entity @s data.weiqi.result set value "和棋"
-execute if score @s go_result matches 1 run data modify entity @s data.weiqi.result set value "黑方获胜"
-execute if score @s go_result matches 2 run data modify entity @s data.weiqi.result set value "白方获胜"
+# 原中文：["和棋"]
+data modify entity @s data.weiqi.result set value "fimel_card.game.20.weiqi.game.finish.value_001"
+# 原中文：["黑方获胜"]
+execute if score @s go_result matches 1 run data modify entity @s data.weiqi.result set value "fimel_card.game.20.weiqi.game.finish.value_002"
+# 原中文：["白方获胜"]
+execute if score @s go_result matches 2 run data modify entity @s data.weiqi.result set value "fimel_card.game.20.weiqi.game.finish.value_003"
 function weiqi:visual/finish_move
 function weiqi:sound/end
 function weiqi:game/result_text

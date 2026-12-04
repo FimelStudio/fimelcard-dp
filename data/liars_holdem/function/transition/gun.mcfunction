@@ -1,3 +1,4 @@
 function liars_holdem:transition/cleanup
-summon minecraft:text_display ~ ~ ~ {data:{liars_holdem:{transition_template:1b}},text:{text:'扣动扳机……',color:'dark_red',bold:true},see_through:0b}
+# 原中文：["扣动扳机……"]
+summon minecraft:text_display ~ ~ ~ {data:{liars_holdem:{transition_template:1b}},text:{"translate":"fimel_card.game.02.liars_holdem.transition.gun.text_001","fallback":"扣动扳机……",color:'dark_red',bold:true},see_through:0b}
 function liars_holdem:transition/load_template

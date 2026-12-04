@@ -21,7 +21,8 @@ scoreboard players set #form_length dc_ctx 0
 execute store result score #form_length dc_ctx run data get storage decrypto:form incoming.c
 execute unless score #form_length dc_ctx matches 1..24 run return run function decrypto:prompt/invalid
 clear @s minecraft:purple_dye[minecraft:custom_data~{decrypto:{tool:'prompt'}}]
-tellraw @s {text:'[谍报风云] 三条提示已提交。',color:'green'}
+# 原中文：["[谍报风云] 三条提示已提交。"]
+tellraw @s {"translate":"fimel_card.game.06.decrypto.prompt.receive.text_001","fallback":"[谍报风云] 三条提示已提交。",color:'green'}
 playsound minecraft:block.note_block.pling master @s ~ ~ ~ 0.6 1.4
 execute as @e[tag=dc.form_controller,limit=1] at @s run function decrypto:prompt/accept
 tag @e[tag=dc.form_controller] remove dc.form_controller

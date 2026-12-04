@@ -11,4 +11,5 @@ execute at @a[tag=dc.submitter,limit=1] run tp @e[type=minecraft:item,tag=dc.sub
 # 移除旧册提交标记，防止反复丢出领取。
 data remove entity @e[type=minecraft:item,tag=dc.submitted_book,limit=1] Item.components."minecraft:custom_data".decrypto.clue
 execute as @a[tag=dc.submitter,limit=1] run function decrypto:input/give_book
-tellraw @a[tag=dc.submitter,limit=1] [{text:"[谍报风云] ",color:"aqua"},{text:"提示册无需签名。已补发空白提示册；原书退回脚边供查看，请重新填写后点击完成并按Q提交。",color:"yellow"}]
+# 原中文：["[谍报风云] ","提示册无需签名。已补发空白提示册；原书退回脚边供查看，请重新填写后点击完成并按Q提交。"]
+tellraw @a[tag=dc.submitter,limit=1] [{"translate":"fimel_card.game.06.decrypto.input.unsigned_book.text_002","fallback":"[谍报风云] ",color:"aqua"},{"translate":"fimel_card.game.06.decrypto.input.unsigned_book.text_001","fallback":"提示册无需签名。已补发空白提示册；原书退回脚边供查看，请重新填写后点击完成并按%1$s提交。","with":[{"keybind":"key.drop"}],color:"yellow"}]

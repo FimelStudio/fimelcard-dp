@@ -1,4 +1,6 @@
 """直接交互游戏的固定双侧文字HUD；通知单独计时，避免轮询立即覆盖原因。"""
+from i18n import read_text as i18n_read_text
+from i18n import write_text as i18n_write_text, write_bytes as i18n_write_bytes
 import json
 from pathlib import Path
 
@@ -10,7 +12,7 @@ def build(ns, prefix, title, players):
     root=PACK/f'data/{ns}/function/hud'
     def put(name,lines):
         path=root/(name+'.mcfunction');path.parent.mkdir(parents=True,exist_ok=True)
-        path.write_text(('\n'.join(lines) if isinstance(lines,list) else lines).strip()+'\n',encoding='utf-8')
+        i18n_write_text(path, ('\n'.join(lines) if isinstance(lines,list) else lines).strip()+'\n',encoding='utf-8')
     def js(v):return json.dumps(v,ensure_ascii=False,separators=(',',':'))
     put('load',[f'scoreboard objectives add {p}_{x} dummy' for x in ('hpanel','hprev','htimer')])
     put('activate',f'''
@@ -135,7 +137,7 @@ tag @s remove {p}.hud
     put('read_notice',f'$data modify storage fimel_title:io text set from storage {ns}:hud notices.p$(panel)')
     put('tick',[f'execute if score @s {p}_htimer matches 1.. run scoreboard players remove @s {p}_htimer 1'])
     game=PACK/f'data/{ns}/function/game/hud.mcfunction'
-    game.write_text(f'scoreboard players set @s {p}_pulse 0\nfunction {ns}:system/context\nexecute as @a[tag={p}.audience] run function {ns}:hud/build\n',encoding='utf-8')
+    i18n_write_text(game, f'scoreboard players set @s {p}_pulse 0\nfunction {ns}:system/context\nexecute as @a[tag={p}.audience] run function {ns}:hud/build\n',encoding='utf-8')
 
 
 def catan_name_colors(put):
@@ -158,7 +160,7 @@ def catan_fonts():
     from PIL import Image
     from boardgame_assets import RP,json_file
     from build_catan_font import RESOURCE_GLYPHS
-    source=json.loads((RP/'assets/card/font/catan.json').read_text(encoding='utf-8'))
+    source=json.loads(i18n_read_text(RP/'assets/card/font/catan.json', encoding='utf-8'))
     providers=[];advances={}
     for original in source['providers']:
         if original.get('type')!='bitmap' or original['chars'][0] not in RESOURCE_GLYPHS:continue

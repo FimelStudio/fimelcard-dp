@@ -11,5 +11,6 @@ function love_letter:engine/start_round
 execute as @e[tag=ll.board] run data remove entity @s data.ll_reveal
 function love_letter:visual/refresh
 function love_letter:sound/start
-tellraw @a[tag=ll.audience] [{text:"[情书] 第",color:"gold"},{score:{name:"@s",objective:"ll_round"}},{text:"轮开始。"}]
+# 原中文：["[情书] 第","轮开始。"]
+tellraw @a[tag=ll.audience] [{"translate":"fimel_card.game.17.love_letter.game.round_begin.text_001","fallback":"[情书] 第",color:"gold"},{score:{name:"@s",objective:"ll_round"}},{"translate":"fimel_card.game.17.love_letter.game.round_begin.text_002","fallback":"轮开始。"}]
 function love_letter:hud/refresh

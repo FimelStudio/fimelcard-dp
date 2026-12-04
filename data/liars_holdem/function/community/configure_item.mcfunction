@@ -1,1 +1,2 @@
-$item replace entity @e[type=minecraft:item_display,tag=lh.new_community,limit=1] contents with minecraft:paper[minecraft:item_model="$(model)",minecraft:item_name="$(name)",minecraft:custom_data={liars_holdem:{community:1b,id:$(id),rank:$(rank),suit:$(suit)}},minecraft:max_stack_size=1]
+# 原中文：["$(name)"]
+$item replace entity @e[type=minecraft:item_display,tag=lh.new_community,limit=1] contents with minecraft:paper[minecraft:item_model="$(model)",minecraft:item_name={"translate":"fimel_card.game.02.liars_holdem.items.text_005","fallback":"%1$s","with":[{"translate":"$(name)","fallback":"$(name)"}]},minecraft:custom_data={liars_holdem:{community:1b,id:$(id),rank:$(rank),suit:$(suit)}},minecraft:max_stack_size=1]

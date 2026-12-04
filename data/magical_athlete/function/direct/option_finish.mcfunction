@@ -1,2 +1,2 @@
-execute if entity @s[tag=ma.special] run return run function magical_athlete:direct/dialog_button with storage magical_athlete:ui option
-function magical_athlete:direct/choice_item with storage magical_athlete:ui option
+execute if entity @s[tag=ma.special] run return run function cardtable:i18n/call {"fn":"magical_athlete:direct/dialog_button","source":"storage","target":"magical_athlete:ui","path":"option","prefix":"option.","label":1,"line_count":0,"count_text":0,"name":0,"estimate_note":0}
+function cardtable:i18n/call {"fn":"magical_athlete:direct/choice_item","source":"storage","target":"magical_athlete:ui","path":"option","prefix":"option.","label":1,"line_count":0,"count_text":0,"name":0,"estimate_note":0}

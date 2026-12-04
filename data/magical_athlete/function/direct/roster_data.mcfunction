@@ -1,7 +1,10 @@
 $data modify storage magical_athlete:direct roster set from storage magical_athlete:characters chars[$(id)]
-data modify storage magical_athlete:direct roster.state set value "已使用"
-$execute if data storage magical_athlete:ui hand{hand:[$(id)]} run data modify storage magical_athlete:direct roster.state set value "未使用"
-$execute if data storage magical_athlete:ui hand{selected:[$(id)]} run data modify storage magical_athlete:direct roster.state set value "本场已提交"
+# 原中文：["已使用"]
+data modify storage magical_athlete:direct roster.state set value "fimel_card.game.23.magical_athlete.direct.roster_data.value_001"
+# 原中文：["未使用"]
+$execute if data storage magical_athlete:ui hand{hand:[$(id)]} run data modify storage magical_athlete:direct roster.state set value "fimel_card.game.23.magical_athlete.direct.roster_data.value_002"
+# 原中文：["本场已提交"]
+$execute if data storage magical_athlete:ui hand{selected:[$(id)]} run data modify storage magical_athlete:direct roster.state set value "fimel_card.game.23.magical_athlete.direct.roster_data.value_003"
 execute store result storage magical_athlete:direct roster.table int 1 run scoreboard players get @s ma_table
 execute store result storage magical_athlete:direct roster.epoch int 1 run scoreboard players get @e[tag=ma.current,limit=1] ma_epoch
 scoreboard players add @s ma_expected 1

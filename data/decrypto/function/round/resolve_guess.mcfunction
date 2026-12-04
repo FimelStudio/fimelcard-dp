@@ -30,12 +30,18 @@ execute if score #phase dc_ctx matches 8 unless score #correct dc_ctx matches 1 
 execute if score #phase dc_ctx matches 8 unless score @s dc_round matches 1 if score @s dc_winter matches 1 run scoreboard players add @s dc_wi 1
 execute if score #phase dc_ctx matches 6 run function decrypto:round/announce_result
 execute if score #phase dc_ctx matches 8 run function decrypto:round/announce_result
-execute if score #phase dc_ctx matches 6 if score #correct dc_ctx matches 1 run tellraw @a[tag=dc.audience] [{text:'红队成功解码。',color:'green'}]
-execute if score #phase dc_ctx matches 6 unless score #correct dc_ctx matches 1 run tellraw @a[tag=dc.audience] [{text:'红队错误传讯，获得1枚红色标记。',color:'red'}]
-execute if score #phase dc_ctx matches 6 unless score @s dc_round matches 1 if score @s dc_binter matches 1 run tellraw @a[tag=dc.audience] [{text:'蓝队成功拦截，获得1枚绿色标记。',color:'green'}]
-execute if score #phase dc_ctx matches 8 if score #correct dc_ctx matches 1 run tellraw @a[tag=dc.audience] [{text:'蓝队成功解码。',color:'green'}]
-execute if score #phase dc_ctx matches 8 unless score #correct dc_ctx matches 1 run tellraw @a[tag=dc.audience] [{text:'蓝队错误传讯，获得1枚红色标记。',color:'red'}]
-execute if score #phase dc_ctx matches 8 unless score @s dc_round matches 1 if score @s dc_winter matches 1 run tellraw @a[tag=dc.audience] [{text:'红队成功拦截，获得1枚绿色标记。',color:'green'}]
+# 原中文：["红队成功解码。"]
+execute if score #phase dc_ctx matches 6 if score #correct dc_ctx matches 1 run tellraw @a[tag=dc.audience] [{"translate":"fimel_card.game.06.decrypto.round.resolve_guess.text_001","fallback":"红队成功解码。",color:'green'}]
+# 原中文：["红队错误传讯，获得1枚红色标记。"]
+execute if score #phase dc_ctx matches 6 unless score #correct dc_ctx matches 1 run tellraw @a[tag=dc.audience] [{"translate":"fimel_card.game.06.decrypto.round.resolve_guess.text_002","fallback":"红队错误传讯，获得1枚红色标记。",color:'red'}]
+# 原中文：["蓝队成功拦截，获得1枚绿色标记。"]
+execute if score #phase dc_ctx matches 6 unless score @s dc_round matches 1 if score @s dc_binter matches 1 run tellraw @a[tag=dc.audience] [{"translate":"fimel_card.game.06.decrypto.round.resolve_guess.text_003","fallback":"蓝队成功拦截，获得1枚绿色标记。",color:'green'}]
+# 原中文：["蓝队成功解码。"]
+execute if score #phase dc_ctx matches 8 if score #correct dc_ctx matches 1 run tellraw @a[tag=dc.audience] [{"translate":"fimel_card.game.06.decrypto.round.resolve_guess.text_004","fallback":"蓝队成功解码。",color:'green'}]
+# 原中文：["蓝队错误传讯，获得1枚红色标记。"]
+execute if score #phase dc_ctx matches 8 unless score #correct dc_ctx matches 1 run tellraw @a[tag=dc.audience] [{"translate":"fimel_card.game.06.decrypto.round.resolve_guess.text_005","fallback":"蓝队错误传讯，获得1枚红色标记。",color:'red'}]
+# 原中文：["红队成功拦截，获得1枚绿色标记。"]
+execute if score #phase dc_ctx matches 8 unless score @s dc_round matches 1 if score @s dc_winter matches 1 run tellraw @a[tag=dc.audience] [{"translate":"fimel_card.game.06.decrypto.round.resolve_guess.text_006","fallback":"红队成功拦截，获得1枚绿色标记。",color:'green'}]
 execute at @s run function decrypto:marker/update
 execute if score #phase dc_ctx matches 6 run function decrypto:notes/add_white
 execute if score #phase dc_ctx matches 8 run function decrypto:notes/add_black

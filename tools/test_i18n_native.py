@@ -1,0 +1,148 @@
+"""Load the complete pack in vanilla 26.2 and compile localized UI/item macros.
+
+Macro copies guard every original command with a false condition, so Minecraft
+parses the real expanded commands without opening dialogs or executing gameplay.
+"""
+from pathlib import Path
+import argparse
+import json
+import re
+import shutil
+import subprocess
+import tempfile
+import time
+import i18n
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--minecraft-root',type=Path,default=Path('D:/PCL2/MinecraftPcl'))
+    parser.add_argument('--version',default='26.2-Fabric_0.19.3')
+    parser.add_argument('--java',type=Path,default=Path.home()/'AppData/Roaming/.minecraft/runtime/java-runtime-epsilon/bin/java.exe')
+    args=parser.parse_args()
+    output=Path(tempfile.mkdtemp(prefix='fimel-i18n-native-'))
+    target=output/'packs/fimel_cards'
+    shutil.copytree(i18n.PACK/'data',target/'data')
+    shutil.copy2(i18n.PACK/'pack.mcmeta',target/'pack.mcmeta')
+    namespace='i18n_test'
+    expected=[]
+    def write(name,body):
+        path=target/'data'/namespace/name
+        path.parent.mkdir(parents=True,exist_ok=True)
+        path.write_text(body,encoding='utf-8')
+    def check(condition,name):
+        expected.append(name)
+        return [f'execute if {condition} run say I18N_PASS {name}',f'execute unless {condition} run say I18N_FAIL {name}']
+    bootstrap=['scoreboard objectives add i18n_test dummy','summon minecraft:marker 0 80 0 {Tags:["i18n.fixture"]}']
+    marker='@e[type=minecraft:marker,tag=i18n.fixture,limit=1]'
+    for label,value,expected_value in [('number',7,'7'),('key','fimel_card.game.17.love_letter.items.text_001','fimel_card.game.17.love_letter.items.text_001'),('literal','Player supplied text','Player supplied text')]:
+        bootstrap.extend(['data modify storage cardtable:i18n value set value '+i18n.js(value),'function cardtable:i18n/coerce'])
+        bootstrap+=check('data storage cardtable:i18n component'+i18n.js({'translate':expected_value}),'coerce_'+label)
+    bootstrap.extend(['data modify storage cardtable:i18n value set value {text:"Already a component",color:"red"}','function cardtable:i18n/coerce'])
+    bootstrap+=check('data storage cardtable:i18n component{text:"Already a component",color:"red"}','coerce_component')
+    bootstrap.extend(['data modify storage cardtable:i18n value set value {selector:"@s"}','function cardtable:i18n/coerce'])
+    bootstrap+=check('data storage cardtable:i18n component{selector:"@s"}','coerce_player_selector')
+    write('function/read_label.mcfunction','$data modify storage i18n_test:state received set value $(label)\ndata modify storage i18n_test:state sender set from entity @s UUID\nreturn 1\n')
+    for source in ('storage','entity'):
+        target_id='i18n_test:state' if source=='storage' else marker
+        bootstrap.append(f'data modify {source} {target_id} args set value {{label:"Legacy label"}}')
+        params={'fn':'i18n_test:read_label','source':source,'target':'@s' if source=='entity' else target_id,'path':'args','prefix':'args.','label':1,'line_count':0,'count_text':0,'name':0,'estimate_note':0}
+        bootstrap.append(f'execute as {marker} at @s run function cardtable:i18n/call '+i18n.js(params))
+        bootstrap+=check('data storage i18n_test:state received{translate:"Legacy label"}','legacy_'+source)
+    bootstrap.append(f'data modify storage i18n_test:state expected_sender set from entity {marker} UUID')
+    bootstrap.append('execute store success score #changed i18n_test run data modify storage i18n_test:state expected_sender set from storage i18n_test:state sender')
+    bootstrap+=check('score #changed i18n_test matches 0','caller_entity_preserved')
+    bootstrap.append(f'execute as {marker} run function skull:deck/init_seat {{seat:1}}')
+    bootstrap+=check(f'data entity {marker} data.skull.seats.s1.owned[0].name.translate','skull_name_component')
+    bootstrap.extend(['data modify storage decrypto:words selected set value ["alpha","bravo","charlie","delta","echo","foxtrot","golf","hotel"]',f'execute as {marker} run function decrypto:words/save'])
+    bootstrap+=check(f'data entity {marker} data.decrypto.keywords.white.extra[{{translate:"alpha"}}]','decrypto_keyword_component')
+    bootstrap.extend(['data modify storage ito:ui label set value {translate:"test.label",fallback:"Example label"}','data modify storage ito:ui dialog set value {actions:[]}','scoreboard players set #button it_ctx 1',f'execute as {marker} run function ito:ui/button'])
+    bootstrap+=check('data storage ito:ui dialog.actions[0].label{translate:"test.label"}','ito_dynamic_label_component')
+    bootstrap.extend(['data modify storage cardtable:i18n value set value {keybind:"key.drop"}','function cardtable:i18n/coerce'])
+    bootstrap+=check('data storage cardtable:i18n component{keybind:"key.drop"}','coerce_keybind')
+    write('function/check_keybind.mcfunction',
+          'data modify storage i18n_test:state hint set value {translate:"test.keybind",fallback:"Press %1$s",with:[{keybind:"key.drop"}]}\nreturn 1\n')
+    bootstrap.append('execute store success score #keybind i18n_test run function i18n_test:check_keybind')
+    bootstrap+=check('score #keybind i18n_test matches 1','keybind_component_parse')
+
+    def compile_macro(function_id,source,arguments,label):
+        name=f'macro/{len(expected):04d}'
+        lines=[]
+        for line in source.splitlines():
+            if not line.strip() or line.lstrip().startswith('#'):continue
+            macro=line.startswith('$')
+            command=line[1:] if macro else line
+            lines.append(('$' if macro else '')+'execute if entity @a[tag=i18n.never] run '+command)
+        lines.append('return 1')
+        write('function/'+name+'.mcfunction','\n'.join(lines)+'\n')
+        bootstrap.append(f'execute as {marker} store success score #compiled i18n_test run function {namespace}:{name} '+i18n.js(arguments))
+        bootstrap.extend(check('score #compiled i18n_test matches 1',label))
+
+    for function_id,fields in sorted(i18n.typed_parameters().items()):
+        ns,name=function_id.split(':',1)
+        path=i18n.PACK/'data'/ns/'function'/(name+'.mcfunction')
+        source=path.read_text(encoding='utf-8-sig')
+        quoted=set()
+        for match in i18n.STRINGS.finditer(source):quoted.update(i18n.MACRO.findall(match[0]))
+        arguments={}
+        numeric={'table','owner','side','seat','code','epoch','round','points','count','choice','value',
+                 'target','number','level','x','y','z','width','height','button_width','line_seat','nonce','amount'}
+        for variable in set(i18n.MACRO.findall(source)):
+            if variable in fields:arguments[variable]={'text':'Example label'}
+            elif variable=='color':arguments[variable]='white'
+            elif variable=='slot':arguments[variable]='hotbar.0' if 'entity @s $(slot)' in source else 1
+            elif variable in numeric:arguments[variable]=1
+            elif variable=='item':arguments[variable]='paper' if 'minecraft:$(item)' in source else 'minecraft:paper'
+            elif variable=='model':arguments[variable]='guard' if function_id=='love_letter:direct/hand_item' else 'minecraft:paper'
+            elif variable in ('key','field','kind'):arguments[variable]='example'
+            elif variable in quoted:arguments[variable]='Example'
+            elif 'name' in variable or variable in ('line_score','line_status','line_team','scoreline'):arguments[variable]={'text':'Example'}
+            elif variable in ('buttons','actions'):
+                arguments[variable]=[{'label':{'text':'Example'},'action':{'type':'minecraft:run_command','command':'say example'}}]
+            elif variable=='cards':arguments[variable]=[]
+            else:arguments[variable]=1
+        compile_macro(function_id,source,arguments,'macro_'+function_id.replace(':','_').replace('/','_'))
+
+    # Parse real serialized Splendor card items through the receiving macro.
+    for path in sorted((i18n.PACK/'data/splendor/function/inventory').rglob('*.mcfunction')):
+        source=path.read_text(encoding='utf-8')
+        item=re.search(r'''\bstack set value\s*("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')''',source)
+        if not item:continue
+        value=i18n.unquote(item[1])
+        value=i18n.MACRO.sub('1',value)
+        function_id='splendor:inventory/place'
+        receiver=i18n.PACK/'data/splendor/function/inventory/place.mcfunction'
+        body=receiver.read_text(encoding='utf-8')
+        arguments={variable:1 for variable in i18n.MACRO.findall(body)}
+        arguments['stack']=value
+        compile_macro(function_id,body,arguments,'item_'+path.relative_to(i18n.PACK/'data/splendor/function/inventory').with_suffix('').as_posix().replace('/','_'))
+    bootstrap.append('say I18N_FINISHED')
+    write('function/bootstrap.mcfunction','\n'.join(bootstrap)+'\n')
+    write('test_environment/default.json',json.dumps({'type':'minecraft:function','setup':namespace+':bootstrap'}))
+    write('test_instance/game.json',json.dumps({'type':'minecraft:function','environment':namespace+':default','function':'minecraft:always_pass','max_ticks':1,'required':True,'setup_ticks':40,'structure':'minecraft:empty'}))
+    launch=args.minecraft_root/'versions'/args.version/(args.version+'.json')
+    metadata=json.loads(launch.read_text(encoding='utf-8-sig'))
+    classpath=[launch.with_suffix('.jar')]
+    for library in metadata['libraries']:
+        artifact=library.get('downloads',{}).get('artifact',{})
+        if artifact.get('path'):
+            path=args.minecraft_root/'libraries'/artifact['path']
+            if path.is_file():classpath.append(path)
+    options=['-Xms256M','-Xmx2048M','-Djava.awt.headless=true','-Dfile.encoding=UTF-8','--enable-native-access=ALL-UNNAMED','-cp',';'.join(map(str,classpath)),'net.minecraft.gametest.Main','--packs',str(output/'packs'),'--universe',str(output/'universe'),'--tests',namespace+':*','--report',str(output/'gametest.xml')]
+    argfile=output/'java-args.txt'
+    argfile.write_text('\n'.join('"'+value.replace('\\','\\\\').replace('"','\\"')+'"' for value in options),encoding='utf-8')
+    print(f'Native localization: {output}; {len(expected)} assertions',flush=True)
+    start=time.monotonic()
+    process=subprocess.run([str(args.java),'@'+str(argfile)],cwd=output,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf-8',errors='replace',timeout=240)
+    (output/'game.log').write_text(process.stdout,encoding='utf-8')
+    passed=set(re.findall(r'I18N_PASS ([a-z0-9_]+)',process.stdout))
+    failed=sorted(set(re.findall(r'I18N_FAIL ([a-z0-9_]+)',process.stdout)))
+    missing=sorted(set(expected)-passed)
+    errors=[line for line in process.stdout.splitlines() if any(token in line for token in ('/ERROR]','[ERROR]','Failed to load function','Whilst parsing command','Failed to instantiate','Error whilst instantiating'))]
+    report={'exit_code':process.returncode,'seconds':round(time.monotonic()-start,1),'assertions':len(expected),'passed':len(passed),'failed':failed,'missing':missing,'errors':errors,'finished':'I18N_FINISHED' in process.stdout,'output':str(output)}
+    (output/'result.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
+    print(json.dumps(report,ensure_ascii=False,indent=2),flush=True)
+    return int(bool(process.returncode or failed or missing or errors or not report['finished']))
+
+
+if __name__=='__main__':raise SystemExit(main())

@@ -4,5 +4,6 @@ scoreboard players set #point gd_ctx 9
 scoreboard players set #high gd_ctx 9
 scoreboard players set #power gd_ctx 0
 scoreboard players set #suit gd_ctx -1
-data modify storage guandan:cards candidate set value {"label":"顺子 56789"}
+# 原中文：["顺子 56789"]
+data modify storage guandan:cards candidate set value {"label":{"translate":"fimel_card.game.18.guandan.cards.seq_append_7_5.label_001","fallback":"顺子 56789"}}
 function guandan:cards/append

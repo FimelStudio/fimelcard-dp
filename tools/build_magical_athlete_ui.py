@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """胡闹运动会：私有阵容、公开选角和技能目标窗口，所有提交使用一次性 trigger。"""
+from i18n import read_text as i18n_read_text
 import json
 from build_magical_athlete_game import put as _put, PACK
 
@@ -29,7 +30,7 @@ def button(code,label,color='white'):
 
 
 def main():
-    source=json.loads((PACK/'tools/magical_athlete_characters.json').read_text(encoding='utf-8'))
+    source=json.loads(i18n_read_text(PACK/'tools/magical_athlete_characters.json', encoding='utf-8'))
     chars=source if isinstance(source,list) else source['characters']
     put('ui/load','data modify storage magical_athlete:characters chars set value '+js(chars))
     put('ui/begin','''

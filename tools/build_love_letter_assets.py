@@ -1,4 +1,5 @@
 """导出情书原创宫廷肖像、原版模型与可编辑源文件。"""
+from i18n import read_text as i18n_read_text
 import copy
 import hashlib
 import json
@@ -105,7 +106,7 @@ def card_model(role):
              'textures': {'front':f'card:item/love_letter/{role}', 'back':'card:item/love_letter/back',
                           'edge':'card:item/love_letter/edge','particle':f'card:item/love_letter/{role}'},
              'elements':[element]}
-    base = json.loads((CARD/'models/item/fake_card.json').read_text(encoding='utf-8'))
+    base = json.loads(i18n_read_text(CARD/'models/item/fake_card.json', encoding='utf-8'))
     model['display'] = base['display']
     return model
 
@@ -116,7 +117,7 @@ def box_model():
     # 两个外表面均使用正常 UV；单独反转 U 会把文字镜像。
     box['faces']['north']={'texture':'#front','uv':[0,0,16,16]}
     box['faces']['south']={'texture':'#front','uv':[0,0,16,16]}
-    basebox=json.loads((CARD/'models/item/cardbox.json').read_text(encoding='utf-8'))
+    basebox=json.loads(i18n_read_text(CARD/'models/item/cardbox.json', encoding='utf-8'))
     return {'textures':{'front':'card:item/love_letter/box','side':'card:item/love_letter/edge',
             'particle':'card:item/love_letter/box'},'elements':[box],'display':basebox['display']}
 
@@ -160,7 +161,7 @@ def build():
     export_model('love_letter','protection',protect)
     font_assets()
     preview.save(SOURCE/'cards_preview.png')
-    prompt=(PACK/'tools/love_letter_image_prompt.txt').read_text(encoding='utf-8')
+    prompt=i18n_read_text(PACK/'tools/love_letter_image_prompt.txt', encoding='utf-8')
     text_file(SOURCE/'prompt.txt',prompt)
     text_file(SOURCE/'README.md','''# 情书原创资源
 

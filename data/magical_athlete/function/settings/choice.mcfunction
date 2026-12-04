@@ -1,5 +1,6 @@
 $execute store result score #set_current ma_ctx run data get storage magical_athlete:settings $(key)
-$data modify storage magical_athlete:settings option set value {text:" [$(label)] ",color:"aqua"}
+# 原中文：[" [$(label)] "]
+$data modify storage magical_athlete:settings option set value {"translate":"fimel_card.game.23.magical_athlete.settings.choice.text_001","fallback":" [%1$s] ","with":[$(label)],color:"aqua"}
 $scoreboard players set #set_code ma_ctx $(code)
 scoreboard players operation #set_code ma_ctx += #set_base ma_ctx
 execute store result storage magical_athlete:settings code int 1 run scoreboard players get #set_code ma_ctx

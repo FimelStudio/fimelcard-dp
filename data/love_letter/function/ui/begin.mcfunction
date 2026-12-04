@@ -14,5 +14,7 @@ data modify storage love_letter:ui buttons set value []
 data modify storage love_letter:ui cards set value {text:"",shadow_color:0,extra:[]}
 data modify storage love_letter:ui info set value {text:"",extra:[]}
 data modify storage love_letter:ui rows set value {text:"",extra:[]}
-data modify storage love_letter:ui phase set value {text:"等待其他玩家。",color:"gray"}
-data modify storage love_letter:ui title set value "情书 · 手牌"
+# 原中文：["等待其他玩家。"]
+data modify storage love_letter:ui phase set value {"translate":"fimel_card.game.17.love_letter.ui.begin.text_001","fallback":"等待其他玩家。",color:"gray"}
+# 原中文：["情书 · 手牌"]
+data modify storage love_letter:ui title set value "fimel_card.game.17.love_letter.ui.begin.value_001"

@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """胡闹运动会立体体育场、36 枚棋子、骰面选择物和图片字体。"""
 from __future__ import annotations
+from i18n import read_text as i18n_read_text
 
 import colorsys
 import json
@@ -11,8 +12,8 @@ from boardgame_assets import PACK, RP, CARD, cube, disc, export_model, export_te
 
 GAME = 'magical_athlete'
 SOURCE = RP/'.source/magical_athlete'
-CHARACTERS = json.loads((PACK/'tools/magical_athlete_characters.json').read_text(encoding='utf-8'))
-TRACK = json.loads((PACK/'tools/magical_athlete_track.json').read_text(encoding='utf-8'))
+CHARACTERS = json.loads(i18n_read_text(PACK/'tools/magical_athlete_characters.json', encoding='utf-8'))
+TRACK = json.loads(i18n_read_text(PACK/'tools/magical_athlete_track.json', encoding='utf-8'))
 INK, PAPER, GOLD = '#23354c', '#fff7df', '#f3bf39'
 TEAMS = ('#f26e69', '#5e9ee5', '#6bc69b', '#e8bf4f', '#a48be0', '#ed97ba')
 PROPS = ('dice', 'coin', 'medal_gold', 'medal_silver', 'flag', 'trip', 'portal', 'rocket', 'heart', 'trophy', 'menu', 'banana')

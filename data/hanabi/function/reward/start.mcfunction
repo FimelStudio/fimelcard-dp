@@ -23,7 +23,8 @@ execute as @a[tag=hb.action_actor,limit=1] run function hanabi:input/give_reward
 dialog clear @a[tag=hb.action_actor,limit=1]
 
 function hanabi:player/tag_audience
-tellraw @a[tag=hb.audience] [{text:"[花火] ",color:"light_purple"},{selector:"@a[tag=hb.action_actor,limit=1]",color:"yellow"},{text:" 完成了一列烟花，立即抽取一张奖励牌！",color:"gold"}]
+# 原中文：["[花火] "," 完成了一列烟花，立即抽取一张奖励牌！"]
+tellraw @a[tag=hb.audience] [{"translate":"fimel_card.game.03.hanabi.reward.start.text_001","fallback":"[花火] ",color:"light_purple"},{selector:"@a[tag=hb.action_actor,limit=1]",color:"yellow"},{"translate":"fimel_card.game.03.hanabi.reward.start.text_002","fallback":" 完成了一列烟花，立即抽取一张奖励牌！",color:"gold"}]
 playsound minecraft:entity.player.levelup master @a[tag=hb.audience] ~ ~ ~ 0.75 1.35
 playsound minecraft:item.book.page_turn master @a[tag=hb.audience] ~ ~ ~ 0.8 1.65
 function hanabi:hud/update
@@ -36,5 +37,6 @@ execute if score @s hb_reward_pending matches 4 run return run function hanabi:r
 # 100以上交给扩展函数标签；同步扩展应调用reward/finish，异步扩展需给控制器添加hb.reward_external_wait
 tag @s remove hb.reward_external_wait
 execute if score @s hb_reward_pending matches 100.. run function #hanabi:reward_resolve
-execute if score @s hb_reward_pending matches 100.. unless entity @s[tag=hb.reward_external_wait] run tellraw @a[tag=hb.audience] [{text:"[花火] ",color:"light_purple"},{text:"该扩展奖励没有注册处理器，本次按无效果结算。",color:"yellow"}]
+# 原中文：["[花火] ","该扩展奖励没有注册处理器，本次按无效果结算。"]
+execute if score @s hb_reward_pending matches 100.. unless entity @s[tag=hb.reward_external_wait] run tellraw @a[tag=hb.audience] [{"translate":"fimel_card.game.03.hanabi.reward.start.text_001","fallback":"[花火] ",color:"light_purple"},{"translate":"fimel_card.game.03.hanabi.reward.start.text_003","fallback":"该扩展奖励没有注册处理器，本次按无效果结算。",color:"yellow"}]
 execute if score @s hb_reward_pending matches 100.. unless entity @s[tag=hb.reward_external_wait] run return run function hanabi:reward/finish

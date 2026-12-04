@@ -20,6 +20,8 @@ data modify storage catan:ui trade.w3 set from storage catan:ui trade.want[3]
 data modify storage catan:ui trade.w4 set from storage catan:ui trade.want[4]
 function catan:ui/trade_names with storage catan:ui trade
 function catan:ui/trade_note with storage catan:ui trade
-execute if score @s ca_side = #ui_trade_to ca_ctx run function catan:ui/button {"code":360,"label":"同意交易","color":"green"}
-function catan:ui/button {"code":361,"label":"拒绝／撤销","color":"red"}
+# 原中文：["同意交易"]
+execute if score @s ca_side = #ui_trade_to ca_ctx run function catan:ui/button {"code":360,"label":{"translate":"fimel_card.game.21.catan.ui.trade_guard.label_001","fallback":"同意交易"},"color":"green"}
+# 原中文：["拒绝／撤销"]
+function catan:ui/button {"code":361,"label":{"translate":"fimel_card.game.21.catan.ui.trade_guard.label_002","fallback":"拒绝／撤销"},"color":"red"}
 function catan:ui/show with storage catan:ui

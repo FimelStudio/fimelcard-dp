@@ -1,4 +1,6 @@
 """便携的选游界面读写；只重建文本组件，不读取个人素材或复制资源包。"""
+from i18n import read_text as i18n_read_text
+from i18n import write_text as i18n_write_text, write_bytes as i18n_write_bytes
 from pathlib import Path
 import copy
 import json
@@ -17,10 +19,10 @@ def game_number(action):
 def load_picker(pack,capacity):
     """提供注册脚本使用的动作元数据；支持旧按钮和新的八切片图标。"""
     pack=Path(pack);path=pack/f'data/cardtable/function/menu/picker/show{capacity}.mcfunction'
-    text=path.read_text(encoding='utf-8');current=json.loads(text[text.index('{'):])
+    text=i18n_read_text(path, encoding='utf-8');current=json.loads(text[text.index('{'):])
     if 'actions' in current:return current
     backup=pack/f'docs/game-icons/picker{capacity}-original.json'
-    meta=json.loads(backup.read_text(encoding='utf-8')) if backup.exists() else {'type':'minecraft:multi_action','columns':3,'pause':False,'exit_action':{'label':{'text':'取消'}}}
+    meta=json.loads(i18n_read_text(backup, encoding='utf-8')) if backup.exists() else {'type':'minecraft:multi_action','columns':3,'pause':False,'exit_action':{'label':{'text':'取消'}}}
     actions={}
     for block in current.get('body',[]):
         for tile in block.get('contents',{}).get('extra',[]):
@@ -58,14 +60,14 @@ def render_icons(meta):
 
 def write_picker(pack,capacity,meta):
     pack=Path(pack);path=pack/f'data/cardtable/function/menu/picker/show{capacity}.mcfunction'
-    text=path.read_text(encoding='utf-8');current=json.loads(text[text.index('{'):])
+    text=i18n_read_text(path, encoding='utf-8');current=json.loads(text[text.index('{'):])
     meta=copy.deepcopy(meta);meta['actions'].sort(key=game_number)
     icon_mode=current.get('type')=='minecraft:notice'
     if icon_mode:
         backup=pack/f'docs/game-icons/picker{capacity}-original.json';backup.parent.mkdir(parents=True,exist_ok=True)
-        backup.write_text(json.dumps(meta,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
+        i18n_write_text(backup, json.dumps(meta,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
     dialog=render_icons(meta) if icon_mode else meta
-    path.write_text('$dialog show @a[tag=ct.switch_actor,limit=1] '+json.dumps(dialog,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
+    i18n_write_text(path, '$dialog show @a[tag=ct.switch_actor,limit=1] '+json.dumps(dialog,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
 
 
 def set_label(pack,capacity,game,label):
@@ -78,7 +80,7 @@ def build_picker(pack=PACK):
     """依据已提交的动作备份重建窗口；不生成或触碰任何纹理。"""
     for capacity in (4,8):
         source=Path(pack)/f'docs/game-icons/picker{capacity}-original.json'
-        write_picker(pack,capacity,json.loads(source.read_text(encoding='utf-8')))
+        write_picker(pack,capacity,json.loads(i18n_read_text(source, encoding='utf-8')))
 
 
 if __name__=='__main__':

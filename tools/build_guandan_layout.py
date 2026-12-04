@@ -1,3 +1,4 @@
+from i18n import read_text as i18n_read_text
 from build_table_pause_guards import write_guarded
 from pathlib import Path
 import json,math,shutil
@@ -13,10 +14,10 @@ def build_layout():
    for j in range(6):
     box=c.crop((0,j*8,36,j*8+8)).getchannel('A').getbbox();a=math.floor((box[2] if box else 0)*9/8+.5)+1;part[chr(0xD000+v*324+i*6+j)]=42-a
  for name,adv in [(f'hand_{i}',full) for i in range(8)]+[('stack',part)]:
-  q=R/f'assets/card/font/guandan/{name}.json';d=json.loads(q.read_text(encoding='utf8'));d['providers']=[x for x in d['providers'] if x['type']!='space']+[{'type':'space','advances':adv}];write_guarded(q, json.dumps(d,ensure_ascii=False),encoding='utf8')
- q=R/'assets/card/font/guandan/hud_neg.json';d=json.loads(q.read_text(encoding='utf8'));d['providers'][0]['advances'].update(neg);write_guarded(q, json.dumps(d,ensure_ascii=False),encoding='utf8')
+  q=R/f'assets/card/font/guandan/{name}.json';d=json.loads(i18n_read_text(q, encoding='utf8'));d['providers']=[x for x in d['providers'] if x['type']!='space']+[{'type':'space','advances':adv}];write_guarded(q, json.dumps(d,ensure_ascii=False),encoding='utf8')
+ q=R/'assets/card/font/guandan/hud_neg.json';d=json.loads(i18n_read_text(q, encoding='utf8'));d['providers'][0]['advances'].update(neg);write_guarded(q, json.dumps(d,ensure_ascii=False),encoding='utf8')
  for name in ['hud/type','ui/type']:
-  s=(F/(name+'.mcfunction')).read_text(encoding='utf8')
+  s=i18n_read_text(F/(name+'.mcfunction'), encoding='utf8')
   for v in range(4):
    for i in range(54):
     if name=='hud/type':
@@ -25,7 +26,7 @@ def build_layout():
      for j in range(6):
       k=v*324+i*6+j;ch=chr(0xF000+k);s=s.replace('"'+ch+'"','"'+ch+chr(0xD000+k)+'"')
   put(name,s)
- put('hud/line','\n'.join(l for l in (F/'hud/line.mcfunction').read_text(encoding='utf8').splitlines() if 'spacing_dense' not in l and 'hud_neg_dense' not in l))
+ put('hud/line','\n'.join(l for l in i18n_read_text(F/'hud/line.mcfunction', encoding='utf8').splitlines() if 'spacing_dense' not in l and 'hud_neg_dense' not in l))
  s='scoreboard players set #pub_order gd_ctx 0\nexecute as @e[tag=gd.board] if score @s gd_seat = #hud_seat gd_ctx run scoreboard players operation #pub_order gd_ctx = @s gd_order\n'
  for label,offset,side,y in [('上家',1,'left',-48),('自己',0,'left',-126),('队友',2,'right',-48),('下家',3,'right',-126)]:
   s+=f'scoreboard players operation #pub_target gd_ctx = #pub_order gd_ctx\nscoreboard players add #pub_target gd_ctx {offset}\nscoreboard players operation #pub_target gd_ctx %= #four gd_ctx\ndata modify storage guandan:hud label set value "{label} "\ndata modify storage fimel_title:io y set value {y}.0d\ndata modify storage fimel_title:io x set value {8 if side=="left" else -8}.0d\ndata modify storage fimel_title:io align set value "{side}"\ndata modify storage fimel_title:io origin set value "up-{side}"\nexecute as @e[tag=gd.board] if score @s gd_order = #pub_target gd_ctx run function guandan:hud/public_row\n'
@@ -65,7 +66,7 @@ function guandan:hud/public_type
 data remove storage guandan:hud shown[0]
 function guandan:hud/public_cards''')
  put('hud/public_type','\n'.join(f'execute if score #public_type gd_ctx matches {i} run data modify storage fimel_title:io text.extra append value {{text:"{chr(0xEC00+i)}",color:"white"}}' for i in range(54)))
- q=F/'hud/build.mcfunction';s=q.read_text(encoding='utf8').replace('function guandan:hud/public\n','').replace('function guandan:hud/status\n','');s=s.replace('scoreboard players operation panel_id fbt_io','function guandan:hud/public\nscoreboard players operation panel_id fbt_io');write_guarded(q, s,encoding='utf8')
+ q=F/'hud/build.mcfunction';s=i18n_read_text(q, encoding='utf8').replace('function guandan:hud/public\n','').replace('function guandan:hud/status\n','');s=s.replace('scoreboard players operation panel_id fbt_io','function guandan:hud/public\nscoreboard players operation panel_id fbt_io');write_guarded(q, s,encoding='utf8')
  provider={'type':'bitmap','file':'card:font/guandan/normal.png','height':24,'ascent':12,'chars':[''.join(chr(0xEC00+r*9+c) for c in range(9)) for r in range(6)]};adv={};im=Image.open(R/'assets/card/textures/font/guandan/normal.png')
  for i in range(54):
   right=im.crop((i%9*36,i//9*48,i%9*36+36,i//9*48+48)).getchannel('A').getbbox()[2];adv[chr(0xEC00+i)]=-(math.floor(right*24/48+.5)+1)/2

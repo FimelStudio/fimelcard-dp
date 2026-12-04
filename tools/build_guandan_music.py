@@ -1,4 +1,5 @@
 """掼蛋复用斗地主四段音乐；只增补掼蛋生命周期，不复制音频。"""
+from i18n import read_text as i18n_read_text
 from pathlib import Path
 from build_table_pause_guards import write_guarded
 
@@ -15,7 +16,7 @@ def put(name, body):
 
 def hook(name, key, body, before=None, after=None):
     path = ROOT / (name + '.mcfunction')
-    text = path.read_text(encoding='utf-8')
+    text = i18n_read_text(path, encoding='utf-8')
     begin, end = '# BEGIN ' + key, '# END ' + key
     block = begin + '\n' + body.strip() + '\n' + end + '\n'
     if begin in text:

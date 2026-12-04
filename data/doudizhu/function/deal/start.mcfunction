@@ -38,7 +38,9 @@ execute unless score @s dd_lane matches 1..2 as @e[tag=dd.actors] run function d
 tag @e[tag=dd.pool] remove dd.pool
 execute unless score @s dd_lane matches 2 run function cardtable:animation/deal/clear
 execute unless score @s dd_lane matches 2 run function cardtable:animation/deal/box/spawn
-tellraw @a[tag=dd.audience] [{text:"[斗地主] 第 ",color:"gold"},{score:{name:"@s",objective:"dd_round"}},{text:" / "},{score:{name:"@s",objective:"dd_limit"}},{text:" 局：发牌中，每人17张，留3张底牌。"}]
-execute if score @s dd_humans matches 4 as @e[tag=dd.actor] if score @s dd_id = #ctx dd_ctx if score @s dd_seat = #out dd_ctx run tellraw @a[tag=dd.audience] [{selector:"@s",color:"yellow"},{text:" 本局叫分轮空。",color:"gray"}]
+# 原中文：["[斗地主] 第 "," 局：发牌中，每人17张，留3张底牌。"]
+tellraw @a[tag=dd.audience] [{"translate":"fimel_card.game.10.doudizhu.deal.start.text_001","fallback":"[斗地主] 第 ",color:"gold"},{score:{name:"@s",objective:"dd_round"}},{text:" / "},{score:{name:"@s",objective:"dd_limit"}},{"translate":"fimel_card.game.10.doudizhu.deal.start.text_002","fallback":" 局：发牌中，每人17张，留3张底牌。"}]
+# 原中文：[" 本局叫分轮空。"]
+execute if score @s dd_humans matches 4 as @e[tag=dd.actor] if score @s dd_id = #ctx dd_ctx if score @s dd_seat = #out dd_ctx run tellraw @a[tag=dd.audience] [{selector:"@s",color:"yellow"},{"translate":"fimel_card.game.10.doudizhu.deal.start.text_003","fallback":" 本局叫分轮空。",color:"gray"}]
 tag @a[tag=dd.audience] remove dd.audience
 tag @e[tag=dd.actors] remove dd.actors

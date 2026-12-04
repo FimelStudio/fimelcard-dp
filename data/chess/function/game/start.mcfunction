@@ -1,14 +1,17 @@
 function chess:game/init_table
-execute unless score @s ct_joined matches 1..2 run tellraw @a[tag=ct.start_actor,limit=1] {"text": "[国际象棋] 国际象棋支持一至两名玩家，单人自动匹配人机。", "color": "red"}
+# 原中文：["[国际象棋] 国际象棋支持一至两名玩家，单人自动匹配人机。"]
+execute unless score @s ct_joined matches 1..2 run tellraw @a[tag=ct.start_actor,limit=1] {"translate":"fimel_card.game.12.chess.game.start.text_001","fallback":"[国际象棋] 国际象棋支持一至两名玩家，单人自动匹配人机。", "color": "red"}
 execute unless score @s ct_joined matches 1..2 run return fail
 function chess:system/context
 scoreboard players set #online ch_ctx 0
 scoreboard players set #blocked ch_ctx 0
 execute as @a[tag=ct.player] if score @s ct_id = #table ch_ctx run scoreboard players add #online ch_ctx 1
 execute as @a[tag=ct.player] if score @s ct_id = #table ch_ctx if items entity @s hotbar.8 * unless items entity @s hotbar.8 minecraft:paper[minecraft:custom_data~{chess:{tool:1b}}] run scoreboard players set #blocked ch_ctx 1
-execute unless score #online ch_ctx = @s ct_joined run tellraw @a[tag=ct.start_actor,limit=1] {"text": "[国际象棋] 入座的玩家都需要在线。", "color": "red"}
+# 原中文：["[国际象棋] 入座的玩家都需要在线。"]
+execute unless score #online ch_ctx = @s ct_joined run tellraw @a[tag=ct.start_actor,limit=1] {"translate":"fimel_card.game.12.chess.game.start.text_002","fallback":"[国际象棋] 入座的玩家都需要在线。", "color": "red"}
 execute unless score #online ch_ctx = @s ct_joined run return fail
-execute if score #blocked ch_ctx matches 1 run tellraw @a[tag=ct.start_actor,limit=1] {"text": "[国际象棋] 请先清空快捷栏最后一格（第9格）。", "color": "red"}
+# 原中文：["[国际象棋] 请先清空快捷栏最后一格（第9格）。"]
+execute if score #blocked ch_ctx matches 1 run tellraw @a[tag=ct.start_actor,limit=1] {"translate":"fimel_card.game.12.chess.game.start.text_003","fallback":"[国际象棋] 请先清空快捷栏最后一格（第9格）。", "color": "red"}
 execute if score #blocked ch_ctx matches 1 run return fail
 function chess:system/side_seats
 scoreboard players set #white_ready ch_ctx 0
@@ -45,6 +48,7 @@ scoreboard players set @s ct_start 1
 function chess:clock/create
 function chess:ui/refresh
 function chess:sound/start
-tellraw @a[tag=ch.audience] {"text": "[国际象棋] 白方先行。右键选子、落子；手持最后一格的对局菜单按 Q。", "color": "yellow"}
+# 原中文：["[国际象棋] 白方先行。右键选子、落子；手持最后一格的对局菜单按 Q。"]
+tellraw @a[tag=ch.audience] {"translate":"fimel_card.game.12.chess.game.start.text_004","fallback":"[国际象棋] 白方先行。%1$s选子、落子；手持最后一格的对局菜单按 %2$s。","with":[{"keybind":"key.use"},{"keybind":"key.drop"}], "color": "yellow"}
 function chess:game/announce_sides
 function chess:log {text:"对局开始"}

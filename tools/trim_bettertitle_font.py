@@ -14,6 +14,10 @@ def build():
     # Explicit custom glyphs and displacement characters must retain their widths.
     for root in [RP/'fimelcard-rp',RP/'Fimel桌游馆']:
         if not (root/'pack.mcmeta').is_file():continue
+        for p in root.glob('assets/*/lang/*.json'):
+            translations=json.loads(p.read_text(encoding='utf-8-sig'))
+            for value in translations.values():
+                if isinstance(value,str):used.update(value)
         for p in root.glob('assets/*/font/**/*.json'):
             if p.name=='unifont_neg.json':continue
             d=json.loads(p.read_text(encoding='utf-8-sig'))

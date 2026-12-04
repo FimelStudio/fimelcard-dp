@@ -14,14 +14,16 @@ execute store result storage abraca:debug id int 1 run scoreboard players get @s
 execute store result storage abraca:debug seat int 1 run scoreboard players get @a[tag=ab.actor,limit=1] ab_seat
 execute store result storage abraca:debug spell int 1 run scoreboard players get #spell ab_ctx
 function abraca:debug/log_success with storage abraca:debug
-tellraw @a[tag=ab.audience] [{text:'[出包魔法师] ',color:'dark_purple'},{selector:'@a[tag=ab.actor,limit=1]',color:'gold'},{text:'成功施放了咒语。',color:'green'}]
+# 原中文：["[出包魔法师] ","成功施放了咒语。"]
+tellraw @a[tag=ab.audience] [{"translate":"fimel_card.game.04.abraca.action.success.text_004","fallback":"[出包魔法师] ",color:'dark_purple'},{selector:'@a[tag=ab.actor,limit=1]',color:'gold'},{"translate":"fimel_card.game.04.abraca.action.success.text_001","fallback":"成功施放了咒语。",color:'green'}]
 execute if score #spell ab_ctx matches 1 run scoreboard players add @s ab_play_1 1
 execute if score #spell ab_ctx matches 2 run scoreboard players add @s ab_play_2 1
 execute if score #spell ab_ctx matches 3 run scoreboard players add @s ab_play_3 1
 execute if score #spell ab_ctx matches 4 run scoreboard players add @s ab_play_4 1
 # 猫头鹰次数必须记在本桌当前施法者身上，不能被其他牌桌或残留actor标签截走。
 execute if score #spell ab_ctx matches 4 as @a[tag=ab.actor] if score @s ab_id = #ctx ab_ctx run scoreboard players add @s ab_owl 1
-execute if score #spell ab_ctx matches 4 as @a[tag=ab.actor] if score @s ab_id = #ctx ab_ctx run tellraw @s [{text:'[猫头鹰] ',color:'gold'},{text:'本局猫头鹰奖励已记录；若结算时存活，将额外前进1层。',color:'green'}]
+# 原中文：["[猫头鹰] ","本局猫头鹰奖励已记录；若结算时存活，将额外前进1层。"]
+execute if score #spell ab_ctx matches 4 as @a[tag=ab.actor] if score @s ab_id = #ctx ab_ctx run tellraw @s [{"translate":"fimel_card.game.04.abraca.action.success.text_002","fallback":"[猫头鹰] ",color:'gold'},{"translate":"fimel_card.game.04.abraca.action.success.text_003","fallback":"本局猫头鹰奖励已记录；若结算时存活，将额外前进1层。",color:'green'}]
 execute if score #spell ab_ctx matches 5 run scoreboard players add @s ab_play_5 1
 execute if score #spell ab_ctx matches 6 run scoreboard players add @s ab_play_6 1
 execute if score #spell ab_ctx matches 7 run scoreboard players add @s ab_play_7 1

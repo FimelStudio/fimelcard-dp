@@ -8,6 +8,10 @@ data modify storage liars_holdem:showdown line append from storage liars_holdem:
 
 # 聊天只输出“黑桃A”等普通牌名，不发送自定义字体图片
 data modify storage liars_holdem:showdown chat_card set value {text:"?",color:"white"}
-data modify storage liars_holdem:showdown chat_card.text set from storage liars_holdem:card def.name
+data modify storage cardtable:i18n value set from storage liars_holdem:card def.name
+function cardtable:i18n/coerce
+data remove storage liars_holdem:showdown chat_card.text
+data modify storage liars_holdem:showdown chat_card merge from storage cardtable:i18n component
 data modify storage liars_holdem:showdown chat append from storage liars_holdem:showdown chat_card
-$data modify storage liars_holdem:showdown chat append value {text:"$(separator)",color:"gray"}
+# 原中文：["$(separator)"]
+$data modify storage liars_holdem:showdown chat append value {"translate":"$(separator)","fallback":"$(separator)",color:"gray"}

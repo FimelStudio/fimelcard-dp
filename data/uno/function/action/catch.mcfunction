@@ -18,5 +18,6 @@ execute if score #u_actor un_ctx = @s un_pending run return fail
 scoreboard players operation #seat un_ctx = @s un_pending
 scoreboard players set #amount un_ctx 2
 function uno:deck/draw
-tellraw @a[tag=un.audience] [{text:'[UNO] 抓 UNO 成功，漏喊者摸两张。',color:'yellow'}]
+# 原中文：["[UNO] 抓 UNO 成功，漏喊者摸两张。"]
+tellraw @a[tag=un.audience] [{"translate":"fimel_card.game.11.uno.action.catch.text_001","fallback":"[UNO] 抓 UNO 成功，漏喊者摸两张。",color:'yellow'}]
 function uno:round/resolve_play

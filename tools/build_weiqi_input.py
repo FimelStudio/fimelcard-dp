@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """围棋只用一个棋盘interaction；点击时复用五子棋的有界二分射线。"""
+from i18n import read_text as i18n_read_text
 from build_table_pause_guards import write_guarded
 
 from pathlib import Path
@@ -66,7 +67,7 @@ execute if entity @e[tag=go.current,scores={go_state=1},limit=1] as @e[tag=go.cu
 execute if entity @e[tag=go.current,scores={go_state=3},limit=1] as @e[tag=go.current,limit=1] at @s run function weiqi:game/toggle_dead
 ''')
  for name in ['ray','ray_probe','ray_position','ray_bisect','ray_target','ray_clear']:
-  body=(PACK/'data/gomoku/function/input'/(name+'.mcfunction')).read_text(encoding='utf8')
+  body=i18n_read_text(PACK/'data/gomoku/function/input'/(name+'.mcfunction'), encoding='utf8')
   put('input/'+name,body.replace('gomoku','weiqi').replace('gm.','go.').replace('gm_','go_').replace('#target','#to'))
  put('input/drop','''
 scoreboard players set @s go_drop 0

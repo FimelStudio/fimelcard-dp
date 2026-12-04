@@ -13,7 +13,8 @@ tag @e[tag=hb.drawn,limit=1] add hb.hand
 scoreboard players remove @s hb_deck_count 1
 
 function cardtable:animation/deal/spawn_card
-item replace entity @e[type=minecraft:item,tag=ct.new_dealt_card,distance=..2,sort=nearest,limit=1] contents with minecraft:paper[minecraft:item_model="card:hanabi/back",minecraft:item_name="花火牌背",minecraft:custom_data={hanabi:{visual:1b}},minecraft:max_stack_size=1]
+# 原中文：["花火牌背"]
+item replace entity @e[type=minecraft:item,tag=ct.new_dealt_card,distance=..2,sort=nearest,limit=1] contents with minecraft:paper[minecraft:item_model="card:hanabi/back",minecraft:item_name={"translate":"fimel_card.game.03.hanabi.items.text_001","fallback":"花火牌背"},minecraft:custom_data={hanabi:{visual:1b}},minecraft:max_stack_size=1]
 tag @e[type=minecraft:item,tag=ct.new_dealt_card,distance=..2,sort=nearest,limit=1] add ct.visual_only
 function cardtable:animation/deal/sound
 execute store result storage cardtable:deal seat int 1 run scoreboard players get @s hb_scan

@@ -1,4 +1,6 @@
 """十二个早期游戏设置的统一单页文本界面，保留玩法参数及完整值域。"""
+from i18n import read_text as i18n_read_text
+from i18n import write_text as i18n_write_text, write_bytes as i18n_write_bytes
 from pathlib import Path
 import json
 
@@ -61,7 +63,7 @@ def build():
     def put(name, text):
         path = ROOT / (name + '.mcfunction')
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes((text.strip() + '\n').encode('utf-8'))
+        i18n_write_bytes(path, (text.strip() + '\n').encode('utf-8'))
 
     put('load', '\n'.join(f'scoreboard objectives add {key} {value}' for key, value in OBJECTIVES.items()) + '''
 scoreboard players add #setting_load ct_ctx 1
@@ -218,10 +220,10 @@ tag @e[tag=ct.setting_controller] remove ct.setting_controller
     for game, (namespace, _, _, _) in GAMES.items():
         folder = PACK / 'data' / namespace / 'function/settings'
         for path in folder.glob('*.mcfunction'):
-            old = path.read_text(encoding='utf-8')
+            old = i18n_read_text(path, encoding='utf-8')
             new = normalize_settings_file(path, old)
             if new != old:
-                path.write_bytes((new.rstrip() + '\n').encode('utf-8'))
+                i18n_write_bytes(path, (new.rstrip() + '\n').encode('utf-8'))
 
 
 if __name__ == '__main__':

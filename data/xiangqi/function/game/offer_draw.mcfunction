@@ -5,5 +5,6 @@ execute unless score @s xq_bot matches 0 run return run function xiangqi:game/bo
 scoreboard players operation @s xq_draw = @e[tag=xq.actor,limit=1] xq_side
 scoreboard players set @s xq_undo 0
 scoreboard players add @s xq_epoch 1
-tellraw @a[tag=xq.audience] {"text": "[中国象棋] 一方提出和棋，可按 Q 在对局面板中接受或拒绝。", "color": "yellow"}
+# 原中文：["[中国象棋] 一方提出和棋，可按 Q 在对局面板中接受或拒绝。"]
+tellraw @a[tag=xq.audience] {"translate":"fimel_card.game.13.xiangqi.game.offer_draw.text_001","fallback":"[中国象棋] 一方提出和棋，可按 %1$s 在对局面板中接受或拒绝。","with":[{"keybind":"key.drop"}], "color": "yellow"}
 function xiangqi:ui/refresh

@@ -5,5 +5,8 @@ execute on origin if score @s ct_paused matches 1 run return 0
 # table-pause: end
 execute store result storage ito:ui action int 1 run scoreboard players get #button it_ctx
 function ito:ui/button_value with storage ito:ui
-data modify storage ito:ui button.label.text set from storage ito:ui label
+data modify storage cardtable:i18n value set from storage ito:ui label
+function cardtable:i18n/coerce
+data remove storage ito:ui button.label.text
+data modify storage ito:ui button.label merge from storage cardtable:i18n component
 data modify storage ito:ui dialog.actions append from storage ito:ui button

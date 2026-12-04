@@ -1,0 +1,228 @@
+"""Localization boundaries: preserve game data, macros, component styles and order."""
+import json
+from pathlib import Path
+import re
+import unittest
+import i18n
+
+
+class LocalizationTests(unittest.TestCase):
+    def test_question_metadata_stays_string_valued(self):
+        line='data modify storage wenfei:bank questions set value [{id:7,text:"测试问题"}]'
+        result,_=i18n.localize_line('wenfei','test/metadata',line)
+        self.assertIn('id:7,text:"fimel_card.',result)
+        self.assertNotIn('id:7,"translate"',result)
+
+    def test_function_argument_is_not_a_text_component(self):
+        result,_=i18n.localize_line('catan','test/argument','function catan:notice {text:"测试消息"}')
+        self.assertIn('{text:"fimel_card.',result)
+
+    def test_score_holders_are_identifiers(self):
+        line='tellraw @a {score:{name:"@s",objective:"sk_wins"}}'
+        self.assertEqual(i18n.localize_line('skull','test/score',line),(line,[]))
+
+    def test_continued_macro_remains_one_command(self):
+        path=i18n.PACK/'data/liars_holdem/function/testcase/continued.mcfunction'
+        source='$tellraw @s {\\\n  text:"第$(round)轮"\\\n}\n'
+        result=i18n.localize_output(path,source)
+        commands=[line for line in result.splitlines() if not line.startswith('#')]
+        self.assertEqual(len(commands),1)
+        self.assertTrue(commands[0].startswith('$tellraw'))
+        self.assertIn('$(round)',commands[0])
+
+    def test_dynamic_label_keeps_its_argument(self):
+        result,_=i18n.localize_line('skull','test/label','$function skull:ui/button {choice:12,label:"叫 $(number) 张花"}')
+        self.assertIn('choice:12,label:{"translate":',result)
+        self.assertIn('"with":[{"translate":"$(number)"',result)
+
+    def test_component_label_is_inserted_as_a_component(self):
+        result,_=i18n.localize_line('catan','test/consumer','$tellraw @s {text:"$(label)",color:"red"}')
+        self.assertIn('"with":[$(label)]',result)
+        self.assertIn('color:"red"',result)
+
+    def test_serialized_item_is_localized_recursively(self):
+        source='$function splendor:inventory/place {slot:0,item:\'minecraft:paper[minecraft:custom_name={text:"钻石发展卡"}]\'}'
+        result,_=i18n.localize_line('splendor','test/item',source)
+        self.assertIn('item:"minecraft:paper[',result)
+        self.assertIn('custom_name={\\"translate\\":',result)
+        self.assertIn('slot:0',result)
+
+    def test_identical_items_keep_identical_components(self):
+        line='give @s paper[minecraft:custom_name={text:"同款卡牌"},minecraft:lore=[{text:"相同效果"}]]'
+        first,_=i18n.localize_line('splendor','inventory/card/0',line)
+        second,_=i18n.localize_line('splendor','inventory/card/1',line)
+        self.assertEqual(first,second)
+
+    def test_dynamic_item_name_is_a_component(self):
+        result,_=i18n.localize_line('skull','test/dynamic_item','$give @s paper[minecraft:item_name="$(name)"]')
+        self.assertIn('minecraft:item_name={"translate":',result)
+        self.assertIn('"with":[$(name)]',result)
+
+    def test_postprocessors_read_chinese_source(self):
+        source='$function skull:ui/button {choice:2,label:"叫 $(number) 张花"}'
+        localized,_=i18n.localize_line('skull','test/source',source)
+        restored=i18n.source_line('skull',localized)
+        self.assertIn('label:"叫 $(number) 张花"',restored)
+        self.assertNotIn('fimel_card.',restored)
+        self.assertEqual(i18n.localize_line('skull','test/source',restored)[0],localized)
+
+    def test_postprocessor_fallback_edits_are_preserved(self):
+        source='tellraw @s {text:"按Q两次确认"}'
+        localized,_=i18n.localize_line('catan','test/replace',source)
+        restored=i18n.source_line('catan',localized.replace('两次确认','一次确认'))
+        self.assertIn('按Q一次确认',restored)
+        self.assertNotIn('按Q两次确认',restored)
+
+    def test_source_reader_unwraps_compatibility_call(self):
+        source='execute as @a run function cardtable:i18n/call '+i18n.js({'fn':'skull:ui/button','source':'storage','target':'skull:ui','path':'button','prefix':'button.','label':1,'line_count':0,'count_text':0,'name':0})
+        self.assertEqual(i18n.source_line('skull',source),'execute as @a run function skull:ui/button with storage skull:ui button')
+
+    def test_runtime_keyword_copy_keeps_a_component(self):
+        source='data modify entity @s data.decrypto.keywords.white.extra[1].text set from storage decrypto:words selected[0]'
+        result=i18n.normalize_copies('decrypto','words/save',source)
+        self.assertIn('function cardtable:i18n/coerce',result)
+        self.assertIn('data remove entity @s data.decrypto.keywords.white.extra[1].text',result)
+        self.assertIn('merge from storage cardtable:i18n component',result)
+
+    def test_player_authored_answer_copy_is_unchanged(self):
+        source='data modify storage ito:hud answer.extra[1].text set from entity @s data.description'
+        self.assertEqual(i18n.normalize_copies('ito','hud/card',source),source)
+
+    def test_english_can_reorder_source_arguments(self):
+        record={'key':'test','zh_cn':'$(player)支付$(amount)%','en_us':'$(amount)% paid by $(player)'}
+        self.assertEqual(i18n.language_template(record,'en_us'),'%2$s%% paid by %1$s')
+
+    def test_controls_are_client_keybind_components(self):
+        fallback,args=i18n.template('$(player)按Q出牌、F弃牌，左Shift加右键，左键取消')
+        self.assertEqual([v.get('keybind') for v in args[1:]],['key.drop','key.swapOffhand','key.sneak','key.use','key.attack'])
+        record={'key':'test','zh_cn':'$(player)按Q出牌','en_us':'Press Q to play, $(player)'}
+        self.assertEqual(i18n.language_template(record,'en_us'),'Press %2$s to play, %1$s')
+        self.assertNotIn('Q',fallback)
+
+    def test_card_queen_and_debug_keys_are_not_input_hints(self):
+        for original in ('黑桃Q','10、J、Q、K、A','10, J, Q, K, A','F3+T','Q&A','Q'):
+            self.assertEqual(i18n.input_mentions(original),[],original)
+        source='共10、J、Q、K四种点数；按Q出牌'
+        result,args=i18n.template(source)
+        self.assertIn('10、J、Q、K',result)
+        self.assertEqual(args,[{'keybind':'key.drop'}])
+
+    def test_controls_roundtrip_to_original_chinese(self):
+        source='$tellraw @s {text:"$(player)按Q，Shift或潜行右键；左键取消"}'
+        localized,_=i18n.localize_line('catan','test/controls',source)
+        self.assertIn('"keybind":"key.drop"',localized)
+        self.assertEqual(i18n.localize_line('catan','test/controls',i18n.source_line('catan',localized))[0],localized)
+        self.assertIn('Shift或潜行右键',i18n.source_line('catan',localized))
+
+    def test_sneak_mouse_hint_uses_both_bindings(self):
+        record={'key':'test','zh_cn':'潜行右键预约','en_us':'Sneak-right-click to reserve'}
+        self.assertEqual(i18n.language_template(record,'en_us'),'hold %1$s and press %2$s to reserve')
+
+    def test_translated_card_name_keeps_control_arguments(self):
+        result,_=i18n.localize_line('hanabi','test/hand','data modify storage hanabi:item name set value "未知牌（Q出牌／F弃牌）"')
+        self.assertIn('name set value {"translate":',result)
+        self.assertIn('"keybind":"key.swapOffhand"',result)
+        consumer,_=i18n.localize_line('hanabi','items','$give @s paper[minecraft:item_name={text:"$(name)"}]')
+        self.assertIn('"with":[$(name)]',consumer)
+
+    def test_upgraded_scalar_name_keeps_its_stable_key(self):
+        old=i18n.entry('hanabi','隐藏牌（Q出牌）','test/legacy','value')
+        new=i18n.component('hanabi','隐藏牌（Q出牌）','test/legacy','name')
+        self.assertEqual(new['translate'],old['key'])
+        path=i18n.PACK/'data/hanabi/function/testcase/legacy.mcfunction'
+        source='# 原中文：'+i18n.js([old['key']])+'\ndata modify storage hanabi:item name set value '+i18n.js(old['key'])+'\n'
+        result=i18n.localize_output(path,source)
+        self.assertIn('# 原中文：["隐藏牌（Q出牌）"]',result)
+        self.assertNotIn('# 原中文：["fimel_card.',result)
+
+    def test_default_ito_description_is_translatable(self):
+        source='execute if data entity @s {data:{description:""}} run data modify storage ito:hud answer.extra[1].text set value "尚未描述"'
+        result,_=i18n.localize_text_leaf('ito','hud/card',source)
+        self.assertIn('data remove storage ito:hud answer.extra[1].text',result)
+        self.assertIn('merge value {"translate":',result)
+
+    def test_showdown_name_is_component_but_card_glyph_is_text(self):
+        source='data modify storage liars_holdem:showdown chat_card.text set from storage liars_holdem:card def.name'
+        self.assertIn('function cardtable:i18n/coerce',i18n.normalize_copies('liars_holdem','showdown/append_card',source))
+        glyph=source.replace('chat_card.text','card.text').replace('def.name','def.glyph')
+        self.assertEqual(i18n.normalize_copies('liars_holdem','showdown/append_card',glyph),glyph)
+
+    def test_existing_translation_is_unchanged(self):
+        line='tellraw @s {translate:"fimel_card.test",fallback:"原中文",with:[{translate:"$(name)",fallback:"$(name)"}]}'
+        self.assertEqual(i18n.localize_line('catan','test/existing',line),(line,[]))
+
+    def test_component_leaf_mutation_preserves_other_fields(self):
+        line='execute if score @s ca_edit matches 3 run data modify storage fimel_title:io text.text set value "银行兑换"'
+        result,_=i18n.localize_text_leaf('catan','test/leaf',line)
+        self.assertIn('data remove storage fimel_title:io text.text',result)
+        self.assertIn('data modify storage fimel_title:io text merge value {"translate":',result)
+        self.assertEqual(result.count('execute if score @s ca_edit matches 3 run '),2)
+
+    def test_runtime_nbt_label_is_coerced_before_display(self):
+        line='tellraw @a {nbt:"data.ito.theme.text",entity:"@s"}'
+        result=i18n.bridge_scalars('ito','themes/check',line)
+        self.assertIn('value set from entity @s data.ito.theme.text',result)
+        self.assertIn('function cardtable:i18n/coerce',result)
+        self.assertIn('interpret:true',result)
+
+    def test_source_regeneration_is_idempotent(self):
+        path=i18n.PACK/'data/magical_athlete/function/ui/pawn_label.mcfunction'
+        source='$function magical_athlete:ui/button {code:$(code),label:"$(name)行动",color:"green"}\n'
+        first=i18n.localize_output(path,source)
+        self.assertEqual(i18n.localize_output(path,first),first)
+
+    def test_catalog_and_language_files(self):
+        rows=json.loads(i18n.SOURCE.read_text(encoding='utf-8'))
+        keys=[r['key'] for r in rows]
+        self.assertEqual(len(keys),len(set(keys)))
+        self.assertEqual(rows,sorted(rows,key=i18n.sort_key))
+        for record in rows:
+            self.assertRegex(record['key'],r'^fimel_card\.(?:common\.[a-z_]+|game\.\d{2}\.[a-z_]+)\.[a-z0-9_.]+$')
+            self.assertTrue(record['en_us'],record['key'])
+            self.assertNotRegex(record['en_us'],r'[\u3400-\u9fff]',record['key'])
+            self.assertEqual(sorted(i18n.MACRO.findall(record['zh_cn'])),sorted(i18n.MACRO.findall(record['en_us'])),record['key'])
+        for locale in ('zh_cn','en_us'):
+            path=i18n.RP/f'assets/card/lang/{locale}.json'
+            data=json.loads(path.read_text(encoding='utf-8'))
+            self.assertEqual([key for key in data if key.startswith('fimel_card.')],keys)
+            for record in rows:
+                self.assertEqual(data[record['key']],i18n.language_template(record,locale),record['key'])
+
+    def test_reviewed_rules_cover_all_games_and_existing_keys(self):
+        rules=json.loads((i18n.SOURCE.parent/'rules_english.json').read_text(encoding='utf8'))
+        self.assertEqual(set(rules),set(i18n.GAMES))
+        for namespace,entries in rules.items():
+            for suffix in entries:
+                rows=[r for r in i18n.catalog() if r['namespace']==namespace and r['context']==i18n.RULE_CONTEXTS.get(namespace,'rules/show') and r['key'].rsplit('.',1)[-1]==suffix]
+                self.assertEqual(len(rows),1,(namespace,suffix))
+
+    def test_rule_review_does_not_replace_another_pages_same_number(self):
+        records=[dict(r) for r in i18n.catalog() if r['namespace']=='liars_holdem' and r['key'].endswith('.text_004') and r['context'] in ('rules/show','rules/hand_types')]
+        i18n.polish_english(records)
+        main=next(r for r in records if r['context']=='rules/show')
+        secondary=next(r for r in records if r['context']=='rules/hand_types')
+        self.assertIn('52-card deck',main['en_us'])
+        self.assertEqual(secondary['en_us'].strip(),'Comparing Equal Hand Types')
+
+    def test_runtime_keys_are_present(self):
+        keys={r['key'] for r in i18n.catalog()}
+        for path in (i18n.PACK/'data').rglob('*.mcfunction'):
+            source='\n'.join(line for line in path.read_text(encoding='utf-8-sig').splitlines() if not line.lstrip().startswith('#'))
+            for key in re.findall(r'fimel_card\.[a-z0-9_.]+',source):
+                self.assertIn(key,keys,str(path))
+        for path in i18n.RP.glob('assets/*/sounds.json'):
+            for sound in json.loads(path.read_text(encoding='utf-8')).values():
+                if isinstance(sound,dict) and sound.get('subtitle','').startswith('fimel_card.'):
+                    self.assertIn(sound['subtitle'],keys,str(path))
+
+
+if __name__=='__main__':
+    # Isolated examples must not add test-only keys to the persistent catalog.
+    i18n.catalog()
+    original=list(i18n._catalog)
+    try:
+        result=unittest.main(exit=False).result
+    finally:
+        i18n._catalog=original
+        i18n._dirty=False
+    raise SystemExit(not result.wasSuccessful())

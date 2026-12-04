@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """掼蛋的私人实卡多选、明确牌型解释、贡还牌及普通玩家 Q 操作。"""
+from i18n import read_text as i18n_read_text
 from build_table_pause_guards import write_guarded
 
 from pathlib import Path
@@ -153,7 +154,7 @@ execute as @e[tag=gd.current,limit=1] at @s run function guandan:game/submit
 execute if score #ok gd_ctx matches 1 run return run dialog clear @s
 function guandan:input/invalid
 ''')
-    put('input/play',(ROOT/'input/play.mcfunction').read_text(encoding='utf8').rstrip()+'\nfunction guandan:ui/open')
+    put('input/play',i18n_read_text(ROOT/'input/play.mcfunction', encoding='utf8').rstrip()+'\nfunction guandan:ui/open')
     put('input/pass','''
 scoreboard players set #ok gd_ctx 0
 execute as @e[tag=gd.current,limit=1] at @s run function guandan:game/pass

@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """为围棋合成原创落子、提子与短促提示音。"""
+from i18n import read_text as i18n_read_text
 import hashlib
 import json
 import shutil
@@ -64,11 +65,11 @@ def build():
              'undo':(paper(.16),'\u6536\u56de\u68cb\u5b50','Move taken back'),
              'end':(pluck([261.63,329.63,392,523.25],.85),'\u56f4\u68cb\u7ed3\u675f','Go ends')}
     path=CARD/'sounds.json'
-    sounds=json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
+    sounds=json.loads(i18n_read_text(path, encoding='utf-8')) if path.exists() else {}
     langs={}
     for lang in ('zh_cn','en_us'):
         path=CARD/f'lang/{lang}.json'
-        langs[lang]=json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
+        langs[lang]=json.loads(i18n_read_text(path, encoding='utf-8')) if path.exists() else {}
     manifest=[]
     for name,(samples,chinese,english) in entries.items():
         manifest.append(save(name,samples))
@@ -81,12 +82,12 @@ function weiqi:system/context
 execute at @s positioned ~ ~1 ~ as @a[tag=go.audience] if score @s ct_id = #table go_ctx if score @s go_table = #table go_ctx run playsound card:{key} block @s ~ ~ ~ 0.6 1 0
 ''')
     # 仅向最新共享清单合并本游戏的键，保留阿瓦隆及其他游戏的已有内容。
-    latest=json.loads((CARD/'sounds.json').read_text(encoding='utf-8')) if (CARD/'sounds.json').exists() else {}
+    latest=json.loads(i18n_read_text(CARD/'sounds.json', encoding='utf-8')) if (CARD/'sounds.json').exists() else {}
     latest.update({k:v for k,v in sounds.items() if k.startswith('weiqi.')})
     json_file(CARD/'sounds.json',latest)
     for lang,values in langs.items():
         path=CARD/f'lang/{lang}.json'
-        latest=json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
+        latest=json.loads(i18n_read_text(path, encoding='utf-8')) if path.exists() else {}
         latest.update({k:v for k,v in values.items() if k.startswith('subtitles.card.weiqi.')})
         json_file(path,latest)
     json_file(RP/'.source/weiqi/audio_manifest.json',manifest)

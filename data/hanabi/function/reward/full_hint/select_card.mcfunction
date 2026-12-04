@@ -16,7 +16,13 @@ tag @a[tag=hb.full_hint_target] remove hb.full_hint_target
 execute as @a[tag=hb.player] if score @s hb_id = #ctx_id hb_ctx if score @s hb_seat = #target_seat hb_ctx run tag @s add hb.full_hint_target
 execute as @a[tag=hb.full_hint_target,limit=1] run function hanabi:ui/player/rebuild
 function hanabi:player/tag_audience
-tellraw @a[tag=hb.audience] [{text:"[花火] ",color:"light_purple"},{selector:"@a[tag=hb.action_actor,limit=1]",color:"yellow"},{text:" 用完全提示公开了 ",color:"gray"},{selector:"@a[tag=hb.full_hint_target,limit=1]",color:"aqua"},{text:" 的一张手牌：",color:"gray"},{storage:"hanabi:reward",nbt:"full_hint_revealed_name",color:"gold"},{text:"。",color:"gray"}]
+# 原中文：["[花火] "," 用完全提示公开了 "," 的一张手牌："]
+# i18n:resolved
+data modify storage cardtable:i18n value set value ""
+data modify storage cardtable:i18n value set from storage hanabi:reward full_hint_revealed_name
+function cardtable:i18n/coerce
+data modify storage cardtable:i18n nbt.v0 set from storage cardtable:i18n component
+tellraw @a[tag=hb.audience] [{"translate":"fimel_card.game.03.hanabi.reward.full_hint.select_card.text_003","fallback":"[花火] ",color:"light_purple"},{selector:"@a[tag=hb.action_actor,limit=1]",color:"yellow"},{"translate":"fimel_card.game.03.hanabi.reward.full_hint.select_card.text_001","fallback":" 用完全提示公开了 ",color:"gray"},{selector:"@a[tag=hb.full_hint_target,limit=1]",color:"aqua"},{"translate":"fimel_card.game.03.hanabi.reward.full_hint.select_card.text_002","fallback":" 的一张手牌：",color:"gray"},{nbt:"nbt.v0",storage:"cardtable:i18n",interpret:true,color:"gold"},{text:"。",color:"gray"}]
 playsound minecraft:block.enchantment_table.use master @a[tag=hb.audience] ~ ~ ~ 0.9 1.4
 playsound minecraft:block.note_block.pling master @a[tag=hb.audience] ~ ~ ~ 0.75 1.8
 tag @e[tag=hb.full_hint_selected] remove hb.full_hint_selected

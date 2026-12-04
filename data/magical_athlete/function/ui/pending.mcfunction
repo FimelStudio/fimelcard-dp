@@ -4,7 +4,8 @@ execute if entity @s[type=minecraft:item,tag=ct.paused_return] run return 0
 execute on origin if score @s ct_paused matches 1 run return 0
 # table-pause: end
 data modify storage magical_athlete:ui pending set from entity @e[tag=ma.current,limit=1] data.magical_athlete.pending
-data modify storage magical_athlete:ui title set value "胡闹运动会 · 选手技能"
+# 原中文：["胡闹运动会 · 选手技能"]
+data modify storage magical_athlete:ui title set value "fimel_card.game.23.magical_athlete.ui.pending.value_001"
 function magical_athlete:ui/pending_description with storage magical_athlete:ui pending
 execute if data storage magical_athlete:ui pending.options[0] run function magical_athlete:ui/option {index:0}
 execute if data storage magical_athlete:ui pending.options[1] run function magical_athlete:ui/option {index:1}

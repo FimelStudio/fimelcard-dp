@@ -1,4 +1,6 @@
 """公共对局会话、断线暂停和跨局清理。只生成公共层，不改游戏规则。"""
+from i18n import read_text as i18n_read_text
+from i18n import write_text as i18n_write_text, write_bytes as i18n_write_bytes
 from pathlib import Path
 import json
 
@@ -31,10 +33,10 @@ FINAL_CONDITIONS = {
 
 def put(name,lines):
     p=ROOT/(name+'.mcfunction');p.parent.mkdir(parents=True,exist_ok=True)
-    p.write_bytes((('\n'.join(lines) if isinstance(lines,list) else lines).strip()+'\n').encode('utf-8'))
+    i18n_write_bytes(p, (('\n'.join(lines) if isinstance(lines,list) else lines).strip()+'\n').encode('utf-8'))
 
 def hook(name,key,body,before=None,after=None):
-    p=ROOT/(name+'.mcfunction');s=p.read_text(encoding='utf-8')
+    p=ROOT/(name+'.mcfunction');s=i18n_read_text(p, encoding='utf-8')
     begin='# BEGIN '+key;end='# END '+key
     block=begin+'\n'+body.strip()+'\n'+end+'\n'
     if begin in s:
@@ -45,7 +47,7 @@ def hook(name,key,body,before=None,after=None):
     elif after:
         assert after in s,(name,after);s=s.replace(after,after+'\n'+block,1)
     else:s=block+s
-    p.write_bytes(s.replace('\r\n','\n').rstrip().encode('utf-8')+b'\n')
+    i18n_write_bytes(p, s.replace('\r\n','\n').rstrip().encode('utf-8')+b'\n')
 
 def build():
     put('session/load',[
@@ -249,21 +251,21 @@ def build():
     for name in ('seat/leave','seat/remove_player'):
         hook(name,'public session player reset','function cardtable:session/end_player')
     hook('seat/remove_player','public session member departure','function cardtable:session/drop_member',before='# BEGIN public session player reset')
-    p=ROOT/'game/remove_offline_player.mcfunction';s=p.read_text(encoding='utf-8')
+    p=ROOT/'game/remove_offline_player.mcfunction';s=i18n_read_text(p, encoding='utf-8')
     s=s.replace('function critical_point:game/player_left','function critical_point:player/clear_state')
     s=s.replace('# 离线即视为离开牌桌；保持静默，不发送入座或离座提示','# 仅用于旧局已经结束/桌被移除的重连者；仍在进行的同局交给session恢复。')
-    p.write_bytes(s.replace('\r\n','\n').rstrip().encode('utf-8')+b'\n')
-    p=ROOT/'tick.mcfunction';s=p.read_text(encoding='utf-8')
+    i18n_write_bytes(p, s.replace('\r\n','\n').rstrip().encode('utf-8')+b'\n')
+    p=ROOT/'tick.mcfunction';s=i18n_read_text(p, encoding='utf-8')
     s=s.replace('# 上一刻不在线却仍保留牌桌身份，说明该玩家离线后刚刚返回\n# 先通过游戏分派清除其旧游戏状态，再释放旧座位\nexecute as @a[tag=ct.player] unless score @s ct_online matches 1 run function cardtable:game/remove_offline_player\n','')
     s=s.replace('run function cardtable:animation/deal/flying_tick','run function cardtable:session/deal_tick')
     s=s.replace('# 牌桌人数以当前在线且仍持有牌桌身份的玩家为准，离线后座位立即变为空闲','# 在线人数用于大厅与结束投票；局内断线席位由独立ct_expected快照保留。')
     s=s.replace('# 每刻末尾更新在线心跳；离线玩家的记分会保持为0\nscoreboard players set * ct_online 0\nscoreboard players set @a[tag=ct.player] ct_online 1\n','')
-    p.write_bytes(s.replace('\r\n','\n').rstrip().encode('utf-8')+b'\n')
+    i18n_write_bytes(p, s.replace('\r\n','\n').rstrip().encode('utf-8')+b'\n')
     hook('tick','public chair settings tick','execute as @a[scores={ct_chair_pick=1..}] at @s run function cardtable:chairs/settings/handle')
     hook('tick','public game settings tick','execute as @a[scores={ct_setting=1..}] at @s run function cardtable:settings/handle')
-    p=PACK/'data/minecraft/tags/function/tick.json';tag=json.loads(p.read_text(encoding='utf-8'))
+    p=PACK/'data/minecraft/tags/function/tick.json';tag=json.loads(i18n_read_text(p, encoding='utf-8'))
     tag['values']=[v for v in tag['values'] if v!='cardtable:session/pre_tick'];tag['values'].insert(0,'cardtable:session/pre_tick')
-    p.write_text(json.dumps(tag,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    i18n_write_text(p, json.dumps(tag,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 
 if __name__=='__main__':
     build()

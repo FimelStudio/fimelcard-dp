@@ -1,6 +1,8 @@
-execute if data storage cardtable:uninstall active run return run tellraw @a {text:"[牌桌] 正在卸载，请等待完成提示。",color:"yellow"}
+# 原中文：["[牌桌] 正在卸载，请等待完成提示。"]
+execute if data storage cardtable:uninstall active run return run tellraw @a {"translate":"fimel_card.common.cardtable.admin.uninstall.text_001","fallback":"[牌桌] 正在卸载，请等待完成提示。",color:"yellow"}
 data modify storage cardtable:uninstall active set value 1b
-tellraw @a {text:"[牌桌] 开始卸载：结束所有牌局并清理运行数据，请等待完成提示后再移除数据包。",color:"yellow"}
+# 原中文：["[牌桌] 开始卸载：结束所有牌局并清理运行数据，请等待完成提示后再移除数据包。"]
+tellraw @a {"translate":"fimel_card.common.cardtable.admin.uninstall.text_002","fallback":"[牌桌] 开始卸载：结束所有牌局并清理运行数据，请等待完成提示后再移除数据包。",color:"yellow"}
 scoreboard objectives add ct_ctx dummy
 scoreboard players reset #version ct_ctx
 execute in minecraft:overworld store success storage cardtable:uninstall helper_existed byte 1 run forceload query 0 0

@@ -4,8 +4,10 @@ execute if entity @s[type=minecraft:item,tag=ct.paused_return] run return 0
 execute on origin if score @s ct_paused matches 1 run return 0
 # table-pause: end
 function magical_athlete:ui/begin
-data modify storage magical_athlete:ui title set value "胡闹运动会 · 我的队员"
-data modify storage magical_athlete:ui detail.extra append value {text:"尚未参赛：\n\n",color:"gold"}
+# 原中文：["胡闹运动会 · 我的队员"]
+data modify storage magical_athlete:ui title set value "fimel_card.game.23.magical_athlete.ui.myteam.value_001"
+# 原中文：["尚未参赛：\n\n"]
+data modify storage magical_athlete:ui detail.extra append value {"translate":"fimel_card.game.23.magical_athlete.ui.myteam.text_001","fallback":"尚未参赛：\n\n",color:"gold"}
 execute if data storage magical_athlete:ui hand{hand:[0]} run function magical_athlete:ui/character {id:0,code:1}
 execute if data storage magical_athlete:ui hand{hand:[1]} run function magical_athlete:ui/character {id:1,code:1}
 execute if data storage magical_athlete:ui hand{hand:[2]} run function magical_athlete:ui/character {id:2,code:1}
@@ -42,7 +44,8 @@ execute if data storage magical_athlete:ui hand{hand:[32]} run function magical_
 execute if data storage magical_athlete:ui hand{hand:[33]} run function magical_athlete:ui/character {id:33,code:1}
 execute if data storage magical_athlete:ui hand{hand:[34]} run function magical_athlete:ui/character {id:34,code:1}
 execute if data storage magical_athlete:ui hand{hand:[35]} run function magical_athlete:ui/character {id:35,code:1}
-data modify storage magical_athlete:ui detail.extra append value {text:"本场参赛阵容（仅本人）：\n\n",color:"gold"}
+# 原中文：["本场参赛阵容（仅本人）：\n\n"]
+data modify storage magical_athlete:ui detail.extra append value {"translate":"fimel_card.game.23.magical_athlete.ui.myteam.text_002","fallback":"本场参赛阵容（仅本人）：\n\n",color:"gold"}
 execute if data storage magical_athlete:ui hand{selected:[0]} run function magical_athlete:ui/character {id:0,code:1}
 execute if data storage magical_athlete:ui hand{selected:[1]} run function magical_athlete:ui/character {id:1,code:1}
 execute if data storage magical_athlete:ui hand{selected:[2]} run function magical_athlete:ui/character {id:2,code:1}
@@ -79,5 +82,6 @@ execute if data storage magical_athlete:ui hand{selected:[32]} run function magi
 execute if data storage magical_athlete:ui hand{selected:[33]} run function magical_athlete:ui/character {id:33,code:1}
 execute if data storage magical_athlete:ui hand{selected:[34]} run function magical_athlete:ui/character {id:34,code:1}
 execute if data storage magical_athlete:ui hand{selected:[35]} run function magical_athlete:ui/character {id:35,code:1}
-function magical_athlete:ui/button {"code":1,"label":"返回比赛菜单","color":"white"}
+# 原中文：["返回比赛菜单"]
+function magical_athlete:ui/button {"code":1,"label":{"translate":"fimel_card.game.23.magical_athlete.ui.myteam.label_001","fallback":"返回比赛菜单"},"color":"white"}
 function magical_athlete:ui/show with storage magical_athlete:ui

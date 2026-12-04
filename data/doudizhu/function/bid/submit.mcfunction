@@ -8,7 +8,8 @@ scoreboard players set #submitted dd_ctx 1
 execute if score #bid dd_ctx matches 1.. run scoreboard players operation @e[tag=dd.current,limit=1] dd_bid = #bid dd_ctx
 execute if score #bid dd_ctx matches 1.. run scoreboard players operation @e[tag=dd.current,limit=1] dd_lord = @s dd_seat
 execute as @e[tag=dd.current,limit=1] run function doudizhu:player/audience
-tellraw @a[tag=dd.audience] [{selector:"@s",color:"yellow"},{text:" 叫分：",color:"gray"},{score:{name:"#bid",objective:"dd_ctx"},color:"gold"},{text:"（0表示不叫）",color:"gray"}]
+# 原中文：[" 叫分：","（0表示不叫）"]
+tellraw @a[tag=dd.audience] [{selector:"@s",color:"yellow"},{"translate":"fimel_card.game.10.doudizhu.bid.submit.text_001","fallback":" 叫分：",color:"gray"},{score:{name:"#bid",objective:"dd_ctx"},color:"gold"},{"translate":"fimel_card.game.10.doudizhu.bid.submit.text_002","fallback":"（0表示不叫）",color:"gray"}]
 scoreboard players add @e[tag=dd.current,limit=1] dd_bidcount 1
 execute if score @e[tag=dd.current,limit=1] dd_bid matches 3 as @e[tag=dd.current,limit=1] at @s run return run function doudizhu:bid/finish
 execute if score @e[tag=dd.current,limit=1] dd_bidcount matches 3 as @e[tag=dd.current,limit=1] at @s run return run function doudizhu:bid/finish

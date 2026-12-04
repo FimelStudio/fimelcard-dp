@@ -6,7 +6,8 @@ execute on origin if score @s ct_paused matches 1 run return 0
 # 执行者为本桌控制器；ab.actor是提交动作的玩家。
 execute unless entity @a[tag=ab.actor,tag=ab.turn,limit=1] run return 0
 scoreboard players operation #spell ab_ctx = @a[tag=ab.actor,limit=1] ab_action
-execute unless score #spell ab_ctx matches 1..8 run tellraw @a[tag=ab.actor,limit=1] [{text:'[出包魔法师] ',color:'dark_purple'},{text:'请选择1至8号咒语。',color:'red'}]
+# 原中文：["[出包魔法师] ","请选择1至8号咒语。"]
+execute unless score #spell ab_ctx matches 1..8 run tellraw @a[tag=ab.actor,limit=1] [{"translate":"fimel_card.game.04.abraca.action.resolve.text_001","fallback":"[出包魔法师] ",color:'dark_purple'},{"translate":"fimel_card.game.04.abraca.action.resolve.text_002","fallback":"请选择1至8号咒语。",color:'red'}]
 execute unless score #spell ab_ctx matches 1..8 run return 0
 execute store result storage abraca:debug id int 1 run scoreboard players get @s ab_id
 execute store result storage abraca:debug seat int 1 run scoreboard players get @a[tag=ab.actor,limit=1] ab_seat

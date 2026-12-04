@@ -20,7 +20,8 @@ execute if score #target_slot fc_ctx matches -1 unless items entity @a[tag=fc.re
 execute if score #target_slot fc_ctx matches -1 unless items entity @a[tag=fc.receiver,limit=1] hotbar.6 * run scoreboard players set #target_slot fc_ctx 6
 execute if score #target_slot fc_ctx matches -1 unless items entity @a[tag=fc.receiver,limit=1] hotbar.7 * run scoreboard players set #target_slot fc_ctx 7
 execute if score #target_slot fc_ctx matches -1 unless items entity @a[tag=fc.receiver,limit=1] hotbar.8 * run scoreboard players set #target_slot fc_ctx 8
-execute unless score #target_slot fc_ctx matches 0..8 run tellraw @a[tag=fc.sender,limit=1] [{text:'[Fast Card] ',color:'gold'},{text:'下一家的快捷栏没有空位，传牌未执行。',color:'red'}]
+# 原中文：["下一家的快捷栏没有空位，传牌未执行。"]
+execute unless score #target_slot fc_ctx matches 0..8 run tellraw @a[tag=fc.sender,limit=1] [{text:'[Fast Card] ',color:'gold'},{"translate":"fimel_card.game.01.fast_card.pass.accept.text_001","fallback":"下一家的快捷栏没有空位，传牌未执行。",color:'red'}]
 execute unless score #target_slot fc_ctx matches 0..8 run tag @a[tag=fc.receiver] remove fc.receiver
 execute unless score #target_slot fc_ctx matches 0..8 run return fail
 
@@ -47,7 +48,8 @@ execute store result storage fast_card:debug to int 1 run scoreboard players get
 execute as @e[type=minecraft:marker,tag=fc.controller] if score @s fc_id = #ctx_id fc_ctx run function fast_card:debug/log_pass with storage fast_card:debug
 
 # 广播传牌结果
-execute as @a[tag=fc.player] if score @s fc_id = #ctx_id fc_ctx run tellraw @s [{text:'[Fast Card] ',color:'gold'},{selector:'@a[tag=fc.sender,limit=1]',color:'yellow'},{text:' 向 ',color:'gray'},{selector:'@a[tag=fc.receiver,limit=1]',color:'yellow'},{text:' 传出了一张牌。',color:'gray'}]
+# 原中文：[" 向 "," 传出了一张牌。"]
+execute as @a[tag=fc.player] if score @s fc_id = #ctx_id fc_ctx run tellraw @s [{text:'[Fast Card] ',color:'gold'},{selector:'@a[tag=fc.sender,limit=1]',color:'yellow'},{"translate":"fimel_card.game.01.fast_card.pass.accept.text_002","fallback":" 向 ",color:'gray'},{selector:'@a[tag=fc.receiver,limit=1]',color:'yellow'},{"translate":"fimel_card.game.01.fast_card.pass.accept.text_003","fallback":" 传出了一张牌。",color:'gray'}]
 execute as @a[tag=fc.player] if score @s fc_id = #ctx_id fc_ctx at @s run playsound minecraft:entity.item.pickup master @s ~ ~ ~ 0.5 1.4
 
 # 重新以控制器为执行者显示下一回合提示

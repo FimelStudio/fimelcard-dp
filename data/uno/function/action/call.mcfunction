@@ -16,5 +16,6 @@ scoreboard players operation #u_actor un_ctx = @e[tag=un.actor,tag=un.audience,l
 execute unless score @s un_state matches 3 run return fail
 execute unless score #u_actor un_ctx = @s un_pending run return fail
 scoreboard players set @s un_called 1
-tellraw @a[tag=un.audience] [{text:'[UNO] ',color:'gold'},{selector:'@a[tag=un.actor,limit=1]',color:'aqua'},{text:' 及时补喊 UNO！',color:'yellow'}]
+# 原中文：[" 及时补喊 UNO！"]
+tellraw @a[tag=un.audience] [{text:'[UNO] ',color:'gold'},{selector:'@a[tag=un.actor,limit=1]',color:'aqua'},{"translate":"fimel_card.game.11.uno.action.call.text_001","fallback":" 及时补喊 UNO！",color:'yellow'}]
 function uno:round/resolve_play

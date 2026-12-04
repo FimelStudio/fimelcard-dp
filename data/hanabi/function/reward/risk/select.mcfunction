@@ -7,7 +7,8 @@ scoreboard players operation @s hb_clues += #risk_amount hb_ctx
 execute if score @s hb_clues > @s hb_clue_max run scoreboard players operation @s hb_clues = @s hb_clue_max
 scoreboard players operation @s hb_strikes += #risk_amount hb_ctx
 function hanabi:player/tag_audience
-tellraw @a[tag=hb.audience] [{text:"[花火] 奖励牌：",color:"light_purple"},{text:"风险调整",color:"red",bold:true},{text:"——提示与失误同时增加 ",color:"gray"},{score:{name:"#risk_amount",objective:"hb_ctx"},color:"gold"},{text:"。",color:"gray"}]
+# 原中文：["[花火] 奖励牌：","风险调整","——提示与失误同时增加 "]
+tellraw @a[tag=hb.audience] [{"translate":"fimel_card.game.03.hanabi.reward.risk.select.text_003","fallback":"[花火] 奖励牌：",color:"light_purple"},{"translate":"fimel_card.game.03.hanabi.reward.risk.select.text_001","fallback":"风险调整",color:"red",bold:true},{"translate":"fimel_card.game.03.hanabi.reward.risk.select.text_002","fallback":"——提示与失误同时增加 ",color:"gray"},{score:{name:"#risk_amount",objective:"hb_ctx"},color:"gold"},{text:"。",color:"gray"}]
 playsound minecraft:block.note_block.bass master @a[tag=hb.audience] ~ ~ ~ 0.9 0.75
 execute if score #risk_amount hb_ctx matches 1.. run playsound minecraft:entity.firework_rocket.twinkle master @a[tag=hb.audience] ~ ~ ~ 0.7 1.25
 function hanabi:hud/update

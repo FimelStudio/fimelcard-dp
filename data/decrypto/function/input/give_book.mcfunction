@@ -1,3 +1,5 @@
 clear @s minecraft:writable_book[minecraft:custom_data~{decrypto:{clue:1b}}]
-give @s minecraft:writable_book[minecraft:item_name='提示册（每页一条，按Q提交）',minecraft:custom_data={decrypto:{clue:1b}},minecraft:writable_book_content={pages:['','','']},minecraft:lore=[{text:'第1、2、3页依次填写三条提示。',color:'gray'},{text:'点击完成保存，不要签名；按Q提交。',color:'yellow'}]]
-tellraw @s [{text:'[谍报风云] ',color:'aqua'},{text:'请在提示册第1、2、3页依次填写提示，点击完成后按Q提交。不要签名。',color:'yellow'}]
+# 原中文：["提示册（每页一条，按Q提交）","第1、2、3页依次填写三条提示。","点击完成保存，不要签名；按Q提交。"]
+give @s minecraft:writable_book[minecraft:item_name={"translate":"fimel_card.game.06.decrypto.items.text_001","fallback":"提示册（每页一条，按%1$s提交）","with":[{"keybind":"key.drop"}]},minecraft:custom_data={decrypto:{clue:1b}},minecraft:writable_book_content={pages:['','','']},minecraft:lore=[{"translate":"fimel_card.game.06.decrypto.items.text_002","fallback":"第1、2、3页依次填写三条提示。",color:'gray'},{"translate":"fimel_card.game.06.decrypto.items.text_003","fallback":"点击完成保存，不要签名；按%1$s提交。","with":[{"keybind":"key.drop"}],color:'yellow'}]]
+# 原中文：["[谍报风云] ","请在提示册第1、2、3页依次填写提示，点击完成后按Q提交。不要签名。"]
+tellraw @s [{"translate":"fimel_card.game.06.decrypto.input.give_book.text_004","fallback":"[谍报风云] ",color:'aqua'},{"translate":"fimel_card.game.06.decrypto.input.give_book.text_003","fallback":"请在提示册第1、2、3页依次填写提示，点击完成后按%1$s提交。不要签名。","with":[{"keybind":"key.drop"}],color:'yellow'}]

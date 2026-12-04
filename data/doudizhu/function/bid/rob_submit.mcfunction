@@ -10,7 +10,10 @@ execute if score #action dd_ctx matches 204..205 run scoreboard players operatio
 execute if score #action dd_ctx matches 204..205 run scoreboard players set @e[tag=dd.current,limit=1] dd_bid 1
 execute if score #action dd_ctx matches 204..205 if score @e[tag=dd.current,limit=1] dd_bidphase matches 0 run scoreboard players set @s dd_eligible 1
 execute if score #action dd_ctx matches 205 run scoreboard players operation @e[tag=dd.current,limit=1] dd_mult += @e[tag=dd.current,limit=1] dd_mult
-execute if score #action dd_ctx matches 204 run tellraw @a[tag=dd.audience] [{selector:"@s",color:"yellow"},{text:" 叫地主。",color:"gold"}]
-execute if score #action dd_ctx matches 205 run tellraw @a[tag=dd.audience] [{selector:"@s",color:"yellow"},{text:" 抢地主，当前倍数 ×",color:"gold"},{score:{name:"@e[tag=dd.current,limit=1]",objective:"dd_mult"}}]
-execute if score #action dd_ctx matches 206 run tellraw @a[tag=dd.audience] [{selector:"@s",color:"yellow"},{text:" 不叫。",color:"gray"}]
+# 原中文：[" 叫地主。"]
+execute if score #action dd_ctx matches 204 run tellraw @a[tag=dd.audience] [{selector:"@s",color:"yellow"},{"translate":"fimel_card.game.10.doudizhu.bid.rob_submit.text_001","fallback":" 叫地主。",color:"gold"}]
+# 原中文：[" 抢地主，当前倍数 ×"]
+execute if score #action dd_ctx matches 205 run tellraw @a[tag=dd.audience] [{selector:"@s",color:"yellow"},{"translate":"fimel_card.game.10.doudizhu.bid.rob_submit.text_002","fallback":" 抢地主，当前倍数 ×",color:"gold"},{score:{name:"@e[tag=dd.current,limit=1]",objective:"dd_mult"}}]
+# 原中文：[" 不叫。"]
+execute if score #action dd_ctx matches 206 run tellraw @a[tag=dd.audience] [{selector:"@s",color:"yellow"},{"translate":"fimel_card.game.10.doudizhu.bid.rob_submit.text_003","fallback":" 不叫。",color:"gray"}]
 execute as @e[tag=dd.current,limit=1] at @s run function doudizhu:bid/rob_step

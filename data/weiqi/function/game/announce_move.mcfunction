@@ -1,7 +1,9 @@
 execute store result score #log_sq go_ctx run data get entity @s data.weiqi.last.sq
 execute store result score #log_side go_ctx run data get entity @s data.weiqi.last.side
-data modify storage weiqi:runtime move.side set value "黑方"
-execute if score #log_side go_ctx matches -1 run data modify storage weiqi:runtime move.side set value "白方"
+# 原中文：["黑方"]
+data modify storage weiqi:runtime move.side set value "fimel_card.game.20.weiqi.game.announce_move.value_001"
+# 原中文：["白方"]
+execute if score #log_side go_ctx matches -1 run data modify storage weiqi:runtime move.side set value "fimel_card.game.20.weiqi.game.announce_move.value_002"
 execute if score #log_sq go_ctx matches 0 run data modify storage weiqi:runtime move.coord set value "A1"
 execute if score #log_sq go_ctx matches 1 run data modify storage weiqi:runtime move.coord set value "B1"
 execute if score #log_sq go_ctx matches 2 run data modify storage weiqi:runtime move.coord set value "C1"

@@ -1,5 +1,7 @@
 """璀璨宝石：Minecraft 主题发展牌、贵族牌与低实体桌面资源。"""
 from __future__ import annotations
+from i18n import read_text as i18n_read_text
+from i18n import write_text as i18n_write_text, write_bytes as i18n_write_bytes
 
 import json
 import argparse
@@ -75,7 +77,7 @@ def vanilla(resource):
         with zipfile.ZipFile(archive) as client:
             body = client.read('assets/minecraft/textures/' + resource + '.png')
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(body)
+        i18n_write_bytes(path, body)
     return Image.open(path).convert('RGBA')
 
 
@@ -149,7 +151,7 @@ def unique_editable_textures(name):
     # Front/back can intentionally share a PNG, but Blockbench texture UUIDs
     # must remain distinct for the two material slots inside one project.
     path=SOURCE/'models'/(name+'.bbmodel')
-    editable=json.loads(path.read_text(encoding='utf-8'))
+    editable=json.loads(i18n_read_text(path, encoding='utf-8'))
     for index,entry in enumerate(editable['textures']):
         entry['uuid']=str(uuid.uuid5(uuid.NAMESPACE_URL,f'fimel:splendor:{name}:texture:{index}'))
     json_file(path,editable)
@@ -193,7 +195,7 @@ def resolve_model(body):
     relative=parent.removeprefix('card:item/splendor/')
     source=CARD_BASES.get(relative)
     if source is None:
-        source=json.loads((CARD/f'models/item/splendor/{relative}.json').read_text(encoding='utf-8'))
+        source=json.loads(i18n_read_text(CARD/f'models/item/splendor/{relative}.json', encoding='utf-8'))
     base=resolve_model(source)
     return {**base,**{k:v for k,v in body.items() if k not in ('parent','textures')},
             'textures':{**base.get('textures',{}),**body.get('textures',{})}}
@@ -204,7 +206,7 @@ def build_card_bases():
     edge=Image.new('RGB',(16,16),'#d9c8a6')
     ImageDraw.Draw(edge).line((0,0,15,0),fill='#f5ead2',width=2)
     texture('base/edge',edge)
-    poker = json.loads((CARD/'models/item/fake_card.json').read_text(encoding='utf-8'))
+    poker = json.loads(i18n_read_text(CARD/'models/item/fake_card.json', encoding='utf-8'))
     for name,lo,hi,front,back,display in [
         ('table',[2,7.98,0],[14,8.06,16],'up','down',GUI),
         # Same pivot and handheld poses as poker; the new card is thinner and
@@ -223,7 +225,7 @@ def build_card_bases():
 
 def build_card_models():
     CARD_BASES.clear();build_card_bases()
-    data=json.loads((PACK/'tools/splendor_cards.json').read_text(encoding='utf-8'))
+    data=json.loads(i18n_read_text(PACK/'tools/splendor_cards.json', encoding='utf-8'))
     for card in data['cards']:plane_model(card['name'])
     for card in data['nobles']:plane_model('noble/'+card['name'])
     for tier in range(1,4):plane_model(f'back/tier{tier}')
@@ -408,7 +410,7 @@ def back(tier):
 
 
 def build():
-    data = json.loads((PACK/'tools/splendor_cards.json').read_text(encoding='utf-8'))
+    data = json.loads(i18n_read_text(PACK/'tools/splendor_cards.json', encoding='utf-8'))
     canonical = {}
     for card in data['cards']:
         canonical.setdefault(signature(card), card)
@@ -573,8 +575,8 @@ card:splendor/small 使用较小字形，card:splendor/cards 使用较大牌面�
 def check():
     """检查真实纹理、物品入口、可编辑嵌入图和 26.2 字形上传尺寸。"""
     import hashlib
-    data = json.loads((PACK/'tools/splendor_cards.json').read_text(encoding='utf-8'))
-    mapping = json.loads((SOURCE/'resource_map.json').read_text(encoding='utf-8'))
+    data = json.loads(i18n_read_text(PACK/'tools/splendor_cards.json', encoding='utf-8'))
+    mapping = json.loads(i18n_read_text(SOURCE/'resource_map.json', encoding='utf-8'))
     assert len(mapping['cards']) == 90 and len(mapping['nobles']) == 10 and len(mapping['tokens']) == 6
     seen = {}
     for card, entry in zip(data['cards'], mapping['cards']):
@@ -585,7 +587,7 @@ def check():
         if key in seen:
             assert seen[key] == png, (key, 'identical card properties must share the same face')
         seen[key] = png
-        reserved = json.loads((CARD/f'items/splendor/reserved/{card["name"]}.json').read_text(encoding='utf-8'))['model']
+        reserved = json.loads(i18n_read_text(CARD/f'items/splendor/reserved/{card["name"]}.json', encoding='utf-8'))['model']
         assert reserved['type'] == 'minecraft:select' and reserved['property'] == 'minecraft:display_context'
         canonical_card = data['cards'][entry['canonical_id']]
         assert reserved == reserved_definition(canonical_card)['model']
@@ -593,24 +595,24 @@ def check():
     assert len({hashlib.sha256(png).digest() for png in seen.values()}) == len(seen), 'different cards accidentally have identical faces'
     for entry in mapping['nobles']:
         assert entry['requirement'] == 'development_cards'
-    vanilla_manifest = json.loads((VANILLA/'manifest.json').read_text(encoding='utf-8'))
+    vanilla_manifest = json.loads(i18n_read_text(VANILLA/'manifest.json', encoding='utf-8'))
     for name, digest in vanilla_manifest['files'].items():
         assert hashlib.sha256((VANILLA/name).read_bytes()).hexdigest() == digest
     required = {c['name'] for c in data['cards']} | {'noble/'+c['name'] for c in data['nobles']}
     models = list((CARD/'models/item/splendor').rglob('*.json'))
     assert required <= {p.relative_to(CARD/'models/item/splendor').with_suffix('').as_posix() for p in models}
     for path in models:
-        raw_body = json.loads(path.read_text(encoding='utf-8'))
+        raw_body = json.loads(i18n_read_text(path, encoding='utf-8'))
         body = resolve_model(raw_body)
         name = path.relative_to(CARD/'models/item/splendor')
-        item = json.loads((CARD/'items/splendor'/name).read_text(encoding='utf-8'))
+        item = json.loads(i18n_read_text(CARD/'items/splendor'/name, encoding='utf-8'))
         if name.as_posix().startswith(('tier', 'noble/', 'back/')):
             assert item['model']['fallback']['model'] == 'card:item/splendor/'+name.with_suffix('').as_posix()
             assert item['model']['cases'] == [{'when': FIRST_PERSON+PUBLIC_HAND, 'model': {'type': 'minecraft:model', 'model': 'card:item/splendor/hand/'+name.with_suffix('').as_posix()}}]
         else:
             assert item['model']['model'] == 'card:item/splendor/'+name.with_suffix('').as_posix()
         if name.as_posix().startswith('hand/'):
-            poker = json.loads((CARD/'models/item/fake_card.json').read_text(encoding='utf-8'))
+            poker = json.loads(i18n_read_text(CARD/'models/item/fake_card.json', encoding='utf-8'))
             assert body['display'] == poker['display'], (name, 'handheld pose differs from poker')
             assert body['elements'][0]['from'] == [1,.75,8.4] and body['elements'][0]['to'] == [13,17.25,8.6]
             assert set(body['elements'][0]['faces']) == {'up', 'down', 'north', 'south', 'east', 'west'}
@@ -620,7 +622,7 @@ def check():
             assert raw_body['parent'] in ('card:item/splendor/base/hand','card:item/splendor/base/table')
             assert set(raw_body)=={'parent','textures'},(name,'card variants must reuse shared geometry and poses')
             assert 'parent' not in body,(name,'card base must be self contained')
-        editable = json.loads((SOURCE/'models'/name.with_suffix('.bbmodel')).read_text(encoding='utf-8'))
+        editable = json.loads(i18n_read_text(SOURCE/'models'/name.with_suffix('.bbmodel'), encoding='utf-8'))
         assert len(editable['elements']) == len(body.get('elements', []))
         index = 0
         for key, reference in body.get('textures', {}).items():
@@ -642,7 +644,7 @@ def check():
                 assert all(0 <= v <= 16 for v in face.get('uv', []))
     for font_path in (CARD/'font/splendor.json', CARD/'font/splendor/small.json', CARD/'font/splendor/cards.json'):
         glyphs = set()
-        for provider in json.loads(font_path.read_text(encoding='utf-8'))['providers']:
+        for provider in json.loads(i18n_read_text(font_path, encoding='utf-8'))['providers']:
             namespace, location = provider['file'].split(':')
             with Image.open(RP/f'assets/{namespace}/textures/{location}') as image:
                 chars = provider['chars']
@@ -659,9 +661,9 @@ def check():
         assert all(chr(0xea00+c['id']) in glyphs for c in data['nobles'])
     sound_path = RP/'assets/splendor/sounds.json'
     if sound_path.is_file():
-        audio = json.loads((SOURCE/'audio/manifest.json').read_text(encoding='utf-8'))
+        audio = json.loads(i18n_read_text(SOURCE/'audio/manifest.json', encoding='utf-8'))
         assert audio['license'] == 'CC0-1.0'
-        for event, definition in json.loads(sound_path.read_text(encoding='utf-8')).items():
+        for event, definition in json.loads(i18n_read_text(sound_path, encoding='utf-8')).items():
             assert len(definition['sounds']) == 1
             namespace, location = definition['sounds'][0]['name'].split(':')
             path = RP/f'assets/{namespace}/sounds/{location}.ogg'

@@ -3,7 +3,8 @@ data modify storage decrypto:page second set value {text:""}
 $data modify storage decrypto:page first set from storage decrypto:page rows[$(first)]
 $data modify storage decrypto:page second set from storage decrypto:page rows[$(second)]
 # 复制实际组件到面板，不能留下指向共享临时缓冲区的动态NBT引用。
-$data modify storage fimel_title:io text set value [{text:'  ',bold:false},{text:'$(digit):',color:'gold',shadow_color:0}]
+# 原中文：["$(digit):"]
+$data modify storage fimel_title:io text set value [{text:'  ',bold:false},{"translate":"fimel_card.game.06.decrypto.title.page_rows.text_001","fallback":"%1$s:","with":[{"translate":"$(digit)","fallback":"$(digit)"}],color:'gold',shadow_color:0}]
 data modify storage fimel_title:io text append from storage decrypto:page first
 $data modify storage fimel_title:io y set value $(y)
 data modify storage fimel_title:io x set value 24.0d

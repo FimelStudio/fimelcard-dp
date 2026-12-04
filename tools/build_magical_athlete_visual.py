@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """31格共享路径、有限选手实体、按桌事件动画；表现不重复结算规则。"""
+from i18n import read_text as i18n_read_text
 import json
 import math
 from build_magical_athlete_game import PACK, put
@@ -9,7 +10,7 @@ def js(v):return json.dumps(v,ensure_ascii=False,separators=(',',':'))
 
 
 def main():
-    path=json.loads((PACK/'tools/magical_athlete_track.json').read_text(encoding='utf-8'))['layout']
+    path=json.loads(i18n_read_text(PACK/'tools/magical_athlete_track.json', encoding='utf-8'))['layout']
     load=[]
     for cap in (4,8):
         size=path['footprints'][str(cap)]

@@ -14,7 +14,8 @@ execute as @e[tag=gd.board,scores={gd_tribute=1}] run function guandan:tribute/c
 execute if score #bigjokers gd_ctx matches 2 run return run function guandan:tribute/resist
 function guandan:game/bump_epoch
 function guandan:clock/reset
-tellraw @a[tag=gd.audience] {text:"[掼蛋] 进入贡牌阶段，请进贡手中最大的牌（红桃级牌除外）。",color:"gold"}
+# 原中文：["[掼蛋] 进入贡牌阶段，请进贡手中最大的牌（红桃级牌除外）。"]
+tellraw @a[tag=gd.audience] {"translate":"fimel_card.game.18.guandan.tribute.begin.text_001","fallback":"[掼蛋] 进入贡牌阶段，请进贡手中最大的牌（红桃级牌除外）。",color:"gold"}
 function guandan:visual/refresh
 function guandan:hud/refresh
 function guandan:ui/refresh

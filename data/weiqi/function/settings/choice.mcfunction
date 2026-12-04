@@ -1,5 +1,6 @@
 $execute store result score #ui_setting_current go_ctx run data get storage weiqi:settings $(key)
-$data modify storage weiqi:settings option set value {text:" [$(label)] ",color:"aqua"}
+# 原中文：[" [$(label)] "]
+$data modify storage weiqi:settings option set value {"translate":"fimel_card.game.20.weiqi.settings.choice.text_001","fallback":" [%1$s] ","with":[$(label)],color:"aqua"}
 $scoreboard players set #ui_setting_code go_ctx $(code)
 scoreboard players operation #ui_setting_code go_ctx += #ui_setting_base go_ctx
 execute store result storage weiqi:settings code int 1 run scoreboard players get #ui_setting_code go_ctx

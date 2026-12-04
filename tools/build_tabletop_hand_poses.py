@@ -1,4 +1,5 @@
 """桌游立体道具的独立手持姿态；不改变 none 桌面视角或投骰几何。"""
+from i18n import read_text as i18n_read_text
 import copy
 import json
 from boardgame_assets import CARD, RP, json_file
@@ -29,12 +30,12 @@ def build():
     paths.append(CARD/'models/item/aeroplane_chess/dice.json')
     for path in paths:
         die='dice' in path.parts or path.stem=='dice'
-        body=apply(json.loads(path.read_text(encoding='utf-8')),die)
+        body=apply(json.loads(i18n_read_text(path, encoding='utf-8')),die)
         json_file(path,body)
         relative=path.relative_to(CARD/'models/item')
         source=RP/'.source'/relative.parts[0]/'models'/relative.relative_to(relative.parts[0]).with_suffix('.bbmodel')
         if source.exists():
-            editable=json.loads(source.read_text(encoding='utf-8'))
+            editable=json.loads(i18n_read_text(source, encoding='utf-8'))
             editable['display']=body['display'];json_file(source,editable)
     json_file(RP/'.source/catan/hand-poses.json',{'models':[p.relative_to(CARD/'models').as_posix() for p in paths],
         'building':poses(),'dice':poses(True),'table_context':'none (unchanged geometry)'})

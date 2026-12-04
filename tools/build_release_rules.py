@@ -5,6 +5,8 @@ python tools/build_release_rules.py
 需要 Pillow、numpy；从本机已安装客户端读取原版物品纹理。
 """
 from __future__ import annotations
+from i18n import read_text as i18n_read_text
+from i18n import write_text as i18n_write_text, write_bytes as i18n_write_bytes
 
 import argparse
 import hashlib
@@ -44,7 +46,7 @@ GAMES = [
 
 
 def load(path):
-    return json.loads(Path(path).read_text(encoding='utf-8'))
+    return json.loads(i18n_read_text(Path(path), encoding='utf-8'))
 
 
 @lru_cache(None)
@@ -542,7 +544,7 @@ def all_components():
 def write_catalogs(components):
     for number,(filename,_) in enumerate(GAMES,1):
         path=ROOT/filename
-        text=path.read_text(encoding='utf-8')
+        text=i18n_read_text(path, encoding='utf-8')
         catalog='## 组件实图与逐件图鉴\n\n这些图片直接取自配套资源包，立体物件按实际 Java 模型渲染。卡牌展示真实正面，动画纹理取第一帧；皮肤头像、发光和粒子属于游戏内动态效果。\n\n'+'\n\n'.join(components[number])
         if not components[number]:
             catalog+='本游戏的信息通过文字、书本和原版染料显示；没有额外的独立棋盘或插画牌组。正文逐项说明身份、操作物与题卡类别。\n'
@@ -551,12 +553,12 @@ def write_catalogs(components):
             text=re.sub(re.escape(BEGIN)+r'.*?'+re.escape(END),lambda _:block,text,flags=re.S)
         else:
             text+='\n\n'+block+'\n'
-        path.write_text(text,encoding='utf-8')
+        i18n_write_text(path, text,encoding='utf-8')
     # These two generated directories belong exclusively to this tool. Prune
     # obsolete numeric sheets and unused duplicates; never touch migrated icons.
     used=set()
     for path in ROOT.glob('*.md'):
-        text=path.read_text(encoding='utf-8')
+        text=i18n_read_text(path, encoding='utf-8')
         used.update(re.findall(r'(images/(?:components|catalogs)/[^)"\s<>]+\.png)',text))
     for folder in ('components','catalogs'):
         owned=(IMAGES/folder).resolve()
@@ -570,7 +572,7 @@ def write_catalogs(components):
     manifest=dict(version=1,generator='tools/build_release_rules.py',note='Native resource images; no Minecraft screenshot claims.',
         catalog_counts={'games':23,'splendor_development_cards':90,'splendor_nobles':10,'magical_athlete_characters':36},
         images=list(unique.values()))
-    (IMAGES/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    i18n_write_text(IMAGES/'manifest.json', json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 
 
 def validate():
@@ -579,7 +581,7 @@ def validate():
     for path in paths:
         if not path.exists():
             problems.append('missing '+str(path));continue
-        text=path.read_text(encoding='utf-8')
+        text=i18n_read_text(path, encoding='utf-8')
         if path.name in {f for f,_ in GAMES}:
             if text.count(BEGIN)!=1 or text.count(END)!=1:
                 problems.append(path.name+': missing/duplicate component section')
@@ -607,7 +609,7 @@ def validate():
         problems.append('Splendor icon corners are not transparent')
     for folder in ('components','catalogs'):
         for path in (IMAGES/folder).rglob('*.png'):
-            if not any(path.relative_to(ROOT).as_posix() in p.read_text(encoding='utf-8') for p in ROOT.glob('*.md')):
+            if not any(path.relative_to(ROOT).as_posix() in i18n_read_text(p, encoding='utf-8') for p in ROOT.glob('*.md')):
                 problems.append('unreferenced image '+str(path))
     if problems:
         raise SystemExit('\n'.join(problems))

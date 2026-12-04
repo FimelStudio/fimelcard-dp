@@ -3,4 +3,5 @@ execute if score @s ct_paused matches 1 run return 0
 execute if entity @s[type=minecraft:item,tag=ct.paused_return] run return 0
 execute on origin if score @s ct_paused matches 1 run return 0
 # table-pause: end
-$data modify storage magical_athlete:ui option.label set value "$(name)"
+# 原中文：["$(name)"]
+$data modify storage magical_athlete:ui option.label set value {"translate":"fimel_card.game.23.magical_athlete.ui.character_label_show.label_001","fallback":"%1$s","with":[{"translate":"$(name)","fallback":"$(name)"}]}

@@ -1,4 +1,5 @@
 """为五子棋／飞行棋合成原创短音效，保留无损源和可复现参数。"""
+from i18n import read_text as i18n_read_text
 import hashlib
 import json
 import shutil
@@ -70,11 +71,11 @@ def build():
             'capture':(knock(.22,390)+pluck([196],.22)*.3,'撞机返航'),
             'home':(pluck([659.25,987.77],.36),'飞机抵达终点'), 'illegal':(pluck([196,207.65],.15),'行动不可用'),
             'start':(pluck([523.25,659.25],.42),'对局开始'),'end':(pluck([523.25,659.25,783.99],.65),'对局结束')}}
-    path=CARD/'sounds.json';sounds=json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
+    path=CARD/'sounds.json';sounds=json.loads(i18n_read_text(path, encoding='utf-8')) if path.exists() else {}
     languages={}
     for lang in ('zh_cn','en_us'):
         path=CARD/f'lang/{lang}.json'
-        languages[lang]=json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
+        languages[lang]=json.loads(i18n_read_text(path, encoding='utf-8')) if path.exists() else {}
     manifest=[]
     for game,entries in libraries.items():
         prefix='gm' if game=='gomoku' else 'ac'

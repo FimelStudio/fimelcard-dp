@@ -17,10 +17,12 @@ scoreboard players set @s gd_action 0
 scoreboard players enable @s gd_action
 data modify storage guandan:ui buttons set value []
 data modify storage guandan:ui rows set value {text:"",extra:[]}
-data modify storage guandan:ui phase set value {text:"等待出牌。",color:"gray"}
+# 原中文：["等待出牌。"]
+data modify storage guandan:ui phase set value {"translate":"fimel_card.game.18.guandan.ui.begin.text_001","fallback":"等待出牌。",color:"gray"}
 data modify storage guandan:ui info set value {text:"",extra:[]}
 data modify storage guandan:ui grid set value {text:"",shadow_color:0,extra:[]}
 data modify storage guandan:ui cards0 set value {text:"",shadow_color:0,extra:[]}
 data modify storage guandan:ui cards1 set value {text:"",shadow_color:0,extra:[]}
 data modify storage guandan:ui cards2 set value {text:"",shadow_color:0,extra:[]}
-data modify storage guandan:ui title set value "掼蛋 · 手牌"
+# 原中文：["掼蛋 · 手牌"]
+data modify storage guandan:ui title set value "fimel_card.game.18.guandan.ui.begin.value_001"

@@ -1,6 +1,7 @@
 scoreboard players set @s dc_sync 0
 data remove entity @s data.decrypto.sync_history
-execute unless score @s ct_joined matches 3..8 run tellraw @a[tag=ct.start_actor,limit=1] [{text:'[谍报风云] ',color:'aqua'},{text:'需要3至8名玩家入座。',color:'yellow'}]
+# 原中文：["[谍报风云] ","需要3至8名玩家入座。"]
+execute unless score @s ct_joined matches 3..8 run tellraw @a[tag=ct.start_actor,limit=1] [{"translate":"fimel_card.game.06.decrypto.game.start.text_005","fallback":"[谍报风云] ",color:'aqua'},{"translate":"fimel_card.game.06.decrypto.game.start.text_001","fallback":"需要3至8名玩家入座。",color:'yellow'}]
 execute unless score @s ct_joined matches 3..8 run return fail
 # 兼容升级后尚未重新选择过游戏、也未打开设置的旧牌桌。
 execute unless score @s dc_round_limit matches 1..32 run scoreboard players set @s dc_round_limit 8
@@ -65,8 +66,10 @@ function decrypto:player/announce_roles
 function decrypto:player/announce_public
 function decrypto:hud/load_keywords
 function decrypto:title/activate_all
-execute if score @s dc_mode matches 3 run tellraw @a[tag=dc.audience] [{text:'[谍报风云] ',color:'aqua'},{text:'三人模式：系统已随机分配合作队与截密者。截密或合作队传讯失败累计2次，截密者获胜；第5轮结束仍未达成则合作队获胜。',color:'yellow'}]
-execute if score @s dc_mode matches 4 run tellraw @a[tag=dc.audience] [{text:'[谍报风云] ',color:'aqua'},{text:'分队模式（4至8人）：本局回合上限为 ',color:'yellow'},{score:{name:'@s',objective:'dc_round_limit'},color:'gold'},{text:' 轮；任一队提前达成标记胜负条件时仍会立即结束。',color:'yellow'}]
+# 原中文：["[谍报风云] ","三人模式：系统已随机分配合作队与截密者。截密或合作队传讯失败累计2次，截密者获胜；第5轮结束仍未达成则合作队获胜。"]
+execute if score @s dc_mode matches 3 run tellraw @a[tag=dc.audience] [{"translate":"fimel_card.game.06.decrypto.game.start.text_005","fallback":"[谍报风云] ",color:'aqua'},{"translate":"fimel_card.game.06.decrypto.game.start.text_002","fallback":"三人模式：系统已随机分配合作队与截密者。截密或合作队传讯失败累计2次，截密者获胜；第5轮结束仍未达成则合作队获胜。",color:'yellow'}]
+# 原中文：["[谍报风云] ","分队模式（4至8人）：本局回合上限为 "," 轮；任一队提前达成标记胜负条件时仍会立即结束。"]
+execute if score @s dc_mode matches 4 run tellraw @a[tag=dc.audience] [{"translate":"fimel_card.game.06.decrypto.game.start.text_005","fallback":"[谍报风云] ",color:'aqua'},{"translate":"fimel_card.game.06.decrypto.game.start.text_003","fallback":"分队模式（4至8人）：本局回合上限为 ",color:'yellow'},{score:{name:'@s',objective:'dc_round_limit'},color:'gold'},{"translate":"fimel_card.game.06.decrypto.game.start.text_004","fallback":" 轮；任一队提前达成标记胜负条件时仍会立即结束。",color:'yellow'}]
 function decrypto:round/announce_start
 function decrypto:words/announce_private
 function decrypto:round/start_white_prompt

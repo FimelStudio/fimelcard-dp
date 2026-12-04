@@ -1,4 +1,5 @@
 """情书：短暂保留的朝向选择与不消耗手牌的头颅精准选择。"""
+from i18n import read_text as i18n_read_text
 from pathlib import Path
 from build_table_pause_guards import write_guarded
 
@@ -15,7 +16,7 @@ def build(root=ROOT):
         p = root / (name + '.mcfunction')
         if not p.exists():
             return
-        text = p.read_text(encoding='utf-8')
+        text = i18n_read_text(p, encoding='utf-8')
         start, end = '# selection: begin\n', '# selection: end\n'
         if start in text:
             a = text.index(start)

@@ -880,6 +880,7 @@ tag @s remove ca.owns_hud
 tag @s remove ca.player
 tag @s remove ca.q_aim
 tag @s remove ca.ray
+tag @s remove ca.result
 tag @s remove ca.setting_table
 tag @s remove ca.surface
 tag @s remove ca.visual
@@ -943,6 +944,7 @@ tag @s remove ct.deal_frozen
 tag @s remove ct.deal_receiver
 tag @s remove ct.dealt_card
 tag @s remove ct.debug
+tag @s remove ct.final_winner
 tag @s remove ct.join_controller
 tag @s remove ct.joiner
 tag @s remove ct.layout_busy
@@ -1062,6 +1064,7 @@ tag @s remove dd.player
 tag @s remove dd.pool
 tag @s remove dd.pred_controller
 tag @s remove dd.public_card
+tag @s remove dd.result_winner
 tag @s remove dd.speed_pool
 tag @s remove dd.transition
 tag @s remove dd.ui_saved
@@ -1075,6 +1078,7 @@ tag @s remove fc.deal_box
 tag @s remove fc.dealt_card
 tag @s remove fc.deck
 tag @s remove fc.drawn_card
+tag @s remove fc.finish_audience
 tag @s remove fc.five_cards
 tag @s remove fc.game_entity
 tag @s remove fc.new_dealt_card
@@ -1255,6 +1259,7 @@ tag @s remove hb.reward_deck
 tag @s remove hb.reward_drawn
 tag @s remove hb.reward_external_wait
 tag @s remove hb.reward_pending
+tag @s remove hb.reward_reopen_actor
 tag @s remove hb.reward_reopen_controller
 tag @s remove hb.reward_reopen_drop
 tag @s remove hb.stack
@@ -1426,6 +1431,7 @@ tag @s remove sp.label
 tag @s remove sp.name_resolver
 tag @s remove sp.owns_hud
 tag @s remove sp.player
+tag @s remove sp.result
 tag @s remove sp.selected
 tag @s remove sp.setting_table
 tag @s remove sp.visual

@@ -5,7 +5,7 @@ execute on origin if score @s ct_paused matches 1 run return 0
 # table-pause: end
 execute as @e[tag=hb.chosen,limit=1] run function hanabi:card/load_definition
 function hanabi:player/tag_audience
-function hanabi:message/play_failure with storage hanabi:card def
+function cardtable:i18n/call {"fn":"hanabi:message/play_failure","source":"storage","target":"hanabi:card","path":"def","prefix":"def.","label":0,"line_count":0,"count_text":0,"name":1,"estimate_note":0}
 playsound minecraft:entity.firework_rocket.twinkle_far master @a[tag=hb.audience] ~ ~ ~ 1.0 0.55
 particle minecraft:smoke ~ ~1.35 ~ 0.45 0.15 0.45 0.03 24 force @a[tag=hb.audience]
 function hanabi:log {text:"错误出牌，增加一次失误并尝试补牌"}

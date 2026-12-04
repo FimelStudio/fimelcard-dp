@@ -1,5 +1,6 @@
 function weiqi:game/config
-execute unless score @s ct_joined matches 1..2 run tellraw @a[tag=ct.start_actor,limit=1] {"text": "[围棋] 支持一至两名玩家，单人由基础人机陪练。", "color": "red"}
+# 原中文：["[围棋] 支持一至两名玩家，单人由基础人机陪练。"]
+execute unless score @s ct_joined matches 1..2 run tellraw @a[tag=ct.start_actor,limit=1] {"translate":"fimel_card.game.20.weiqi.game.start.text_001","fallback":"[围棋] 支持一至两名玩家，单人由基础人机陪练。", "color": "red"}
 execute unless score @s ct_joined matches 1..2 run return fail
 function weiqi:system/context
 scoreboard players set #online go_ctx 0
@@ -7,7 +8,8 @@ scoreboard players set #blocked go_ctx 0
 execute as @a[tag=ct.player] if score @s ct_id = #table go_ctx run scoreboard players add #online go_ctx 1
 execute as @a[tag=ct.player] if score @s ct_id = #table go_ctx if items entity @s hotbar.8 * unless items entity @s hotbar.8 minecraft:paper[minecraft:custom_data~{weiqi:{tool:1b}}] run scoreboard players set #blocked go_ctx 1
 execute unless score #online go_ctx = @s ct_joined run return fail
-execute if score #blocked go_ctx matches 1 run tellraw @a[tag=ct.start_actor,limit=1] {"text": "[围棋] 请先清空快捷栏最后一格。", "color": "red"}
+# 原中文：["[围棋] 请先清空快捷栏最后一格。"]
+execute if score #blocked go_ctx matches 1 run tellraw @a[tag=ct.start_actor,limit=1] {"translate":"fimel_card.game.20.weiqi.game.start.text_002","fallback":"[围棋] 请先清空快捷栏最后一格。", "color": "red"}
 execute if score #blocked go_ctx matches 1 run return fail
 function weiqi:system/side_seats
 scoreboard players set #black_ready go_ctx 0
@@ -55,6 +57,7 @@ scoreboard players set @s ct_start 1
 function weiqi:clock/create
 function weiqi:ui/refresh
 function weiqi:sound/start
-tellraw @a[tag=go.audience] {"text": "[围棋] 黑方先行。右键交点落子，最后一格按 Q 打开对局菜单。双方连续停一手后确认死活并计分。", "color": "yellow"}
+# 原中文：["[围棋] 黑方先行。右键交点落子，最后一格按 Q 打开对局菜单。双方连续停一手后确认死活并计分。"]
+tellraw @a[tag=go.audience] {"translate":"fimel_card.game.20.weiqi.game.start.text_003","fallback":"[围棋] 黑方先行。%1$s交点落子，最后一格按 %2$s 打开对局菜单。双方连续停一手后确认死活并计分。","with":[{"keybind":"key.use"},{"keybind":"key.drop"}], "color": "yellow"}
 function weiqi:game/announce_sides
 function weiqi:log {text:"围棋开始"}

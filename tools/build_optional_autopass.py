@@ -1,4 +1,6 @@
 """五秒自动过牌独立开关：保留无牌可跟的缓存判断，不改变正常每手计时。"""
+from i18n import read_text as i18n_read_text
+from i18n import write_text as i18n_write_text, write_bytes as i18n_write_bytes
 from pathlib import Path
 
 PACK = Path(__file__).resolve().parents[1]
@@ -69,9 +71,9 @@ def build():
     for game in ('doudizhu','guandan'):
         for name in ('load','game/init_table','autopass/tick','autopass/check','autopass/finish','dialog/play_buttons','ui/play_buttons','hud/countdown','duplicate/init_other'):
             path=PACK/f'data/{game}/function/{name}.mcfunction'
-            if path.exists():write_guarded(path,normalize_autopass(game,name,path.read_text(encoding='utf-8')),encoding='utf-8')
+            if path.exists():write_guarded(path,normalize_autopass(game,name,i18n_read_text(path, encoding='utf-8')),encoding='utf-8')
     root=PACK/'data/cardtable/function/settings'
-    path=root/'render_10.mcfunction';text=path.read_text(encoding='utf-8')
+    path=root/'render_10.mcfunction';text=i18n_read_text(path, encoding='utf-8')
     if 'dd_fastpass' not in text:
         block='''execute unless score @s dd_fastpass matches 0..1 run scoreboard players set @s dd_fastpass 1
 scoreboard players operation #setting_current ct_ctx = @s dd_fastpass
@@ -82,22 +84,22 @@ function cardtable:settings/choice {field:11,value:1,label:"开启"}
 function cardtable:settings/choice {field:11,value:0,label:"关闭"}
 '''
         text=text.replace('function cardtable:settings/show_10 with storage cardtable:settings',block+'function cardtable:settings/show_10 with storage cardtable:settings')
-        path.write_text(text,encoding='utf-8')
-    path=root/'apply_10.mcfunction';text=path.read_text(encoding='utf-8')
+        i18n_write_text(path, text,encoding='utf-8')
+    path=root/'apply_10.mcfunction';text=i18n_read_text(path, encoding='utf-8')
     if 'dd_fastpass' not in text:
         text='execute if score #setting_field ct_ctx matches 11 unless score #setting_value ct_ctx matches 0..1 run return 0\n'+text.replace('matches 1..10 run return 0','matches 1..11 run return 0')
         text=text.replace('scoreboard players add @s ct_ch_epoch 1','execute if score #setting_field ct_ctx matches 11 run scoreboard players operation @s dd_fastpass = #setting_value ct_ctx\nscoreboard players add @s ct_ch_epoch 1')
-        path.write_text(text,encoding='utf-8')
-    path=root/'show_10.mcfunction';text=path.read_text(encoding='utf-8')
+        i18n_write_text(path, text,encoding='utf-8')
+    path=root/'show_10.mcfunction';text=i18n_read_text(path, encoding='utf-8')
     if '$(field11)' not in text:
         text=text.replace('"contents":$(field10)}','"contents":$(field10)},{"type":"minecraft:plain_message","width":440,"contents":$(field11)}')
         assert '$(field11)' in text
-        path.write_text(text,encoding='utf-8')
-    path=PACK/'data/cardtable/function/uninstall/finish.mcfunction';text=path.read_text(encoding='utf-8')
+        i18n_write_text(path, text,encoding='utf-8')
+    path=PACK/'data/cardtable/function/uninstall/finish.mcfunction';text=i18n_read_text(path, encoding='utf-8')
     for setting in ('dd_fastpass','gd_fastpass'):
         line=f'scoreboard objectives remove {setting}'
         if line not in text:text=text.replace('scoreboard objectives remove ct_ctx',line+'\nscoreboard objectives remove ct_ctx')
-    path.write_text(text,encoding='utf-8')
+    i18n_write_text(path, text,encoding='utf-8')
 
 
 if __name__=='__main__':build()

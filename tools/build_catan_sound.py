@@ -3,6 +3,7 @@
 Original downloads, authors' license declarations and hashes live in the resource
 pack's .source/catan/audio. No other game's sounds.json entries are replaced.
 """
+from i18n import read_text as i18n_read_text
 from build_table_pause_guards import write_guarded
 from pathlib import Path
 import argparse
@@ -55,7 +56,7 @@ def build_assets(rp=RP):
              'page_snapshot': 'randommind-page.html', 'license_file': 'CC0-1.0.txt'},
         ], 'audio': {}}
     sound_file = rp / 'assets/card/sounds.json'
-    sounds = json.loads(sound_file.read_text(encoding='utf-8')) if sound_file.exists() else {}
+    sounds = json.loads(i18n_read_text(sound_file, encoding='utf-8')) if sound_file.exists() else {}
     subtitles = {}
     definitions = dict(EVENTS)
     definitions['bgm'] = (MUSIC, MUSIC_FILTER, '田园背景音乐', 0.20)
@@ -78,7 +79,7 @@ def build_assets(rp=RP):
     for locale in ('zh_cn', 'en_us'):
         path = rp / 'assets/card/lang' / (locale + '.json')
         path.parent.mkdir(parents=True, exist_ok=True)
-        values = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
+        values = json.loads(i18n_read_text(path, encoding='utf-8')) if path.exists() else {}
         english = {'roll': 'Dice roll', 'road': 'Road built', 'settlement': 'Settlement built',
             'city': 'City upgraded', 'trade': 'Trade completed', 'robber': 'Robber moved',
             'development': 'Development card played', 'win': 'Victory', 'lose': 'Game over',

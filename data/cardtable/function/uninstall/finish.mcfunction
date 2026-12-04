@@ -320,6 +320,7 @@ scoreboard objectives remove ct_st_seen
 scoreboard objectives remove ct_st_table
 scoreboard objectives remove ct_start
 scoreboard objectives remove ct_state
+scoreboard objectives remove ct_ui_close
 scoreboard objectives remove ct_voice_cd
 scoreboard objectives remove ct_voted
 scoreboard objectives remove ct_votes
@@ -412,6 +413,7 @@ scoreboard objectives remove dd_deckpos
 scoreboard objectives remove dd_drop
 scoreboard objectives remove dd_drop_dye
 scoreboard objectives remove dd_eligible
+scoreboard objectives remove dd_fastpass
 scoreboard objectives remove dd_firstcall
 scoreboard objectives remove dd_hide_score
 scoreboard objectives remove dd_high
@@ -541,6 +543,7 @@ scoreboard objectives remove gd_dealt
 scoreboard objectives remove gd_done
 scoreboard objectives remove gd_drop
 scoreboard objectives remove gd_epoch
+scoreboard objectives remove gd_fastpass
 scoreboard objectives remove gd_first
 scoreboard objectives remove gd_firstorder
 scoreboard objectives remove gd_giftid
@@ -1271,13 +1274,11 @@ scoreboard objectives remove xq_ui_tmp
 scoreboard objectives remove xq_undo
 scoreboard objectives remove xq_variant
 scoreboard objectives remove xq_weight
-scoreboard objectives remove ct_ui_close
-scoreboard objectives remove dd_fastpass
-scoreboard objectives remove gd_fastpass
 scoreboard objectives remove ct_ctx
 data remove storage cardtable:uninstall queue
 data remove storage cardtable:uninstall scan
 data remove storage cardtable:uninstall chunks
 data remove storage cardtable:uninstall helper_existed
 data remove storage cardtable:uninstall active
-tellraw @a {text:"[牌桌] 卸载完成：已结束牌局并清理已加载实体、在线玩家状态、storage 和计分板。现在可以移除数据包；以后重新放回并 /reload 即可全新安装。",color:"green"}
+# 原中文：["[牌桌] 卸载完成：已结束牌局并清理已加载实体、在线玩家状态、storage 和计分板。现在可以移除数据包；以后重新放回并 /reload 即可全新安装。"]
+tellraw @a {"translate":"fimel_card.common.cardtable.uninstall.finish.text_001","fallback":"[牌桌] 卸载完成：已结束牌局并清理已加载实体、在线玩家状态、storage 和计分板。现在可以移除数据包；以后重新放回并 /reload 即可全新安装。",color:"green"}

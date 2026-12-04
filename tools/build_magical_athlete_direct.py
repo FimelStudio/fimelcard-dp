@@ -2,12 +2,14 @@
 
 这里只适配输入，所有操作仍交给原事务规则引擎校验和提交。
 """
+from i18n import read_text as i18n_read_text
+from i18n import write_text as i18n_write_text, write_bytes as i18n_write_bytes
 from pathlib import Path
 import json
 from build_magical_athlete_game import PACK, put
 
 ROOT = PACK / 'data/magical_athlete/function'
-CHARS = json.loads((PACK / 'tools/magical_athlete_characters.json').read_text(encoding='utf-8'))
+CHARS = json.loads(i18n_read_text(PACK / 'tools/magical_athlete_characters.json', encoding='utf-8'))
 
 
 def js(v):
@@ -16,7 +18,7 @@ def js(v):
 
 def extend(name, text):
     path = ROOT / (name + '.mcfunction')
-    body = path.read_text(encoding='utf-8').split('# direct-v2')[0].rstrip()
+    body = i18n_read_text(path, encoding='utf-8').split('# direct-v2')[0].rstrip()
     put(name, body + '\n# direct-v2\n' + text)
 
 
@@ -25,7 +27,7 @@ def notice(message, color='yellow'):
 
 
 def build():
-    base = json.loads((PACK / 'tools/direct_interaction_templates/magical_athlete.json').read_text(encoding='utf-8'))
+    base = json.loads(i18n_read_text(PACK / 'tools/direct_interaction_templates/magical_athlete.json', encoding='utf-8'))
     for name, body in base.items():
         put(name, body)
     from build_table_direct_hud import build as hud
@@ -38,7 +40,7 @@ def build():
     extend('input/context', 'execute if entity @s[nbt={Health:0.0f}] run tag @s remove ma.actor')
     # 不覆盖普通物品；开局要求9格为空，之后只回收本游戏的显示物。
     path = ROOT / 'game/start.mcfunction'
-    body = path.read_text(encoding='utf-8')
+    body = i18n_read_text(path, encoding='utf-8')
     old = 'execute as @a[tag=ct.player] if score @s ct_id = #table ma_ctx if items entity @s hotbar.8 * unless items entity @s hotbar.8 minecraft:paper[minecraft:custom_data~{magical_athlete:{tool:1b}}] run scoreboard players set #blocked ma_ctx 1'
     new = '\n'.join(old.replace('hotbar.8', f'hotbar.{i}') for i in range(9))
     body = body.replace(old, new).replace('请先腾空快捷栏最后一格。', '请先腾空快捷栏九格。').replace('开始四场积分赛！快捷栏最后一格按Q打开比赛菜单。', '开始四场积分赛！右键桌面招募；手持角色或技能选项按Q。')
@@ -263,7 +265,7 @@ execute as @a[tag=ma.dropper,limit=1] run scoreboard players set @s ma_depoch -1
 execute as @a[tag=ma.dropper,limit=1] run function magical_athlete:direct/sync
 ''')
     extend('input/check_drop', 'execute as @a[tag=ma.dropper,limit=1] run scoreboard players set @s ma_depoch -1\nexecute as @a[tag=ma.dropper,limit=1] run function magical_athlete:direct/sync')
-    path=ROOT/'input/check_drop.mcfunction';body=path.read_text(encoding='utf-8')
+    path=ROOT/'input/check_drop.mcfunction';body=i18n_read_text(path, encoding='utf-8')
     body=body.replace('execute unless data storage magical_athlete:input drop{choice:1b} run function', 'execute unless data storage magical_athlete:input drop{choice:1b} unless data storage magical_athlete:input drop{roster:1b} run function')
     body=body.replace('kill @s','execute if data storage magical_athlete:input drop{roster:1b} as @a[tag=ma.dropper,limit=1] run function magical_athlete:direct/roster_use with storage magical_athlete:input drop\nkill @s')
     put('input/check_drop',body)
@@ -290,7 +292,7 @@ execute if score @s ma_side = @e[tag=ma.current,limit=1] ma_pending if data enti
     put('direct/special', 'function magical_athlete:ui/begin\nfunction magical_athlete:ui/pending\nfunction magical_athlete:ui/show with storage magical_athlete:ui')
     # 特殊能力窗口的按钮不经物品栏重定向。
     path = ROOT / 'ui/option_label.mcfunction'
-    body = path.read_text(encoding='utf-8').replace('function magical_athlete:ui/choice_button with storage magical_athlete:ui option', 'function magical_athlete:direct/option_finish with storage magical_athlete:ui option')
+    body = i18n_read_text(path, encoding='utf-8').replace('function magical_athlete:ui/choice_button with storage magical_athlete:ui option', 'function magical_athlete:direct/option_finish with storage magical_athlete:ui option')
     put('ui/option_label', body)
     put('direct/option_finish', '''
 execute if entity @s[tag=ma.special] run return run function magical_athlete:direct/dialog_button with storage magical_athlete:ui option
@@ -310,7 +312,7 @@ function magical_athlete:game/hud
     scene()
     roster()
     for name, slot in [('input/menu_tool','7'),('direct/character_item','$(slot)'),('direct/choice_item','$(slot)'),('direct/page_tool','6'),('direct/cancel_tool','8'),('direct/special_tool','6')]:
-        path=ROOT/(name+'.mcfunction');body=path.read_text(encoding='utf-8')
+        path=ROOT/(name+'.mcfunction');body=i18n_read_text(path, encoding='utf-8')
         line=f'execute if items entity @s hotbar.{slot} * unless items entity @s hotbar.{slot} *[minecraft:custom_data~{{magical_athlete:{{tool:1b}}}}] run return run function magical_athlete:direct/space_notice'
         put(name,('$' if '$(' in line else '')+line+'\n'+body)
     put('direct/space_notice','execute if score @s ma_htimer matches 1.. run return 0\n'+notice('请腾空快捷栏操作位置，并为队伍棋子留出主物品栏空间；普通物品不会被覆盖。'))
@@ -477,14 +479,14 @@ def assets():
     rp = PACK.resolve().parents[3] / 'resourcepacks/fimelcard-rp'
     for name in ('mild','wild'):
         path=rp/f'assets/card/models/item/magical_athlete/board/{name}.json'
-        obj=json.loads(path.read_text(encoding='utf-8'))
+        obj=json.loads(i18n_read_text(path, encoding='utf-8'))
         for element in obj['elements']:
             if element.get('name')=='board':element['from'][1]=8;element['to'][1]=8.06
-        path.write_text(json.dumps(obj,indent=2)+'\n',encoding='utf-8')
+        i18n_write_text(path, json.dumps(obj,indent=2)+'\n',encoding='utf-8')
     from build_magical_athlete_assets import build_hand_models
     build_hand_models()
     p=rp/'.source/magical_athlete/direct-interaction.json'
-    p.write_text(js({'secret_hand':'card:magical_athlete/hand/<slug>','front_contexts':['gui','firstperson_righthand','firstperson_lefthand'],'fallback':'card:item/magical_athlete/hand/back','hand_pose_source':'tools/build_magical_athlete_figures.py','model_base_y':8,'draft_feet_y':1.055,'race_feet_y':1.052,'source':'tools/build_magical_athlete_direct.py'})+'\n',encoding='utf-8')
+    i18n_write_text(p, js({'secret_hand':'card:magical_athlete/hand/<slug>','front_contexts':['gui','firstperson_righthand','firstperson_lefthand'],'fallback':'card:item/magical_athlete/hand/back','hand_pose_source':'tools/build_magical_athlete_figures.py','model_base_y':8,'draft_feet_y':1.055,'race_feet_y':1.052,'source':'tools/build_magical_athlete_direct.py'})+'\n',encoding='utf-8')
 
 
 def roster():

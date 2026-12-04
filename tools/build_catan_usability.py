@@ -1,4 +1,5 @@
 """卡坦岛直接操作的即时校验、明确失败原因及单次 Q 提交。"""
+from i18n import read_text as i18n_read_text
 from build_catan_game import PACK,put
 from build_catan_direct import notice,RES
 
@@ -7,7 +8,7 @@ ROOT=PACK/'data/catan/function'
 
 def replace(name,old,new):
     path=ROOT/(name+'.mcfunction')
-    body=path.read_text(encoding='utf-8')
+    body=i18n_read_text(path, encoding='utf-8')
     assert old in body,(name,old)
     put(name,body.replace(old,new))
 
@@ -55,7 +56,7 @@ def build():
     replace('direct/confirm','execute if score @s ca_confirm = #code ca_ctx',
         'execute if score #code ca_ctx matches 23 run return run function catan:direct/submit\nexecute if score #code ca_ctx matches 29 run return run function catan:direct/submit\nexecute if score @s ca_confirm = #code ca_ctx')
     for name in ('direct/controls','direct/resource_controls','direct/selected_resource','direct/plenty_select','direct/bank_begin','direct/bank_note'):
-        path=ROOT/(name+'.mcfunction');body=path.read_text(encoding='utf-8')
+        path=ROOT/(name+'.mcfunction');body=i18n_read_text(path, encoding='utf-8')
         body=body.replace('确认兑换〔Q两次〕','确认兑换〔Q〕').replace('确认垄断〔Q两次〕','确认垄断〔Q〕').replace('确认丰收〔Q两次〕','确认丰收〔Q〕')
         body=body.replace('按Q两次提交','按Q一次提交').replace('确认兑换按Q两次','确认兑换按Q一次')
         put(name,body)

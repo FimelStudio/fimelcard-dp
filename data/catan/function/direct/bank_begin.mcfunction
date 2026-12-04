@@ -6,4 +6,5 @@ scoreboard players set @s ca_batch 1
 scoreboard players set @s ca_pay -1
 scoreboard players set @s ca_receive -1
 function catan:direct/resource_controls
-function catan:hud/notice {"text":{"text":"先选择支付资源，再选择换取资源；确认兑换按Q一次。","color":"yellow"}}
+# 原中文：["先选择支付资源，再选择换取资源；确认兑换按Q一次。"]
+function catan:hud/notice {"text":{"translate":"fimel_card.game.21.catan.direct.bank_begin.text_001","fallback":"先选择支付资源，再选择换取资源；确认兑换按%1$s一次。","with":[{"keybind":"key.drop"}],"color":"yellow"}}

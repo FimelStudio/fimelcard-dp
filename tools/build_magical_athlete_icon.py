@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """生成胡闹运动会23的原创SVG/PNG图标；保留1～22及八分片协议。"""
 from __future__ import annotations
+from i18n import read_text as i18n_read_text
 
 import argparse
 import hashlib
@@ -58,7 +59,7 @@ SVG='''<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBo
 
 
 def register_font(image):
-    path=CARD/'font/game_icons.json';body=json.loads(path.read_text(encoding='utf-8'))
+    path=CARD/'font/game_icons.json';body=json.loads(i18n_read_text(path, encoding='utf-8'))
     provider={'type':'bitmap','file':'card:gui/game_icons/23.png','ascent':8,'height':9,
               'chars':[chr(0xe600+23*8+i) for i in range(8)]}
     found=next((i for i,p in enumerate(body['providers']) if p.get('file')==provider['file']),None)
@@ -73,7 +74,7 @@ def register_font(image):
 
 
 # 现行图标改用独立SVG模板，避免旧版圆形立牌插画在生成时复活。
-SVG=Path(__file__).with_name('magical_athlete_icon.svg').read_text(encoding='utf-8')
+SVG=i18n_read_text(Path(__file__).with_name('magical_athlete_icon.svg'), encoding='utf-8')
 
 
 def preview(folder):
@@ -90,7 +91,7 @@ def build(publish_dir=None,force_render=False):
     encoded=SVG.encode('utf-8');digest=hashlib.sha256(encoded).hexdigest()
     svg_path=SOURCE/'icon.svg';png_path=SOURCE/'icon.png';meta_path=SOURCE/'icon.json'
     write(svg_path,encoded)
-    metadata=json.loads(meta_path.read_text(encoding='utf-8')) if meta_path.exists() else {}
+    metadata=json.loads(i18n_read_text(meta_path, encoding='utf-8')) if meta_path.exists() else {}
     cached=(not force_render and png_path.exists() and metadata.get('svg_sha256')==digest and
             metadata.get('png_sha256')==hashlib.sha256(png_path.read_bytes()).hexdigest())
     if cached:

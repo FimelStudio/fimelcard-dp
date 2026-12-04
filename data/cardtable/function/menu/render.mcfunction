@@ -34,11 +34,14 @@ execute unless score @s ct_capacity matches 4 unless score @s ct_capacity matche
 execute store result storage cardtable:menu people int 1 run scoreboard players get @s ct_joined
 execute store result storage cardtable:menu capacity int 1 run scoreboard players get @s ct_capacity
 function cardtable:menu/people with storage cardtable:menu
-summon minecraft:text_display ~ ~2.30 ~ {data:{cardtable:{new_ui:1b}},text:[{text:'◀',color:'yellow'},{text:' 切换游戏 ',color:'aqua'},{text:'▶',color:'yellow'}],billboard:'vertical',alignment:'center',line_width:200,background:0,shadow:1b,see_through:0b,view_range:24f,brightness:{block:15,sky:15}}
+# 原中文：[" 切换游戏 "]
+summon minecraft:text_display ~ ~2.30 ~ {data:{cardtable:{new_ui:1b}},text:[{text:'◀',color:'yellow'},{"translate":"fimel_card.common.cardtable.menu.render.text_001","fallback":" 切换游戏 ",color:'aqua'},{text:'▶',color:'yellow'}],billboard:'vertical',alignment:'center',line_width:200,background:0,shadow:1b,see_through:0b,view_range:24f,brightness:{block:15,sky:15}}
 summon minecraft:interaction ~ ~2.20 ~ {data:{cardtable:{new_ui:1b,switch_game:1b}},width:1.30f,height:0.20f,response:1b}
-summon minecraft:text_display ~ ~1.95 ~ {data:{cardtable:{new_ui:1b}},text:{text:'[ 游戏设置 ]',color:'light_purple',bold:true},billboard:'vertical',alignment:'center',line_width:200,background:0,shadow:1b,see_through:0b,view_range:24f,brightness:{block:15,sky:15}}
+# 原中文：["[ 游戏设置 ]"]
+summon minecraft:text_display ~ ~1.95 ~ {data:{cardtable:{new_ui:1b}},text:{"translate":"fimel_card.common.cardtable.menu.render.text_002","fallback":"[ 游戏设置 ]",color:'light_purple',bold:true},billboard:'vertical',alignment:'center',line_width:200,background:0,shadow:1b,see_through:0b,view_range:24f,brightness:{block:15,sky:15}}
 summon minecraft:interaction ~ ~1.85 ~ {data:{cardtable:{new_ui:1b,game_settings:1b}},width:1.30f,height:0.20f,response:1b}
-summon minecraft:text_display ~ ~1.60 ~ {data:{cardtable:{new_ui:1b}},text:{text:'[ 开始游戏 ]',color:'green',bold:true},billboard:'vertical',alignment:'center',line_width:200,background:0,shadow:1b,see_through:0b,view_range:24f,brightness:{block:15,sky:15}}
+# 原中文：["[ 开始游戏 ]"]
+summon minecraft:text_display ~ ~1.60 ~ {data:{cardtable:{new_ui:1b}},text:{"translate":"fimel_card.common.cardtable.menu.render.text_003","fallback":"[ 开始游戏 ]",color:'green',bold:true},billboard:'vertical',alignment:'center',line_width:200,background:0,shadow:1b,see_through:0b,view_range:24f,brightness:{block:15,sky:15}}
 summon minecraft:interaction ~ ~1.60 ~ {data:{cardtable:{new_ui:1b,start_game:1b}},width:1.30f,height:0.23f,response:1b}
 
 # 把临时data用途转换为运行期标签和记分

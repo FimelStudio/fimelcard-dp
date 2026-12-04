@@ -32,5 +32,6 @@ function guandan:sound/start
 # BEGIN guandan round music
 function guandan:music/begin
 # END guandan round music
-tellraw @a[tag=gd.audience] [{text:"[掼蛋] 第",color:"gold"},{score:{name:"@s",objective:"gd_round"}},{text:"副开始，打 "},{score:{name:"@s",objective:"gd_level"}},{text:" 级。"}]
+# 原中文：["[掼蛋] 第","副开始，打 "," 级。"]
+tellraw @a[tag=gd.audience] [{"translate":"fimel_card.game.18.guandan.round.begin.text_001","fallback":"[掼蛋] 第",color:"gold"},{score:{name:"@s",objective:"gd_round"}},{"translate":"fimel_card.game.18.guandan.round.begin.text_002","fallback":"副开始，打 "},{score:{name:"@s",objective:"gd_level"}},{"translate":"fimel_card.game.18.guandan.round.begin.text_003","fallback":" 级。"}]
 function guandan:hud/refresh

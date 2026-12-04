@@ -5,5 +5,6 @@ scoreboard players set #high gd_ctx 4
 scoreboard players set #power gd_ctx 8
 scoreboard players set #suit gd_ctx -1
 execute if score #level gd_ctx matches 4 run scoreboard players set #high gd_ctx 15
-data modify storage guandan:cards candidate set value {"label":"7张炸弹 4"}
+# 原中文：["7张炸弹 4"]
+data modify storage guandan:cards candidate set value {"label":{"translate":"fimel_card.game.18.guandan.cards.bomb_7_4.label_001","fallback":"7张炸弹 4"}}
 function guandan:cards/append

@@ -1,5 +1,6 @@
 scoreboard players operation #ctx ab_ctx = @s ab_id
-data modify storage abraca:hud text set value [{text:"生命",color:"red",bold:true}]
+# 原中文：["生命"]
+data modify storage abraca:hud text set value [{"translate":"fimel_card.game.04.abraca.hud.update.text_001","fallback":"生命",color:"red",bold:true}]
 execute as @a[tag=ab.player,scores={ab_seat=1}] if score @s ab_id = #ctx ab_ctx at @s run function abraca:hud/append_player
 execute as @a[tag=ab.player,scores={ab_seat=2}] if score @s ab_id = #ctx ab_ctx at @s run function abraca:hud/append_player
 execute as @a[tag=ab.player,scores={ab_seat=3}] if score @s ab_id = #ctx ab_ctx at @s run function abraca:hud/append_player

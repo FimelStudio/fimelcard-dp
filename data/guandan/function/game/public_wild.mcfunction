@@ -13,7 +13,7 @@ execute if score @s gd_level matches 13 run data modify storage guandan:runtime 
 execute if score #pub_point gd_ctx matches 14 run data modify storage guandan:runtime wildcard.point set value "A"
 execute if score @s gd_level matches 14 run data modify storage guandan:runtime wildcard.level set value "A"
 data modify storage guandan:runtime wildcard.label set from entity @s data.guandan.action.label
-function guandan:game/public_wild_label with storage guandan:runtime wildcard
+function cardtable:i18n/call {"fn":"guandan:game/public_wild_label","source":"storage","target":"guandan:runtime","path":"wildcard","prefix":"wildcard.","label":1,"line_count":0,"count_text":0,"name":0,"estimate_note":0}
 execute as @e[tag=gd.cards,scores={gd_sel=1}] if score @s gd_owner = #actor gd_ctx if score @s gd_id = #pub_id gd_ctx run function guandan:game/commit_card
 scoreboard players add #pub_count gd_ctx 1
 function guandan:game/public_wild

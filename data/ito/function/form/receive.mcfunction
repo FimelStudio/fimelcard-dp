@@ -15,7 +15,8 @@ scoreboard players set #slot it_ctx 2
 function ito:form/validate {slot:2}
 scoreboard players set #slot it_ctx 3
 function ito:form/validate {slot:3}
-execute if score #batch_bad it_ctx matches 1 run tellraw @s {text:"每张未出数字牌都需填写1至80字，本次未保存。",color:"red"}
+# 原中文：["每张未出数字牌都需填写1至80字，本次未保存。"]
+execute if score #batch_bad it_ctx matches 1 run tellraw @s {"translate":"fimel_card.game.19.ito.form.receive.text_001","fallback":"每张未出数字牌都需填写1至80字，本次未保存。",color:"red"}
 execute if score #batch_bad it_ctx matches 1 run return 0
 scoreboard players set #slot it_ctx 1
 function ito:form/save_field {slot:1}
@@ -23,5 +24,6 @@ scoreboard players set #slot it_ctx 2
 function ito:form/save_field {slot:2}
 scoreboard players set #slot it_ctx 3
 function ito:form/save_field {slot:3}
-tellraw @s {text:"[命悬一线] 本轮答案已更新，拿数字牌按Q出牌。",color:"green"}
+# 原中文：["[命悬一线] 本轮答案已更新，拿数字牌按Q出牌。"]
+tellraw @s {"translate":"fimel_card.game.19.ito.form.receive.text_002","fallback":"[命悬一线] 本轮答案已更新，拿数字牌按%1$s出牌。","with":[{"keybind":"key.drop"}],color:"green"}
 execute as @e[tag=it.current,limit=1] at @s run function ito:hud/refresh

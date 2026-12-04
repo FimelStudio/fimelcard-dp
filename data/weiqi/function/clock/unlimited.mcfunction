@@ -1,1 +1,2 @@
-$execute as @e[type=minecraft:text_display,tag=go.clock] if score @s ct_id = #table go_ctx run data modify entity @s text set value [{text:"围棋 · $(status)\n",color:"gold"},{text:"不限时",color:"gray"}]
+# 原中文：["围棋 · $(status)\n","不限时"]
+$execute as @e[type=minecraft:text_display,tag=go.clock] if score @s ct_id = #table go_ctx run data modify entity @s text set value [{"translate":"fimel_card.game.20.weiqi.clock.unlimited.text_002","fallback":"围棋 · %1$s\n","with":[{"translate":"$(status)","fallback":"$(status)"}],color:"gold"},{"translate":"fimel_card.game.20.weiqi.clock.unlimited.text_001","fallback":"不限时",color:"gray"}]

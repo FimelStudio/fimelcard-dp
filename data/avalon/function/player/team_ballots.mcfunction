@@ -1,13 +1,16 @@
 data modify storage avalon:ballot code set value 20
-data modify storage avalon:ballot label set value "同意组队 · 按Q表决"
+# 原中文：["同意组队 · 按Q表决"]
+data modify storage avalon:ballot label set value {"translate":"fimel_card.game.16.avalon.player.team_ballots.label_001","fallback":"同意组队 · 按%1$s表决","with":[{"keybind":"key.drop"}]}
 data modify storage avalon:ballot color set value "green"
 data modify storage avalon:ballot item set value "lime_dye"
 data modify storage avalon:ballot slot set value "hotbar.0"
-function avalon:player/give_ballot with storage avalon:ballot
+function cardtable:i18n/call {"fn":"avalon:player/give_ballot","source":"storage","target":"avalon:ballot","path":"","prefix":"","label":1,"line_count":0,"count_text":0,"name":0,"estimate_note":0}
 data modify storage avalon:ballot code set value 21
-data modify storage avalon:ballot label set value "反对组队 · 按Q表决"
+# 原中文：["反对组队 · 按Q表决"]
+data modify storage avalon:ballot label set value {"translate":"fimel_card.game.16.avalon.player.team_ballots.label_002","fallback":"反对组队 · 按%1$s表决","with":[{"keybind":"key.drop"}]}
 data modify storage avalon:ballot color set value "red"
 data modify storage avalon:ballot item set value "red_dye"
 data modify storage avalon:ballot slot set value "hotbar.1"
-function avalon:player/give_ballot with storage avalon:ballot
-tellraw @s {text:"丢出绿/红染料完成表决，提交后两枚染料一起回收。",color:"yellow"}
+function cardtable:i18n/call {"fn":"avalon:player/give_ballot","source":"storage","target":"avalon:ballot","path":"","prefix":"","label":1,"line_count":0,"count_text":0,"name":0,"estimate_note":0}
+# 原中文：["丢出绿/红染料完成表决，提交后两枚染料一起回收。"]
+tellraw @s {"translate":"fimel_card.game.16.avalon.player.team_ballots.text_001","fallback":"丢出绿/红染料完成表决，提交后两枚染料一起回收。",color:"yellow"}

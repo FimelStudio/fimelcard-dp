@@ -62,6 +62,7 @@ execute if score @s lh_settings matches 1.. run scoreboard players set @s lh_set
 execute if score @s lh_swap_pick matches 1.. run scoreboard players set @s lh_swap_pick 0
 execute if score @s ll_action matches 1.. run scoreboard players set @s ll_action 0
 execute if score @s ll_drop matches 1.. run scoreboard players set @s ll_drop 0
+execute if score @s ll_head_drop matches 1.. run scoreboard players set @s ll_head_drop 0
 execute if score @s ll_settings matches 1.. run scoreboard players set @s ll_settings 0
 execute if score @s ma_action matches 1.. run scoreboard players set @s ma_action 0
 execute if score @s ma_drop matches 1.. run scoreboard players set @s ma_drop 0

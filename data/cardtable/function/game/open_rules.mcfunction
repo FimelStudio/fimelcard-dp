@@ -23,4 +23,5 @@ execute if score @s ct_game matches 19 run return run function ito:rules/show
 execute if score @s ct_game matches 21 run return run function catan:rules/show
 execute if score @s ct_game matches 22 run return run function splendor:rules/show
 execute if score @s ct_game matches 23 run return run function magical_athlete:rules/show
-tellraw @a[tag=ct.rules_actor,limit=1] [{text:'[牌桌] ',color:'dark_aqua'},{text:'当前游戏没有提供规则介绍。',color:'yellow'}]
+# 原中文：["[牌桌] ","当前游戏没有提供规则介绍。"]
+tellraw @a[tag=ct.rules_actor,limit=1] [{"translate":"fimel_card.common.cardtable.game.open_rules.text_002","fallback":"[牌桌] ",color:'dark_aqua'},{"translate":"fimel_card.common.cardtable.game.open_rules.text_001","fallback":"当前游戏没有提供规则介绍。",color:'yellow'}]

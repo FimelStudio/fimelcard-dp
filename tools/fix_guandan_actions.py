@@ -1,4 +1,5 @@
 """筛选人机候选、限制每刻搜索量，并保持过牌清理和按钮颜色。"""
+from i18n import read_text as i18n_read_text
 from collections import Counter
 import json
 from pathlib import Path
@@ -126,7 +127,7 @@ def build():
               'autopass/check', 'bot/begin', 'bot/tick', 'bot/finish', 'bot/queue')]
     for game, name in paths:
         path = PACK / f'data/{game}/function/{name}.mcfunction'
-        text = path.read_text(encoding='utf8') if path.exists() else ''
+        text = i18n_read_text(path, encoding='utf8') if path.exists() else ''
         write_guarded(path, normalize_actions(game, name, text), encoding='utf8')
 
 

@@ -5,5 +5,6 @@ execute unless score @s ch_bot matches 0 run return run function chess:game/bot_
 scoreboard players operation @s ch_draw = @e[tag=ch.actor,limit=1] ch_side
 scoreboard players set @s ch_undo 0
 scoreboard players add @s ch_epoch 1
-tellraw @a[tag=ch.audience] {"text": "[国际象棋] 一方提出和棋，可按 Q 在对局面板中接受或拒绝。", "color": "yellow"}
+# 原中文：["[国际象棋] 一方提出和棋，可按 Q 在对局面板中接受或拒绝。"]
+tellraw @a[tag=ch.audience] {"translate":"fimel_card.game.12.chess.game.offer_draw.text_001","fallback":"[国际象棋] 一方提出和棋，可按 %1$s 在对局面板中接受或拒绝。","with":[{"keybind":"key.drop"}], "color": "yellow"}
 function chess:ui/refresh

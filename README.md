@@ -4,9 +4,15 @@
 
 Minecraft Java 26.2 多人卡牌桌游数据包。作者：歪浪Ylong、水晶Cesmos。
 
+[简体中文](README.md) | [English](README.en.md)
+
 [下载数据包和资源包](https://studiofimel.com/#/works/fimel-card) · [完整文档](https://github.com/FimelStudio/fimelcard-dp/blob/main/docs/README.md) · [数据包仓库](https://github.com/FimelStudio/fimelcard-dp) · [资源包仓库](https://github.com/FimelStudio/fimelcard-rp)
 
 第一次接触这些桌游，请看[23 个游戏的新手说明书与组件图鉴](docs/releases/rules/README.md)：每个游戏一份，包含准备、完整回合、操作、卡牌／棋子效果和资源实图。
+
+支持简体中文和英语。更新配套资源包后，游戏文字跟随各自客户端语言显示；选择 `English (US)` 即可使用英文，同桌玩家可以使用不同语言。卡牌、棋盘等纹理保持原样。翻译来源、术语与维护方式见[多语言接入规范](docs/多语言接入规范.md)。
+
+本文中的 Q、F、Shift 和鼠标按键均指默认键位，游戏内操作提示会显示玩家实际绑定的按键。
 
 ## 安装与游玩前提
 
@@ -160,4 +166,4 @@ v1.1 的[更新日志](docs/releases/v1.1/更新日志.md)与[发布页正文](d
 
 ## 使用许可
 
-允许免费游玩、使用、修改和分享。修改或转载需保留署名和许可声明，详见 [使用许可](LICENSE.md)。已单独标注的第三方素材仍遵循其原有许可。
+允许免费游玩、使用、修改和分享。修改与传播须保留作者署名，注明原仓库或原作品来源，并保留许可声明。禁止出售本包或对游玩直接收费；允许普通网盘分享、平台广告及分成。详见[中文许可](LICENSE.md) / [English License](LICENSE.en.md)。已单独标注的第三方素材仍遵循其原有许可。

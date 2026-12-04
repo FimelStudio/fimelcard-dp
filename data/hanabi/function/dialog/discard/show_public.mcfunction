@@ -1,1 +1,2 @@
-$dialog show @s {type:"minecraft:notice",title:{text:"花火 · 弃牌堆",color:"aqua"},body:[{type:"minecraft:plain_message",width:430,contents:{text:"按实际弃牌先后排列",color:"gray"}},{type:"minecraft:plain_message",width:430,contents:$(discard_view)}],pause:false,can_close_with_escape:true}
+# 原中文：["花火 · 弃牌堆","按实际弃牌先后排列"]
+$dialog show @s {type:"minecraft:notice",title:{"translate":"fimel_card.game.03.hanabi.dialog.discard.show_public.text_001","fallback":"花火 · 弃牌堆",color:"aqua"},body:[{type:"minecraft:plain_message",width:430,contents:{"translate":"fimel_card.game.03.hanabi.dialog.discard.show_public.text_002","fallback":"按实际弃牌先后排列",color:"gray"}},{type:"minecraft:plain_message",width:430,contents:$(discard_view)}],pause:false,can_close_with_escape:true}

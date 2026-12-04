@@ -1,14 +1,17 @@
 function skull:log {text:"开始开局检查"}
-execute unless score @s ct_joined matches 2..6 run tellraw @a[tag=ct.start_actor,limit=1] {text:"[骷髅牌] 需要2至6名玩家入座。",color:"red"}
+# 原中文：["[骷髅牌] 需要2至6名玩家入座。"]
+execute unless score @s ct_joined matches 2..6 run tellraw @a[tag=ct.start_actor,limit=1] {"translate":"fimel_card.game.09.skull.game.start.text_002","fallback":"[骷髅牌] 需要2至6名玩家入座。",color:"red"}
 execute unless score @s ct_joined matches 2..6 run return fail
 scoreboard players operation #ctx sk_ctx = @s ct_id
 scoreboard players set #online sk_ctx 0
 scoreboard players set #blocked sk_ctx 0
 execute as @a[tag=ct.player] if score @s ct_id = #ctx sk_ctx run scoreboard players add #online sk_ctx 1
 execute as @a[tag=ct.player] if score @s ct_id = #ctx sk_ctx run function skull:game/check_hotbar
-execute unless score #online sk_ctx = @s ct_joined run tellraw @a[tag=ct.start_actor,limit=1] {text:"[骷髅牌] 入座人数与在线人数不一致。",color:"red"}
+# 原中文：["[骷髅牌] 入座人数与在线人数不一致。"]
+execute unless score #online sk_ctx = @s ct_joined run tellraw @a[tag=ct.start_actor,limit=1] {"translate":"fimel_card.game.09.skull.game.start.text_003","fallback":"[骷髅牌] 入座人数与在线人数不一致。",color:"red"}
 execute unless score #online sk_ctx = @s ct_joined run return fail
-execute if score #blocked sk_ctx matches 1 run tellraw @a[tag=ct.start_actor,limit=1] {text:"[骷髅牌] 请所有玩家腾空快捷栏。",color:"red"}
+# 原中文：["[骷髅牌] 请所有玩家腾空快捷栏。"]
+execute if score #blocked sk_ctx matches 1 run tellraw @a[tag=ct.start_actor,limit=1] {"translate":"fimel_card.game.09.skull.game.start.text_004","fallback":"[骷髅牌] 请所有玩家腾空快捷栏。",color:"red"}
 execute if score #blocked sk_ctx matches 1 run return fail
 tag @s add sk.controller
 scoreboard players operation @s sk_id = @s ct_id

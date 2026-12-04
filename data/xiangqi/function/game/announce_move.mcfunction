@@ -2,19 +2,30 @@ execute store result score #log_from xq_ctx run data get entity @s data.xiangqi.
 execute store result score #log_to xq_ctx run data get entity @s data.xiangqi.last.to
 execute store result score #log_piece xq_ctx run data get entity @s data.xiangqi.last.piece
 execute store result score #log_cap xq_ctx run data get entity @s data.xiangqi.last.captured
-data modify storage xiangqi:runtime move.side set value "红方"
-execute if score #log_piece xq_ctx matches ..-1 run data modify storage xiangqi:runtime move.side set value "黑方"
+# 原中文：["红方"]
+data modify storage xiangqi:runtime move.side set value "fimel_card.game.13.xiangqi.game.announce_move.value_001"
+# 原中文：["黑方"]
+execute if score #log_piece xq_ctx matches ..-1 run data modify storage xiangqi:runtime move.side set value "fimel_card.game.13.xiangqi.game.announce_move.value_002"
 execute if score #log_piece xq_ctx matches ..-1 run scoreboard players operation #log_piece xq_ctx *= #minus xq_ctx
 data modify storage xiangqi:runtime move.extra set value ""
-execute unless score #log_cap xq_ctx matches 0 run data modify storage xiangqi:runtime move.extra set value "（吃子）"
-execute if data entity @s data.xiangqi.last{captured_covered:1} run data modify storage xiangqi:runtime move.extra set value "（吃暗子）"
-execute if score #log_piece xq_ctx matches 1 run data modify storage xiangqi:runtime move.piece set value "兵／卒"
-execute if score #log_piece xq_ctx matches 2 run data modify storage xiangqi:runtime move.piece set value "马"
-execute if score #log_piece xq_ctx matches 3 run data modify storage xiangqi:runtime move.piece set value "相／象"
-execute if score #log_piece xq_ctx matches 4 run data modify storage xiangqi:runtime move.piece set value "车"
-execute if score #log_piece xq_ctx matches 5 run data modify storage xiangqi:runtime move.piece set value "炮"
-execute if score #log_piece xq_ctx matches 6 run data modify storage xiangqi:runtime move.piece set value "帅／将"
-execute if score #log_piece xq_ctx matches 7 run data modify storage xiangqi:runtime move.piece set value "仕／士"
+# 原中文：["（吃子）"]
+execute unless score #log_cap xq_ctx matches 0 run data modify storage xiangqi:runtime move.extra set value "fimel_card.game.13.xiangqi.game.announce_move.value_003"
+# 原中文：["（吃暗子）"]
+execute if data entity @s data.xiangqi.last{captured_covered:1} run data modify storage xiangqi:runtime move.extra set value "fimel_card.game.13.xiangqi.game.announce_move.value_004"
+# 原中文：["兵／卒"]
+execute if score #log_piece xq_ctx matches 1 run data modify storage xiangqi:runtime move.piece set value "fimel_card.game.13.xiangqi.game.announce_move.value_005"
+# 原中文：["马"]
+execute if score #log_piece xq_ctx matches 2 run data modify storage xiangqi:runtime move.piece set value "fimel_card.game.13.xiangqi.game.announce_move.value_006"
+# 原中文：["相／象"]
+execute if score #log_piece xq_ctx matches 3 run data modify storage xiangqi:runtime move.piece set value "fimel_card.game.13.xiangqi.game.announce_move.value_007"
+# 原中文：["车"]
+execute if score #log_piece xq_ctx matches 4 run data modify storage xiangqi:runtime move.piece set value "fimel_card.game.13.xiangqi.game.announce_move.value_008"
+# 原中文：["炮"]
+execute if score #log_piece xq_ctx matches 5 run data modify storage xiangqi:runtime move.piece set value "fimel_card.game.13.xiangqi.game.announce_move.value_009"
+# 原中文：["帅／将"]
+execute if score #log_piece xq_ctx matches 6 run data modify storage xiangqi:runtime move.piece set value "fimel_card.game.13.xiangqi.game.announce_move.value_010"
+# 原中文：["仕／士"]
+execute if score #log_piece xq_ctx matches 7 run data modify storage xiangqi:runtime move.piece set value "fimel_card.game.13.xiangqi.game.announce_move.value_011"
 execute if score #log_from xq_ctx matches 0 run data modify storage xiangqi:runtime move.from set value "a1"
 execute if score #log_to xq_ctx matches 0 run data modify storage xiangqi:runtime move.to set value "a1"
 execute if score #log_from xq_ctx matches 1 run data modify storage xiangqi:runtime move.from set value "b1"

@@ -1,3 +1,5 @@
+from i18n import read_text as i18n_read_text
+from i18n import write_text as i18n_write_text, write_bytes as i18n_write_bytes
 from pathlib import Path
 import json,re,shutil,subprocess,math
 from PIL import Image,ImageDraw,ImageFont
@@ -21,11 +23,11 @@ def build():
  artwork[19]='<path d="M170 160Q512 520 854 160" stroke="#fff1cb" stroke-width="12" fill="none"/>'+card(390,310,'#267879','65',0)+'<path d="M512 350V140M480 170L512 140L544 170" stroke="url(#gold)" stroke-width="12" fill="none"/>'
  artwork[20]=board()+''.join(circle(x,y,40,c) for x,y,c in [(330,270,'#122238'),(420,270,'#122238'),(510,270,'#122238'),(330,360,'#fff7e6'),(420,360,'#122238'),(510,360,'#fff7e6'),(600,450,'#fff7e6'),(510,540,'#122238')])
  artwork[21]=''.join(f'<polygon points="'+ ' '.join(f'{x+120*math.cos(math.radians(a)):.1f},{y+120*math.sin(math.radians(a)):.1f}' for a in range(0,360,60))+f'" fill="{c}" stroke="#f8dd9b" stroke-width="10"/>' for x,y,c in [(340,280,'#749a49'),(550,280,'#d4b257'),(445,465,'#ad6749'),(655,465,'#5e9349')])+'<path d="M365 405L445 340L525 405V500H365Z" fill="#b83735" stroke="#f4b88a" stroke-width="10"/>'
- template=(S/'01_斗地主.svg').read_text(encoding='utf8');prefix=template[:template.index(' <circle cx="505"')];suffix='<rect x="14" y="14" width="996" height="996" rx="75" fill="none" stroke="#fff" stroke-opacity=".48" stroke-width="10"/></g></svg>'
+ template=i18n_read_text(S/'01_斗地主.svg', encoding='utf8');prefix=template[:template.index(' <circle cx="505"')];suffix='<rect x="14" y="14" width="996" height="996" rx="75" fill="none" stroke="#fff" stroke-opacity=".48" stroke-width="10"/></g></svg>'
  colors=['#286e73','#334261','#8b4933','#38635a','#295c85','#414473','#9a3e65','#814331','#356b70','#405555','#55783d']
  for i,(id,(name,en)) in enumerate(names.items()):
   svg=prefix.replace('#8c1b25',colors[i]).replace('#3b0822','#111d31')+artwork[id]+suffix
-  (D/f'{id}.svg').write_text(svg,encoding='utf8')
+  i18n_write_text(D/f'{id}.svg', svg,encoding='utf8')
  # Rasterize editable SVG using bundled Sharp; no external download.
  sharp=Path('C:/Users/Chen Yuru/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/sharp')
  script='const sharp=require('+json.dumps(str(sharp))+');const fs=require("fs");(async()=>{for(const f of fs.readdirSync(process.argv[1]).filter(x=>/^\\d+\\.svg$/.test(x)))await sharp(process.argv[1]+"/"+f).resize(1024,1024).png().toFile(process.argv[1]+"/"+f.replace(".svg",".png"));})();'
@@ -46,11 +48,11 @@ def build():
    width=math.floor((bbox[2] if bbox else 0)*9/32+.5)+1
    advances[chr(0xE800+id*8+strip)]=80-width
  providers.append({'type':'space','advances':advances})
- f=R/'assets/card/font/game_icons.json';f.write_text(json.dumps({'providers':providers},ensure_ascii=False,indent=2),encoding='utf8')
+ f=R/'assets/card/font/game_icons.json';i18n_write_text(f, json.dumps({'providers':providers},ensure_ascii=False,indent=2),encoding='utf8')
  for cap in [4,8]:
   path=P/f'data/cardtable/function/menu/picker/show{cap}.mcfunction';backup=D/f'picker{cap}-original.json'
-  if not backup.exists():backup.write_text(path.read_text(encoding='utf8').split(' ',3)[3],encoding='utf8')
-  original=json.loads(backup.read_text(encoding='utf8'));actions=original['actions'];body=[{'type':'minecraft:plain_message','width':410,'contents':{'text':'点击图标选择游戏；悬停查看人数。','color':'gray'}}]
+  if not backup.exists():i18n_write_text(backup, i18n_read_text(path, encoding='utf8').split(' ',3)[3],encoding='utf8')
+  original=json.loads(i18n_read_text(backup, encoding='utf8'));actions=original['actions'];body=[{'type':'minecraft:plain_message','width':410,'contents':{'text':'点击图标选择游戏；悬停查看人数。','color':'gray'}}]
   for row in range(0,len(actions),5):
    extra=[]
    for strip in range(8):
@@ -60,7 +62,7 @@ def build():
     if strip<7:extra.append({'text':'\n'})
    body.append({'type':'minecraft:plain_message','width':410,'contents':{'text':'','extra':extra}})
   dialog={'type':'minecraft:notice','title':original['title'],'body':body,'action':{'label':{'text':'取消'}},'pause':False,'after_action':'close'}
-  path.write_text('$dialog show @a[tag=ct.switch_actor,limit=1] '+json.dumps(dialog,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf8')
+  i18n_write_text(path, '$dialog show @a[tag=ct.switch_actor,limit=1] '+json.dumps(dialog,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf8')
  for folder in ['assets/card/textures/gui/game_icons','assets/card/font']:
   if folder.endswith('/font'):shutil.copy2(R/folder/'game_icons.json',R.parent/'Fimel桌游馆'/folder/'game_icons.json')
   else:shutil.copytree(R/folder,R.parent/'Fimel桌游馆'/folder,dirs_exist_ok=True)

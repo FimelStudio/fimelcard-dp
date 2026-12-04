@@ -1,4 +1,5 @@
 """注册璀璨宝石22；不覆盖既有游戏的菜单、规则或模型。"""
+from i18n import read_text as i18n_read_text
 import contextlib
 import io
 import json
@@ -8,7 +9,7 @@ from game_picker_ui import set_label
 
 def register_rules():
     source=base.PACK/'tools/game_rules.json'
-    records=json.loads(source.read_text(encoding='utf-8'))
+    records=json.loads(i18n_read_text(source, encoding='utf-8'))
     if 'splendor' not in records:
         raise ValueError('Missing splendor rules in tools/game_rules.json')
     # 只生成本游戏窗口，不重写同伴正在修改的既有游戏手册。

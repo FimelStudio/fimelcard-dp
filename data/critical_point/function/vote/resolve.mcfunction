@@ -45,18 +45,30 @@ execute if score #wolfseat cp_ctx matches 6 if score #v6 cp_ctx = #max cp_ctx ru
 execute if score #wolfseat cp_ctx matches 7 if score #v7 cp_ctx = #max cp_ctx run scoreboard players set #caught cp_ctx 1
 execute if score #wolfseat cp_ctx matches 8 if score #v8 cp_ctx = #max cp_ctx run scoreboard players set #caught cp_ctx 1
 function critical_point:player/mark_audience
-tellraw @a[tag=cp.audience] {text:"最终投票结果：",color:"gold"}
-execute as @a[tag=cp.audience,scores={cp_seat=1}] run tellraw @a[tag=cp.audience] [{selector:"@s",color:"white"},{text:"：",color:"gray"},{score:{name:"#v1",objective:"cp_ctx"},color:"gold"},{text:"票",color:"gray"}]
-execute as @a[tag=cp.audience,scores={cp_seat=2}] run tellraw @a[tag=cp.audience] [{selector:"@s",color:"white"},{text:"：",color:"gray"},{score:{name:"#v2",objective:"cp_ctx"},color:"gold"},{text:"票",color:"gray"}]
-execute as @a[tag=cp.audience,scores={cp_seat=3}] run tellraw @a[tag=cp.audience] [{selector:"@s",color:"white"},{text:"：",color:"gray"},{score:{name:"#v3",objective:"cp_ctx"},color:"gold"},{text:"票",color:"gray"}]
-execute as @a[tag=cp.audience,scores={cp_seat=4}] run tellraw @a[tag=cp.audience] [{selector:"@s",color:"white"},{text:"：",color:"gray"},{score:{name:"#v4",objective:"cp_ctx"},color:"gold"},{text:"票",color:"gray"}]
-execute as @a[tag=cp.audience,scores={cp_seat=5}] run tellraw @a[tag=cp.audience] [{selector:"@s",color:"white"},{text:"：",color:"gray"},{score:{name:"#v5",objective:"cp_ctx"},color:"gold"},{text:"票",color:"gray"}]
-execute as @a[tag=cp.audience,scores={cp_seat=6}] run tellraw @a[tag=cp.audience] [{selector:"@s",color:"white"},{text:"：",color:"gray"},{score:{name:"#v6",objective:"cp_ctx"},color:"gold"},{text:"票",color:"gray"}]
-execute as @a[tag=cp.audience,scores={cp_seat=7}] run tellraw @a[tag=cp.audience] [{selector:"@s",color:"white"},{text:"：",color:"gray"},{score:{name:"#v7",objective:"cp_ctx"},color:"gold"},{text:"票",color:"gray"}]
-execute as @a[tag=cp.audience,scores={cp_seat=8}] run tellraw @a[tag=cp.audience] [{selector:"@s",color:"white"},{text:"：",color:"gray"},{score:{name:"#v8",objective:"cp_ctx"},color:"gold"},{text:"票",color:"gray"}]
-execute unless score #leaders cp_ctx matches 1 run tellraw @a[tag=cp.audience] [{text:'最高票平票。狼人获胜。',color:'dark_red',bold:true}]
-execute if score #leaders cp_ctx matches 1 if score #caught cp_ctx matches 1 run tellraw @a[tag=cp.audience] [{text:'狼人被准确处决！',color:'green',bold:true}]
-execute if score #leaders cp_ctx matches 1 unless score #caught cp_ctx matches 1 run tellraw @a[tag=cp.audience] [{text:'村民被错误处决。狼人获胜。',color:'dark_red',bold:true}]
+# 原中文：["最终投票结果："]
+tellraw @a[tag=cp.audience] {"translate":"fimel_card.game.07.critical_point.vote.resolve.text_001","fallback":"最终投票结果：",color:"gold"}
+# 原中文：["票"]
+execute as @a[tag=cp.audience,scores={cp_seat=1}] run tellraw @a[tag=cp.audience] [{selector:"@s",color:"white"},{text:"：",color:"gray"},{score:{name:"#v1",objective:"cp_ctx"},color:"gold"},{"translate":"fimel_card.game.07.critical_point.vote.resolve.text_002","fallback":"票",color:"gray"}]
+# 原中文：["票"]
+execute as @a[tag=cp.audience,scores={cp_seat=2}] run tellraw @a[tag=cp.audience] [{selector:"@s",color:"white"},{text:"：",color:"gray"},{score:{name:"#v2",objective:"cp_ctx"},color:"gold"},{"translate":"fimel_card.game.07.critical_point.vote.resolve.text_002","fallback":"票",color:"gray"}]
+# 原中文：["票"]
+execute as @a[tag=cp.audience,scores={cp_seat=3}] run tellraw @a[tag=cp.audience] [{selector:"@s",color:"white"},{text:"：",color:"gray"},{score:{name:"#v3",objective:"cp_ctx"},color:"gold"},{"translate":"fimel_card.game.07.critical_point.vote.resolve.text_002","fallback":"票",color:"gray"}]
+# 原中文：["票"]
+execute as @a[tag=cp.audience,scores={cp_seat=4}] run tellraw @a[tag=cp.audience] [{selector:"@s",color:"white"},{text:"：",color:"gray"},{score:{name:"#v4",objective:"cp_ctx"},color:"gold"},{"translate":"fimel_card.game.07.critical_point.vote.resolve.text_002","fallback":"票",color:"gray"}]
+# 原中文：["票"]
+execute as @a[tag=cp.audience,scores={cp_seat=5}] run tellraw @a[tag=cp.audience] [{selector:"@s",color:"white"},{text:"：",color:"gray"},{score:{name:"#v5",objective:"cp_ctx"},color:"gold"},{"translate":"fimel_card.game.07.critical_point.vote.resolve.text_002","fallback":"票",color:"gray"}]
+# 原中文：["票"]
+execute as @a[tag=cp.audience,scores={cp_seat=6}] run tellraw @a[tag=cp.audience] [{selector:"@s",color:"white"},{text:"：",color:"gray"},{score:{name:"#v6",objective:"cp_ctx"},color:"gold"},{"translate":"fimel_card.game.07.critical_point.vote.resolve.text_002","fallback":"票",color:"gray"}]
+# 原中文：["票"]
+execute as @a[tag=cp.audience,scores={cp_seat=7}] run tellraw @a[tag=cp.audience] [{selector:"@s",color:"white"},{text:"：",color:"gray"},{score:{name:"#v7",objective:"cp_ctx"},color:"gold"},{"translate":"fimel_card.game.07.critical_point.vote.resolve.text_002","fallback":"票",color:"gray"}]
+# 原中文：["票"]
+execute as @a[tag=cp.audience,scores={cp_seat=8}] run tellraw @a[tag=cp.audience] [{selector:"@s",color:"white"},{text:"：",color:"gray"},{score:{name:"#v8",objective:"cp_ctx"},color:"gold"},{"translate":"fimel_card.game.07.critical_point.vote.resolve.text_002","fallback":"票",color:"gray"}]
+# 原中文：["最高票平票。狼人获胜。"]
+execute unless score #leaders cp_ctx matches 1 run tellraw @a[tag=cp.audience] [{"translate":"fimel_card.game.07.critical_point.vote.resolve.text_003","fallback":"最高票平票。狼人获胜。",color:'dark_red',bold:true}]
+# 原中文：["狼人被准确处决！"]
+execute if score #leaders cp_ctx matches 1 if score #caught cp_ctx matches 1 run tellraw @a[tag=cp.audience] [{"translate":"fimel_card.game.07.critical_point.vote.resolve.text_004","fallback":"狼人被准确处决！",color:'green',bold:true}]
+# 原中文：["村民被错误处决。狼人获胜。"]
+execute if score #leaders cp_ctx matches 1 unless score #caught cp_ctx matches 1 run tellraw @a[tag=cp.audience] [{"translate":"fimel_card.game.07.critical_point.vote.resolve.text_005","fallback":"村民被错误处决。狼人获胜。",color:'dark_red',bold:true}]
 tag @a[tag=cp.audience] remove cp.audience
 execute unless score #leaders cp_ctx matches 1 run function critical_point:game/finish_wolf
 execute if score #leaders cp_ctx matches 1 if score #caught cp_ctx matches 1 run function critical_point:game/finish_villagers

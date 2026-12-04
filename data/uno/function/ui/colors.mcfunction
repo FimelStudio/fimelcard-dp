@@ -9,13 +9,17 @@ data modify storage uno:ui colors set value []
 scoreboard players set #ui_colorcode un_ctx 200
 execute if score #ui_action un_ctx matches 2 run scoreboard players set #ui_colorcode un_ctx 210
 scoreboard players operation #ui_colorcode un_ctx += #ui_base un_ctx
-function uno:ui/color_button {name:"红",color:"red"}
+# 原中文：["红"]
+function uno:ui/color_button {name:"fimel_card.game.11.uno.ui.colors.name_001",color:"red"}
 scoreboard players add #ui_colorcode un_ctx 1
-function uno:ui/color_button {name:"黄",color:"yellow"}
+# 原中文：["黄"]
+function uno:ui/color_button {name:"fimel_card.game.11.uno.ui.colors.name_002",color:"yellow"}
 scoreboard players add #ui_colorcode un_ctx 1
-function uno:ui/color_button {name:"绿",color:"green"}
+# 原中文：["绿"]
+function uno:ui/color_button {name:"fimel_card.game.11.uno.ui.colors.name_003",color:"green"}
 scoreboard players add #ui_colorcode un_ctx 1
-function uno:ui/color_button {name:"蓝",color:"blue"}
+# 原中文：["蓝"]
+function uno:ui/color_button {name:"fimel_card.game.11.uno.ui.colors.name_004",color:"blue"}
 function uno:ui/colors_show with storage uno:ui
 scoreboard players enable @s un_action
 tag @a[tag=un.actor] remove un.actor

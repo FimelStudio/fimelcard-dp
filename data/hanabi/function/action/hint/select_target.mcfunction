@@ -5,13 +5,15 @@ execute on origin if score @s ct_paused matches 1 run return 0
 # table-pause: end
 scoreboard players operation #target_seat hb_ctx = #action hb_ctx
 scoreboard players remove #target_seat hb_ctx 300
-execute if score #target_seat hb_ctx = @s hb_seat run tellraw @s [{text:"[花火] ",color:"light_purple"},{text:"不能提示自己。",color:"red"}]
+# 原中文：["[花火] ","不能提示自己。"]
+execute if score #target_seat hb_ctx = @s hb_seat run tellraw @s [{"translate":"fimel_card.game.03.hanabi.action.hint.select_target.text_003","fallback":"[花火] ",color:"light_purple"},{"translate":"fimel_card.game.03.hanabi.action.hint.select_target.text_001","fallback":"不能提示自己。",color:"red"}]
 execute if score #target_seat hb_ctx = @s hb_seat run return run function hanabi:dialog/hint/target
 
 scoreboard players operation @s hb_target = #target_seat hb_ctx
 scoreboard players set #found hb_ctx 0
 execute as @a[tag=hb.player] if score @s hb_id = #ctx_id hb_ctx if score @s hb_seat = #target_seat hb_ctx run scoreboard players set #found hb_ctx 1
-execute unless score #found hb_ctx matches 1 run tellraw @s [{text:"[花火] ",color:"light_purple"},{text:"该座位没有本局玩家。",color:"red"}]
+# 原中文：["[花火] ","该座位没有本局玩家。"]
+execute unless score #found hb_ctx matches 1 run tellraw @s [{"translate":"fimel_card.game.03.hanabi.action.hint.select_target.text_003","fallback":"[花火] ",color:"light_purple"},{"translate":"fimel_card.game.03.hanabi.action.hint.select_target.text_002","fallback":"该座位没有本局玩家。",color:"red"}]
 execute unless score #found hb_ctx matches 1 run return run function hanabi:dialog/hint/target
 
 function hanabi:log {text:"提示目标有效，开始构建提示内容Dialog"}

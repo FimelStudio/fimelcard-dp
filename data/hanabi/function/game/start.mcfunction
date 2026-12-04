@@ -2,14 +2,16 @@ execute if score @s ct_joined > @s ct_capacity run return fail
 # 标准花火支持2至5人；五人局使用八座桌
 function hanabi:log {text:"开始执行花火开局检查"}
 function hanabi:game/init_table
-execute unless score @s ct_joined matches 2..5 run tellraw @a[tag=ct.start_actor,limit=1] [{text:'[花火] ',color:'light_purple'},{text:'需要2至5名玩家入座。',color:'yellow'}]
+# 原中文：["[花火] ","需要2至5名玩家入座。"]
+execute unless score @s ct_joined matches 2..5 run tellraw @a[tag=ct.start_actor,limit=1] [{"translate":"fimel_card.game.03.hanabi.game.start.text_001","fallback":"[花火] ",color:'light_purple'},{"translate":"fimel_card.game.03.hanabi.game.start.text_002","fallback":"需要2至5名玩家入座。",color:'yellow'}]
 execute unless score @s ct_joined matches 2..5 run function hanabi:log {text:"开局失败：入座人数不在2至5人范围内"}
 execute unless score @s ct_joined matches 2..5 run return fail
 
 scoreboard players operation #ctx_id hb_ctx = @s ct_id
 scoreboard players set #online hb_ctx 0
 execute as @a[tag=ct.player] if score @s ct_id = #ctx_id hb_ctx run scoreboard players add #online hb_ctx 1
-execute unless score #online hb_ctx = @s ct_joined run tellraw @a[tag=ct.start_actor,limit=1] [{text:'[花火] ',color:'light_purple'},{text:'有已入座的玩家不在线。',color:'yellow'}]
+# 原中文：["[花火] ","有已入座的玩家不在线。"]
+execute unless score #online hb_ctx = @s ct_joined run tellraw @a[tag=ct.start_actor,limit=1] [{"translate":"fimel_card.game.03.hanabi.game.start.text_001","fallback":"[花火] ",color:'light_purple'},{"translate":"fimel_card.game.03.hanabi.game.start.text_004","fallback":"有已入座的玩家不在线。",color:'yellow'}]
 execute unless score #online hb_ctx = @s ct_joined run return fail
 
 # 先清除本模块可能遗留的操作物，再确认将要占用的位置不会覆盖玩家自己的物品
@@ -17,7 +19,8 @@ execute as @a[tag=ct.player] if score @s ct_id = #ctx_id hb_ctx run clear @s min
 execute as @a[tag=ct.player] if score @s ct_id = #ctx_id hb_ctx run clear @s minecraft:firework_star[minecraft:custom_data~{hanabi:{action:"hint"}}]
 scoreboard players set #blocked hb_ctx 0
 execute as @a[tag=ct.player] if score @s ct_id = #ctx_id hb_ctx run function hanabi:game/check_inventory
-execute if score #blocked hb_ctx matches 1 run tellraw @a[tag=ct.start_actor,limit=1] [{text:'[花火] ',color:'light_purple'},{text:'请让所有玩家清空快捷栏第1至5格、第9格和副手后再开始。',color:'yellow'}]
+# 原中文：["[花火] ","请让所有玩家清空快捷栏第1至5格、第9格和副手后再开始。"]
+execute if score #blocked hb_ctx matches 1 run tellraw @a[tag=ct.start_actor,limit=1] [{"translate":"fimel_card.game.03.hanabi.game.start.text_001","fallback":"[花火] ",color:'light_purple'},{"translate":"fimel_card.game.03.hanabi.game.start.text_005","fallback":"请让所有玩家清空快捷栏第1至5格、第9格和副手后再开始。",color:'yellow'}]
 execute if score #blocked hb_ctx matches 1 run return fail
 
 # 建立本桌运行期控制器与玩家映射

@@ -13,10 +13,12 @@ data modify storage avalon:hud leader set from storage avalon:names leader
 data modify storage avalon:hud leader.color set value "white"
 execute if data storage avalon:hud leader.extra[2] run data modify storage avalon:hud leader.extra[2].color set value "white"
 data modify storage avalon:hud text.extra append from storage avalon:hud leader
-data modify storage avalon:hud text.extra append value {text:"\n队员：",color:"gray"}
+# 原中文：["\n队员："]
+data modify storage avalon:hud text.extra append value {"translate":"fimel_card.game.16.avalon.hud.update.text_001","fallback":"\n队员：",color:"gray"}
 data modify storage avalon:hud team set from storage avalon:names team
 execute if data storage avalon:hud team[{text:""}].extra[2] run data modify storage avalon:hud team[{text:""}].extra[2].color set value "white"
 data modify storage avalon:hud text.extra append from storage avalon:hud team[]
-data modify storage avalon:hud text.extra append value {text:"\n任务记录：",color:"gray"}
+# 原中文：["\n任务记录："]
+data modify storage avalon:hud text.extra append value {"translate":"fimel_card.game.16.avalon.hud.update.text_002","fallback":"\n任务记录：",color:"gray"}
 data modify storage avalon:hud text.extra append from entity @s data.avalon.results[]
 execute at @s positioned ~ ~2.2 ~ summon minecraft:text_display run function avalon:hud/init with storage avalon:hud

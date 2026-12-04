@@ -19,7 +19,8 @@ data modify storage decrypto:input clues[2].text set from storage decrypto:input
 execute if data storage decrypto:input pages[2].raw run data modify storage decrypto:input clues[2].text set from storage decrypto:input pages[2].raw
 execute if data storage decrypto:input clues[{text:""}] run return run function decrypto:input/reject_book
 kill @e[type=minecraft:item,tag=dc.submitted_book,limit=1]
-tellraw @a[tag=dc.submitter,limit=1] [{text:"[谍报风云] ",color:"aqua"},{text:"三条提示已提交。",color:"green"}]
+# 原中文：["[谍报风云] ","三条提示已提交。"]
+tellraw @a[tag=dc.submitter,limit=1] [{"translate":"fimel_card.game.06.decrypto.input.accept_book.text_002","fallback":"[谍报风云] ",color:"aqua"},{"translate":"fimel_card.game.06.decrypto.input.accept_book.text_001","fallback":"三条提示已提交。",color:"green"}]
 execute if score @s dc_sync matches 1 run return run function decrypto:sync/save_clues
 scoreboard players set @s dc_clue 0
 data modify storage decrypto:input name set from storage decrypto:input clues[0]

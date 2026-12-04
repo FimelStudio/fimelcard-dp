@@ -8,5 +8,6 @@ execute if score #result_n sp_ctx matches 4..4 run function splendor:result/play
 execute if score #result_n sp_ctx matches 3..4 run function splendor:result/player {side:3}
 execute if score #result_n sp_ctx matches 2..4 run function splendor:result/player {side:2}
 execute if score #result_n sp_ctx matches 1..4 run function splendor:result/player {side:1}
-data modify storage splendor:result line set value {text:"璀璨宝石 · 终局收藏",color:"gold",bold:true}
+# 原中文：["璀璨宝石 · 终局收藏"]
+data modify storage splendor:result line set value {"translate":"fimel_card.game.22.splendor.result.show.text_001","fallback":"璀璨宝石 · 终局收藏",color:"gold",bold:true}
 function splendor:result/emit

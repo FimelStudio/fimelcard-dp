@@ -1,4 +1,6 @@
 """按依赖重建璀璨宝石22；仅更新本游戏与新增输入所需的暂停清理。"""
+from i18n import read_text as i18n_read_text
+from i18n import write_text as i18n_write_text, write_bytes as i18n_write_bytes
 from pathlib import Path
 import json
 import subprocess
@@ -18,9 +20,9 @@ def main():
     from build_table_pause_guards import game_guards, discard_inputs
     _, entries = game_guards(('splendor',))
     manifest_path = tools/'table_pause_guard_manifest.json'
-    manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+    manifest = json.loads(i18n_read_text(manifest_path, encoding='utf-8'))
     manifest.update(entries)
-    manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    i18n_write_text(manifest_path, json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     discard_inputs()
 
 

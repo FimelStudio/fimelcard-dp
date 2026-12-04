@@ -1,1 +1,2 @@
-$tellraw @a[tag=ch.audience] [{text:"[国际象棋] ",color:"gold"},{text:"$(side) $(piece) $(from) → $(to)$(extra)",color:"white"}]
+# 原中文：["[国际象棋] ","$(side) $(piece) $(from) → $(to)$(extra)"]
+$tellraw @a[tag=ch.audience] [{"translate":"fimel_card.game.12.chess.game.announce_text.text_001","fallback":"[国际象棋] ",color:"gold"},{"translate":"fimel_card.game.12.chess.game.announce_text.text_002","fallback":"%1$s %2$s %3$s → %4$s%5$s","with":[{"translate":"$(side)","fallback":"$(side)"},{"translate":"$(piece)","fallback":"$(piece)"},{"translate":"$(from)","fallback":"$(from)"},{"translate":"$(to)","fallback":"$(to)"},{"translate":"$(extra)","fallback":"$(extra)"}],color:"white"}]

@@ -8,5 +8,6 @@ execute if score @s go_state matches 3 run return run function weiqi:game/scorin
 execute if entity @a[tag=go.audience,scores={go_view=1}] run function weiqi:engine/estimate
 execute if entity @a[tag=go.audience,scores={go_view=1}] run function weiqi:visual/estimate
 execute unless entity @a[tag=go.audience,scores={go_view=1}] run function weiqi:visual/clear_estimate
-tellraw @a[tag=go.actor] {"text": "[围棋] 占地为局部影响的保守估算，未判定死活，未定点不计；标记同步显示在本桌棋盘。", "color": "gray"}
+# 原中文：["[围棋] 占地为局部影响的保守估算，未判定死活，未定点不计；标记同步显示在本桌棋盘。"]
+tellraw @a[tag=go.actor] {"translate":"fimel_card.game.20.weiqi.game.estimate.text_001","fallback":"[围棋] 占地为局部影响的保守估算，未判定死活，未定点不计；标记同步显示在本桌棋盘。", "color": "gray"}
 function weiqi:ui/refresh

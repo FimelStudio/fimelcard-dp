@@ -6,7 +6,9 @@ scoreboard players operation #prompt_input dc_ctx = @s dc_input
 # 保留原有私密密码聊天提示，仅发给本桌当前加密者。
 tag @a[tag=dc.prompt_audience] remove dc.prompt_audience
 execute as @a[tag=dc.player,scores={dc_team=2,dc_encoder=1}] if score @s dc_id = #ctx dc_ctx run tag @s add dc.prompt_audience
-tellraw @a[tag=dc.prompt_audience] [{text:'[本轮密码] ',color:'gold'},{score:{name:'@s',objective:'dc_b1'}},{text:' - '},{score:{name:'@s',objective:'dc_b2'}},{text:' - '},{score:{name:'@s',objective:'dc_b3'}}]
+# 原中文：["[本轮密码] "]
+tellraw @a[tag=dc.prompt_audience] [{"translate":"fimel_card.game.06.decrypto.round.start_black_prompt.text_001","fallback":"[本轮密码] ",color:'gold'},{score:{name:'@s',objective:'dc_b1'}},{text:' - '},{score:{name:'@s',objective:'dc_b2'}},{text:' - '},{score:{name:'@s',objective:'dc_b3'}}]
 tag @a[tag=dc.prompt_audience] remove dc.prompt_audience
 execute as @a[tag=dc.player,scores={dc_team=2,dc_encoder=1}] if score @s dc_id = #ctx dc_ctx run function decrypto:prompt/give_selected
-execute as @a[tag=dc.player] if score @s dc_id = #ctx dc_ctx run tellraw @s [{text:'[谍报风云] ',color:'aqua'},{text:'现在由蓝队加密者填写并提交三条提示。',color:'yellow'}]
+# 原中文：["[谍报风云] ","现在由蓝队加密者填写并提交三条提示。"]
+execute as @a[tag=dc.player] if score @s dc_id = #ctx dc_ctx run tellraw @s [{"translate":"fimel_card.game.06.decrypto.round.start_black_prompt.text_003","fallback":"[谍报风云] ",color:'aqua'},{"translate":"fimel_card.game.06.decrypto.round.start_black_prompt.text_002","fallback":"现在由蓝队加密者填写并提交三条提示。",color:'yellow'}]

@@ -1,4 +1,5 @@
 """公共椅子数量菜单：大厅即时调整，独立会话校验，不占用各游戏设置编码。"""
+from i18n import write_text as i18n_write_text, write_bytes as i18n_write_bytes
 from pathlib import Path
 import json
 
@@ -16,7 +17,7 @@ def build():
     def put(name, body):
         path = ROOT / (name + '.mcfunction')
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes((body.strip() + '\n').encode('utf-8'))
+        i18n_write_bytes(path, (body.strip() + '\n').encode('utf-8'))
 
     put('load', '\n'.join([f'scoreboard objectives add {name} {kind}' for name, kind in OBJECTIVES.items()]) + '''
 scoreboard players add #chair_load ct_ctx 1

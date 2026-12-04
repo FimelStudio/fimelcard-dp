@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """围棋对局、占地、终局点目与复盘Dialog；只调用经过game校验的入口。"""
+from i18n import read_text as i18n_read_text
 from build_table_pause_guards import write_guarded
 
 from pathlib import Path
@@ -73,7 +74,7 @@ execute if entity @e[tag=go.current,scores={ct_state=0},limit=1] run data modify
  for key in ['moves','bcap','wcap','komi','barea','warea','bterrit','wterrit','neutral','bscore','wscore','review']:
   # 无估算结果时使用0，避免宏缺参数整条窗口无法显示。
   put('ui/value_'+key,f'scoreboard players set #ui_value go_ctx 0\nexecute if score @e[tag=go.current,limit=1] go_{key} = @e[tag=go.current,limit=1] go_{key} run scoreboard players operation #ui_value go_ctx = @e[tag=go.current,limit=1] go_{key}\nexecute store result storage weiqi:ui {key} int 1 run scoreboard players get #ui_value go_ctx')
- summary=(root/'ui/summary.mcfunction').read_text(encoding='utf8')+'\n'.join('function weiqi:ui/value_'+key for key in ['moves','bcap','wcap','komi','barea','warea','bterrit','wterrit','neutral','bscore','wscore','review'])+'\n'
+ summary=i18n_read_text(root/'ui/summary.mcfunction', encoding='utf8')+'\n'.join('function weiqi:ui/value_'+key for key in ['moves','bcap','wcap','komi','barea','warea','bterrit','wterrit','neutral','bscore','wscore','review'])+'\n'
  for key in ['komi','bscore','wscore']:
   summary+=f'function weiqi:ui/half {{key:"{key}"}}\n'
  summary+='data modify storage weiqi:ui scoreline set value {text:""}\n'

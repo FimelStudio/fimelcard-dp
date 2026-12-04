@@ -1,4 +1,5 @@
-tellraw @s [{text:'—— 密电记录·红队 ——',color:'red',bold:true}]
+# 原中文：["—— 密电记录·红队 ——"]
+tellraw @s [{"translate":"fimel_card.game.06.decrypto.notes.show_own_white.text_001","fallback":"—— 密电记录·红队 ——",color:'red',bold:true}]
 tellraw @s [{text:'1：',color:'gold'},{nbt:'black.1[]',storage:'decrypto:notes',interpret:true,separator:{text:'、',color:'gray'}}]
 tellraw @s [{text:'2：',color:'gold'},{nbt:'black.2[]',storage:'decrypto:notes',interpret:true,separator:{text:'、',color:'gray'}}]
 tellraw @s [{text:'3：',color:'gold'},{nbt:'black.3[]',storage:'decrypto:notes',interpret:true,separator:{text:'、',color:'gray'}}]

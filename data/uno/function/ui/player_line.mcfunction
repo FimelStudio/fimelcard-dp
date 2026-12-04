@@ -11,4 +11,4 @@ execute store result storage uno:ui line_count int 1 run scoreboard players get 
 execute store result storage uno:ui line_score int 1 run scoreboard players get @s un_score
 data modify storage uno:ui line_turn set value ""
 execute if score @s un_seat = @e[tag=un.current,limit=1] un_turn run data modify storage uno:ui line_turn set value " ▶"
-function uno:ui/player_append with storage uno:ui
+function cardtable:i18n/call {"fn":"uno:ui/player_append","source":"storage","target":"uno:ui","path":"","prefix":"","label":0,"line_count":1,"count_text":0,"name":0,"estimate_note":0}

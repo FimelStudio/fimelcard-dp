@@ -20,4 +20,5 @@ scoreboard players set @s gd_phase 2
 function guandan:clock/reset
 function guandan:visual/tribute
 function guandan:sound/tribute
-tellraw @a[tag=gd.audience] {text:"[掼蛋] 请接贡者选择一张点数不超过10的牌还回；若全手牌均大于10，须还最小牌。",color:"gold"}
+# 原中文：["[掼蛋] 请接贡者选择一张点数不超过10的牌还回；若全手牌均大于10，须还最小牌。"]
+tellraw @a[tag=gd.audience] {"translate":"fimel_card.game.18.guandan.tribute.gifts_ready.text_001","fallback":"[掼蛋] 请接贡者选择一张点数不超过10的牌还回；若全手牌均大于10，须还最小牌。",color:"gold"}

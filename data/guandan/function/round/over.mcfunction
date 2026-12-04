@@ -30,7 +30,8 @@ execute as @e[tag=gd.board] run scoreboard players operation @s gd_prevrank = @s
 scoreboard players operation @s gd_playteam = #winner gd_ctx
 scoreboard players operation @s gd_level = #newlevel gd_ctx
 function guandan:game/bump_epoch
-tellraw @a[tag=gd.audience] [{text:"[掼蛋] 本副结束，第",color:"gold"},{score:{name:"@s",objective:"gd_winner"}},{text:"队升 "},{score:{name:"@s",objective:"gd_steps"}},{text:" 级；双方级数 "},{score:{name:"@s",objective:"gd_team0"}},{text:" / "},{score:{name:"@s",objective:"gd_team1"}},{text:"。"}]
+# 原中文：["[掼蛋] 本副结束，第","队升 "," 级；双方级数 "]
+tellraw @a[tag=gd.audience] [{"translate":"fimel_card.game.18.guandan.round.over.text_001","fallback":"[掼蛋] 本副结束，第",color:"gold"},{score:{name:"@s",objective:"gd_winner"}},{"translate":"fimel_card.game.18.guandan.round.over.text_002","fallback":"队升 "},{score:{name:"@s",objective:"gd_steps"}},{"translate":"fimel_card.game.18.guandan.round.over.text_003","fallback":" 级；双方级数 "},{score:{name:"@s",objective:"gd_team0"}},{text:" / "},{score:{name:"@s",objective:"gd_team1"}},{text:"。"}]
 function guandan:visual/upgrade
 function guandan:sound/round_win
 execute if score @s gd_matchwin matches 0..1 run function guandan:round/match_over

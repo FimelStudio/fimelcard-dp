@@ -1,5 +1,6 @@
 """璀璨宝石按桌播放：复用已内置、保留许可原件的 CC0 声音。"""
 from __future__ import annotations
+from i18n import read_text as i18n_read_text
 
 import hashlib
 import json
@@ -19,7 +20,7 @@ def put(name, lines):
 
 def build():
     original = RP/'.source/catan/audio/manifest.json'
-    manifest = json.loads(original.read_text(encoding='utf-8'))
+    manifest = json.loads(i18n_read_text(original, encoding='utf-8'))
     loop = math.ceil(float(manifest['audio']['bgm']['format']['format']['duration'])*20)
     definitions = {}
     refs = {}
