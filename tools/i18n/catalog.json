@@ -5664,7 +5664,7 @@
     "namespace": "hanabi",
     "context": "hud/render_info",
     "zh_cn": "提示：",
-    "en_us": "clues: ",
+    "en_us": "Clues: ",
     "space_after": true
   },
   {
@@ -5695,7 +5695,7 @@
     "namespace": "hanabi",
     "context": "hud/render_info",
     "zh_cn": "牌库：",
-    "en_us": " Card library: ",
+    "en_us": " Deck: ",
     "space_before": true,
     "space_after": true
   },
@@ -7606,21 +7606,21 @@
     "namespace": "abraca",
     "context": "hud/spawn",
     "zh_cn": "已施放咒语",
-    "en_us": "Spell cast"
+    "en_us": "Spells cast"
   },
   {
     "key": "fimel_card.game.04.abraca.hud.turn_line.text_001",
     "namespace": "abraca",
     "context": "hud/turn_line",
     "zh_cn": "\n▶ 正在出牌：",
-    "en_us": "\n▶ Playing cards: "
+    "en_us": "\n▶ Casting: "
   },
   {
     "key": "fimel_card.game.04.abraca.hud.update.text_001",
     "namespace": "abraca",
     "context": "hud/update",
     "zh_cn": "生命",
-    "en_us": "life"
+    "en_us": "Health"
   },
   {
     "key": "fimel_card.game.04.abraca.input.give_end.text_002",
@@ -8302,7 +8302,7 @@
     "context": "ui/show_pile",
     "kind": "text",
     "zh_cn": "已施放咒语",
-    "en_us": "Spell cast"
+    "en_us": "Spells cast"
   },
   {
     "key": "fimel_card.game.05.bullshit.action.call.text_001",
@@ -26805,7 +26805,7 @@
     "namespace": "skull",
     "context": "hud/line",
     "zh_cn": "：$(count) 张\n",
-    "en_us": ":$(count) Zhang\n",
+    "en_us": ": $(count) discs\n",
     "space_before": true
   },
   {
@@ -26813,7 +26813,7 @@
     "namespace": "skull",
     "context": "hud/update",
     "zh_cn": "本轮出牌数量\n",
-    "en_us": "Number of cards played in this round\n"
+    "en_us": "Discs played this round\n"
   },
   {
     "key": "fimel_card.game.09.skull.input.card.text_001",
@@ -27405,7 +27405,7 @@
     "namespace": "doudizhu",
     "context": "bid/finish",
     "zh_cn": "底牌：",
-    "en_us": "Trump card: ",
+    "en_us": "Bottom cards: ",
     "space_after": true
   },
   {
@@ -27579,7 +27579,7 @@
     "namespace": "doudizhu",
     "context": "dialog/play_buttons",
     "zh_cn": "不出",
-    "en_us": "Not out"
+    "en_us": "Pass"
   },
   {
     "key": "fimel_card.game.10.doudizhu.dialog.play_buttons.text_004",
@@ -28851,21 +28851,21 @@
     "namespace": "doudizhu",
     "context": "hud/bottom",
     "zh_cn": "等待叫分结束",
-    "en_us": "Wait for the bidding to end"
+    "en_us": "Waiting for bidding"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hud.bottom.text_002",
     "namespace": "doudizhu",
     "context": "hud/bottom",
     "zh_cn": "本局未记录，下局生效",
-    "en_us": "It is not recorded in this game and will take effect in the next game."
+    "en_us": "Available from the next deal"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hud.bottom.text_003",
     "namespace": "doudizhu",
     "context": "hud/bottom",
     "zh_cn": "本桌流局",
-    "en_us": "This table's flow"
+    "en_us": "Redeal"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hud.bottom.text_004",
@@ -28873,7 +28873,7 @@
     "context": "hud/bottom",
     "kind": "text",
     "zh_cn": "底牌：",
-    "en_us": "Trump card: "
+    "en_us": "Bottom cards: "
   },
   {
     "key": "fimel_card.game.10.doudizhu.hud.build.label_001",
@@ -28881,7 +28881,7 @@
     "context": "hud/build",
     "kind": "label",
     "zh_cn": "上家 ",
-    "en_us": "Home "
+    "en_us": "Previous "
   },
   {
     "key": "fimel_card.game.10.doudizhu.hud.build.label_002",
@@ -28889,7 +28889,7 @@
     "context": "hud/build",
     "kind": "label",
     "zh_cn": "自己 ",
-    "en_us": "myself "
+    "en_us": "You "
   },
   {
     "key": "fimel_card.game.10.doudizhu.hud.build.label_003",
@@ -28897,7 +28897,7 @@
     "context": "hud/build",
     "kind": "label",
     "zh_cn": "观战 ",
-    "en_us": "Watch the game "
+    "en_us": "Spectating "
   },
   {
     "key": "fimel_card.game.10.doudizhu.hud.build.label_004",
@@ -28905,7 +28905,7 @@
     "context": "hud/build",
     "kind": "label",
     "zh_cn": "下家 ",
-    "en_us": "next home "
+    "en_us": "Next "
   },
   {
     "key": "fimel_card.game.10.doudizhu.hud.counter.label_001",
@@ -28935,14 +28935,14 @@
     "namespace": "doudizhu",
     "context": "hud/play_images",
     "zh_cn": "本轮：",
-    "en_us": "This round: "
+    "en_us": "Played: "
   },
   {
     "key": "fimel_card.game.10.doudizhu.hud.read_play.text_001",
     "namespace": "doudizhu",
     "context": "hud/read_play",
     "zh_cn": "尚未出牌",
-    "en_us": "Not yet played"
+    "en_us": "Not played"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hud.record_pass.text_001",
@@ -28950,14 +28950,14 @@
     "context": "hud/record_pass",
     "kind": "text",
     "zh_cn": "不出",
-    "en_us": "Not out"
+    "en_us": "Pass"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hud.row.text_001",
     "namespace": "doudizhu",
     "context": "hud/row",
     "zh_cn": "测试人机",
-    "en_us": "Test HMI"
+    "en_us": "Bot"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hud.row_text.text_001",
@@ -28971,7 +28971,7 @@
     "namespace": "doudizhu",
     "context": "hud/row_text",
     "zh_cn": "[青队] ",
-    "en_us": "[Green Team] "
+    "en_us": "[Cyan Team] "
   },
   {
     "key": "fimel_card.game.10.doudizhu.hud.row_text.text_003",
@@ -28999,14 +28999,14 @@
     "namespace": "doudizhu",
     "context": "hud/row_text",
     "zh_cn": "[地主] ",
-    "en_us": "[landlord] "
+    "en_us": "[Landlord] "
   },
   {
     "key": "fimel_card.game.10.doudizhu.hud.row_text.text_007",
     "namespace": "doudizhu",
     "context": "hud/row_text",
     "zh_cn": "[农民] ",
-    "en_us": "[farmer] "
+    "en_us": "[Farmer] "
   },
   {
     "key": "fimel_card.game.10.doudizhu.hud.row_text.text_008",
@@ -29029,7 +29029,7 @@
     "context": "hud/spectator",
     "kind": "label",
     "zh_cn": "场上 ",
-    "en_us": "On the field "
+    "en_us": "At the table "
   },
   {
     "key": "fimel_card.game.10.doudizhu.items.text_001",
@@ -37819,7 +37819,7 @@
     "namespace": "avalon",
     "context": "hud/text",
     "zh_cn": "\n好人 $(good)",
-    "en_us": "\nGood guy $(good)",
+    "en_us": "\nGood $(good)",
     "space_before": true,
     "space_after": true
   },
@@ -37828,7 +37828,7 @@
     "namespace": "avalon",
     "context": "hud/text",
     "zh_cn": "$(evil) 坏人",
-    "en_us": "$(evil) bad guy ",
+    "en_us": "$(evil) Evil ",
     "space_before": true,
     "space_after": true
   },
@@ -37837,7 +37837,7 @@
     "namespace": "avalon",
     "context": "hud/text",
     "zh_cn": "\n出征 $(need) 人",
-    "en_us": "\nGo to war $(need) people ",
+    "en_us": "\nQuest team: $(need)",
     "space_before": true,
     "space_after": true
   },
@@ -37846,7 +37846,7 @@
     "namespace": "avalon",
     "context": "hud/text",
     "zh_cn": " · 连续否决 $(reject) 次",
-    "en_us": " · Rejected $(reject) times consecutively ",
+    "en_us": " · Rejections: $(reject)",
     "space_before": true,
     "space_after": true
   },
@@ -37855,7 +37855,7 @@
     "namespace": "avalon",
     "context": "hud/text",
     "zh_cn": "\n队长：",
-    "en_us": "\nCaptain: ",
+    "en_us": "\nLeader: ",
     "space_before": true
   },
   {
@@ -37863,14 +37863,14 @@
     "namespace": "avalon",
     "context": "hud/update",
     "zh_cn": "\n队员：",
-    "en_us": "\nTeam members: "
+    "en_us": "\nTeam: "
   },
   {
     "key": "fimel_card.game.16.avalon.hud.update.text_002",
     "namespace": "avalon",
     "context": "hud/update",
     "zh_cn": "\n任务记录：",
-    "en_us": "\nTask record: "
+    "en_us": "\nQuest results: "
   },
   {
     "key": "fimel_card.game.16.avalon.input.kill.text_001",
@@ -42422,7 +42422,7 @@
     "namespace": "guandan",
     "context": "hud/empty_hand",
     "zh_cn": "已出完手牌",
-    "en_us": "Hand has been dealt"
+    "en_us": "Hand empty"
   },
   {
     "key": "fimel_card.game.18.guandan.hud.empty_hand.text_002",
@@ -42445,7 +42445,7 @@
     "context": "hud/public",
     "kind": "label",
     "zh_cn": "上家 ",
-    "en_us": "Home "
+    "en_us": "Previous "
   },
   {
     "key": "fimel_card.game.18.guandan.hud.public.label_002",
@@ -42453,7 +42453,7 @@
     "context": "hud/public",
     "kind": "label",
     "zh_cn": "自己 ",
-    "en_us": "myself "
+    "en_us": "You "
   },
   {
     "key": "fimel_card.game.18.guandan.hud.public.label_003",
@@ -42461,7 +42461,7 @@
     "context": "hud/public",
     "kind": "label",
     "zh_cn": "队友 ",
-    "en_us": "teammates "
+    "en_us": "Teammate "
   },
   {
     "key": "fimel_card.game.18.guandan.hud.public.label_004",
@@ -42469,7 +42469,7 @@
     "context": "hud/public",
     "kind": "label",
     "zh_cn": "下家 ",
-    "en_us": "next home "
+    "en_us": "Next "
   },
   {
     "key": "fimel_card.game.18.guandan.hud.public_count.text_001",
@@ -42490,14 +42490,14 @@
     "namespace": "guandan",
     "context": "hud/public_row",
     "zh_cn": "本轮：",
-    "en_us": "This round: "
+    "en_us": "Played: "
   },
   {
     "key": "fimel_card.game.18.guandan.hud.public_row.text_002",
     "namespace": "guandan",
     "context": "hud/public_row",
     "zh_cn": "尚未出牌",
-    "en_us": "Not yet played"
+    "en_us": "Not played"
   },
   {
     "key": "fimel_card.game.18.guandan.hud.status.text_001",
@@ -42511,7 +42511,7 @@
     "namespace": "guandan",
     "context": "hud/status",
     "zh_cn": " · 贡还牌",
-    "en_us": " · Tribute card"
+    "en_us": " · Tribute / return"
   },
   {
     "key": "fimel_card.game.18.guandan.hud.status.text_003",
@@ -42525,14 +42525,14 @@
     "namespace": "guandan",
     "context": "hud/status",
     "zh_cn": " · 等待出牌",
-    "en_us": " · Waiting for the cards to be played"
+    "en_us": " · Waiting for a play"
   },
   {
     "key": "fimel_card.game.18.guandan.hud.status.text_005",
     "namespace": "guandan",
     "context": "hud/status",
     "zh_cn": " · 结算",
-    "en_us": " · Settlement"
+    "en_us": " · Results"
   },
   {
     "key": "fimel_card.game.18.guandan.input.ensure_turn_tool.name_001",
@@ -43555,7 +43555,7 @@
     "namespace": "guandan",
     "context": "ui/play_buttons",
     "zh_cn": "不出",
-    "en_us": "Not out"
+    "en_us": "Pass"
   },
   {
     "key": "fimel_card.game.18.guandan.ui.play_buttons.text_001",
@@ -52059,7 +52059,7 @@
     "namespace": "catan",
     "context": "hud/status",
     "zh_cn": "等待其他玩家行动",
-    "en_us": "Wait for other players to act"
+    "en_us": "Waiting for another player"
   },
   {
     "key": "fimel_card.game.21.catan.hud.status.text_002",
@@ -58561,7 +58561,7 @@
     "namespace": "magical_athlete",
     "context": "hud/status",
     "zh_cn": "等待其他玩家行动",
-    "en_us": "Wait for other players to act"
+    "en_us": "Waiting for another player"
   },
   {
     "key": "fimel_card.game.23.magical_athlete.hud.status.text_002",

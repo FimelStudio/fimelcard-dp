@@ -376,7 +376,10 @@ def spans(line):
             if char == '{':
                 parent = stack[-1] if stack else None
                 obj = ObjectSpan(index, parent=parent)
-                obj.function_args = bool(re.search(r'\bfunction\s+\S+\s*$', line[max(0, index - 256):index]))
+                # Only inspect command text after the previous quoted token.
+                # A /function example inside a dialog paragraph is not a call:
+                # its non-whitespace tail can otherwise swallow later JSON.
+                obj.function_args = bool(re.search(r'\bfunction\s+\S+\s*$', line[pos:index]))
                 objects.append(obj)
                 stack.append(obj)
             elif char == '}' and stack:
@@ -441,6 +444,18 @@ def localize_line(namespace, context, line):
         # custom glyphs and untranslated literals still render unchanged.
         is_component = key == 'text' and parent and not parent.function_args and parent.keys <= STYLE
         if is_component:
+            catalog()
+            existing = _by_key.get(value)
+            if existing:
+                # Repair literal keys emitted by an older generator while
+                # retaining their stable key, fallback, arguments and style.
+                fallback, arguments = template(existing['zh_cn'], namespace)
+                translated = {'translate': value, 'fallback': fallback}
+                if arguments:
+                    translated['with'] = arguments
+                replacements.append((key_start, match.end(), js(translated)[1:-1]))
+                originals.append(existing['zh_cn'])
+                continue
             if not CJK.search(value) and not MACRO.search(value):
                 continue
             if MACRO.fullmatch(value):

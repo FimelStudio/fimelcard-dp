@@ -44,11 +44,15 @@ def main():
     bootstrap+=check('data storage cardtable:i18n component{selector:"@s"}','coerce_player_selector')
     write('function/read_label.mcfunction','$data modify storage i18n_test:state received set value $(label)\ndata modify storage i18n_test:state sender set from entity @s UUID\nreturn 1\n')
     for source in ('storage','entity'):
-        target_id='i18n_test:state' if source=='storage' else marker
-        bootstrap.append(f'data modify {source} {target_id} args set value {{label:"Legacy label"}}')
-        params={'fn':'i18n_test:read_label','source':source,'target':'@s' if source=='entity' else target_id,'path':'args','prefix':'args.','label':1,'line_count':0,'count_text':0,'name':0,'estimate_note':0}
-        bootstrap.append(f'execute as {marker} at @s run function cardtable:i18n/call '+i18n.js(params))
-        bootstrap+=check('data storage i18n_test:state received{translate:"Legacy label"}','legacy_'+source)
+        for path in ('args',''):
+            target_id='i18n_test:state' if source=='storage' else marker
+            prefix=path+'.' if path else ''
+            bootstrap.append(f'data modify {source} {target_id} {prefix}label set value "Legacy label"')
+            params={'fn':'i18n_test:read_label','source':source,'target':'@s' if source=='entity' else target_id,'path':path,'prefix':prefix,'label':1,'line_count':0,'count_text':0,'name':0,'estimate_note':0}
+            bootstrap.append(f'execute as {marker} at @s store result score #returned i18n_test run function cardtable:i18n/call '+i18n.js(params))
+            suffix=source+('_path' if path else '_root')
+            bootstrap+=check('data storage i18n_test:state received{translate:"Legacy label"}','legacy_'+suffix)
+            bootstrap+=check('score #returned i18n_test matches 1','return_value_'+suffix)
     bootstrap.append(f'data modify storage i18n_test:state expected_sender set from entity {marker} UUID')
     bootstrap.append('execute store success score #changed i18n_test run data modify storage i18n_test:state expected_sender set from storage i18n_test:state sender')
     bootstrap+=check('score #changed i18n_test matches 0','caller_entity_preserved')
@@ -65,6 +69,20 @@ def main():
     bootstrap.append('execute store success score #keybind i18n_test run function i18n_test:check_keybind')
     bootstrap+=check('score #keybind i18n_test matches 1','keybind_component_parse')
 
+    # Exercise the actual HUD macro chain, with the previous row still present.
+    # Parse-only copies cannot catch failed calls that leave stale display data.
+    bootstrap.extend([
+        'data modify storage fimel_title:io text set value {translate:"previous.row",fallback:"This round: ",extra:[]}',
+        'data modify storage doudizhu:hud label set value {translate:"fimel_card.game.10.doudizhu.hud.build.label_001",fallback:"Previous "}',
+        'data modify storage doudizhu:hud name set value {text:"HUD Player"}',
+        'data modify storage doudizhu:hud count set value 9',
+        'scoreboard players set #hud_out dd_ctx 0',
+        f'scoreboard players set {marker} dd_seat 1',
+        f'execute as {marker} run function cardtable:i18n/call '+i18n.js({'fn':'doudizhu:hud/row_text','source':'storage','target':'doudizhu:hud','path':'','prefix':'','label':1,'line_count':0,'count_text':0,'name':0,'estimate_note':0}),
+    ])
+    bootstrap+=check('data storage fimel_title:io text{translate:"fimel_card.game.10.doudizhu.hud.row_text.text_009"}','doudizhu_hud_replaces_previous_row')
+    bootstrap+=check('data storage fimel_title:io text.extra[{text:"HUD Player"}]','doudizhu_hud_keeps_player_name')
+
     def compile_macro(function_id,source,arguments,label):
         name=f'macro/{len(expected):04d}'
         lines=[]
@@ -77,6 +95,13 @@ def main():
         write('function/'+name+'.mcfunction','\n'.join(lines)+'\n')
         bootstrap.append(f'execute as {marker} store success score #compiled i18n_test run function {namespace}:{name} '+i18n.js(arguments))
         bootstrap.extend(check('score #compiled i18n_test matches 1',label))
+        if label.startswith('macro_'):
+            # Exercise the same root-storage wrapper used by live HUD updates.
+            bootstrap.append('data merge storage i18n_test:macro_root '+i18n.js(arguments))
+            flags={field:int(field in i18n.typed_parameters().get(function_id,set())) for field in i18n.DISPLAY_FIELDS}
+            params={'fn':namespace+':'+name,'source':'storage','target':'i18n_test:macro_root','path':'','prefix':'',**flags}
+            bootstrap.append(f'execute as {marker} store success score #compiled i18n_test run function cardtable:i18n/call '+i18n.js(params))
+            bootstrap.extend(check('score #compiled i18n_test matches 1','root_'+label))
 
     for function_id,fields in sorted(i18n.typed_parameters().items()):
         ns,name=function_id.split(':',1)

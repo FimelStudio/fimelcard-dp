@@ -23,7 +23,25 @@
     "洗牌模式：": "Shuffle: ", "计分方式：": "Scoring: ", "获胜分数：": "Target score: ", "游戏模式：": "Mode: ",
     "玩法模式：": "Mode: ", "随机组队": "Random Teams", "按座位组队": "Teams by Seat", "公开比分": "Public Score",
     "隐藏比分": "Hidden Score", "经典模式": "Classic", "背景音乐：": "Music: ", "行动顺序：": "Turn order: ",
-    "牌桌皮肤": "Table Theme", "椅子数量：": "Seats: ", "返回牌桌": "Back to Table", "重新开始": "Play Again"
+    "牌桌皮肤": "Table Theme", "椅子数量：": "Seats: ", "返回牌桌": "Back to Table", "重新开始": "Play Again",
+    "上家 ": "Previous ", "自己 ": "You ", "下家 ": "Next ", "队友 ": "Teammate ",
+    "尚未出牌": "Not played", "不出": "Pass", "测试人机": "Bot",
+    "[地主] ": "[Landlord] ", "[农民] ": "[Farmer] ", "[青队] ": "[Cyan Team] ",
+    "等待其他玩家行动": "Waiting for another player", " · 等待出牌": " · Waiting for a play"
+  },
+  "doudizhu": {
+    "底牌：": "Bottom cards: ", "本轮：": "Played: ",
+    "等待叫分结束": "Waiting for bidding", "本局未记录，下局生效": "Available from the next deal",
+    "本桌流局": "Redeal", "观战 ": "Spectating ", "场上 ": "At the table "
+  },
+  "hanabi": {
+    "提示：": "Clues: ", "失误：": "Mistakes: ", "牌库：": "Deck: ", "得分：": "Score: "
+  },
+  "abraca": {"已施放咒语": "Spells cast", "\n▶ 正在出牌：": "\n▶ Casting: ", "生命": "Health"},
+  "avalon": {
+    "\n好人 $(good)": "\nGood $(good)", "$(evil) 坏人": "$(evil) Evil",
+    "\n出征 $(need) 人": "\nQuest team: $(need)", " · 连续否决 $(reject) 次": " · Rejections: $(reject)",
+    "\n队长：": "\nLeader: ", "\n队员：": "\nTeam: ", "\n任务记录：": "\nQuest results: "
   },
   "love_letter": {
     "间谍": "Spy", "侍卫": "Guard", "牧师": "Priest", "男爵": "Baron", "侍女": "Handmaid",
@@ -120,7 +138,8 @@
   },
   "skull": {
     "花牌": "Flower Disc", "骷髅": "Skull", "花牌 · 第$(seat)套": "Flower · Set $(seat)",
-    "骷髅牌 · 第$(seat)套": "Skull · Set $(seat)", "叫 $(number) 张花": "Bid $(number) Flowers"
+    "骷髅牌 · 第$(seat)套": "Skull · Set $(seat)", "叫 $(number) 张花": "Bid $(number) Flowers",
+    "：$(count) 张\n": ": $(count) discs\n", "本轮出牌数量\n": "Discs played this round\n"
   },
   "liars_holdem": {
     "德州扑克牌型大小": "Texas Hold'em Hand Rankings",
@@ -143,7 +162,11 @@
   },
   "decrypto": {"指南针": "Compass", "罗盘": "Mariner's Compass"},
   "uno": {"万能牌": "Wild", "万能+4": "Wild Draw Four", "万能加四": "Wild Draw Four", "反转": "Reverse", "禁止": "Skip", "跳过": "Skip", "加二": "Draw Two", "加四": "Wild Draw Four"},
-  "guandan": {"掼蛋 · 本级 $(level) · 红桃$(level)逢人配": "Guandan · Level $(level) · Hearts $(level) wild", " 剩余 $(public_count) 张": " $(public_count) cards left"},
+  "guandan": {
+    "掼蛋 · 本级 $(level) · 红桃$(level)逢人配": "Guandan · Level $(level) · Hearts $(level) wild",
+    " 剩余 $(public_count) 张": " $(public_count) cards left", "本轮：": "Played: ",
+    "已出完手牌": "Hand empty", " · 贡还牌": " · Tribute / return", " · 结算": " · Results"
+  },
   "chess": {"将军": "Check", "将死": "Checkmate", "和棋": "Draw", "逼和": "Stalemate", "王车易位": "Castling", "吃过路兵": "En Passant", "升变": "Promotion"},
   "xiangqi": {"将军": "Check", "将死": "Checkmate", "和棋": "Draw", "困毙": "Stalemate", "将帅照面": "Flying Generals"},
   "weiqi": {"黑方获胜": "Black Wins", "白方获胜": "White Wins", "和棋": "Draw", "贴目": "Komi", "停一手": "Pass", "认输": "Resign", "数子": "Score the Board"}

@@ -4,4 +4,6 @@ $execute if predicate {condition:"minecraft:value_check",value:$(line_count),ran
 $execute if predicate {condition:"minecraft:value_check",value:$(count_text),range:1} if data $(source) $(target) $(prefix)count_text unless data $(source) $(target) $(prefix)count_text.translate unless data $(source) $(target) $(prefix)count_text.text run function cardtable:i18n/coerce_field {source:"$(source)",target:"$(target)",path:"$(prefix)count_text"}
 $execute if predicate {condition:"minecraft:value_check",value:$(name),range:1} if data $(source) $(target) $(prefix)name unless data $(source) $(target) $(prefix)name.translate unless data $(source) $(target) $(prefix)name.text run function cardtable:i18n/coerce_field {source:"$(source)",target:"$(target)",path:"$(prefix)name"}
 $execute if predicate {condition:"minecraft:value_check",value:$(estimate_note),range:1} if data $(source) $(target) $(prefix)estimate_note unless data $(source) $(target) $(prefix)estimate_note.translate unless data $(source) $(target) $(prefix)estimate_note.text run function cardtable:i18n/coerce_field {source:"$(source)",target:"$(target)",path:"$(prefix)estimate_note"}
-$return run function $(fn) with $(source) $(target) $(path)
+$data modify storage cardtable:i18n invocation set value {fn:"$(fn)",source:"$(source)",target:"$(target)",path:"$(path)"}
+execute if data storage cardtable:i18n invocation{path:""} run return run function cardtable:i18n/invoke_root with storage cardtable:i18n invocation
+return run function cardtable:i18n/invoke_path with storage cardtable:i18n invocation

@@ -17,6 +17,45 @@ class LocalizationTests(unittest.TestCase):
         result,_=i18n.localize_line('catan','test/argument','function catan:notice {text:"测试消息"}')
         self.assertIn('{text:"fimel_card.',result)
 
+    def test_command_example_does_not_turn_later_button_into_function_arguments(self):
+        source='dialog show @s '+i18n.js({'type':'minecraft:notice','body':[{'type':'minecraft:plain_message','contents':{'text':'执行 /function doudizhu:admin/abort，中止游戏。'}}],'action':{'label':{'text':'关闭规则'},'width':140}})
+        result,_=i18n.localize_line('doudizhu','rules/show',source)
+        dialog=json.loads(result[len('dialog show @s '):])
+        self.assertIn('translate',dialog['action']['label'])
+        self.assertEqual(dialog['action']['label']['fallback'],'关闭规则')
+
+    def test_literal_translation_key_is_repaired_as_a_component(self):
+        record=i18n.entry('doudizhu','关闭规则','rules/show')
+        source='dialog show @s '+i18n.js({'type':'minecraft:notice','action':{'label':{'text':record['key'],'color':'gold'},'width':140}})
+        result,notes=i18n.localize_line('doudizhu','rules/show',source)
+        label=json.loads(result[len('dialog show @s '):])['action']['label']
+        self.assertEqual(label,{'translate':record['key'],'fallback':'关闭规则','color':'gold'})
+        self.assertIn('关闭规则',notes)
+
+    def test_all_generated_rule_buttons_use_translated_components(self):
+        import build_game_rules
+        for namespace in i18n.GAMES:
+            source='dialog show @s '+i18n.js(build_game_rules.make_dialog(namespace))
+            result,_=i18n.localize_line(namespace,i18n.RULE_CONTEXTS.get(namespace,'rules/show'),source)
+            label=json.loads(result[len('dialog show @s '):])['action']['label']
+            self.assertIn('translate',label,namespace)
+            self.assertNotIn('text',label,namespace)
+            self.assertIn(label['translate'],i18n._by_key,namespace)
+
+    def test_existing_rule_buttons_do_not_display_literal_translation_keys(self):
+        import build_game_rules
+        for namespace in i18n.GAMES:
+            for path in (i18n.PACK/'data'/namespace/'function/rules').glob('*.mcfunction'):
+                source=path.read_text(encoding='utf-8-sig')
+                if not re.search(r'^\$?dialog show ',source,re.M):
+                    continue
+                dialog=build_game_rules.get_dialog(source)
+                buttons=[dialog.get('action',{}),dialog.get('exit_action',{}),*dialog.get('actions',[])]
+                for button in buttons:
+                    label=button.get('label')
+                    if isinstance(label,dict) and 'text' in label:
+                        self.assertFalse(label['text'].startswith('fimel_card.'),str(path))
+
     def test_score_holders_are_identifiers(self):
         line='tellraw @a {score:{name:"@s",objective:"sk_wins"}}'
         self.assertEqual(i18n.localize_line('skull','test/score',line),(line,[]))

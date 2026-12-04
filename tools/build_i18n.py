@@ -47,8 +47,21 @@ execute if data storage cardtable:i18n value[0] run data modify storage cardtabl
                         'unless data $(source) $(target) $(prefix)' + field + '.translate '
                         'unless data $(source) $(target) $(prefix)' + field + '.text '
                         'run function cardtable:i18n/coerce_field {source:"$(source)",target:"$(target)",path:"$(prefix)' + field + '"}')
-        call.append('$return run function $(fn) with $(source) $(target) $(path)')
+        # An empty optional path leaves trailing whitespace in a macro command.
+        # Brigadier then attempts to parse an NBT path and rejects the whole
+        # invocation. Dispatch before compiling the final command instead.
+        call.extend([
+            '$data modify storage cardtable:i18n invocation set value {fn:"$(fn)",source:"$(source)",target:"$(target)",path:"$(path)"}',
+            'execute if data storage cardtable:i18n invocation{path:""} run return run function cardtable:i18n/invoke_root with storage cardtable:i18n invocation',
+            'return run function cardtable:i18n/invoke_path with storage cardtable:i18n invocation',
+        ])
         (helper.parent/'call.mcfunction').write_text('\n'.join(call)+'\n',encoding='utf-8')
+        (helper.parent/'invoke_root.mcfunction').write_text(
+            '# 原中文：读取整个数据源作为宏参数，命令末尾不拼接空路径。\n'
+            '$return run function $(fn) with $(source) $(target)\n',encoding='utf-8')
+        (helper.parent/'invoke_path.mcfunction').write_text(
+            '# 原中文：读取指定子路径作为宏参数，保留原调用者和返回值。\n'
+            '$return run function $(fn) with $(source) $(target) $(path)\n',encoding='utf-8')
         (helper.parent/'coerce_field.mcfunction').write_text('''# 原中文：只将显示用字符串包装为翻译组件，不处理分数、座位和规则参数。
 $data modify storage cardtable:i18n value set from $(source) $(target) $(path)
 function cardtable:i18n/coerce
