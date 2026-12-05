@@ -1,0 +1,1 @@
+$execute as @e[type=minecraft:text_display,tag=sgs.visual,scores={sgs_vid=3}] if score @s ct_id = #vis_table sgs_ctx run data modify entity @s text set value {text:"余牌 $(count)",color:"gold",bold:true}

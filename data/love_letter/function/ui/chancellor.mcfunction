@@ -3,7 +3,8 @@ execute if score @s ct_paused matches 1 run return 0
 execute if entity @s[type=minecraft:item,tag=ct.paused_return] run return 0
 execute on origin if score @s ct_paused matches 1 run return 0
 # table-pause: end
-data modify storage love_letter:ui cards set value {text:"\n\n\n\n\n",shadow_color:0,extra:[]}
+data modify storage love_letter:ui cards set value {text:"",shadow_color:0,extra:[]}
+data modify storage love_letter:ui card_cells set value []
 data modify storage love_letter:ui info set value {text:"",extra:[]}
 # 原中文：["选择保留的手牌。"]
 data modify storage love_letter:ui phase set value {"translate":"fimel_card.game.17.love_letter.ui.chancellor.text_001","fallback":"选择保留的手牌。",color:"green"}

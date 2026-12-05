@@ -1,0 +1,20 @@
+# table-pause: begin (tools/build_table_pause_guards.py)
+execute if score @s ct_paused matches 1 run return 0
+execute if entity @s[type=minecraft:item,tag=ct.paused_return] run return 0
+execute on origin if score @s ct_paused matches 1 run return 0
+# table-pause: end
+$execute if predicate {condition:"minecraft:value_check",value:$(slice),range:0} run data modify entity @e[type=minecraft:marker,tag=sgs.actor,limit=1] data.sgs.allowed append value {code:160}
+scoreboard players operation #ui_code sgs_ctx = #ui_base sgs_ctx
+scoreboard players add #ui_code sgs_ctx 160
+execute store result storage sanguosha:ui cell.command int 1 run scoreboard players get #ui_code sgs_ctx
+$execute if predicate {condition:"minecraft:value_check",value:$(slice),range:0} run data modify storage sanguosha:ui fragment set value {"text":"졀킠풠","font":"card:sanguosha/dialog","shadow_color":0,"click_event":{"action":"run_command","command":""},"hover_event":{"action":"show_text","value":{"text":"顺手牵羊(♦4)\n获得距离1以内另一名角色手牌、装备区或判定区的一张牌。","color":"yellow"}}}
+$execute if predicate {condition:"minecraft:value_check",value:$(slice),range:1} run data modify storage sanguosha:ui fragment set value {"text":"졁킡풡","font":"card:sanguosha/dialog","shadow_color":0,"click_event":{"action":"run_command","command":""},"hover_event":{"action":"show_text","value":{"text":"顺手牵羊(♦4)\n获得距离1以内另一名角色手牌、装备区或判定区的一张牌。","color":"yellow"}}}
+$execute if predicate {condition:"minecraft:value_check",value:$(slice),range:2} run data modify storage sanguosha:ui fragment set value {"text":"졂킢풢","font":"card:sanguosha/dialog","shadow_color":0,"click_event":{"action":"run_command","command":""},"hover_event":{"action":"show_text","value":{"text":"顺手牵羊(♦4)\n获得距离1以内另一名角色手牌、装备区或判定区的一张牌。","color":"yellow"}}}
+$execute if predicate {condition:"minecraft:value_check",value:$(slice),range:3} run data modify storage sanguosha:ui fragment set value {"text":"졃킣풣","font":"card:sanguosha/dialog","shadow_color":0,"click_event":{"action":"run_command","command":""},"hover_event":{"action":"show_text","value":{"text":"顺手牵羊(♦4)\n获得距离1以内另一名角色手牌、装备区或判定区的一张牌。","color":"yellow"}}}
+$execute if predicate {condition:"minecraft:value_check",value:$(slice),range:4} run data modify storage sanguosha:ui fragment set value {"text":"졄키풤","font":"card:sanguosha/dialog","shadow_color":0,"click_event":{"action":"run_command","command":""},"hover_event":{"action":"show_text","value":{"text":"顺手牵羊(♦4)\n获得距离1以内另一名角色手牌、装备区或判定区的一张牌。","color":"yellow"}}}
+$execute if predicate {condition:"minecraft:value_check",value:$(slice),range:5} run data modify storage sanguosha:ui fragment set value {"text":"졅킥풥","font":"card:sanguosha/dialog","shadow_color":0,"click_event":{"action":"run_command","command":""},"hover_event":{"action":"show_text","value":{"text":"顺手牵羊(♦4)\n获得距离1以内另一名角色手牌、装备区或判定区的一张牌。","color":"yellow"}}}
+$execute if predicate {condition:"minecraft:value_check",value:$(slice),range:6} run data modify storage sanguosha:ui fragment set value {"text":"졆킦풦","font":"card:sanguosha/dialog","shadow_color":0,"click_event":{"action":"run_command","command":""},"hover_event":{"action":"show_text","value":{"text":"顺手牵羊(♦4)\n获得距离1以内另一名角色手牌、装备区或判定区的一张牌。","color":"yellow"}}}
+$execute if predicate {condition:"minecraft:value_check",value:$(slice),range:7} run data modify storage sanguosha:ui fragment set value {"text":"졇킧풧","font":"card:sanguosha/dialog","shadow_color":0,"click_event":{"action":"run_command","command":""},"hover_event":{"action":"show_text","value":{"text":"顺手牵羊(♦4)\n获得距离1以内另一名角色手牌、装备区或判定区的一张牌。","color":"yellow"}}}
+function sanguosha:ui/fragment_command with storage sanguosha:ui cell
+execute if score @s sgs_selected matches 60 run data modify storage sanguosha:ui fragment.color set value "yellow"
+data modify storage sanguosha:ui grid.extra append from storage sanguosha:ui fragment

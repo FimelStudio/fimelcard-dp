@@ -16,7 +16,8 @@ PACK = Path(__file__).resolve().parents[1]
 SOURCE = PACK / 'tools/i18n/catalog.json'
 RP = PACK.parents[3] / 'resourcepacks/fimelcard-rp'
 GAMES = {name: record['id'] for name, record in
-         json.loads((PACK / 'tools/game_rules.json').read_text(encoding='utf-8')).items()}
+         json.loads((PACK / 'tools/game_rules.json').read_text(encoding='utf-8')).items()
+         if not record.get('localization_deferred',False)}
 CJK = re.compile(r'[\u3400-\u9fff]')
 MACRO = re.compile(r'\$\(([A-Za-z0-9_]+)\)')
 STRINGS = re.compile(r'''"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*' ''', re.X)

@@ -1,0 +1,4 @@
+$execute if data entity @e[type=minecraft:marker,tag=sgs.actor,limit=1] data.sgs.pending.target_objects[{seat:$(seat)}] run data modify storage sanguosha:ui head_hint.extra append from entity @s data.sgs.name
+$execute if data entity @e[type=minecraft:marker,tag=sgs.current,limit=1] data.sgs.prompt.target_objects[{seat:$(seat)}] run data modify storage sanguosha:ui head_hint.extra append from entity @s data.sgs.name
+$execute if data entity @e[type=minecraft:marker,tag=sgs.actor,limit=1] data.sgs.pending.target_objects[{seat:$(seat)}] run data modify storage sanguosha:ui head_hint.extra append value {text:" "}
+$execute if data entity @e[type=minecraft:marker,tag=sgs.current,limit=1] data.sgs.prompt.target_objects[{seat:$(seat)}] run data modify storage sanguosha:ui head_hint.extra append value {text:" "}

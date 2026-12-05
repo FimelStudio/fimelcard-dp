@@ -1,3 +1,8 @@
+# table-pause: begin (tools/build_table_pause_guards.py)
+execute if score @s ct_paused matches 1 run return 0
+execute if entity @s[type=minecraft:item,tag=ct.paused_return] run return 0
+execute on origin if score @s ct_paused matches 1 run return 0
+# table-pause: end
 # 必需选择在下一刻打开，等待本次丢牌回收或 Dialog after_action 关闭完成。
 scoreboard players operation @s ll_seen = @e[tag=ll.current,limit=1] ll_epoch
 tag @s add ll.choice_pending

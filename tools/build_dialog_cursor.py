@@ -6,6 +6,9 @@ import re
 
 PACK = Path(__file__).resolve().parents[1]
 PATHS = {
+    'uno': {'ui/show'},
+    'doudizhu': {'dialog/show'},
+    'magical_athlete': {'ui/show'},
     'avalon': {'dialog/open', 'dialog/confirm_early', 'dialog/show'},
     'skull': {'ui/build', 'ui/show'},
     'love_letter': {'ui/show'},
@@ -22,6 +25,9 @@ PATHS = {
     },
 }
 CLOSE = '{type:"minecraft:run_command",command:"trigger ct_ui_close set 1"}'
+# 这些窗口的按钮取决于轮次、资源或可选目标；空列表要显示 notice。
+ACTION_LISTS = {'uno': 'controls', 'doudizhu': 'controls',
+                'catan': 'buttons', 'magical_athlete': 'buttons'}
 
 
 def fields(s):
@@ -86,8 +92,26 @@ def normalize_dialog(namespace, name, text):
             line = line[:start] + keep_open(line[start:])
         if re.match(r'\$?dialog show @s ', line):
             # Server-confirmed exit, separate from game inputs and their nonces.
-            if not lines or lines[-1] != 'scoreboard players enable @s ct_ui_close':
+            if 'scoreboard players enable @s ct_ui_close' not in lines:
                 lines += ['scoreboard players set @s ct_ui_close 0', 'scoreboard players enable @s ct_ui_close']
+            key = ACTION_LISTS.get(namespace)
+            if key and '{' in line and f'actions:$({key})' in line:
+                obj = line[line.index('{'):]
+                keys = fields(obj)
+                value = lambda k, default: obj[slice(*keys[k])] if k in keys else default
+                args = '{title:'+value('title','{text:""}')+',body:'+value('body','[]')+',exit_action:'+value('exit_action','{label:{text:"返回游戏"},action:'+CLOSE+'}')+'}'
+                guard = f'$execute unless data storage {namespace}:ui {key}[0] run return run function cardtable:dialog/text_only '+args
+                if guard not in lines: lines.append(guard)
+                # 宏函数的所有行会预先解析；不能把含空 actions 的 dialog show
+                # 留在同一个函数里，即使上面已有提前 return。分离叶函数后再解析。
+                line = '$function cardtable:dialog/with_actions '+args[:-1]+',columns:'+value('columns','2')+',actions:'+value('actions','[]')+'}'
+        if namespace == 'skull' and name == 'ui/build' and 'run function skull:ui/show with storage skull:ui' in line:
+            # 在调用 show 前改变对象，避免函数宏已展开后仍使用旧的空列表。
+            for command in (
+                'execute unless data storage skull:ui dialog.actions[0] run data modify storage skull:ui dialog.type set value "minecraft:notice"',
+                'execute unless data storage skull:ui dialog.actions[0] run data modify storage skull:ui dialog.action set from storage skull:ui dialog.exit_action',
+            ):
+                if command not in lines: lines.append(command)
         lines.append(line)
     return '\n'.join(lines) + '\n'
 
@@ -103,6 +127,8 @@ def install_runtime():
     path = root / 'dialog/close.mcfunction'
     path.parent.mkdir(parents=True, exist_ok=True)
     i18n_write_text(path, '# 仅关闭提交者自己的窗口，不分派游戏动作或改变选择。\nscoreboard players reset @s ct_ui_close\ndialog clear @s\n', encoding='utf-8')
+    i18n_write_text(root / 'dialog/text_only.mcfunction', '# 按钮列表为空时改用文字说明窗口，避免 multi_action 的非空校验失败。\n$dialog show @s {type:"minecraft:notice",title:$(title),body:$(body),action:$(exit_action),pause:false,can_close_with_escape:true,after_action:"none"}\n', encoding='utf-8')
+    i18n_write_text(root / 'dialog/with_actions.mcfunction', '# 仅在按钮非空时调用；与空列表分支隔离，避免宏预解析提前失败。\n$dialog show @s {type:"minecraft:multi_action",title:$(title),body:$(body),columns:$(columns),actions:$(actions),exit_action:$(exit_action),pause:false,can_close_with_escape:true,after_action:"none"}\n', encoding='utf-8')
 
 
 def main():

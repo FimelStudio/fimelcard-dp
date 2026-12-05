@@ -44,7 +44,10 @@ def build_suite():
                 c+=s.check(f'data storage splendor_hud_test:trace cmp{{origin:"{origin}",y:{y}d}}',name+f'_row_{i}_anchor')
             turn_slot=((2-viewer)%n)*4
             c+=[f'data modify storage splendor_hud_test:trace cmp set from storage splendor_hud_test:trace lines[{turn_slot}].text.extra[0]']
-            c+=s.check('data storage splendor_hud_test:trace cmp{text:"▶ "}',name+'_turn_marker_follows_player')
+            c+=['scoreboard players set #turn_marker ce 0',
+                'execute if data storage splendor_hud_test:trace cmp{text:"▶ "} run scoreboard players set #turn_marker ce 1',
+                'execute if data storage splendor_hud_test:trace cmp{translate:"▶ ",fallback:"▶ "} run scoreboard players set #turn_marker ce 1']
+            c+=s.score('#turn_marker','ce',1,name+'_turn_marker_follows_player')
             s.case(name,c)
     s.finish()
     return s

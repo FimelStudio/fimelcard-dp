@@ -632,6 +632,32 @@ kill @e[type=!minecraft:player,tag=ma.sound_audience]
 kill @e[type=!minecraft:player,tag=ma.special]
 kill @e[type=!minecraft:player,tag=ma.table_info]
 kill @e[type=!minecraft:player,tag=ma.visual]
+kill @e[type=!minecraft:player,tag=sgs.actor]
+kill @e[type=!minecraft:player,tag=sgs.aim_card]
+kill @e[type=!minecraft:player,tag=sgs.aim_preview]
+kill @e[type=!minecraft:player,tag=sgs.audience]
+kill @e[type=!minecraft:player,tag=sgs.board]
+kill @e[type=!minecraft:player,tag=sgs.candidate]
+kill @e[type=!minecraft:player,tag=sgs.check_target]
+kill @e[type=!minecraft:player,tag=sgs.controller]
+kill @e[type=!minecraft:player,tag=sgs.current]
+kill @e[type=!minecraft:player,tag=sgs.draw_entity]
+kill @e[type=!minecraft:player,tag=sgs.flight]
+kill @e[type=!minecraft:player,tag=sgs.fx_display]
+kill @e[type=!minecraft:player,tag=sgs.hit]
+kill @e[type=!minecraft:player,tag=sgs.hud]
+kill @e[type=!minecraft:player,tag=sgs.inspect_target]
+kill @e[type=!minecraft:player,tag=sgs.name_resolver]
+kill @e[type=!minecraft:player,tag=sgs.new]
+kill @e[type=!minecraft:player,tag=sgs.operator]
+kill @e[type=!minecraft:player,tag=sgs.part]
+kill @e[type=!minecraft:player,tag=sgs.player]
+kill @e[type=!minecraft:player,tag=sgs.ray]
+kill @e[type=!minecraft:player,tag=sgs.source]
+kill @e[type=!minecraft:player,tag=sgs.target]
+kill @e[type=!minecraft:player,tag=sgs.view_part]
+kill @e[type=!minecraft:player,tag=sgs.viewer]
+kill @e[type=!minecraft:player,tag=sgs.visual]
 kill @e[type=!minecraft:player,tag=sk.actor]
 kill @e[type=!minecraft:player,tag=sk.audience]
 kill @e[type=!minecraft:player,tag=sk.board]
@@ -731,6 +757,7 @@ execute as @e[type=minecraft:item] if items entity @s contents *[minecraft:custo
 execute as @e[type=minecraft:item] if items entity @s contents *[minecraft:custom_data~{liars_holdem:{}}] run kill @s
 execute as @e[type=minecraft:item] if items entity @s contents *[minecraft:custom_data~{love_letter:{}}] run kill @s
 execute as @e[type=minecraft:item] if items entity @s contents *[minecraft:custom_data~{magical_athlete:{}}] run kill @s
+execute as @e[type=minecraft:item] if items entity @s contents *[minecraft:custom_data~{sanguosha:{}}] run kill @s
 execute as @e[type=minecraft:item] if items entity @s contents *[minecraft:custom_data~{skull:{}}] run kill @s
 execute as @e[type=minecraft:item] if items entity @s contents *[minecraft:custom_data~{splendor:{}}] run kill @s
 execute as @e[type=minecraft:item] if items entity @s contents *[minecraft:custom_data~{uno:{}}] run kill @s

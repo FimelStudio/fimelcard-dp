@@ -12,27 +12,46 @@ LABELS = ('SPY', 'GUARD', 'PRIEST', 'BARON', 'HANDMAID', 'PRINCE', 'CHANCELLOR',
 SOURCE = RP/'.source/love_letter'
 W, H = 256, 384
 BURGUNDY, GOLD, PAPER, INK = '#742738', '#d8b668', '#f4e9ce', '#352a23'
-FONT_SIZE = (128, 192)
 
 
 def font_assets():
-    """为字体单独导出牌面，不能将 256×384 物品纹理直接交给字体。
-
-    26.2 客户端的 FontTexture 图集只有 256×256。BitmapProvider 的
-    height 只改变显示比例，上传的字形仍是 PNG 的原始像素大小。
-    保留物品原图，字体使用相同比例的 128×192 缩略图。
-    """
-    target = CARD/'textures/font/love_letter'
-    target.mkdir(parents=True, exist_ok=True)
-    for selected in (False, True):
-        providers = []
-        for index, role in enumerate(ROLES):
-            name = role + ('_selected' if selected else '')
-            with Image.open(CARD/f'textures/item/love_letter/{name}.png') as source:
-                source.resize(FONT_SIZE, Image.Resampling.LANCZOS).save(target/f'{name}.png')
-            providers.append({'type':'bitmap','file':f'card:font/love_letter/{name}.png',
-                              'ascent':50,'height':54,'chars':[chr(0xe800+index)]})
+    from build_love_letter_shared import build_ui
+    from shutil import copy2
+    target=CARD/'textures/font/love_letter';target.mkdir(parents=True,exist_ok=True)
+    overlay=Image.new('RGBA',(256,384))
+    ImageDraw.Draw(overlay).rounded_rectangle((1,1,254,382),radius=16,outline='#fff3a2',width=7)
+    overlay.save(target/'selection.png',optimize=True,compress_level=9)
+    for selected in (False,True):
+        providers=[];gaps={}
+        for i,role in enumerate(ROLES):
+            image=Image.open(CARD/f'textures/item/love_letter/{role}.png').convert('RGBA')
+            # Old card top: 5 blank rows * 9px - ascent 50 = -5px.
+            providers.append({'type':'bitmap','file':f'card:item/love_letter/{role}.png','height':9,'ascent':5,
+                              'chars':[chr(0xE800+i*6+j) for j in range(6)]})
+            for j in range(6):
+                bounds=image.crop((0,j*64,256,(j+1)*64)).getchannel('A').getbbox()
+                advance=round((bounds[2] if bounds else 0)*9/64)+1
+                gaps[chr(0xF100+i*6+j)]=-advance
+        if selected:
+            providers.append({'type':'bitmap','file':'card:font/love_letter/selection.png','height':9,'ascent':5,
+                              'chars':[chr(0xED00+j) for j in range(6)]})
+        for j in range(6):
+            bounds=overlay.crop((0,j*64,256,(j+1)*64)).getchannel('A').getbbox()
+            advance=round((bounds[2] if bounds else 0)*9/64)+1 if selected else 0
+            if not selected:gaps[chr(0xED00+j)]=0
+            gaps[chr(0xF200+j)]=37-advance
+        providers.append({'type':'space','advances':gaps})
         json_file(CARD/f'font/love_letter/dialog{"_selected" if selected else ""}.json',{'providers':providers})
+    for role in ROLES:
+        for suffix in ('','_selected'):(target/(role+suffix+'.png')).unlink(missing_ok=True)
+        unused=CARD/f'textures/item/love_letter/{role}_selected.png'
+        if unused.exists():
+            source=SOURCE/'textures'/unused.name;source.parent.mkdir(parents=True,exist_ok=True);copy2(unused,source);unused.unlink()
+    # The original portrait atlas is an editable input, never a runtime sprite.
+    (CARD/'textures/item/love_letter/portraits.png').unlink(missing_ok=True)
+    # The old BetterTitle card HUD is retired; its fonts are unreferenced.
+    for name in ('hud','hud_neg'):(CARD/f'font/love_letter/{name}.json').unlink(missing_ok=True)
+    build_ui()
 
 
 def font(size, bold=False):
@@ -129,7 +148,7 @@ def build():
         raise SystemExit('Restore .source/love_letter/portraits_original.png before rebuilding the art.')
     atlas = Image.open(atlas_path).convert('RGB')
     # 同时在源文件与资源包纹理中保留完整的原始肖像图集。
-    export_texture('love_letter','portraits',atlas)
+    # The full portrait atlas stays in SOURCE, outside runtime assets.
     export_texture('love_letter','edge',Image.new('RGB',(16,16),'#ead9b0'))
     preview = Image.new('RGB',(W*5,H*2),'#2e2025')
     for index, role in enumerate(ROLES):
@@ -168,7 +187,7 @@ def build():
 宫廷角色肖像由内置 image_gen 生成，使用原创人物与服饰；未临摹商业《情书》插画。完整原图保存在 portraits_original.png，生成提示词见 prompt.txt。
 十个角色按 5 列 × 2 行排列：spy、guard、priest、baron、handmaid；prince、chancellor、king、countess、princess。
 生成图只负责肖像。256×384 牌面的数字、英文名、信封、封蜡、金色边框和好感标记均由确定性资源脚本绘制。
-资源名使用角色英文名，不使用连续 c0 编号。物品保留 256×384 牌面；对话框和私人 HUD 使用 textures/font/love_letter/ 下的 128×192 专用字形，避免超过原版 256×256 字体图集限制。
+资源名使用角色英文名，不使用连续 c0 编号。物品和对话框共用256×384原牌面；字体分六段256×64字符拼接，每段显示9px。选中边框单独叠加，普通／选中状态都复用原牌面；保留原37px步进和54px总高。完整肖像原图与选中牌面的制作源只保存在.source，不放进运行assets。旧BetterTitle牌面HUD已停用。
 models/ 保存可编辑 Blockbench Java 模型与嵌入纹理；牌和牌盒参照本项目 fake_card / cardbox 原有尺寸。
 另有八段原创合成音效，保留 audio/ 中的无损 WAV 源文件；audio_manifest.json 记录发布 OGG 的时长及 SHA-256，来源与重建方式见 audio/README.md。
 从数据包目录运行 python tools/build_love_letter_assets.py 可重建；需要 Pillow 及 Windows Georgia 字体。重建不会重新调用图像生成服务。

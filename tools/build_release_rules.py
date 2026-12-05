@@ -31,6 +31,8 @@ BEGIN, END = '<!-- BEGIN COMPONENTS -->', '<!-- END COMPONENTS -->'
 RECORDS = []
 COMPONENT_IMAGES = {}
 GALLERY_IMAGES = {}
+# These manuals have dedicated generators and must not receive legacy catalogs.
+EXTRA_MANUALS = ['24-三国杀.md']
 GAMES = [
     ('01-Fast Card.md','Fast Card'),('02-赌命德州扑克.md','赌命德州扑克'),
     ('03-花火.md','花火'),('04-出包魔法师.md','出包魔法师'),
@@ -572,12 +574,16 @@ def write_catalogs(components):
     manifest=dict(version=1,generator='tools/build_release_rules.py',note='Native resource images; no Minecraft screenshot claims.',
         catalog_counts={'games':23,'splendor_development_cards':90,'splendor_nobles':10,'magical_athlete_characters':36},
         images=list(unique.values()))
+    previous=load(IMAGES/'manifest.json')
+    manifest['images'] += [r for r in previous['images'] if r['image'].startswith('images/sanguosha/')]
+    manifest['catalog_counts'].update({k:v for k,v in previous['catalog_counts'].items() if k.startswith('sanguosha_')})
+    manifest['catalog_counts']['games']=len(GAMES)+sum((ROOT/f).exists() for f in EXTRA_MANUALS)
     i18n_write_text(IMAGES/'manifest.json', json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 
 
 def validate():
     problems=[]
-    paths=[ROOT/f for f,_ in GAMES]+[ROOT/'README.md',ROOT/'00-新手入门与界面图例.md',IMAGES/'README.md']
+    paths=[ROOT/f for f,_ in GAMES]+[ROOT/f for f in EXTRA_MANUALS]+[ROOT/'README.md',ROOT/'00-新手入门与界面图例.md',IMAGES/'README.md']
     for path in paths:
         if not path.exists():
             problems.append('missing '+str(path));continue

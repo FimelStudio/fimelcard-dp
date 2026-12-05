@@ -74,5 +74,9 @@ execute store result storage cardtable:picker p22 int 1 run scoreboard players g
 scoreboard players operation #pick_button ct_ctx = #pick_nonce ct_ctx
 scoreboard players add #pick_button ct_ctx 23
 execute store result storage cardtable:picker p23 int 1 run scoreboard players get #pick_button ct_ctx
-execute if score @s ct_capacity matches 8 run return run function cardtable:menu/picker/show8 with storage cardtable:picker
-function cardtable:menu/picker/show4 with storage cardtable:picker
+scoreboard players operation #pick_button ct_ctx = #pick_nonce ct_ctx
+scoreboard players add #pick_button ct_ctx 24
+execute store result storage cardtable:picker p24 int 1 run scoreboard players get #pick_button ct_ctx
+function cardtable:menu/picker/filters with storage cardtable:picker
+execute if score @s ct_capacity matches 8 run return run function cardtable:menu/picker/prepare8 with storage cardtable:picker
+function cardtable:menu/picker/prepare4 with storage cardtable:picker

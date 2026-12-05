@@ -24,6 +24,5 @@ def build():
  f=F/'challenge/flip.mcfunction';s=i18n_read_text(f, encoding='utf8');s=s.replace('data modify storage skull:io visual.model set value "card:skull/flower"\nexecute if data storage skull:io revealed{type:1} run data modify storage skull:io visual.model set value "card:skull/skull"','data modify storage skull:io visual.model set from storage skull:io revealed.model');write_guarded(f, s,encoding='utf8')
  for name in ['ui/build','ui/discard','rules/show']:
   f=F/(name+'.mcfunction');s=i18n_read_text(f, encoding='utf8').replace('花牌＝万寿菊','花牌＝各自套装的花卉').replace('（万寿菊）','').replace('花牌 · 万寿菊','花牌');write_guarded(f, s,encoding='utf8')
- for folder in ['assets/card/textures/item/skull','assets/card/models/item/skull','assets/card/items/skull']:shutil.copytree(R/folder,R.parent/'Fimel桌游馆'/folder,dirs_exist_ok=True)
  __import__('fix_skull_card_display').build()
 if __name__=='__main__':build()

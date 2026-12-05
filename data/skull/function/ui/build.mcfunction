@@ -14,4 +14,6 @@ execute if score @s sk_state matches 4 if score @s sk_lead = #view_seat sk_ctx r
 execute if score @s sk_state matches 5 if score @s sk_lead = #view_seat sk_ctx run function skull:ui/discard
 # 原中文：["当前无需你操作，请等待聊天栏通知。"]
 execute unless data storage skull:ui dialog.actions[0] run data modify storage skull:ui dialog.body append value {type:"minecraft:plain_message",contents:{"translate":"fimel_card.game.09.skull.ui.build.text_004","fallback":"当前无需你操作，请等待聊天栏通知。",color:"yellow"}}
+execute unless data storage skull:ui dialog.actions[0] run data modify storage skull:ui dialog.type set value "minecraft:notice"
+execute unless data storage skull:ui dialog.actions[0] run data modify storage skull:ui dialog.action set from storage skull:ui dialog.exit_action
 execute as @a[tag=sk.viewer,limit=1] run function skull:ui/show with storage skull:ui

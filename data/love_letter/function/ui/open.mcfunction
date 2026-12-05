@@ -8,7 +8,8 @@ tag @s remove ll.choice_pending
 execute unless entity @s[tag=ll.actor] run return 0
 function love_letter:ui/begin
 function love_letter:ui/players
-data modify storage love_letter:ui cards set value {text:"\n\n\n\n\n",shadow_color:0,extra:[]}
+data modify storage love_letter:ui cards set value {text:"",shadow_color:0,extra:[]}
+data modify storage love_letter:ui card_cells set value []
 scoreboard players operation #ui_card ll_ctx = @e[tag=ll.me,limit=1] ll_hand
 function love_letter:ui/card {slot:0,offset:10}
 scoreboard players operation #ui_card ll_ctx = @e[tag=ll.me,limit=1] ll_extra

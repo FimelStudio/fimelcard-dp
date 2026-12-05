@@ -3,10 +3,13 @@
   "generator": "tools/build_release_rules.py",
   "note": "Native resource images; no Minecraft screenshot claims.",
   "catalog_counts": {
-    "games": 23,
+    "games": 24,
     "splendor_development_cards": 90,
     "splendor_nobles": 10,
-    "magical_athlete_characters": 36
+    "magical_athlete_characters": 36,
+    "sanguosha_card_types": 43,
+    "sanguosha_physical_cards": 160,
+    "sanguosha_heroes": 25
   },
   "images": [
     {
@@ -2204,6 +2207,72 @@
       "source": "card:item/magical_athlete/guess/6",
       "kind": "texture-first-frame",
       "sha256": "5492d927d81773da4f935fd2de870b437d412691e27934292bc475740d751c57"
+    },
+    {
+      "image": "images/sanguosha/board-4.png",
+      "source": "tools/build_sanguosha_assets.py",
+      "kind": "native-resource-preview",
+      "sha256": "01cd30befc725980a6902f5ab9732bc0c13cc5fa15b3d8f2277572c95013bd7d"
+    },
+    {
+      "image": "images/sanguosha/board-8.png",
+      "source": "tools/build_sanguosha_assets.py",
+      "kind": "native-resource-preview",
+      "sha256": "56aaa6bb5291f636e97c42aea7e13edc85191ce064d92acef6d78767ec44c187"
+    },
+    {
+      "image": "images/sanguosha/cards-01.png",
+      "source": "tools/build_sanguosha_assets.py",
+      "kind": "native-resource-preview",
+      "sha256": "8eb7ba7d3ea5991d6b70af44c85d8bce4e45b24cee1585cb52e60adc8cbb6dbc"
+    },
+    {
+      "image": "images/sanguosha/cards-02.png",
+      "source": "tools/build_sanguosha_assets.py",
+      "kind": "native-resource-preview",
+      "sha256": "940aaa9a682d411c30403b99869ec13148b18e58e3c8e420ab3bba47e1a851d0"
+    },
+    {
+      "image": "images/sanguosha/cards-03.png",
+      "source": "tools/build_sanguosha_assets.py",
+      "kind": "native-resource-preview",
+      "sha256": "a3afc68f7b41d1ceb71d292b9d8775d8aa6b4fa2af357e0317bb759b66edb678"
+    },
+    {
+      "image": "images/sanguosha/cards-04.png",
+      "source": "tools/build_sanguosha_assets.py",
+      "kind": "native-resource-preview",
+      "sha256": "cbba98aecd29f66e72bf0a1b60a7f83326e50921c9532c5cde4378c702fcb680"
+    },
+    {
+      "image": "images/sanguosha/hand-example.png",
+      "source": "tools/build_sanguosha_assets.py",
+      "kind": "native-resource-preview",
+      "sha256": "474543b101578ccb9f82c8ff44b2022cc30d19e82ebf72fe5601d49bf8cd9cd6"
+    },
+    {
+      "image": "images/sanguosha/heroes-01.png",
+      "source": "tools/build_sanguosha_assets.py",
+      "kind": "native-resource-preview",
+      "sha256": "92cd9c25912744982fd1e0df5d4f6933614f3a6c1dd1029da3067ff05db577bd"
+    },
+    {
+      "image": "images/sanguosha/heroes-02.png",
+      "source": "tools/build_sanguosha_assets.py",
+      "kind": "native-resource-preview",
+      "sha256": "33576516652ffa1a0a4aa5f843bf475d8298c1debf31e2ee69d56d57933093ee"
+    },
+    {
+      "image": "images/sanguosha/heroes-03.png",
+      "source": "tools/build_sanguosha_assets.py",
+      "kind": "native-resource-preview",
+      "sha256": "1928fc3a2e5596817a2930872a84fc48f1b0eefceb83b0cb1fb45b4e77a5be4d"
+    },
+    {
+      "image": "images/sanguosha/role-cards.png",
+      "source": "tools/build_sanguosha_assets.py",
+      "kind": "native-resource-preview",
+      "sha256": "23a683463b418b5a7da82764917f7b00fdf9ea04ea29a57d761d6de6f21a600b"
     }
   ]
 }

@@ -24,3 +24,4 @@ execute if score @s ct_game matches 21 run function catan:game/init_table
 function cardtable:chairs/layout/ensure
 execute if score @s ct_game matches 22 run function splendor:game/init_table
 execute if score @s ct_game matches 23 run function magical_athlete:game/init_table
+execute if score @s ct_game matches 24 run function sanguosha:game/init_table

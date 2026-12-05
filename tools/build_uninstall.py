@@ -23,7 +23,7 @@ def put(name,body):write(ROOT/(name+'.mcfunction'),body)
 
 
 def inventory():
-    objectives=set();storages=set();tags=set();items=set();schedules=set();sounds=set()
+    objectives=set();storages=set();tags=set();items=set();schedules=set();sounds=set();stopwatches=set()
     namespaces={p.name for p in DATA.iterdir() if p.is_dir()}-{'minecraft'}
     for p in DATA.rglob('*.mcfunction'):
         if p.is_relative_to(ROOT) or p==DATA/'cardtable/function/admin/uninstall.mcfunction':continue
@@ -36,8 +36,9 @@ def inventory():
         # 物品按专属 custom_data 根键识别，不按纸张、羊毛等原版物品类型清空。
         items.update(re.findall(r'minecraft:custom_data[=~]\{([a-zA-Z0-9_]+):',text))
         schedules.update(re.findall(r'\bschedule function\s+([#a-z0-9_.:/-]+)',text))
+        stopwatches.update(s for s in re.findall(r'\bstopwatch\s+(?:create|restart|query|remove)\s+([a-z0-9_.-]+:[a-z0-9_./-]+)',text) if s.split(':')[0] in namespaces)
         sounds.update(s for s in re.findall(r'\b(?:play|stop)sound\s+(?:@[^\s]+\s+\*\s+)?((?:card|[a-z_]+):[a-z0-9_./-]+)',text) if not s.startswith('minecraft:'))
-    prefixes=('ct.','fc.','lh.','hb.','ab.','bw.','dc.','cp.','wq.','sk.','dd.','un.','ch.','xq.','gm.','ac.','av.','ll.','gd.','go.','it.','ca.','sp.','ma.','fimel.')
+    prefixes=('ct.','fc.','lh.','hb.','ab.','bw.','dc.','cp.','wq.','sk.','dd.','un.','ch.','xq.','gm.','ac.','av.','ll.','gd.','go.','it.','ca.','sp.','ma.','sgs.','fimel.')
     tags={t for t in tags if t.startswith(prefixes)}-{'ct.uninstall_pending'}
     storages.discard(STATE)
     storages.add('cardtable:installation')
@@ -47,11 +48,11 @@ def inventory():
     if manifest.exists():
         previous=json.loads(i18n_read_text(manifest, encoding='utf-8'))
         for key,values in [('objectives',objectives),('storages',storages),('tags',tags),
-                           ('item_roots',items),('schedules',schedules),('sounds',sounds)]:
+                           ('item_roots',items),('schedules',schedules),('sounds',sounds),('stopwatches',stopwatches)]:
             values.update(previous.get(key,[]))
     advancements=sorted(p.relative_to(DATA).parts[0]+':'+p.relative_to(DATA).relative_to(p.relative_to(DATA).parts[0]+'/advancement').with_suffix('').as_posix() for p in DATA.glob('*/advancement/**/*.json'))
     return {'objectives':sorted(objectives),'storages':sorted(storages),'tags':sorted(tags),
-            'item_roots':sorted(items),'schedules':sorted(schedules),'sounds':sorted(sounds),'advancements':advancements}
+            'item_roots':sorted(items),'schedules':sorted(schedules),'sounds':sorted(sounds),'stopwatches':sorted(stopwatches),'advancements':advancements}
 
 
 def guards():
@@ -198,6 +199,7 @@ def build():
     put('storage_remove_double','$data remove storage $(id) "$(key)"')
     put('finish',[
         'function cardtable:uninstall/cancel_schedules',
+        *[f'stopwatch remove {identifier}' for identifier in m['stopwatches']],
         'kill @e[type=minecraft:item_display,tag=ct.uninstall_resolver]',
         'function cardtable:uninstall/release_chunks',
         f'execute in minecraft:overworld if data storage {STATE} {{helper_existed:0b}} run forceload remove 0 0',

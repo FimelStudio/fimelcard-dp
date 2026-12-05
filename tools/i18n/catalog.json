@@ -1441,6 +1441,118 @@
     "space_after": true
   },
   {
+    "key": "fimel_card.common.cardtable.menu.picker.filters.text_001",
+    "namespace": "cardtable",
+    "context": "menu/picker/filters",
+    "kind": "text",
+    "zh_cn": "游戏种类：",
+    "en_us": "Game type: "
+  },
+  {
+    "key": "fimel_card.common.cardtable.menu.picker.filters.text_002",
+    "namespace": "cardtable",
+    "context": "menu/picker/filters",
+    "kind": "text",
+    "zh_cn": " [全部] ",
+    "en_us": " [All] "
+  },
+  {
+    "key": "fimel_card.common.cardtable.menu.picker.filters.text_003",
+    "namespace": "cardtable",
+    "context": "menu/picker/filters",
+    "kind": "text",
+    "zh_cn": " [合作] ",
+    "en_us": " [Cooperative] "
+  },
+  {
+    "key": "fimel_card.common.cardtable.menu.picker.filters.text_004",
+    "namespace": "cardtable",
+    "context": "menu/picker/filters",
+    "kind": "text",
+    "zh_cn": " [对抗] ",
+    "en_us": " [Competitive] "
+  },
+  {
+    "key": "fimel_card.common.cardtable.menu.picker.filters.text_005",
+    "namespace": "cardtable",
+    "context": "menu/picker/filters",
+    "kind": "text",
+    "zh_cn": "游戏人数：",
+    "en_us": "Players: "
+  },
+  {
+    "key": "fimel_card.common.cardtable.menu.picker.filters.text_006",
+    "namespace": "cardtable",
+    "context": "menu/picker/filters",
+    "kind": "text",
+    "zh_cn": " [1人] ",
+    "en_us": " [1] "
+  },
+  {
+    "key": "fimel_card.common.cardtable.menu.picker.filters.text_007",
+    "namespace": "cardtable",
+    "context": "menu/picker/filters",
+    "kind": "text",
+    "zh_cn": " [2人] ",
+    "en_us": " [2] "
+  },
+  {
+    "key": "fimel_card.common.cardtable.menu.picker.filters.text_008",
+    "namespace": "cardtable",
+    "context": "menu/picker/filters",
+    "kind": "text",
+    "zh_cn": " [3人] ",
+    "en_us": " [3] "
+  },
+  {
+    "key": "fimel_card.common.cardtable.menu.picker.filters.text_009",
+    "namespace": "cardtable",
+    "context": "menu/picker/filters",
+    "kind": "text",
+    "zh_cn": " [4人] ",
+    "en_us": " [4] "
+  },
+  {
+    "key": "fimel_card.common.cardtable.menu.picker.filters.text_010",
+    "namespace": "cardtable",
+    "context": "menu/picker/filters",
+    "kind": "text",
+    "zh_cn": " [5人] ",
+    "en_us": " [5] "
+  },
+  {
+    "key": "fimel_card.common.cardtable.menu.picker.filters.text_011",
+    "namespace": "cardtable",
+    "context": "menu/picker/filters",
+    "kind": "text",
+    "zh_cn": " [6人] ",
+    "en_us": " [6] "
+  },
+  {
+    "key": "fimel_card.common.cardtable.menu.picker.filters.text_012",
+    "namespace": "cardtable",
+    "context": "menu/picker/filters",
+    "kind": "text",
+    "zh_cn": " [7人] ",
+    "en_us": " [7] "
+  },
+  {
+    "key": "fimel_card.common.cardtable.menu.picker.filters.text_013",
+    "namespace": "cardtable",
+    "context": "menu/picker/filters",
+    "kind": "text",
+    "zh_cn": " [8人] ",
+    "en_us": " [8] "
+  },
+  {
+    "key": "fimel_card.common.cardtable.menu.picker.filters.text_014",
+    "namespace": "cardtable",
+    "context": "menu/picker/filters",
+    "kind": "text",
+    "zh_cn": "没有符合筛选条件的游戏。可切回“全部”；四人桌无法容纳5～8人。",
+    "en_us": "No matching games. Try All; a four-seat table cannot seat 5–8 players."
+  },
+  {
     "key": "fimel_card.common.cardtable.menu.picker.invalid.text_001",
     "namespace": "cardtable",
     "context": "menu/picker/invalid",
@@ -1456,6 +1568,54 @@
     "zh_cn": "[牌桌] ",
     "en_us": "[Table] ",
     "space_after": true
+  },
+  {
+    "key": "fimel_card.common.cardtable.menu.picker.prepare4.text_001",
+    "namespace": "cardtable",
+    "context": "menu/picker/prepare4",
+    "kind": "text",
+    "zh_cn": "点击图标选择游戏；悬停查看人数。",
+    "en_us": "Click the icon to select a game; hover to see the number of people."
+  },
+  {
+    "key": "fimel_card.common.cardtable.menu.picker.prepare4.text_002",
+    "namespace": "cardtable",
+    "context": "menu/picker/prepare4",
+    "kind": "text",
+    "zh_cn": "取消",
+    "en_us": "Cancel"
+  },
+  {
+    "key": "fimel_card.common.cardtable.menu.picker.prepare4.text_003",
+    "namespace": "cardtable",
+    "context": "menu/picker/prepare4",
+    "kind": "text",
+    "zh_cn": "三国杀（2／4人团战）",
+    "en_us": "Sanguosha (2/4 players, teams)"
+  },
+  {
+    "key": "fimel_card.common.cardtable.menu.picker.prepare8.text_001",
+    "namespace": "cardtable",
+    "context": "menu/picker/prepare8",
+    "kind": "text",
+    "zh_cn": "点击图标选择游戏；悬停查看人数。",
+    "en_us": "Click the icon to select a game; hover to see the number of people."
+  },
+  {
+    "key": "fimel_card.common.cardtable.menu.picker.prepare8.text_002",
+    "namespace": "cardtable",
+    "context": "menu/picker/prepare8",
+    "kind": "text",
+    "zh_cn": "取消",
+    "en_us": "Cancel"
+  },
+  {
+    "key": "fimel_card.common.cardtable.menu.picker.prepare8.text_003",
+    "namespace": "cardtable",
+    "context": "menu/picker/prepare8",
+    "kind": "text",
+    "zh_cn": "三国杀（身份5–8人／团战2、4、6、8人）",
+    "en_us": "Sanguosha (5-8 players, roles / 2, 4, 6, 8 players, teams)"
   },
   {
     "key": "fimel_card.common.cardtable.menu.picker.show4.text_001",
@@ -1638,6 +1798,14 @@
     "context": "menu/picker/show4",
     "zh_cn": "取消",
     "en_us": "Cancel"
+  },
+  {
+    "key": "fimel_card.common.cardtable.menu.picker.show4.text_027",
+    "namespace": "cardtable",
+    "context": "menu/picker/show4",
+    "kind": "text",
+    "zh_cn": "三国杀（2／4人团战）",
+    "en_us": "Sanguosha (2/4 players, teams)"
   },
   {
     "key": "fimel_card.common.cardtable.menu.picker.show8.text_001",
@@ -1831,6 +1999,14 @@
     "kind": "text",
     "zh_cn": "取消",
     "en_us": "Cancel"
+  },
+  {
+    "key": "fimel_card.common.cardtable.menu.picker.show8.text_027",
+    "namespace": "cardtable",
+    "context": "menu/picker/show8",
+    "kind": "text",
+    "zh_cn": "三国杀（身份5–8人／团战2、4、6、8人）",
+    "en_us": "Sanguosha (5-8 players, roles / 2, 4, 6, 8 players, teams)"
   },
   {
     "key": "fimel_card.common.cardtable.menu.render.text_001",
@@ -38947,7 +39123,8 @@
     "context": "rules/player",
     "zh_cn": "默认腾空快捷栏前两格，手持牌按Q打出。朝向选择的命中范围较宽，选中玩家发光，actionbar显示姓名；移开准星保留3秒，看向另一人立即切换，低头清除。王子未选他人或低头时默认自己，侍女始终保护自己。开局前可在设置切换头颅精准选择（需腾空全部九格）：Q出需指定目标的牌后，手持玩家头颅查看姓名，再Q头颅确认；最后一格Q取消，确认前不耗牌。出局或受保护者不可选，违规时显示原因。侍卫确认目标后点击猜身份，大臣Q后点击三选一。等待别人行动时Q手牌打开菜单，可查看公开弃牌或确认本轮认输。",
     "en_us": " Clear the first two hotbar slots and press Q with a card to play it. Default aiming has a generous hit area: the selected player glows and their name appears in the actionbar. Selection lasts three seconds after looking away; aiming at someone else switches immediately, and looking down clears it. The Prince defaults to yourself if no other target is selected; the Handmaid always protects you. Before starting, you may enable precise head selection (clear all nine slots): drop a targeted card with Q, hold a player's head to see their name, then drop the head with Q to confirm. Slot 9 cancels; the card is not spent before confirmation. Eliminated/protected players cannot be selected; invalid actions show a reason. After choosing a Guard target, click a role to guess. The Chancellor opens a three-card choice. Off-turn, pressing Q with a card opens the menu for public discards or conceding the round.",
-    "space_before": true
+    "space_before": true,
+    "space_after": true
   },
   {
     "key": "fimel_card.game.17.love_letter.rules.player.text_007",
@@ -39237,6 +39414,15 @@
     "en_us": "Close Rules"
   },
   {
+    "key": "fimel_card.game.17.love_letter.rules.player.text_040",
+    "namespace": "love_letter",
+    "context": "rules/player",
+    "kind": "text",
+    "zh_cn": "猜牌、大臣选牌等响应窗口不小心关闭后，只要仍在等待你选择，就可手持剩下的另一张手牌按Q重新打开；这次操作只恢复窗口，不会打出这张牌。",
+    "en_us": " If you accidentally close a response window, such as a Guard guess or Chancellor choice, hold another remaining card and press Q to reopen it while your choice is still pending. This only reopens the window; it does not play that card.",
+    "space_before": true
+  },
+  {
     "key": "fimel_card.game.17.love_letter.rules.show.text_001",
     "namespace": "love_letter",
     "context": "rules/show",
@@ -39288,7 +39474,8 @@
     "kind": "text",
     "zh_cn": "默认腾空快捷栏前两格，手持牌按Q打出。朝向选择的命中范围较宽，选中玩家发光，actionbar显示姓名；移开准星保留3秒，看向另一人立即切换，低头清除。王子未选他人或低头时默认自己，侍女始终保护自己。开局前可在设置切换头颅精准选择（需腾空全部九格）：Q出需指定目标的牌后，手持玩家头颅查看姓名，再Q头颅确认；最后一格Q取消，确认前不耗牌。出局或受保护者不可选，违规时显示原因。侍卫确认目标后点击猜身份，大臣Q后点击三选一。等待别人行动时Q手牌打开菜单，可查看公开弃牌或确认本轮认输。",
     "en_us": " Clear the first two hotbar slots and press Q with a card to play it. Default aiming has a generous hit area: the selected player glows and their name appears in the actionbar. Selection lasts three seconds after looking away; aiming at someone else switches immediately, and looking down clears it. The Prince defaults to yourself if no other target is selected; the Handmaid always protects you. Before starting, you may enable precise head selection (clear all nine slots): drop a targeted card with Q, hold a player's head to see their name, then drop the head with Q to confirm. Slot 9 cancels; the card is not spent before confirmation. Eliminated/protected players cannot be selected; invalid actions show a reason. After choosing a Guard target, click a role to guess. The Chancellor opens a three-card choice. Off-turn, pressing Q with a card opens the menu for public discards or conceding the round.",
-    "space_before": true
+    "space_before": true,
+    "space_after": true
   },
   {
     "key": "fimel_card.game.17.love_letter.rules.show.text_007",
@@ -39609,6 +39796,15 @@
     "kind": "text",
     "zh_cn": "关闭规则",
     "en_us": "Close Rules"
+  },
+  {
+    "key": "fimel_card.game.17.love_letter.rules.show.text_040",
+    "namespace": "love_letter",
+    "context": "rules/show",
+    "kind": "text",
+    "zh_cn": "猜牌、大臣选牌等响应窗口不小心关闭后，只要仍在等待你选择，就可手持剩下的另一张手牌按Q重新打开；这次操作只恢复窗口，不会打出这张牌。",
+    "en_us": " If you accidentally close a response window, such as a Guard guess or Chancellor choice, hold another remaining card and press Q to reopen it while your choice is still pending. This only reopens the window; it does not play that card.",
+    "space_before": true
   },
   {
     "key": "fimel_card.game.17.love_letter.settings.choice.text_001",

@@ -16,6 +16,7 @@ execute if score @s ct_game matches 19 run function ito:game/remove
 execute if score @s ct_game matches 21 run function catan:game/remove
 execute if score @s ct_game matches 22 run function splendor:game/remove
 execute if score @s ct_game matches 23 run function magical_athlete:game/remove
+execute if score @s ct_game matches 24 run function sanguosha:game/remove
 scoreboard players operation @s ct_game = #pick_choice ct_ctx
 scoreboard players operation #ctx_id ct_ctx = @s ct_id
 # 其他人的旧窗口也失效，防止覆盖刚刚选定的游戏。
@@ -87,5 +88,7 @@ execute if score @s ct_game matches 22 run function cardtable:log {text:"切换�
 # 原中文：["[牌桌] 已选择：胡闹运动会"]
 execute if score @s ct_game matches 23 run tellraw @a[tag=ct.switch_actor,limit=1] {"translate":"fimel_card.common.cardtable.menu.select_game.text_037","fallback":"[牌桌] 已选择：胡闹运动会",color:"gold"}
 execute if score @s ct_game matches 23 run function cardtable:log {text:"切换游戏：胡闹运动会"}
+execute if score @s ct_game matches 24 run tellraw @a[tag=ct.switch_actor,limit=1] {text:"[牌桌] 已选择：三国杀",color:"gold"}
+execute if score @s ct_game matches 24 run function cardtable:log {text:"切换游戏：三国杀"}
 function cardtable:game/init_selected
 function cardtable:menu/render

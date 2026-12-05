@@ -7,7 +7,7 @@ import json
 PACK=Path(__file__).resolve().parents[1]
 ROOT=PACK/'data/cardtable/function'
 DIMS=('minecraft:overworld','minecraft:the_nether','minecraft:the_end')
-GAMES=[('fast_card','fc'),('liars_holdem','lh'),('hanabi','hb'),('abraca','ab'),('bullshit','bw'),('decrypto','dc'),('critical_point','cp'),('wenfei','wq'),('skull','sk'),('doudizhu','dd'),('uno','un'),('chess','ch'),('xiangqi','xq'),('gomoku','gm'),('aeroplane_chess','ac'),('avalon','av'),('love_letter','ll'),('guandan','gd'),('ito','it'),('weiqi','go'),('catan','ca'),('splendor','sp'),('magical_athlete','ma')]
+GAMES=[('fast_card','fc'),('liars_holdem','lh'),('hanabi','hb'),('abraca','ab'),('bullshit','bw'),('decrypto','dc'),('critical_point','cp'),('wenfei','wq'),('skull','sk'),('doudizhu','dd'),('uno','un'),('chess','ch'),('xiangqi','xq'),('gomoku','gm'),('aeroplane_chess','ac'),('avalon','av'),('love_letter','ll'),('guandan','gd'),('ito','it'),('weiqi','go'),('catan','ca'),('splendor','sp'),('magical_athlete','ma'),('sanguosha','sgs')]
 # 仅整场终局，不能把尚有下一局的局间结算当成结束。
 # 统一检测也能在升级/重载时解开已经卡在最终展示的旧桌。
 FINAL_CONDITIONS = {
@@ -29,6 +29,7 @@ FINAL_CONDITIONS = {
     21: 'if score @s ca_state matches 11',
     22: 'if score @s sp_state matches 4',
     23: 'if score @s ma_state matches 5',
+    24: 'if score @s sgs_state matches 3',
 }
 
 def put(name,lines):
@@ -204,6 +205,7 @@ def build():
         'execute if score @s ct_game matches 18 run function guandan:music/pause',
         'execute if score @s ct_game matches 22 run function splendor:sound/pause',
         'execute if score @s ct_game matches 23 run function magical_athlete:sound/pause',
+        'execute if score @s ct_game matches 24 run function sanguosha:audio/pause',
         'execute as @a[tag=ct.player] if score @s ct_id = #session_table ct_ctx run dialog clear @s',
         'execute as @a[tag=ct.player] if score @s ct_id = #session_table ct_ctx run tellraw @s {text:"[牌桌] 有玩家离线，对局已暂停；全部玩家回来后继续，也可投票结束游戏。",color:"yellow"}'])
     put('session/wait',[
@@ -216,6 +218,7 @@ def build():
     put('session/resume',[
         'scoreboard players set @s ct_wait 0',
         'execute if score @s ct_game matches 23 run function magical_athlete:sound/resume',
+        'execute if score @s ct_game matches 24 run function sanguosha:audio/resume',
         'execute as @a[tag=ct.player] if score @s ct_id = #session_table ct_ctx run title @s actionbar {text:""}',
         'execute as @a[tag=ct.player] if score @s ct_id = #session_table ct_ctx run tellraw @s {text:"[牌桌] 玩家已全部返回，对局继续。",color:"green"}',
         'function cardtable:session/refresh_ui'])

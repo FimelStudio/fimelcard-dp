@@ -1,0 +1,1 @@
+function sanguosha:inspect/image {"model":"public/076","description":{"text":"方天画戟(♦Q)\n\n使用最后一张手牌杀时，可至多指定三名合法目标。","color":"white"}}

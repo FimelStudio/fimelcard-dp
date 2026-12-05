@@ -1,0 +1,11 @@
+# table-pause: begin (tools/build_table_pause_guards.py)
+execute if score @s ct_paused matches 1 run return 0
+execute if entity @s[type=minecraft:item,tag=ct.paused_return] run return 0
+execute on origin if score @s ct_paused matches 1 run return 0
+# table-pause: end
+execute unless data storage sanguosha:ui cards[0] run return 0
+data modify storage sanguosha:ui grid set value {text:"",extra:[]}
+scoreboard players set #grid_row sgs_ctx 0
+function sanguosha:ui/grid_rows
+data modify storage sanguosha:ui dialog.body append value {type:"minecraft:plain_message",width:470,contents:{text:""}}
+data modify storage sanguosha:ui dialog.body[-1].contents set from storage sanguosha:ui grid

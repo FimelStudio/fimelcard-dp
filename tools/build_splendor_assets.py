@@ -409,6 +409,18 @@ def back(tier):
     return image
 
 
+def build_runtime_fonts():
+    # The old market/card dialog has been retired. The only runtime glyphs
+    # are the six HUD gems; read their existing 128px model sprites directly.
+    for variant,height in (('',16),('small',10),('cards',20)):
+        providers=[{'type':'bitmap','file':'card:item/splendor/token/'+name+'.png',
+                    'height':height,'ascent':height-2,'chars':[chr(0xE980+i)]} for i,name in enumerate(COLORS)]
+        json_file(CARD/('font/splendor'+('/'+variant if variant else '')+'.json'),{'providers':providers})
+    for path in (CARD/'textures/font/splendor').rglob('*.png'):path.unlink()
+    from build_splendor_hud import fonts as hud_fonts
+    hud_fonts()
+
+
 def build():
     data = json.loads(i18n_read_text(PACK/'tools/splendor_cards.json', encoding='utf-8'))
     canonical = {}
@@ -514,19 +526,7 @@ def build():
     draw.polygon(points, fill='#e7c274', outline='#8f6730', width=2)
     texture('points', star)
     glyphs.append((0xe993, 'points', star))
-    for variant, card_height, icon_height in (('', 48, 16), ('small', 28, 10), ('cards', 62, 20)):
-        providers = []
-        for code, name, bitmap in glyphs:
-            dest = CARD / ('textures/font/splendor/'+name+'.png')
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            is_card = name.startswith(('tier', 'noble/', 'back/'))
-            image = bitmap.resize((96, 132) if is_card else (64, 64), Image.Resampling.LANCZOS)
-            image.save(dest)
-            height = card_height if is_card else icon_height
-            providers.append({'type': 'bitmap', 'file': 'card:font/splendor/'+name+'.png',
-                              'height': height, 'ascent': height-3 if is_card else height-2,
-                              'chars': [chr(code)]})
-        json_file(CARD/('font/splendor'+('/'+variant if variant else '')+'.json'), {'providers': providers})
+    build_runtime_fonts()
     json_file(SOURCE/'resource_map.json', {'cards': [{'id': c['id'], 'model': 'card:splendor/'+c['name'],
         'glyph': f'U+{0xe900+c["id"]:04X}', 'signature': signature_text(c),
         'canonical_id': canonical[signature(c)]['id'], 'canonical_model': 'card:splendor/'+canonical[signature(c)]['name'],
@@ -565,8 +565,7 @@ def build():
 源 icon.svg（1024×1024）无外部图片依赖，导出 icon.png（256×256），仅更新22号图标与其字体切片。
 首次渲染使用本机 Edge/Chromium，可设置 SPLENDOR_SVG_BROWSER 指定；未修改SVG时直接复用已提交PNG，无需浏览器。
 
-字体 card:splendor 提供 E900～E959 发展牌、E980～E985 钻石/青金石/绿宝石/红石/煤炭/金锭图标、E986 宝石袋、E987 游戏图标、E990～E992 三层牌背、E993 分数星、EA00～EA09 贵族。
-card:splendor/small 使用较小字形，card:splendor/cards 使用较大牌面；单字形切片最多 96×132，不超过 26.2 客户端 256×256 限制。
+旧市场／预定牌对话框已经停用；字体只保留当前HUD使用的E980～E985六种宝石。三种字体字号入口仍兼容，均直接引用物品的128×128原图，不再另存缩略图。BetterTitle负字宽按高清原图重算。90张发展牌、贵族和预定牌的模型、原图与隐私选择器均保留。
 
 音频来源、许可和重建说明见 audio/README.md；桌面只展示公开市场、银行与贵族，不展示预约牌身份。
 ''')
@@ -656,9 +655,9 @@ def check():
                 for char in row:
                     assert char not in glyphs, (font_path, hex(ord(char)))
                     glyphs.add(char)
-        assert len(glyphs) == 112
-        assert all(chr(0xe900+c['id']) in glyphs for c in data['cards'])
-        assert all(chr(0xea00+c['id']) in glyphs for c in data['nobles'])
+        assert len(glyphs) == 6
+        assert all(chr(0xe980+i) in glyphs for i in range(6))
+        assert not any(0xe900 <= ord(c) <= 0xe959 for c in glyphs)
     sound_path = RP/'assets/splendor/sounds.json'
     if sound_path.is_file():
         audio = json.loads(i18n_read_text(SOURCE/'audio/manifest.json', encoding='utf-8'))
@@ -670,7 +669,7 @@ def check():
             assert hashlib.sha256(path.read_bytes()).hexdigest() == audio['references'][event]['sha256']
     assert len(list((CARD/'items/splendor/reserved').rglob('*.json'))) == 90
     print(f'Splendor assets: {len(models)} models/items/editable sources, 90 canonical card faces, 90 private reserved selectors, 10 Minecraft mobs, '
-          f'{len(vanilla_manifest["files"])} cached vanilla textures, 3 fonts x 112 glyphs, references verified')
+          f'{len(vanilla_manifest["files"])} cached vanilla textures, 3 fonts x 6 shared HUD glyphs, references verified')
 
 
 if __name__ == '__main__':

@@ -201,9 +201,8 @@ def assets():
     box_cover_orientation()
     roles=('spy','guard','priest','baron','handmaid','prince','chancellor','king','countess','princess')
     for role in roles:
-        for suffix in ('','_selected'):
-            image=Image.open(CARD/f'textures/item/love_letter/{role}{suffix}.png')
-            assert image.size==(256,384),(role,image.size)
+        image=Image.open(CARD/f'textures/item/love_letter/{role}.png')
+        assert image.size==(256,384),(role,image.size)
         model=json.loads((CARD/f'models/item/love_letter/{role}.json').read_text(encoding='utf-8'))
         assert model['textures']['front']==f'card:item/love_letter/{role}'
         assert model['textures']['back']=='card:item/love_letter/back'
@@ -214,14 +213,15 @@ def assets():
             assert (RP/f'assets/{namespace}/textures/{name}.png').is_file(),(path,texture)
     for name in ('dialog','dialog_selected'):
         providers=json.loads((CARD/f'font/love_letter/{name}.json').read_text(encoding='utf-8'))['providers']
-        assert len(providers)==10
-        assert [p['chars'][0] for p in providers]==[chr(0xe800+i) for i in range(10)]
-        assert all(p['height']==54 and p['ascent']==50 for p in providers)
-        for role,provider in zip(roles,providers):
-            suffix='_selected' if name=='dialog_selected' else ''
-            assert provider['file']==f'card:font/love_letter/{role}{suffix}.png'
-            image=Image.open(CARD/f'textures/font/love_letter/{role}{suffix}.png')
-            assert image.size==(128,192) and max(image.size)<=256
+        bitmap=[p for p in providers if p['type']=='bitmap']
+        assert len(bitmap)==10+(name=='dialog_selected')
+        for i,(role,provider) in enumerate(zip(roles,bitmap)):
+            assert provider['file']==f'card:item/love_letter/{role}.png'
+            assert provider['height']==9 and provider['ascent']==5
+            assert provider['chars']==[chr(0xE800+i*6+j) for j in range(6)]
+            image=Image.open(CARD/f'textures/item/love_letter/{role}.png')
+            assert (image.width,image.height//6)==(256,64)
+    assert not (CARD/'textures/item/love_letter/portraits.png').exists()
     for path in (PACK/'data/love_letter/function/visual').rglob('*.mcfunction'):
         body='\n'.join(line for line in path.read_text(encoding='utf-8').splitlines() if not line.startswith('#'))
         assert 'll_hand' not in body and 'll_extra' not in body and 'll_private' not in body,path

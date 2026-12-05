@@ -1,0 +1,5 @@
+execute unless score @e[type=minecraft:marker,tag=sgs.source,limit=1] sgs_alive matches 1 run return 0
+execute if score @e[type=minecraft:marker,tag=sgs.source,limit=1] sgs_seat = @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_seat run return 0
+execute if score @e[type=minecraft:marker,tag=sgs.current,limit=1] sgs_mode matches 0 if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_role matches 3 as @e[type=minecraft:marker,tag=sgs.source,limit=1] run function sanguosha:deck/draw {n:3}
+execute if score @e[type=minecraft:marker,tag=sgs.current,limit=1] sgs_mode matches 0 if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_role matches 2 if score @e[type=minecraft:marker,tag=sgs.source,limit=1] sgs_role matches 1 as @e[type=minecraft:marker,tag=sgs.source,limit=1] run function sanguosha:death/lord_penalty
+execute if score @e[type=minecraft:marker,tag=sgs.current,limit=1] sgs_mode matches 1 if score @e[type=minecraft:marker,tag=sgs.current,limit=1] sgs_count matches 6 unless score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_leader matches 1 as @e[type=minecraft:marker,tag=sgs.source,limit=1] run function sanguosha:deck/draw {n:2}

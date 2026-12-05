@@ -18,7 +18,7 @@ GAMES = {
     'doudizhu': 'dd', 'uno': 'un', 'chess': 'ch',
     'xiangqi': 'xq', 'gomoku': 'gm', 'aeroplane_chess': 'ac',
     'avalon': 'av', 'love_letter': 'll', 'guandan': 'gd',
-    'ito': 'it', 'weiqi': 'go', 'catan': 'ca', 'splendor': 'sp', 'magical_athlete': 'ma',
+    'ito': 'it', 'weiqi': 'go', 'catan': 'ca', 'splendor': 'sp', 'magical_athlete': 'ma', 'sanguosha': 'sgs',
 }
 BEGIN = '# table-pause: begin (tools/build_table_pause_guards.py)'
 END = '# table-pause: end'
@@ -209,7 +209,9 @@ def game_guards(namespaces=None):
         guarded = []
         for path in root.rglob('*.mcfunction'):
             name = path.relative_to(root).as_posix()[:-11]
-            original = i18n_read_text(path, encoding='utf-8')
+            # Only insert command guards. Decoding translated components back
+            # into Chinese here would lose existing keys when writing bytes.
+            original = path.read_text(encoding='utf-8')
             result, apply = augment(namespace, name, original, entries)
             if apply: guarded.append(name)
             if result != original:
@@ -288,13 +290,18 @@ def discard_inputs():
     ])
 
 
-def main():
-    changed, manifest = game_guards()
+def main(namespaces=None):
+    changed, manifest = game_guards(namespaces)
     discard_inputs()
     report = PACK / 'tools/table_pause_guard_manifest.json'
+    if namespaces is not None and report.exists():
+        manifest=dict(json.loads(report.read_text(encoding='utf8')),**manifest)
     report.write_bytes((json.dumps(manifest, ensure_ascii=False, indent=2) + '\n').encode('utf-8'))
     print(f'暂停护栏：{len(GAMES)} 个游戏，{sum(map(len, manifest.values()))} 个入口；更新 {changed} 个函数。')
 
 
 if __name__ == '__main__':
-    main()
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--namespace',action='append',choices=GAMES,help='Only rebuild named games, preserving other games and their manifest entries.')
+    main(parser.parse_args().namespace)

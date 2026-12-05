@@ -1,0 +1,20 @@
+# table-pause: begin (tools/build_table_pause_guards.py)
+execute if score @s ct_paused matches 1 run return 0
+execute if entity @s[type=minecraft:item,tag=ct.paused_return] run return 0
+execute on origin if score @s ct_paused matches 1 run return 0
+# table-pause: end
+$execute if predicate {condition:"minecraft:value_check",value:$(slice),range:0} run data modify entity @e[type=minecraft:marker,tag=sgs.actor,limit=1] data.sgs.allowed append value {code:236}
+scoreboard players operation #ui_code sgs_ctx = #ui_base sgs_ctx
+scoreboard players add #ui_code sgs_ctx 236
+execute store result storage sanguosha:ui cell.command int 1 run scoreboard players get #ui_code sgs_ctx
+$execute if predicate {condition:"minecraft:value_check",value:$(slice),range:0} run data modify storage sanguosha:ui fragment set value {"text":"줐텠할","font":"card:sanguosha/dialog","shadow_color":0,"click_event":{"action":"run_command","command":""},"hover_event":{"action":"show_text","value":{"text":"藤甲(♠2)\n普通杀、南蛮入侵、万箭齐发对你无效；受到火焰伤害时伤害加1。","color":"yellow"}}}
+$execute if predicate {condition:"minecraft:value_check",value:$(slice),range:1} run data modify storage sanguosha:ui fragment set value {"text":"중텡핡","font":"card:sanguosha/dialog","shadow_color":0,"click_event":{"action":"run_command","command":""},"hover_event":{"action":"show_text","value":{"text":"藤甲(♠2)\n普通杀、南蛮入侵、万箭齐发对你无效；受到火焰伤害时伤害加1。","color":"yellow"}}}
+$execute if predicate {condition:"minecraft:value_check",value:$(slice),range:2} run data modify storage sanguosha:ui fragment set value {"text":"줒텢핢","font":"card:sanguosha/dialog","shadow_color":0,"click_event":{"action":"run_command","command":""},"hover_event":{"action":"show_text","value":{"text":"藤甲(♠2)\n普通杀、南蛮入侵、万箭齐发对你无效；受到火焰伤害时伤害加1。","color":"yellow"}}}
+$execute if predicate {condition:"minecraft:value_check",value:$(slice),range:3} run data modify storage sanguosha:ui fragment set value {"text":"줓텣핣","font":"card:sanguosha/dialog","shadow_color":0,"click_event":{"action":"run_command","command":""},"hover_event":{"action":"show_text","value":{"text":"藤甲(♠2)\n普通杀、南蛮入侵、万箭齐发对你无效；受到火焰伤害时伤害加1。","color":"yellow"}}}
+$execute if predicate {condition:"minecraft:value_check",value:$(slice),range:4} run data modify storage sanguosha:ui fragment set value {"text":"줔텤핤","font":"card:sanguosha/dialog","shadow_color":0,"click_event":{"action":"run_command","command":""},"hover_event":{"action":"show_text","value":{"text":"藤甲(♠2)\n普通杀、南蛮入侵、万箭齐发对你无效；受到火焰伤害时伤害加1。","color":"yellow"}}}
+$execute if predicate {condition:"minecraft:value_check",value:$(slice),range:5} run data modify storage sanguosha:ui fragment set value {"text":"줕텥핥","font":"card:sanguosha/dialog","shadow_color":0,"click_event":{"action":"run_command","command":""},"hover_event":{"action":"show_text","value":{"text":"藤甲(♠2)\n普通杀、南蛮入侵、万箭齐发对你无效；受到火焰伤害时伤害加1。","color":"yellow"}}}
+$execute if predicate {condition:"minecraft:value_check",value:$(slice),range:6} run data modify storage sanguosha:ui fragment set value {"text":"줖텦핦","font":"card:sanguosha/dialog","shadow_color":0,"click_event":{"action":"run_command","command":""},"hover_event":{"action":"show_text","value":{"text":"藤甲(♠2)\n普通杀、南蛮入侵、万箭齐发对你无效；受到火焰伤害时伤害加1。","color":"yellow"}}}
+$execute if predicate {condition:"minecraft:value_check",value:$(slice),range:7} run data modify storage sanguosha:ui fragment set value {"text":"줗텧핧","font":"card:sanguosha/dialog","shadow_color":0,"click_event":{"action":"run_command","command":""},"hover_event":{"action":"show_text","value":{"text":"藤甲(♠2)\n普通杀、南蛮入侵、万箭齐发对你无效；受到火焰伤害时伤害加1。","color":"yellow"}}}
+function sanguosha:ui/fragment_command with storage sanguosha:ui cell
+execute if score @s sgs_selected matches 136 run data modify storage sanguosha:ui fragment.color set value "yellow"
+data modify storage sanguosha:ui grid.extra append from storage sanguosha:ui fragment

@@ -27,6 +27,7 @@ tag @a[tag=it.player] add ct.uninstall_member
 tag @a[tag=lh.player] add ct.uninstall_member
 tag @a[tag=ll.player] add ct.uninstall_member
 tag @a[tag=ma.player] add ct.uninstall_member
+tag @a[tag=sgs.player] add ct.uninstall_member
 tag @a[tag=sk.player] add ct.uninstall_member
 tag @a[tag=sp.player] add ct.uninstall_member
 tag @a[tag=un.player] add ct.uninstall_member

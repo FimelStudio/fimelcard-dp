@@ -15,6 +15,7 @@ from pathlib import Path
 
 from PIL import Image
 from boardgame_assets import PACK, RP, CARD, export_model
+from game_picker_ui import ICON_PITCH,build_fonts
 
 DOCS = PACK/'docs/game-icons'
 SOURCE = RP/'.source/splendor'
@@ -116,9 +117,10 @@ def register_font(image):
         bounds = image.crop((0, strip*32, 256, (strip+1)*32)).getchannel('A').getbbox()
         assert bounds is not None, '图标切片不得全透明'
         advance = math.floor(bounds[2]*9/32+.5)+1
-        spaces[chr(0xe800+22*8+strip)] = 80-advance
-        assert advance+spaces[chr(0xe800+22*8+strip)] == 80
+        spaces[chr(0xe800+22*8+strip)] = ICON_PITCH-advance
+        assert advance+spaces[chr(0xe800+22*8+strip)] == ICON_PITCH
     write(path, (json.dumps(body, ensure_ascii=False, indent=2)+'\n').encode('utf-8'))
+    build_fonts()
 
 
 def build(publish_dir=None, force_render=False, refresh_preview=True):

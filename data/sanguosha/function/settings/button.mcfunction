@@ -1,0 +1,1 @@
+$data modify storage sanguosha:settings dialog.body append value {type:"minecraft:plain_message",width:450,contents:{text:"",extra:[$(label)],underlined:true,click_event:{action:"run_command",command:"trigger sgs_settings set $(code)"}}}

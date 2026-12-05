@@ -1,0 +1,1 @@
+function sanguosha:inspect/image {"model":"public/082","description":{"text":"八卦阵(♣2)\n\n需要闪时可判定，红色结果视为打出一张闪；失败后仍可正常打出闪。","color":"white"}}

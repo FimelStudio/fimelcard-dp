@@ -7,7 +7,7 @@ PACK = Path(__file__).resolve().parents[1]
 ROOT = PACK / 'data/cardtable/function/chairs/settings'
 MINIMUM = {1: 4, 2: 2, 3: 2, 4: 2, 5: 3, 6: 3, 7: 3, 8: 2, 9: 2,
            10: 1, 11: 2, 12: 1, 13: 1, 14: 1, 15: 1, 16: 5, 17: 2,
-           18: 1, 19: 2, 20: 1, 21: 2, 22: 2, 23: 2}
+           18: 1, 19: 2, 20: 1, 21: 2, 22: 2, 23: 2, 24: 2}
 OBJECTIVES = {name: 'dummy' for name in ('ct_ch_epoch ct_ch_nonce ct_ch_load ct_ch_table '
               'ct_ch_game ct_ch_seen ct_ch_seat').split()}
 OBJECTIVES['ct_chair_pick'] = 'trigger'
@@ -32,6 +32,8 @@ function cardtable:chairs/layout/load
         for game, count in MINIMUM.items()) + '''
 # 飞行棋关闭电脑补位时须给至少两名真人留座。
 execute if score @s ct_game matches 15 if score @s ac_fill matches 2 run scoreboard players set #chair_min ct_ctx 2
+# 三国杀八人桌的身份局至少保留五个座位；四人桌可改玩团战。
+execute if score @s ct_game matches 24 if score @s ct_capacity matches 8 unless score @s sgs_mode matches 1 run scoreboard players set #chair_min ct_ctx 5
 ''')
     put('clear_session', '\n'.join(f'scoreboard players reset @s {objective}' for objective in OBJECTIVES))
     put('handle', '''

@@ -54,7 +54,8 @@ scoreboard players set @s ll_secret 0
 data merge entity @s {NoGravity:1b,Invisible:1b,Invulnerable:1b}
 ''')
         c=self.setup((7,9,6),extra=3)+self.open()+self.score('#ui_compiled','lt',1,'main_dialog_codec')
-        c+=self.check('data storage love_letter:ui cards.extra[{extra:[{text:"'+chr(0xE807)+'",font:"card:love_letter/dialog"}]}]','own_king_card_only')
+        from build_love_letter_shared import fragments
+        c+=self.check('data storage love_letter:ui cards.extra[{extra:[{text:"'+fragments(7)[0]+'",font:"card:love_letter/dialog"}]}]','own_king_card_only')
         c+=self.submit(10)+self.score(person(),'ll_pick',0,'first_card_select')+self.check('data storage love_letter:ui cards.extra[{extra:[{font:"card:love_letter/dialog_selected"}]}]','selected_gold_font')
         c+=self.submit(10)+self.score(person(),'ll_pick',-1,'same_card_deselect')
         c+=self.submit(10)+self.submit(11)+self.score(person(),'ll_pick',1,'other_card_transfer')
@@ -73,7 +74,8 @@ data merge entity @s {NoGravity:1b,Invisible:1b,Invulnerable:1b}
         self.case('guess',c)
         for phase,buffer in [(4,[8,5,7]),(5,[5,7])]:
             c=self.setup((8,9,6),extra=-1)+[f'scoreboard players set {TABLE} ll_phase {phase}',f'scoreboard players set {TABLE} ll_actor 1',f'data modify entity {TABLE} data.ll_buffer set value {buffer}']+self.open()+self.score('#ui_compiled','lt',1,f'chancellor_{phase}_codec')
-            c+=['execute store result score #cards lt run data get storage love_letter:ui cards.extra']+self.score('#cards','lt',len(buffer),f'chancellor_{phase}_all_private_candidates')
+            c+=['execute store result score #cards lt run data get storage love_letter:ui card_cells']+self.score('#cards','lt',len(buffer),f'chancellor_{phase}_all_private_candidates')
+            c+=['execute store result score #strips lt run data get storage love_letter:ui cards.extra']+self.score('#strips','lt',len(buffer)*6+5,f'chancellor_{phase}_all_six_strips')
             c+=self.submit(301 if phase==4 else 401)
             c+=self.score(part(),'ll_hand',5,f'chancellor_{phase}_routes_keep') if phase==4 else self.data(TABLE,'data.love_letter.deck',list(range(10))+[7,5],'chancellor_routes_bottom_order')
             self.case('chancellor_'+str(phase),c)
@@ -137,6 +139,9 @@ def prepare_target(target):
     """仅替换视觉生命周期回调；所有 UI、Dialog、规则引擎和设置均使用生产文件。"""
     for folder in ['ui','input','settings','rules','name','direct']:
         shutil.copytree(PACK/'data/love_letter/function'/folder,target/'data/love_letter/function'/folder,dirs_exist_ok=True)
+    # Production target labels pass through the common component adapter.
+    # The isolated fixture must include it rather than silently dropping calls.
+    shutil.copytree(PACK/'data/cardtable/function/i18n',target/'data/cardtable/function/i18n',dirs_exist_ok=True)
     shutil.copytree(PACK/'data/love_letter/loot_table',target/'data/love_letter/loot_table',dirs_exist_ok=True)
     for name,body in {'game/init_table':'# 此验收只检查已有合法设置，不创建桌面视觉。',
                       'game/resign':'function love_letter:engine/resign',

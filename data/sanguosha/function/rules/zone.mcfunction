@@ -1,0 +1,3 @@
+function sanguosha:rules/other
+execute if score #legal sgs_ctx matches 0 run return 0
+execute unless data entity @e[type=minecraft:marker,tag=sgs.target,limit=1] data.sgs.hand[0] unless data entity @e[type=minecraft:marker,tag=sgs.target,limit=1] data.sgs.equipment.weapon.id unless data entity @e[type=minecraft:marker,tag=sgs.target,limit=1] data.sgs.equipment.armor.id unless data entity @e[type=minecraft:marker,tag=sgs.target,limit=1] data.sgs.equipment.offhorse.id unless data entity @e[type=minecraft:marker,tag=sgs.target,limit=1] data.sgs.equipment.defhorse.id unless data entity @e[type=minecraft:marker,tag=sgs.target,limit=1] data.sgs.judges[0] run return run function sanguosha:rules/fail {"text":{"text":"这名玩家的手牌、装备区和判定区都没有牌。","color":"red"}}

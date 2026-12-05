@@ -6,9 +6,9 @@ A multiplayer card and board game datapack for Minecraft Java 26.2. Created by *
 
 [Download datapack and resource pack](https://studiofimel.com/#/works/fimel-card) · [Documentation](https://github.com/FimelStudio/fimelcard-dp/blob/main/docs/README.md) · [Datapack repository](https://github.com/FimelStudio/fimelcard-dp) · [Resource pack repository](https://github.com/FimelStudio/fimelcard-rp)
 
-New to these games? See the [beginner manuals and component galleries for all 23 games](docs/releases/rules/README.md). Each game has its own guide covering setup, turns, controls, card or racer abilities, and component images. The linked manuals are currently in Chinese.
+New to these games? See the [beginner manuals and component galleries for all 24 games](docs/releases/rules/README.md). Each game has its own guide covering setup, turns, controls, card or racer abilities, and component images. The linked manuals are currently in Chinese.
 
-The in-game text supports Simplified Chinese and English. Install the matching resource pack and select **English (US)** in your client language settings. Each player can use a different language at the same table. Card and board textures are not translated. See the [localization guide](docs/多语言接入规范.md) for translation sources, terminology, and maintenance.
+The original 23 games support Simplified Chinese and English; the newly added Sanguosha currently uses Chinese only. Install the matching resource pack and select **English (US)** in your client language settings for translated games. Each player can use a different language at the same table. Card and board textures are not translated. See the [localization guide](docs/多语言接入规范.md) for translation sources, terminology, and maintenance.
 
 Q, F, Shift, and mouse buttons in this README refer to the default controls. In-game control hints display each player's actual key bindings.
 
@@ -69,6 +69,8 @@ To register an existing tabletop without changing its blocks, stand on the cente
 
 Right-click an empty chair to sit, then use the central menu to choose a game, adjust settings, and start. How to Play at the table edge is always available. Sneak to dismount in the lobby and leave your seat. Dismounting during a game retains your participation; right-click your original chair to return. End Game starts an early-ending vote, with progress reported in chat.
 
+The game picker shows six icons per row. Use the two text rows at the top to filter by **All / Cooperative / Competitive** and **All / 1–8 players**. Clicking an option refreshes your own window immediately; selected options are bold gold. Both filters reset to All whenever you reopen the picker. Player counts include supported bot-filled modes; four-seat tables cannot match 5–8 human players. Filtering does not change the selected game or its settings.
+
 Game settings use a single page of text options. Click to apply changes immediately; use plus/minus for numbers. Below Table Theme, adjust the **seat count** while in the lobby. Four/eight seats are enabled by default. Keep at least the game's minimum seats and enough for seated players; occupied chairs are retained. If only one chair remains along a side of an eight-seat table, it centers automatically. Switching games enables enough seats for the new game's minimum.
 
 **If any participant disconnects, the whole table pauses until all original players return. There is no timeout ending.** Actions, clocks, bots, and dealing freeze. A table vote or administrator abort can end the paused game. If it ended while someone was offline, their old items, role, and tags are cleared when they return. This applies to every game.
@@ -102,6 +104,7 @@ Four-seat tables hold at most four players; use an eight-seat table for larger g
 | [CATAN](docs/releases/rules/21-卡坦岛.md) | 2-4 | No OP needed | Dice production, player/harbor trading, roads, settlements, and development cards; reach 10 points on your turn |
 | [Splendor](docs/releases/rules/22-璀璨宝石.md) | 2-4 | No OP needed | Collect gems, reserve/buy developments, gain bonuses and nobles; 15 points triggers an equal-turn final round |
 | [Magical Athlete](docs/releases/rules/23-胡闹运动会.md) | 2-6 | No OP needed | Draft unusual racers, roll, and resolve ability chains on two tracks; highest four-race total wins |
+| [Sanguosha](docs/releases/rules/24-三国杀.md) | Identity: 5–8; teams: 2/4/6/8 | No OP needed | 25 heroes, 160 standard and maneuver cards, held-card controls and commander/vanguard 3v3; Chinese only |
 
 **Every game is playable without OP under its default settings.** Decrypto, Off-Topic Answers, and ito default to Book mode. Switching to dialog-based free-text input requires the submitting player to have OP. Chess and Xiangqi assign sides by seat by default; White/Red moves first.
 

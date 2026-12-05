@@ -12,6 +12,7 @@ scoreboard players set @s ll_action 0
 scoreboard players enable @s ll_action
 data modify storage love_letter:ui buttons set value []
 data modify storage love_letter:ui cards set value {text:"",shadow_color:0,extra:[]}
+data modify storage love_letter:ui card_cells set value []
 data modify storage love_letter:ui info set value {text:"",extra:[]}
 data modify storage love_letter:ui rows set value {text:"",extra:[]}
 # 原中文：["等待其他玩家。"]

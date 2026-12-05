@@ -12,6 +12,7 @@ from pathlib import Path
 from PIL import Image
 from boardgame_assets import PACK, RP, CARD, export_model
 from build_splendor_icon import render, write
+from game_picker_ui import ICON_PITCH,build_fonts
 
 SOURCE=RP/'.source/magical_athlete'
 DOCS=PACK/'docs/game-icons'
@@ -69,8 +70,9 @@ def register_font(image):
     for strip in range(8):
         bounds=image.crop((0,strip*32,256,(strip+1)*32)).getchannel('A').getbbox()
         assert bounds is not None
-        spaces[chr(0xe800+23*8+strip)]=80-(math.floor(bounds[2]*9/32+.5)+1)
+        spaces[chr(0xe800+23*8+strip)]=ICON_PITCH-(math.floor(bounds[2]*9/32+.5)+1)
     write(path,(json.dumps(body,ensure_ascii=False,indent=2)+'\n').encode('utf-8'))
+    build_fonts()
 
 
 # 现行图标改用独立SVG模板，避免旧版圆形立牌插画在生成时复活。

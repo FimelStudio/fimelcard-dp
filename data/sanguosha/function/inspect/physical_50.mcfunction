@@ -1,0 +1,1 @@
+function sanguosha:inspect/image {"model":"public/050","description":{"text":"丈八蛇矛(♠Q)\n\n可把两张手牌当一张杀使用或打出；两牌同为红／黑时视为该颜色，否则无色。","color":"white"}}

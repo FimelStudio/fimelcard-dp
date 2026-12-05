@@ -59,6 +59,12 @@ def make_dialog(namespace):
     if namespace=='liars_holdem':
         dialog['action']={'label':{'text':'查看牌型大小','color':'gold'},'width':140,
                           'action':{'type':'minecraft:run_command','command':'trigger lh_help set 1'}}
+    if namespace=='sanguosha':
+        from build_sanguosha_gallery import gallery_button
+        dialog['type']='minecraft:multi_action'
+        dialog['actions']=[gallery_button(2)]
+        dialog['exit_action']=dialog.pop('action')
+        dialog['columns']=1
     return dialog
 
 
