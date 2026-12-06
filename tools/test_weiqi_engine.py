@@ -224,6 +224,8 @@ def run(suite):
         suite.files['case/'+args.case]=re.sub(r'schedule function '+NS+r':[a-z0-9_/]+ 1t',f'schedule function {NS}:finish 1t',suite.files['case/'+args.case]);suite.expected=re.findall(TOKEN+r'_PASS ([a-z0-9_]+)',suite.files['case/'+args.case])
     output=Path(tempfile.mkdtemp(prefix='fimel-weiqi-engine-'));target=output/'packs/fimel_cards'
     shutil.copytree(PACK/'data/weiqi/function/engine',target/'data/weiqi/function/engine')
+    helpers=PACK/'data/weiqi/function/_compact'
+    if helpers.exists():shutil.copytree(helpers,target/'data/weiqi/function/_compact')
     shutil.copy2(PACK/'pack.mcmeta',target/'pack.mcmeta')
     for name,body in suite.files.items():
         path=target/'data'/NS/'function'/(name+'.mcfunction');path.parent.mkdir(parents=True,exist_ok=True);path.write_text(body,encoding='utf8')

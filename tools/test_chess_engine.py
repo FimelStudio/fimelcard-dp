@@ -281,6 +281,8 @@ def run(args):
     if args.output: output.mkdir(parents=True,exist_ok=False)
     target=output/'packs'/'chess_engine'
     shutil.copytree(args.pack/'data/chess/function/engine',target/'data/chess/function/engine')
+    helpers=args.pack/'data/chess/function/_compact'
+    if helpers.exists():shutil.copytree(helpers,target/'data/chess/function/_compact')
     shutil.copy2(args.pack/'pack.mcmeta',target/'pack.mcmeta')
     suite=Suite();suite.build(args.oracle_path)
     for name,body in suite.files.items():

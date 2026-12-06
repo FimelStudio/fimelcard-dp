@@ -82,9 +82,9 @@ def metadata(game, capacity):
 def build_templates(pack, capacity, meta):
     from game_picker_ui import render_icons, game_number
     dialog = render_icons(meta)
-    dialog['body'] = dialog['body'][:3]
-    dialog['body'][0]['contents'] = '__kind_row__'
-    dialog['body'][1]['contents'] = '__count_row__'
+    dialog['body'] = dialog['body'][:2]
+    dialog['body'][1]['contents']['extra'][0] = '__kind_row__'
+    dialog['body'][1]['contents']['extra'][2] = '__count_row__'
     source = js(dialog).replace('"__kind_row__"', '$(kind_row)').replace('"__count_row__"', '$(count_row)')
     entries = []
     for action in meta['actions']:
@@ -117,6 +117,9 @@ def build_runtime(pack):
     # 保留原有注册器依赖的open中pN字段和桌型分支；只替换最终显示入口。
     path = root / 'menu/picker/open.mcfunction'
     text = path.read_text(encoding='utf-8')
+    close_enable = 'scoreboard players enable @a[tag=ct.switch_actor,limit=1] ct_ui_close'
+    if close_enable not in text:
+        text = 'scoreboard players set @a[tag=ct.switch_actor,limit=1] ct_ui_close 0\n' + close_enable + '\n' + text
     text = text.replace('menu/picker/show8 with', 'menu/picker/prepare8 with').replace('menu/picker/show4 with', 'menu/picker/prepare4 with')
     anchor = 'execute if score @s ct_capacity matches 8 run return'
     line = 'function cardtable:menu/picker/filters with storage cardtable:picker\n'

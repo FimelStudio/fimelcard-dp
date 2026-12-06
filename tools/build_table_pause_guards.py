@@ -129,6 +129,9 @@ def remove_legacy_offline(name, lines):
 
 
 def augment(namespace, name, text, extra_entries=()):
+    # Shared bodies already contain their original executable commands.
+    # Compaction excludes input guards and never changes their policy.
+    if text.startswith('# fimel:shared-v1\n'):return text,False
     clean = strip_guards(text)
     if name.startswith('rules/'): clean = rules_text(clean)
     lines = remove_legacy_offline(name, clean.splitlines())
@@ -298,6 +301,10 @@ def main(namespaces=None):
         manifest=dict(json.loads(report.read_text(encoding='utf8')),**manifest)
     report.write_bytes((json.dumps(manifest, ensure_ascii=False, indent=2) + '\n').encode('utf-8'))
     print(f'暂停护栏：{len(GAMES)} 个游戏，{sum(map(len, manifest.values()))} 个入口；更新 {changed} 个函数。')
+    from compact_game_functions import build as compact
+    savings=compact(namespaces,apply=True)
+    total=sum(info['before_bytes']-info['after_bytes'] for info in savings.values())
+    print(f'共享固定参数函数：{len(savings)} 个游戏，运行文件减少 {total:,} 字节；命令展开校验通过。')
 
 
 if __name__ == '__main__':

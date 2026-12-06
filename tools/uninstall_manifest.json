@@ -1398,6 +1398,7 @@
     "cardtable:layout",
     "cardtable:menu",
     "cardtable:picker",
+    "cardtable:picker_about",
     "cardtable:result",
     "cardtable:session",
     "cardtable:settings",

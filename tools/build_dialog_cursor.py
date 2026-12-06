@@ -6,6 +6,11 @@ import re
 
 PACK = Path(__file__).resolve().parents[1]
 PATHS = {
+    'cardtable': {
+        'meme/meme_dialog',
+        *{f'meme/picture_page_{page}' for page in range(3)},
+        *{f'meme/voice_page_{page}' for page in range(2)},
+    },
     'uno': {'ui/show'},
     'doudizhu': {'dialog/show'},
     'magical_athlete': {'ui/show'},

@@ -1,21 +1,2 @@
-execute unless score #b4 gm_ctx matches 0 run return 0
-scoreboard players set #neighbor gm_ctx 0
-execute if score #b2 gm_ctx matches -1..1 unless score #b2 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b3 gm_ctx matches -1..1 unless score #b3 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b5 gm_ctx matches -1..1 unless score #b5 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b6 gm_ctx matches -1..1 unless score #b6 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b21 gm_ctx matches -1..1 unless score #b21 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b22 gm_ctx matches -1..1 unless score #b22 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b23 gm_ctx matches -1..1 unless score #b23 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b24 gm_ctx matches -1..1 unless score #b24 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b25 gm_ctx matches -1..1 unless score #b25 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b40 gm_ctx matches -1..1 unless score #b40 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b41 gm_ctx matches -1..1 unless score #b41 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b42 gm_ctx matches -1..1 unless score #b42 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b43 gm_ctx matches -1..1 unless score #b43 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b44 gm_ctx matches -1..1 unless score #b44 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute unless score #neighbor gm_ctx matches 1 run return 0
-scoreboard players set #candidate gm_ctx 4
-execute if score #stage gm_ctx matches 2 run return run function gomoku:ai/reply {sq:4}
-function gomoku:ai/score {sq:4}
-function gomoku:ai/consider
+# fimel:shared-v1
+return run function gomoku:_compact/39631e0e026bd6f0 {"a":4,"b":2,"c":3,"d":5,"e":6,"f":21,"g":22,"h":23,"i":24,"j":25,"k":40,"l":41,"m":42,"n":43,"o":44}

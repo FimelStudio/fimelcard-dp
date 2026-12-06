@@ -1,24 +1,2 @@
-execute unless score #actor ca_ctx matches 1 if score #n ca_ctx matches 1.. if score #vo40 ca_ctx matches 1 run scoreboard players set #victim1 ca_ctx 1
-execute unless score #actor ca_ctx matches 2 if score #n ca_ctx matches 2.. if score #vo40 ca_ctx matches 2 run scoreboard players set #victim2 ca_ctx 1
-execute unless score #actor ca_ctx matches 3 if score #n ca_ctx matches 3.. if score #vo40 ca_ctx matches 3 run scoreboard players set #victim3 ca_ctx 1
-execute unless score #actor ca_ctx matches 4 if score #n ca_ctx matches 4.. if score #vo40 ca_ctx matches 4 run scoreboard players set #victim4 ca_ctx 1
-execute unless score #actor ca_ctx matches 1 if score #n ca_ctx matches 1.. if score #vo44 ca_ctx matches 1 run scoreboard players set #victim1 ca_ctx 1
-execute unless score #actor ca_ctx matches 2 if score #n ca_ctx matches 2.. if score #vo44 ca_ctx matches 2 run scoreboard players set #victim2 ca_ctx 1
-execute unless score #actor ca_ctx matches 3 if score #n ca_ctx matches 3.. if score #vo44 ca_ctx matches 3 run scoreboard players set #victim3 ca_ctx 1
-execute unless score #actor ca_ctx matches 4 if score #n ca_ctx matches 4.. if score #vo44 ca_ctx matches 4 run scoreboard players set #victim4 ca_ctx 1
-execute unless score #actor ca_ctx matches 1 if score #n ca_ctx matches 1.. if score #vo39 ca_ctx matches 1 run scoreboard players set #victim1 ca_ctx 1
-execute unless score #actor ca_ctx matches 2 if score #n ca_ctx matches 2.. if score #vo39 ca_ctx matches 2 run scoreboard players set #victim2 ca_ctx 1
-execute unless score #actor ca_ctx matches 3 if score #n ca_ctx matches 3.. if score #vo39 ca_ctx matches 3 run scoreboard players set #victim3 ca_ctx 1
-execute unless score #actor ca_ctx matches 4 if score #n ca_ctx matches 4.. if score #vo39 ca_ctx matches 4 run scoreboard players set #victim4 ca_ctx 1
-execute unless score #actor ca_ctx matches 1 if score #n ca_ctx matches 1.. if score #vo34 ca_ctx matches 1 run scoreboard players set #victim1 ca_ctx 1
-execute unless score #actor ca_ctx matches 2 if score #n ca_ctx matches 2.. if score #vo34 ca_ctx matches 2 run scoreboard players set #victim2 ca_ctx 1
-execute unless score #actor ca_ctx matches 3 if score #n ca_ctx matches 3.. if score #vo34 ca_ctx matches 3 run scoreboard players set #victim3 ca_ctx 1
-execute unless score #actor ca_ctx matches 4 if score #n ca_ctx matches 4.. if score #vo34 ca_ctx matches 4 run scoreboard players set #victim4 ca_ctx 1
-execute unless score #actor ca_ctx matches 1 if score #n ca_ctx matches 1.. if score #vo29 ca_ctx matches 1 run scoreboard players set #victim1 ca_ctx 1
-execute unless score #actor ca_ctx matches 2 if score #n ca_ctx matches 2.. if score #vo29 ca_ctx matches 2 run scoreboard players set #victim2 ca_ctx 1
-execute unless score #actor ca_ctx matches 3 if score #n ca_ctx matches 3.. if score #vo29 ca_ctx matches 3 run scoreboard players set #victim3 ca_ctx 1
-execute unless score #actor ca_ctx matches 4 if score #n ca_ctx matches 4.. if score #vo29 ca_ctx matches 4 run scoreboard players set #victim4 ca_ctx 1
-execute unless score #actor ca_ctx matches 1 if score #n ca_ctx matches 1.. if score #vo35 ca_ctx matches 1 run scoreboard players set #victim1 ca_ctx 1
-execute unless score #actor ca_ctx matches 2 if score #n ca_ctx matches 2.. if score #vo35 ca_ctx matches 2 run scoreboard players set #victim2 ca_ctx 1
-execute unless score #actor ca_ctx matches 3 if score #n ca_ctx matches 3.. if score #vo35 ca_ctx matches 3 run scoreboard players set #victim3 ca_ctx 1
-execute unless score #actor ca_ctx matches 4 if score #n ca_ctx matches 4.. if score #vo35 ca_ctx matches 4 run scoreboard players set #victim4 ca_ctx 1
+# fimel:shared-v1
+return run function catan:_compact/414ad8e471ae0154 {"a":40,"b":44,"c":39,"d":34,"e":29,"f":35}

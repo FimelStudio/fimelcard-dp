@@ -1,18 +1,2 @@
-execute unless score #b341 gm_ctx matches 0 run return 0
-scoreboard players set #neighbor gm_ctx 0
-execute if score #b301 gm_ctx matches -1..1 unless score #b301 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b302 gm_ctx matches -1..1 unless score #b302 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b303 gm_ctx matches -1..1 unless score #b303 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b320 gm_ctx matches -1..1 unless score #b320 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b321 gm_ctx matches -1..1 unless score #b321 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b322 gm_ctx matches -1..1 unless score #b322 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b339 gm_ctx matches -1..1 unless score #b339 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b340 gm_ctx matches -1..1 unless score #b340 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b358 gm_ctx matches -1..1 unless score #b358 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b359 gm_ctx matches -1..1 unless score #b359 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b360 gm_ctx matches -1..1 unless score #b360 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute unless score #neighbor gm_ctx matches 1 run return 0
-scoreboard players set #candidate gm_ctx 341
-execute if score #stage gm_ctx matches 2 run return run function gomoku:ai/reply {sq:341}
-function gomoku:ai/score {sq:341}
-function gomoku:ai/consider
+# fimel:shared-v1
+return run function gomoku:_compact/8e25619c7b3e11bf {"a":341,"b":301,"c":302,"d":303,"e":320,"f":321,"g":322,"h":339,"i":340,"j":358,"k":359,"l":360}

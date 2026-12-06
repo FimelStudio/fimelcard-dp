@@ -1,26 +1,2 @@
-execute unless score #b333 gm_ctx matches 0 run return 0
-scoreboard players set #neighbor gm_ctx 0
-execute if score #b293 gm_ctx matches -1..1 unless score #b293 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b294 gm_ctx matches -1..1 unless score #b294 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b295 gm_ctx matches -1..1 unless score #b295 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b296 gm_ctx matches -1..1 unless score #b296 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b297 gm_ctx matches -1..1 unless score #b297 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b312 gm_ctx matches -1..1 unless score #b312 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b313 gm_ctx matches -1..1 unless score #b313 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b314 gm_ctx matches -1..1 unless score #b314 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b315 gm_ctx matches -1..1 unless score #b315 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b316 gm_ctx matches -1..1 unless score #b316 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b331 gm_ctx matches -1..1 unless score #b331 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b332 gm_ctx matches -1..1 unless score #b332 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b334 gm_ctx matches -1..1 unless score #b334 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b335 gm_ctx matches -1..1 unless score #b335 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b350 gm_ctx matches -1..1 unless score #b350 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b351 gm_ctx matches -1..1 unless score #b351 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b352 gm_ctx matches -1..1 unless score #b352 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b353 gm_ctx matches -1..1 unless score #b353 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b354 gm_ctx matches -1..1 unless score #b354 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute unless score #neighbor gm_ctx matches 1 run return 0
-scoreboard players set #candidate gm_ctx 333
-execute if score #stage gm_ctx matches 2 run return run function gomoku:ai/reply {sq:333}
-function gomoku:ai/score {sq:333}
-function gomoku:ai/consider
+# fimel:shared-v1
+return run function gomoku:_compact/c9e4a315feebc628 {"a":333,"b":293,"c":294,"d":295,"e":296,"f":297,"g":312,"h":313,"i":314,"j":315,"k":316,"l":331,"m":332,"n":334,"o":335,"p":350,"q":351,"r":352,"s":353,"t":354}

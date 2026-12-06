@@ -9,7 +9,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.dialog.body.PlainMessage;
 
-/** Only exercises the public game picker; inherits disposable real-player plumbing. */
+/** Public picker and meme/voice cursor regressions in disposable real-player plumbing. */
 public final class GamePickerPlayTest extends SanguoshaPlayTest {
     public static void main(String[] args) throws Exception {
         registerLoader(new GamePickerPlayTest());
@@ -40,11 +40,85 @@ public final class GamePickerPlayTest extends SanguoshaPlayTest {
     }
     String action(ObservedPlayer player,String selector,int code) {
         int base=cmd("scoreboard players get "+selector+" ct_pick_base");
-        return dialogCommand(player,"set "+(base+code));
+        return publishedCommand(player,"set "+(base+code));
     }
     void click(ObservedPlayer player,String selector,int code) {
+        keepOpen(player,"picker_before_"+code);
+        int cleared=player.observedConnection.clearedDialogs;
         command(player.createCommandSourceStack(),action(player,selector,code));
         as(selector,"cardtable:menu/picker/handle");
+        if(code>=30)eq("picker_filter_"+code+"_no_clear",player.observedConnection.clearedDialogs,cleared);
+    }
+    void keepOpen(ObservedPlayer player,String label) {
+        eq(label+"_client_keeps_window",player.lastDialog.common().afterAction()==net.minecraft.server.dialog.DialogAction.NONE?1:0,1);
+    }
+    void aboutChecks() {
+        int before=one.shown,nonce=cmd("scoreboard players get "+P1+" ct_pick_base");
+        click(one,P1,49);
+        eq("about_opens_in_same_callback",one.shown,before+1);
+        eq("about_replaces_previous_nonce",cmd("scoreboard players get "+P1+" ct_pick_base")!=nonce?1:0,1);
+        keepOpen(one,"about");
+        String text=one.lastDialog.common().body().stream().filter(b->b instanceof PlainMessage).map(b->((PlainMessage)b).contents().getString()).collect(java.util.stream.Collectors.joining());
+        eq("about_names_both_authors",text.contains("歪浪Ylong")&&text.contains("水晶Cesmos")?1:0,1);
+        var about=(net.minecraft.server.dialog.MultiActionDialog)one.lastDialog;
+        eq("about_four_website_buttons",about.actions().size(),4);
+        String[] urls={"https://studiofimel.com/works","https://qm.qq.com/q/WVvNr3OocQ","https://discord.gg/X9aVJJVvA","https://space.bilibili.com/313686648"};
+        for(int i=0;i<urls.length;i++) {
+            var event=about.actions().get(i).action().orElseThrow().createAction(java.util.Map.of()).orElseThrow();
+            eq("about_native_url_"+i,event instanceof net.minecraft.network.chat.ClickEvent.OpenUrl link&&link.uri().toString().equals(urls[i])?1:0,1);
+        }
+        int own=cmd("scoreboard players get "+P1+" ct_pick_base");
+        click(two,P2,49);
+        eq("other_author_window_preserves_own_nonce",cmd("scoreboard players get "+P1+" ct_pick_base"),own);
+        click(one,P1,50);expect("about_return_preserves_filtered_games",one,3,19);
+        eq("about_return_preserves_kind",cmd("scoreboard players get "+P1+" ct_pick_kind"),1);
+        eq("about_return_preserves_count",cmd("scoreboard players get "+P1+" ct_pick_count"),0);
+        click(two,P2,50);eq("other_about_return_preserves_all_games",icons(two).size(),24);
+    }
+    void memeClick(int code,boolean replacement,String label) {
+        keepOpen(one,label);
+        int cleared=one.observedConnection.clearedDialogs,shown=one.shown;
+        command(one.createCommandSourceStack(),publishedCommand(one,"set "+code));
+        as(P1,"cardtable:meme/tick");
+        eq(label+"_no_clear",one.observedConnection.clearedDialogs,cleared);
+        eq(label+"_refresh",one.shown,shown+(replacement?1:0));
+        keepOpen(one,label+"_after");
+    }
+    String publishedCommand(ObservedPlayer player,String match) {
+        for(var body:player.lastDialog.common().body())if(body instanceof PlainMessage message) {
+            String command=textCommand(message.contents(),match);if(command!=null)return command;
+        }
+        var buttons=new java.util.ArrayList<net.minecraft.server.dialog.ActionButton>();
+        if(player.lastDialog instanceof net.minecraft.server.dialog.MultiActionDialog multi) {
+            buttons.addAll(multi.actions());multi.exitAction().ifPresent(buttons::add);
+        }
+        if(player.lastDialog instanceof net.minecraft.server.dialog.NoticeDialog notice)buttons.add(notice.action());
+        for(var button:buttons)if(button.action().isPresent()) {
+            var event=button.action().get().createAction(java.util.Map.of());
+            if(event.isPresent()&&event.get() instanceof net.minecraft.network.chat.ClickEvent.RunCommand run&&run.command().endsWith(match))return run.command();
+        }
+        throw new AssertionError("No published action for "+match);
+    }
+    void memeChecks() {
+        as(P1,"cardtable:meme/meme_dialog");
+        memeClick(201,true,"meme_open_pictures");
+        memeClick(3001,true,"meme_next_picture_page");
+        memeClick(3002,true,"meme_last_picture_page");
+        memeClick(49,false,"meme_send_picture");
+        memeClick(50,false,"meme_picture_cooldown");
+        memeClick(3001,true,"meme_previous_picture_page");
+        memeClick(3000,true,"meme_first_picture_page");
+        memeClick(200,true,"meme_back_to_categories");
+        memeClick(202,true,"meme_open_voices");
+        memeClick(4001,true,"meme_next_voice_page");
+        memeClick(1017,false,"meme_send_voice");
+        memeClick(1018,false,"meme_voice_cooldown");
+        memeClick(4000,true,"meme_first_voice_page");
+        memeClick(200,true,"meme_voice_back_to_categories");
+        int cleared=one.observedConnection.clearedDialogs;
+        command(one.createCommandSourceStack(),publishedCommand(one,"trigger ct_ui_close set 1"));
+        as(P1,"cardtable:dialog/close");
+        eq("meme_close_button_closes_once",one.observedConnection.clearedDialogs,cleared+1);
     }
     void runPicker(GameTestHelper helper) {
         try {
@@ -61,7 +135,9 @@ public final class GamePickerPlayTest extends SanguoshaPlayTest {
             }
             open(one,P1);
             eq("initial_directory_has_24_icons",icons(one).size(),24);
-            eq("icon_rows_share_one_content_widget",one.lastDialog.common().body().size(),4);
+            eq("author_filters_and_icons_use_three_widgets",one.lastDialog.common().body().size(),3);
+            var header=(PlainMessage)one.lastDialog.common().body().get(1);
+            eq("three_filter_lines_share_one_widget",header.contents().getString().split("\n",-1).length,3);
             check("last_icon_row_uses_four_pixel_baseline_gap","data storage cardtable:picker row.contents.extra[{font:\"card:game_icons/row_3\"}]");
             eq("kind_defaults_all",cmd("scoreboard players get "+P1+" ct_pick_kind"),0);
             eq("count_defaults_all",cmd("scoreboard players get "+P1+" ct_pick_count"),0);
@@ -77,6 +153,7 @@ public final class GamePickerPlayTest extends SanguoshaPlayTest {
             eq("first_filter_stays_after_other_player_open",cmd("scoreboard players get "+P1+" ct_pick_kind"),1);
             eq("second_player_filter_is_independent",cmd("scoreboard players get "+P2+" ct_pick_kind"),0);
             click(one,P1,40);expect("count_all_preserves_kind",one,3,19);
+            aboutChecks();
             click(one,P1,32);eq("competitive_excludes_pure_coop",icons(one).contains(3)?1:0,0);
             eq("mixed_mode_game_in_competitive",icons(one).contains(19)?1:0,1);
             click(one,P1,43);eq("sgs_three_players_is_not_supported",icons(one).contains(24)?1:0,0);
@@ -104,6 +181,7 @@ public final class GamePickerPlayTest extends SanguoshaPlayTest {
             command(one.createCommandSourceStack(),pending);as(P1,"cardtable:menu/picker/handle");
             eq("started_table_rejects_old_filter",cmd("scoreboard players get "+C+" ct_game"),3);
             eq("started_table_invalidates_picker",cmd("scoreboard players get "+P1+" ct_pick_table"),-999);
+            memeChecks();
             System.out.println("SGS_PLAY_FINISHED "+passed);helper.succeed();
         } catch(Throwable error) {
             error.printStackTrace();System.out.println("SGS_PLAY_FAILED "+error.getMessage());helper.fail(error.toString());

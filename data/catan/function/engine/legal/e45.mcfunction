@@ -1,9 +1,2 @@
-scoreboard players set #valid ca_ctx 0
-execute unless score #eo45 ca_ctx matches 0 run return 0
-execute if score #phase ca_ctx matches 2 unless score #setup_vertex ca_ctx matches 30 unless score #setup_vertex ca_ctx matches 36 run return 0
-execute if score #vo30 ca_ctx = #actor ca_ctx run return run scoreboard players set #valid ca_ctx 1
-execute if score #vo30 ca_ctx matches 0 if score #eo36 ca_ctx = #actor ca_ctx run return run scoreboard players set #valid ca_ctx 1
-execute if score #vo30 ca_ctx matches 0 if score #eo44 ca_ctx = #actor ca_ctx run return run scoreboard players set #valid ca_ctx 1
-execute if score #vo36 ca_ctx = #actor ca_ctx run return run scoreboard players set #valid ca_ctx 1
-execute if score #vo36 ca_ctx matches 0 if score #eo46 ca_ctx = #actor ca_ctx run return run scoreboard players set #valid ca_ctx 1
-execute if score #vo36 ca_ctx matches 0 if score #eo52 ca_ctx = #actor ca_ctx run return run scoreboard players set #valid ca_ctx 1
+# fimel:shared-v1
+return run function catan:_compact/c8027803cc9e318e {"a":45,"b":30,"c":36,"d":36,"e":44,"f":46,"g":52}

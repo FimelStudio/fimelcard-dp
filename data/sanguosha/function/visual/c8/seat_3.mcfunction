@@ -1,24 +1,2 @@
-function sanguosha:visual/ensure {id:60,x:1.52000,z:-0.90000,yaw:90,seat:3,slot:0,scale:0.34,width:0.21250}
-function sanguosha:visual/update {id:60,seat:3,slot:"hero",index:0}
-function sanguosha:visual/ensure {id:61,x:1.52000,z:-0.60000,yaw:90,seat:3,slot:1,scale:0.34,width:0.21250}
-function sanguosha:visual/update {id:61,seat:3,slot:"role",index:0}
-function sanguosha:visual/ensure {id:62,x:1.52000,z:-0.30000,yaw:90,seat:3,slot:2,scale:0.34,width:0.21250}
-function sanguosha:visual/update {id:62,seat:3,slot:"health",index:0}
-function sanguosha:visual/ensure {id:63,x:1.19000,z:-0.93000,yaw:90,seat:3,slot:3,scale:0.26,width:0.16250}
-function sanguosha:visual/update {id:63,seat:3,slot:"weapon",index:0}
-function sanguosha:visual/ensure {id:64,x:1.19000,z:-0.71000,yaw:90,seat:3,slot:4,scale:0.26,width:0.16250}
-function sanguosha:visual/update {id:64,seat:3,slot:"armor",index:0}
-function sanguosha:visual/ensure {id:65,x:1.19000,z:-0.49000,yaw:90,seat:3,slot:5,scale:0.26,width:0.16250}
-function sanguosha:visual/update {id:65,seat:3,slot:"offhorse",index:0}
-function sanguosha:visual/ensure {id:66,x:1.19000,z:-0.27000,yaw:90,seat:3,slot:6,scale:0.26,width:0.16250}
-function sanguosha:visual/update {id:66,seat:3,slot:"defhorse",index:0}
-function sanguosha:visual/ensure {id:67,x:0.90000,z:-0.73000,yaw:90,seat:3,slot:7,scale:0.18,width:0.11250}
-function sanguosha:visual/update {id:67,seat:3,slot:"judge",index:0}
-function sanguosha:visual/ensure {id:68,x:0.90000,z:-0.60000,yaw:90,seat:3,slot:8,scale:0.18,width:0.11250}
-function sanguosha:visual/update {id:68,seat:3,slot:"judge",index:1}
-function sanguosha:visual/ensure {id:69,x:0.90000,z:-0.47000,yaw:90,seat:3,slot:9,scale:0.18,width:0.11250}
-function sanguosha:visual/update {id:69,seat:3,slot:"judge",index:2}
-function sanguosha:visual/ensure {id:70,x:1.49000,z:-0.08000,yaw:90,seat:3,slot:10,scale:0.25,width:0.15625}
-function sanguosha:visual/update {id:70,seat:3,slot:"last",index:3}
-function sanguosha:visual/ensure {id:71,x:1.49000,z:-0.03500,yaw:90,seat:3,slot:11,scale:0.25,width:0.15625}
-function sanguosha:visual/update {id:71,seat:3,slot:"last_material",index:4}
+# fimel:shared-v1
+return run function sanguosha:_compact/6e9eb88aded9b1be {"a":60,"b":"1.52000","c":"-0.90000","d":90,"e":3,"f":61,"g":"1.52000","h":"-0.60000","i":62,"j":"1.52000","k":"-0.30000","l":63,"m":"1.19000","n":"-0.93000","o":64,"p":"1.19000","q":"-0.71000","r":65,"s":"1.19000","t":"-0.49000","u":66,"v":"1.19000","w":"-0.27000","x":67,"y":"0.90000","z":"-0.73000","aa":68,"ab":"0.90000","ac":"-0.60000","ad":69,"ae":"0.90000","af":"-0.47000","ag":70,"ah":"1.49000","ai":"-0.08000","aj":71,"ak":"1.49000","al":"-0.03500"}

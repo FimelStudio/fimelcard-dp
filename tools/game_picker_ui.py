@@ -92,7 +92,11 @@ def load_picker(pack,capacity):
 def render_icons(meta):
     actions=meta['actions']
     from game_picker_filters import filter_rows
-    body=filter_rows() + [{'type':'minecraft:plain_message','width':ICON_ROW_WIDTH,'contents':{'text':'点击图标选择游戏；悬停查看人数。','color':'gray'}}]
+    from game_picker_about import entry_body
+    rows=filter_rows()
+    body=[entry_body(),{'type':'minecraft:plain_message','width':ICON_ROW_WIDTH,
+        'contents':{'text':'','extra':[rows[0]['contents'],{'text':'\n'},rows[1]['contents'],{'text':'\n'},
+            {'text':'点击图标选择游戏；悬停查看人数。','color':'gray'}]}}]
     extra=[]
     for row in range(0,len(actions),ICON_COLUMNS):
         if row:extra.append({'text':'\n'})
@@ -107,7 +111,9 @@ def render_icons(meta):
             if strip<7:extra.append({'text':'\n'})
     extra.extend(grid_padding(math.ceil(len(actions)/ICON_COLUMNS)))
     body.append({'type':'minecraft:plain_message','width':ICON_ROW_WIDTH,'contents':{'text':'','extra':extra}})
-    return {'type':'minecraft:notice','title':meta['title'],'body':body,'action':{'label':{'text':'取消'}},'pause':False,'after_action':'close'}
+    return {'type':'minecraft:notice','title':meta['title'],'body':body,
+            'action':{'label':{'text':'取消'},'action':{'type':'minecraft:run_command','command':'trigger ct_ui_close set 1'}},
+            'pause':False,'after_action':'none'}
 
 
 def write_picker(pack,capacity,meta):
@@ -138,6 +144,8 @@ def build_picker(pack=PACK):
         write_picker(pack,capacity,json.loads(i18n_read_text(source, encoding='utf-8')))
     from game_picker_filters import build_runtime
     build_runtime(pack)
+    from game_picker_about import build
+    build(pack)
     build_fonts(pack)
 
 

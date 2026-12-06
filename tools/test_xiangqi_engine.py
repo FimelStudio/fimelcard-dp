@@ -209,6 +209,8 @@ def run(args, suite=None):
     if args.output:output.mkdir(parents=True,exist_ok=False)
     target=output/'packs'/'xiangqi_engine'
     shutil.copytree(args.pack/'data/xiangqi/function/engine',target/'data/xiangqi/function/engine')
+    helpers=args.pack/'data/xiangqi/function/_compact'
+    if helpers.exists():shutil.copytree(helpers,target/'data/xiangqi/function/_compact')
     shutil.copy2(args.pack/'pack.mcmeta',target/'pack.mcmeta')
     if suite is None:
         suite=Suite();suite.build(args.oracle)
