@@ -1,0 +1,213 @@
+{
+  "scope": "同游戏恢复物或菜单物品占位，导致手牌或操作物必须先使用恢复物才出现",
+  "verification": "全部24个游戏静态检查；情书与UNO另有原版26.2真实玩家库存回归测试。其他游戏未逐一进行多人客户端实测。",
+  "games": [
+    {
+      "namespace": "abraca",
+      "game": "出包魔法师",
+      "finding": "咒语控制物可放入空闲背包位，没有固定手牌格拒绝恢复物的条件。",
+      "evidence": [
+        "data/abraca/function/input/give_cards.mcfunction",
+        "data/abraca/function/input/give_end.mcfunction"
+      ]
+    },
+    {
+      "namespace": "aeroplane_chess",
+      "game": "飞行棋",
+      "finding": "骰子固定操作位，受占用时另行给予；不依赖先消耗恢复物。",
+      "evidence": [
+        "data/aeroplane_chess/function/input/place.mcfunction"
+      ]
+    },
+    {
+      "namespace": "avalon",
+      "game": "阿瓦隆",
+      "finding": "身份卡与选人头颅有背包回退及移位流程。",
+      "evidence": [
+        "data/avalon/function/player/identity.mcfunction",
+        "data/avalon/function/player/head_item.mcfunction"
+      ]
+    },
+    {
+      "namespace": "bullshit",
+      "game": "瞎掰王",
+      "finding": "阅读染料与出牌控制分阶段处理；控制位显式更新。",
+      "evidence": [
+        "data/bullshit/function/input/give_reading.mcfunction",
+        "data/bullshit/function/input/place_call.mcfunction"
+      ]
+    },
+    {
+      "namespace": "catan",
+      "game": "卡坦岛",
+      "finding": "固定操作位允许带本游戏 tool 标记的物品换位。",
+      "evidence": [
+        "data/catan/function/direct/control.mcfunction",
+        "data/catan/function/input/menu_tool.mcfunction"
+      ]
+    },
+    {
+      "namespace": "chess",
+      "game": "国际象棋",
+      "finding": "对局菜单使用独立操作位并支持背包回退。",
+      "evidence": [
+        "data/chess/function/input/place_tool.mcfunction"
+      ]
+    },
+    {
+      "namespace": "critical_point",
+      "game": "临界点",
+      "finding": "手牌与操作物使用不同固定槽位。",
+      "evidence": [
+        "data/critical_point/function/player/give_cards.mcfunction",
+        "data/critical_point/function/input/give_signal_tools.mcfunction"
+      ]
+    },
+    {
+      "namespace": "decrypto",
+      "game": "谍报风云",
+      "finding": "秘密内容通过窗口或书本展示，工具给予空闲背包位。",
+      "evidence": [
+        "data/decrypto/function/prompt/give_tool.mcfunction"
+      ]
+    },
+    {
+      "namespace": "doudizhu",
+      "game": "斗地主",
+      "finding": "紫色染料本身是打开手牌的入口，不是阻挡实体手牌同步的恢复物。",
+      "evidence": [
+        "data/doudizhu/function/input/give_book.mcfunction"
+      ]
+    },
+    {
+      "namespace": "fast_card",
+      "game": "Fast Card",
+      "finding": "手牌不经过“占用格则拒绝同步”的物品镜像分支。",
+      "evidence": []
+    },
+    {
+      "namespace": "gomoku",
+      "game": "五子棋",
+      "finding": "对局菜单独立操作位，受占用有背包回退。",
+      "evidence": [
+        "data/gomoku/function/input/place_tool.mcfunction"
+      ]
+    },
+    {
+      "namespace": "guandan",
+      "game": "掼蛋",
+      "finding": "发放前清理本游戏旧操作物，菜单被占用时有背包回退。",
+      "evidence": [
+        "data/guandan/function/input/give.mcfunction",
+        "data/guandan/function/input/place_tool.mcfunction"
+      ]
+    },
+    {
+      "namespace": "hanabi",
+      "game": "花火",
+      "finding": "手牌同步与第9格奖励恢复物分开；手牌格占用有背包回退。",
+      "evidence": [
+        "data/hanabi/function/hand/sync.mcfunction",
+        "data/hanabi/function/hand/place_item.mcfunction",
+        "data/hanabi/function/input/give_reward_reopen.mcfunction"
+      ]
+    },
+    {
+      "namespace": "ito",
+      "game": "命悬一线",
+      "finding": "牌值和窗口入口通过给予物品展示，不受固定格拒绝同步影响。",
+      "evidence": [
+        "data/ito/function/input/dye_item.mcfunction"
+      ]
+    },
+    {
+      "namespace": "liars_holdem",
+      "game": "赌命德州扑克",
+      "finding": "操作物在指定阶段显式写入，未发现恢复物阻塞手牌的分支。",
+      "evidence": [
+        "data/liars_holdem/function/turn/give_normal.mcfunction"
+      ]
+    },
+    {
+      "namespace": "love_letter",
+      "game": "情书",
+      "finding": "已修复；恢复入口固定第9格，精准选人取消道具优先。",
+      "evidence": [
+        "data/love_letter/function/direct/hand_item.mcfunction",
+        "data/love_letter/function/input/place_reopen.mcfunction",
+        "data/love_letter/function/targeting/cancel_item.mcfunction"
+      ]
+    },
+    {
+      "namespace": "magical_athlete",
+      "game": "胡闹运动会",
+      "finding": "角色牌、骰子及控制物共用本游戏 tool 标记，允许更新换位。",
+      "evidence": [
+        "data/magical_athlete/function/direct/character_item.mcfunction",
+        "data/magical_athlete/function/input/menu_tool.mcfunction"
+      ]
+    },
+    {
+      "namespace": "sanguosha",
+      "game": "三国杀",
+      "finding": "手牌、菜单和头颅都使用本游戏 mirror 标记，不会互相阻挡。",
+      "evidence": [
+        "data/sanguosha/function/input/place.mcfunction",
+        "data/sanguosha/function/input/menu_item.mcfunction",
+        "data/sanguosha/function/targeting/head_item.mcfunction"
+      ]
+    },
+    {
+      "namespace": "skull",
+      "game": "骷髅牌",
+      "finding": "手牌刷新先清本游戏旧物品，再给牌和菜单。",
+      "evidence": [
+        "data/skull/function/hand/sync.mcfunction",
+        "data/skull/function/hand/give.mcfunction",
+        "data/skull/function/hand/menu.mcfunction"
+      ]
+    },
+    {
+      "namespace": "splendor",
+      "game": "璀璨宝石",
+      "finding": "通过空位整理及镜像同步分配操作物，没有先使用恢复物的条件。",
+      "evidence": [
+        "data/splendor/function/inventory/free_hotbar/0.mcfunction"
+      ]
+    },
+    {
+      "namespace": "uno",
+      "game": "UNO",
+      "finding": "本次确认同类占位并修复；恢复入口固定第9格，旧操作物自动归位第1格。",
+      "evidence": [
+        "data/uno/function/input/give.mcfunction",
+        "data/uno/function/input/restore_tool.mcfunction",
+        "data/uno/function/input/place_reopen.mcfunction"
+      ]
+    },
+    {
+      "namespace": "weiqi",
+      "game": "围棋",
+      "finding": "对局菜单独立第9格，有背包回退。",
+      "evidence": [
+        "data/weiqi/function/input/give_tool.mcfunction"
+      ]
+    },
+    {
+      "namespace": "wenfei",
+      "game": "问非所答",
+      "finding": "书本和恢复入口给予空闲背包位，不依赖固定手牌槽位。",
+      "evidence": [
+        "data/wenfei/function/input/give_answer_item.mcfunction"
+      ]
+    },
+    {
+      "namespace": "xiangqi",
+      "game": "中国象棋",
+      "finding": "对局菜单独立操作位，受占用有背包回退。",
+      "evidence": [
+        "data/xiangqi/function/input/place_tool.mcfunction"
+      ]
+    }
+  ]
+}

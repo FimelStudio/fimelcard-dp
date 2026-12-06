@@ -24,8 +24,8 @@ execute if score @e[tag=un.current,limit=1] un_color matches 3 run data modify s
 execute if score @e[tag=un.current,limit=1] un_dir matches 1 run data modify storage fimel_title:io text.extra append value {"translate":"fimel_card.game.11.uno.hud.status.text_011","fallback":" · 顺时针",color:"gray"}
 # 原中文：[" · 逆时针"]
 execute if score @e[tag=un.current,limit=1] un_dir matches -1 run data modify storage fimel_title:io text.extra append value {"translate":"fimel_card.game.11.uno.hud.status.text_012","fallback":" · 逆时针",color:"gray"}
-data modify storage fimel_title:io y set value 108.0d
-execute if score #hud_types un_ctx matches 0 run data modify storage fimel_title:io y set value 36.0d
-execute if score #hud_types un_ctx matches 19..36 run data modify storage fimel_title:io y set value 154.0d
-execute if score #hud_types un_ctx matches 37..54 run data modify storage fimel_title:io y set value 167.0d
+data modify storage fimel_title:io y set value 104.0d
+execute if score #hud_types un_ctx matches 0 run data modify storage fimel_title:io y set value 32.0d
+execute if score #hud_types un_ctx matches 19..36 run data modify storage fimel_title:io y set value 150.0d
+execute if score #hud_types un_ctx matches 37..54 run data modify storage fimel_title:io y set value 163.0d
 function uno:hud/text_default

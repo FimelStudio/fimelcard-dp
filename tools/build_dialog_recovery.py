@@ -82,14 +82,14 @@ execute unless score #reopen_active {prefix}_ctx matches 1 run return 0
 execute store result storage {game}:reopen table int 1 run scoreboard players get @s {prefix}_table
 function {game}:input/place_reopen with storage {game}:reopen
 ''')
-        # 直接give；按桌号检查已有恢复染料，不固定或覆盖任何背包格。
+        # 恢复入口固定第9格；迁移旧恢复物，不占用手牌格，也不覆盖普通物品。
         tool = 'tool:1b,' if game == 'love_letter' else ''
         item = f'minecraft:purple_dye[minecraft:item_name={{text:"恢复对话框 · 按Q使用",color:"light_purple",italic:false}},minecraft:custom_data={{{game}:{{{tool}reopen:1b,action:9,table:$(table)}}}},minecraft:max_stack_size=1]'
         put('input/place_reopen', f'''
-$execute store result score #reopen_have {prefix}_ctx run clear @s minecraft:purple_dye[minecraft:custom_data~{{{game}:{{reopen:1b,table:$(table)}}}}] 0
-execute if score #reopen_have {prefix}_ctx matches 1.. run return 0
-clear @s minecraft:purple_dye[minecraft:custom_data~{{{tag}}}]
-$give @s {item}
+$execute if items entity @s hotbar.8 minecraft:purple_dye[minecraft:custom_data~{{{game}:{{reopen:1b,table:$(table)}}}}] run return 0
+$clear @s minecraft:purple_dye[minecraft:custom_data~{{{game}:{{reopen:1b,table:$(table)}}}}]
+execute if items entity @s hotbar.8 * run return 0
+$item replace entity @s hotbar.8 with {item}
 ''')
         if game == 'love_letter':
             put('input/reopen', '''

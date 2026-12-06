@@ -730,6 +730,37 @@ def normalize_macro_call(line):
     return line[:match.start()] + 'function cardtable:i18n/call ' + js(arguments)
 
 
+def atomic_component_merges(line):
+    """Set text components atomically, preserving all non-display metadata."""
+    match = re.match(r'^(?P<prefix>.*?)data merge (?P<source>storage|entity) (?P<target>\S+) (?P<body>\{.*\})\s*$', line)
+    if not match or 'store ' in match['prefix']:
+        return line
+    remaining, components = [], []
+    content = {'text', 'translate', 'selector', 'score', 'nbt', 'keybind', 'object'}
+    for member in _members(match['body']):
+        field = re.match(r'''\s*("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[\w.:-]+)\s*:\s*(.*)$''', member)
+        value = field[2].strip() if field else ''
+        keys = set()
+        if value.startswith('{') and value.endswith('}'):
+            for child in _members(value):
+                key = re.match(r'\s*([^:]+):', child)
+                if key:
+                    keys.add(key[1].strip().strip('\'"'))
+        if field and keys & content:
+            components.append((field[1], value))
+        else:
+            remaining.append(member)
+    if not components:
+        return line
+    prefix = match['prefix']
+    destination = match['source'] + ' ' + match['target']
+    result = []
+    if remaining:
+        result.append(prefix + 'data merge ' + destination + ' {' + ','.join(remaining) + '}')
+    result.extend(prefix + 'data modify ' + destination + ' ' + key + ' set value ' + value for key, value in components)
+    return '\n'.join(result)
+
+
 def localize_output(path, text):
     path = Path(path).resolve()
     if path.suffix == '.json' and path.name in ('sounds.json', 'zh_cn.json', 'en_us.json'):
@@ -788,6 +819,7 @@ def localize_output(path, text):
         localized, originals = leaf if leaf else localize_line(namespace, context, line)
         localized = normalize_copies(namespace, context, localized)
         localized = bridge_scalars(namespace, context, localized)
+        localized = "\n".join(atomic_component_merges(part) for part in localized.splitlines())
         localized = '\n'.join(normalize_macro_call(part) for part in localized.splitlines())
         localized = '\n'.join(part[1:] if part.startswith('$') and not MACRO.search(part) else part
                               for part in localized.splitlines())

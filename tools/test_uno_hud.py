@@ -11,6 +11,7 @@ import json
 import re
 
 import test_uno as base
+from build_uno_hud import stack_text
 
 
 def check_layout_geometry():
@@ -29,7 +30,7 @@ def check_layout_geometry():
     checks = 0
     dd_advances = json.loads((pack / 'assets/card/font/doudizhu/hand_neg.json').read_text(encoding='utf-8'))['providers'][0]['advances']
     dd_width = 15 * (-2 * dd_advances['\uE101'] - 2 * dd_advances['\uE001'])
-    for count, name, status_y in [(8, 'hud', 108), (9, 'hud_dense', 108), (15, 'hud_dense', 108), (18, 'hud_dense', 108), (36, 'hud_medium', 154), (54, 'hud_small', 167)]:
+    for count, name, status_y in [(8, 'hud', 104), (9, 'hud_dense', 104), (15, 'hud_dense', 104), (18, 'hud_dense', 104), (36, 'hud_medium', 150), (54, 'hud_small', 163)]:
         providers = json.loads((fonts / (name + '.json')).read_text(encoding='utf-8'))['providers']
         card = next(p for p in providers if p['type'] == 'bitmap')
         max_ascent = max(p['ascent'] for p in providers if p['type'] == 'bitmap')
@@ -95,6 +96,20 @@ def check_layout_geometry():
     print(f'UNO HUD screen geometry: {checks} checks passed', flush=True)
 
 
+def check_selected_layers():
+    """每种牌、每种堆叠数量都只让最前层使用高光纹理。"""
+    fonts = base.PACK.parents[3] / 'resourcepacks/fimelcard-rp/assets/card/font/uno'
+    for name in ('hud', 'hud_dense', 'hud_medium', 'hud_small', 'dialog_selected'):
+        providers = json.loads((fonts / (name + '.json')).read_text(encoding='utf-8'))['providers']
+        textures = {p['chars'][0]: p['file'] for p in providers if p['type'] == 'bitmap'}
+        for index in range(54):
+            for count in range(1, 5):
+                glyphs = stack_text(index, count, True).split('\uE7F5')
+                assert len(glyphs) == count
+                assert ['/selected/' in textures[g] for g in glyphs] == [False] * (count - 1) + [True]
+    print('UNO selected stack textures: 1080 combinations passed', flush=True)
+
+
 class HudFixtures(base.Fixtures):
     def case(self, name, commands):
         if name == "real_reload":
@@ -120,18 +135,35 @@ class HudFixtures(base.Fixtures):
         return self.check(f'data storage fimel_title:io panels[901][{{font:"title:y_displace",text:"{glyph}"}}]', name)
 
     def hud_cases(self):
+        for ids, kind in [([2], 1), ([2, 14], 1), ([101, 102, 103], 52), ([105, 106, 107, 108], 53)]:
+            count = len(ids)
+            normal = stack_text(kind, count)
+            selected = stack_text(kind, count, True)
+            commands = self.setup() + self.hand(1, ids)
+            commands += [f'scoreboard players set {base.person(1)} un_pick {kind}'] + self.render()
+            commands += self.at('rows[0].cards.extra[0]', json.dumps({'text': selected}, ensure_ascii=False), f'hud_stack_{count}_only_front_glows')
+            commands += ['tag @e[tag=un.uihand] remove un.uihand', 'tag @e[tag=un.card,scores={ct_id=101,un_owner=1}] add un.uihand',
+                         'scoreboard players set #ui_base un_ctx 1000', 'scoreboard players set #ui_col un_ctx 0',
+                         'data modify storage uno:ui grid set value {text:"",extra:[]}',
+                         f'execute as {base.person(1)} run function uno:ui/build',
+                         'data modify storage uno_test:hud probe set from storage uno:ui grid.extra[0].extra[0]']
+            commands += self.check('data storage uno_test:hud probe' + json.dumps({'font': 'card:uno/dialog_selected', 'with': [{'translate': selected, 'fallback': selected}]}, ensure_ascii=False), f'dialog_stack_{count}_only_front_glows')
+            commands += [f'scoreboard players set {base.person(1)} un_pick -1'] + self.render()
+            commands += self.at('rows[0].cards.extra[0]', json.dumps({'text': normal}, ensure_ascii=False), f'hud_stack_{count}_deselect_clears_all_glow')
+            self.case(f'hud_stack_{count}', commands)
+
         commands = self.setup() + self.hand(1, [2, 14, 28, 105, 106]) + self.hand(6, [79])
         commands += [f"scoreboard players set {base.person(1)} un_pick 1"] + self.render()
         commands += self.score(base.person(1), "fbt_panel", 901, "hud_binds_private_panel")
         commands += self.score(base.person(1), "un_pick", 1, "hud_does_not_change_selected_card")
-        commands += self.at('rows[0].cards.extra[0]', '{text:"\uE701\uE7F5\uE901"}', "hud_duplicate_selected_red_one_stacks_two")
+        commands += self.at('rows[0].cards.extra[0]', '{text:"\uE601\uE7F5\uE901"}', "hud_duplicate_selected_red_one_stacks_two")
         commands += self.at('rows[0].cards.extra[2]', '{text:"\uE60F"}', "hud_sorts_yellow_after_red")
         commands += self.at('rows[0].cards.extra[4]', '{text:"\uE635\uE7F5\uE835"}', "hud_sorts_stacked_wild_after_colours")
         commands += ['execute store success score #has_count ut run data get storage uno:hud rows[0].counts']
         commands += self.score('#has_count', 'ut', 0, 'hud_has_no_quantity_line')
         commands += self.score("#hud_types", "un_ctx", 3, "hud_only_own_card_types")
         commands += self.check('data storage fimel_title:io panels[901][][{font:"card:uno/hud"}]', "hud_writes_bettertitle_card_font")
-        commands += self.y_marker(42, "hud_cards_move_above_item_name")
+        commands += self.y_marker(38, "hud_cards_move_above_item_name")
         commands += self.count('@e[tag=un.hudhand]', 0, "hud_clears_synchronous_hand_tags")
         self.case("hud_hand", commands)
 
@@ -150,14 +182,14 @@ class HudFixtures(base.Fixtures):
             commands += self.check(f'data storage fimel_title:io panels[901][][{{font:"card:uno/{font}"}}]', f"hud_size_{count}_selects_readable_font")
             commands += self.check(f'data storage fimel_title:io panels[901][][{{font:"card:uno/{font}_neg"}}]', f"hud_size_{count}_uses_matching_half_width_rewind")
             if count >= 37:
-                commands += self.y_marker(78, f"hud_size_{count}_second_row_keeps_stack_gap")
-                commands += self.y_marker(129, f"hud_size_{count}_third_row_keeps_stack_gap")
-                commands += self.y_marker(167, f"hud_size_{count}_status_stays_on_minimum_gui")
+                commands += self.y_marker(74, f"hud_size_{count}_second_row_keeps_stack_gap")
+                commands += self.y_marker(125, f"hud_size_{count}_third_row_keeps_stack_gap")
+                commands += self.y_marker(163, f"hud_size_{count}_status_stays_on_minimum_gui")
             elif count >= 19:
-                commands += self.y_marker(106, f"hud_size_{count}_second_row_keeps_stack_gap")
-                commands += self.y_marker(154, f"hud_size_{count}_status_above_both_rows")
+                commands += self.y_marker(102, f"hud_size_{count}_second_row_keeps_stack_gap")
+                commands += self.y_marker(150, f"hud_size_{count}_status_above_both_rows")
             else:
-                commands += self.y_marker(108, f"hud_size_{count}_status_above_full_size_cards")
+                commands += self.y_marker(104, f"hud_size_{count}_status_above_full_size_cards")
             self.case(f"hud_size_{count}", commands)
 
         commands = self.setup() + self.hand(1, list(range(1, 109)))
@@ -223,6 +255,7 @@ class HudFixtures(base.Fixtures):
 
 
 if __name__ == "__main__":
+    check_selected_layers()
     check_layout_geometry()
     base.Fixtures = HudFixtures
     sys.exit(base.main())

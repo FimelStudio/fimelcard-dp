@@ -1,0 +1,21 @@
+{
+  "confirmedSavedState": [
+    {
+      "path": "love_letter.ui.role",
+      "text": "5 · 王子",
+      "translate": "fimel_card.game.17.love_letter.ui.role.text_007"
+    }
+  ],
+  "scope": "翻译键改造后的组件合并、动态宏、语言字典与私密角色显示",
+  "languageKeys": 7783,
+  "languageMissingKeys": 0,
+  "languageValueMismatches": 0,
+  "unitTestsPassed": 37,
+  "unitCheckAdvisories": [
+    "英文致谢包含作者中文署名",
+    "语言文件键顺序与目录不同；内容一致"
+  ],
+  "privateNativeCasesPassed": 300,
+  "privateExample": "男爵比较：行动者 2 · 牧师；目标 4 · 侍女",
+  "componentMergeFunctionsProtected": 13
+}

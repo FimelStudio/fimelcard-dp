@@ -7,6 +7,25 @@ import i18n
 
 
 class LocalizationTests(unittest.TestCase):
+    def test_component_merge_is_atomic_and_keeps_rule_metadata(self):
+        source = 'execute if score #ui_card ll_ctx matches 2 run data merge storage love_letter:ui {role_name:"priest",role:{translate:"card.priest",fallback:"Priest"},glyph:"x"}'
+        result = i18n.atomic_component_merges(source)
+        self.assertIn('role_name:"priest"', result)
+        self.assertIn('glyph:"x"', result)
+        self.assertIn('data modify storage love_letter:ui role set value {translate:"card.priest",fallback:"Priest"}', result)
+        self.assertNotIn('role:{', result)
+        self.assertEqual(i18n.atomic_component_merges(result.splitlines()[0]), result.splitlines()[0])
+
+    def test_entity_text_merge_is_replaced_without_rewriting_metadata(self):
+        source = '$data merge entity @s {billboard:"vertical",text:{translate:"label",with:[$(name)]},background:0}'
+        result = i18n.atomic_component_merges(source)
+        self.assertIn('$data merge entity @s {billboard:"vertical",background:0}', result)
+        self.assertIn('$data modify entity @s text set value {translate:"label",with:[$(name)]}', result)
+
+    def test_plain_rule_merge_is_untouched(self):
+        source = 'data merge storage example:game {seat:2,score:4,active:1b}'
+        self.assertEqual(i18n.atomic_component_merges(source), source)
+
     def test_question_metadata_stays_string_valued(self):
         line='data modify storage wenfei:bank questions set value [{id:7,text:"测试问题"}]'
         result,_=i18n.localize_line('wenfei','test/metadata',line)
