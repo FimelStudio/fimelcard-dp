@@ -411,10 +411,11 @@ def back(tier):
 
 def build_runtime_fonts():
     # The old market/card dialog has been retired. The only runtime glyphs
-    # are the six HUD gems; read their existing 128px model sprites directly.
+    # are the six HUD gems. Keep the original Minecraft mineral sprites;
+    # token model artwork is different and must not replace the HUD icons.
     for variant,height in (('',16),('small',10),('cards',20)):
-        providers=[{'type':'bitmap','file':'card:item/splendor/token/'+name+'.png',
-                    'height':height,'ascent':height-2,'chars':[chr(0xE980+i)]} for i,name in enumerate(COLORS)]
+        providers=[{'type':'bitmap','file':'minecraft:item/'+name+'.png',
+                    'height':height,'ascent':height-2,'chars':[chr(0xE980+i)]} for i,name in enumerate(TOKEN_ITEMS)]
         json_file(CARD/('font/splendor'+('/'+variant if variant else '')+'.json'),{'providers':providers})
     for path in (CARD/'textures/font/splendor').rglob('*.png'):path.unlink()
     from build_splendor_hud import fonts as hud_fonts
@@ -565,7 +566,7 @@ def build():
 源 icon.svg（1024×1024）无外部图片依赖，导出 icon.png（256×256），仅更新22号图标与其字体切片。
 首次渲染使用本机 Edge/Chromium，可设置 SPLENDOR_SVG_BROWSER 指定；未修改SVG时直接复用已提交PNG，无需浏览器。
 
-旧市场／预定牌对话框已经停用；字体只保留当前HUD使用的E980～E985六种宝石。三种字体字号入口仍兼容，均直接引用物品的128×128原图，不再另存缩略图。BetterTitle负字宽按高清原图重算。90张发展牌、贵族和预定牌的模型、原图与隐私选择器均保留。
+旧市场／预定牌对话框已经停用；字体只保留当前HUD使用的E980～E985六种宝石。三种字体字号入口仍兼容，直接引用Minecraft原版钻石、青金石、绿宝石、红石、煤炭和金锭纹理，不另存缩略图，不使用圆形筹码贴图替换HUD矿物图标。BetterTitle负字宽按对应原版字形重算。90张发展牌、贵族和预定牌的模型、原图与隐私选择器均保留。
 
 音频来源、许可和重建说明见 audio/README.md；桌面只展示公开市场、银行与贵族，不展示预约牌身份。
 ''')
@@ -643,9 +644,11 @@ def check():
                 assert all(0 <= v <= 16 for v in face.get('uv', []))
     for font_path in (CARD/'font/splendor.json', CARD/'font/splendor/small.json', CARD/'font/splendor/cards.json'):
         glyphs = set()
-        for provider in json.loads(i18n_read_text(font_path, encoding='utf-8'))['providers']:
+        providers = json.loads(i18n_read_text(font_path, encoding='utf-8'))['providers']
+        assert [p['file'] for p in providers] == ['minecraft:item/'+name+'.png' for name in TOKEN_ITEMS]
+        for provider in providers:
             namespace, location = provider['file'].split(':')
-            with Image.open(RP/f'assets/{namespace}/textures/{location}') as image:
+            with (vanilla(location.removesuffix('.png')).copy() if namespace == 'minecraft' else Image.open(RP/f'assets/{namespace}/textures/{location}')) as image:
                 chars = provider['chars']
                 assert len({len(row) for row in chars}) == 1
                 assert image.width % len(chars[0]) == image.height % len(chars) == 0

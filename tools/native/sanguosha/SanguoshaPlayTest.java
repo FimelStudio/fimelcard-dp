@@ -662,12 +662,32 @@ public class SanguoshaPlayTest extends TestFunctionLoader {
             eq("target_has_actual_glowing_effect",two.hasEffect(net.minecraft.world.effect.MobEffects.GLOWING)?1:0,1);
             check("aimed_hero_card_has_yellow_outline","data entity @e[type=minecraft:item_display,tag=sgs.aim_card,scores={sgs_vid=60},limit=1] {Glowing:1b,glow_color_override:16777045}");
             aimAt(two.getEyePosition());
-            check("aiming_at_player_body_no_longer_selects","score "+P1+" sgs_aim matches 0");
+            check("crosshair_selects_player_head","score "+P1+" sgs_aim matches 3");
+            eq("player_aim_keeps_hero_outline",tabletop(helper,3).isCurrentlyGlowing()?1:0,1);
+            aimAt(two.getEyePosition().add(0,-.8,0));
+            check("crosshair_selects_player_torso","score "+P1+" sgs_aim matches 3");
+            eq("player_aim_keeps_glowing_effect",two.hasEffect(net.minecraft.world.effect.MobEffects.GLOWING)?1:0,1);
+            cmd("scoreboard players set "+T+" sgs_alive 0");aimAt(two.getEyePosition());
+            check("dead_player_body_cannot_be_selected","score "+P1+" sgs_aim matches 0");
+            cmd("scoreboard players set "+T+" sgs_alive 1");
+            cmd("scoreboard players set "+P2+" sgs_table 999");aimAt(two.getEyePosition());
+            check("other_table_player_body_cannot_be_selected","score "+P1+" sgs_aim matches 0");
+            cmd("scoreboard players operation "+P2+" sgs_table = "+P1+" sgs_table");
+            cmd("scoreboard players set "+P2+" sgs_seat 0");aimAt(two.getEyePosition());
+            check("spectator_body_cannot_be_selected","score "+P1+" sgs_aim matches 0");
+            cmd("scoreboard players set "+P2+" sgs_seat 3");
+            cmd("tp "+P2+" 12 79 22");aimAt(two.getEyePosition());
+            check("distant_player_body_cannot_be_selected","score "+P1+" sgs_aim matches 0");
+            cmd("tp "+P2+" 12 79 15");
+            aimAt(two.getEyePosition().add(2,0,0));
             eq("moving_away_clears_card_outline",tabletop(helper,3).isCurrentlyGlowing()?1:0,0);
+            // Keep the player away: a role-card miss may now legitimately
+            // continue along the ray and hit its owner's body behind it.
+            cmd("tp "+P2+" -4 79 -4");
             aimAt(tabletop(helper,3).position().add(-.30,0,0));
             check("aiming_at_role_card_does_not_select_hero","score "+P1+" sgs_aim matches 0");
-            // The target's whereabouts are irrelevant; only its hero matters.
-            cmd("tp "+P2+" -4 79 -4");aimAt(tabletop(helper,3).position().add(.075,0,.10));
+            // The tabletop route also works when the body is elsewhere.
+            aimAt(tabletop(helper,3).position().add(.075,0,.10));
             check("hero_card_corner_selects_absent_player_body","score "+P1+" sgs_aim matches 3");
             cmd("tp "+P1+" 12.3 80 12.60");aimAt(tabletop(helper,3).position());
             check("steep_downward_card_aim_is_not_cleared","score "+P1+" sgs_aim matches 3");
@@ -675,6 +695,9 @@ public class SanguoshaPlayTest extends TestFunctionLoader {
             cmd("summon minecraft:armor_stand 12 79 9 {Tags:[\"sgs.test.seated\"],Invisible:1b,Marker:1b,NoGravity:1b}");
             cmd("ride "+P1+" mount @e[tag=sgs.test.seated,limit=1]");
             aimAt(tabletop(helper,3).position());check("seated_caster_selects_hero_card","score "+P1+" sgs_aim matches 3");
+            cmd("tp "+P2+" 12 79 15");aimAt(two.getEyePosition());
+            check("seated_caster_selects_player_body","score "+P1+" sgs_aim matches 3");
+            cmd("tp "+P2+" -4 79 -4");
             cmd("ride "+P1+" dismount");cmd("kill @e[tag=sgs.test.seated]");cmd("tp "+P1+" 12 79 9");
             as(C,"sanguosha:visual/clear");cmd("scoreboard players set "+C+" ct_capacity 8");as(C,"sanguosha:visual/refresh");
             aimAt(tabletop(helper,3).position().add(.12,0,.07));
@@ -693,6 +716,11 @@ public class SanguoshaPlayTest extends TestFunctionLoader {
             cmd("data modify entity "+T+" data.sgs.hand set value []");cmd("data modify entity "+T+" data.sgs.hand append from storage sanguosha:catalog cards[{id:3}]");
             aimAt(tabletop(helper,3).position());sync();drop(one,0);pump(8);
             check("crosshair_q_use_reaches_target_zone_choice","data entity "+C+" data.sgs.prompt{prompt_kind:\"zone\",target:3}");
+            resetAction();
+            cmd("data modify entity "+A+" data.sgs.hand set value []");cmd("data modify entity "+A+" data.sgs.hand append from storage sanguosha:catalog cards[{id:24}]");
+            cmd("data modify entity "+T+" data.sgs.hand set value []");cmd("data modify entity "+T+" data.sgs.hand append from storage sanguosha:catalog cards[{id:3}]");
+            cmd("tp "+P2+" 12 79 15");aimAt(two.getEyePosition());sync();drop(one,0);pump(8);
+            check("player_body_q_use_reaches_target_zone_choice","data entity "+C+" data.sgs.prompt{prompt_kind:\"zone\",target:3}");
             as(C,"sanguosha:visual/clear");
             cmd("execute as "+C+" run tp @s 0 79 -3");
             as(C,"sanguosha:visual/refresh");cmd("tp "+P1+" 0 79 -3 0 0");cmd("tp "+P2+" 0 79 3");

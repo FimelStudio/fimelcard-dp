@@ -7,7 +7,7 @@ from build_sanguosha_gallery import GALLERY_BUTTON
 P='@a[tag=ct.settings_actor,tag=ct.player,limit=1]'
 FIELDS=[('mode','游戏模式',('身份模式（5～8人）','团战模式（偶数人数）')),
         ('teams','团战分队',('随机分队','按座号前后各半分队')),
-        ('aimmode','指定玩家',('瞄准桌上武将牌，保留2.5秒','玩家头颅精准选择')),
+        ('aimmode','指定玩家',('瞄准玩家或桌上武将牌，保留2.5秒','玩家头颅精准选择')),
         ('music','背景音乐',('关闭','开启')),
         ('heromode','武将选择',('经典随机','自选（所有未选武将）'))]
 

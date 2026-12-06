@@ -9,7 +9,7 @@ KEYS=set()
 LINKS=(
     ('studio','工作室作品','Studio works','https://studiofimel.com/works','\ue901'),
     ('qq','加入 QQ 群','Join QQ group','https://qm.qq.com/q/WVvNr3OocQ','\ue902'),
-    ('discord','加入 Discord','Join Discord','https://discord.gg/X9aVJJVvA','\ue903'),
+    ('discord','加入 Discord','Join Discord','https://discord.gg/FNPQY5wCGS','\ue903'),
     ('bilibili','关注 B 站','Follow on Bilibili','https://space.bilibili.com/313686648','\ue904'),
 )
 
@@ -100,7 +100,10 @@ def build(pack=PACK):
         language=json.loads(path.read_text(encoding='utf8'))
         for record in i18n.catalog():
             if record['key'] in KEYS:language[record['key']]=i18n.language_template(record,locale)
-        path.write_bytes((json.dumps(language,ensure_ascii=False,indent=2)+'\n').encode('utf8'))
+        ordered={key:value for key,value in language.items() if not key.startswith('fimel_card.')}
+        ordered.update((record['key'],language[record['key']]) for record in sorted(i18n.catalog(),key=i18n.sort_key) if record['key'] in language)
+        ordered.update((key,value) for key,value in language.items() if key not in ordered)
+        path.write_bytes((json.dumps(ordered,ensure_ascii=False,indent=2)+'\n').encode('utf8'))
 
 
 if __name__=='__main__':build()

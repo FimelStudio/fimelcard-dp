@@ -193,6 +193,8 @@ def build():
         'kill @e[type=minecraft:marker,tag=sgs.ray]',
         'execute anchored eyes positioned ^ ^ ^ run summon minecraft:marker ~ ~ ~ {Tags:["sgs.ray"]}',
         'function sanguosha:targeting/project',
+        # Keep exact tabletop hits; otherwise allow the same character's body.
+        'execute if score #aim_found sgs_ctx matches 0 run function sanguosha:targeting/players',
         'kill @e[type=minecraft:marker,tag=sgs.ray]',
         # Steep downward views may hit one's own hero. Clear only after a miss.
         'execute store result score #pitch sgs_ctx run data get entity @s Rotation[1]',
@@ -290,7 +292,23 @@ def build():
         'scoreboard players operation #card_seat sgs_ctx = @s sgs_vseat',
         f'execute as {B} if score @s sgs_seat = #card_seat sgs_ctx if score @s sgs_alive matches 1 run scoreboard players operation #aim_found sgs_ctx = @s sgs_seat',
     ])
-    (ROOT/'function/targeting/body.mcfunction').unlink(missing_ok=True)
+    put('targeting/players',[
+        'scoreboard players operation #ray_actor sgs_ctx = @s sgs_seat',
+        'scoreboard players set #ray_step sgs_ctx 0',
+        'execute anchored eyes positioned ^ ^ ^ anchored feet run function sanguosha:targeting/player_ray',
+    ])
+    put('targeting/player_ray',[
+        'tp @e[type=minecraft:marker,tag=sgs.ray,limit=1] ~ ~ ~',
+        # Sample from the actual eyes so riding and crouching retain their
+        # correct height. The caller remains the caster during recursion.
+        'execute as @a[tag=sgs.audience,distance=..2.1] if score @s sgs_table = #ray_table sgs_ctx unless score @s sgs_seat = #ray_actor sgs_ctx at @s anchored eyes positioned ^ ^ ^ run function sanguosha:targeting/body',
+        'scoreboard players add #ray_step sgs_ctx 1',
+        'execute if score #aim_found sgs_ctx matches 0 if score #ray_step sgs_ctx matches ..48 positioned ^ ^ ^0.2 run function sanguosha:targeting/player_ray',
+    ])
+    put('targeting/body',[
+        'execute unless score #aim_found sgs_ctx matches 0 run return 0',
+        *[f'execute if score #aim_found sgs_ctx matches 0 positioned ~ ~{-offset:g} ~ if entity @e[type=minecraft:marker,tag=sgs.ray,distance=..0.38,limit=1] run scoreboard players operation #aim_found sgs_ctx = @s sgs_seat' for offset in (0,.5,1,1.5)],
+    ])
     put('targeting/start',[
         f'data modify entity {A} data.sgs.pending set from storage sanguosha:runtime frame',
         'function sanguosha:input/sync',

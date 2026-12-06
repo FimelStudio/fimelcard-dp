@@ -39,7 +39,7 @@ def build():
         '$function sanguosha:rules/kind_$(kind) with storage sanguosha:runtime frame',
     ])
     put('rules/other',[
-        f'execute unless entity {T} run '+fail('请先瞄准目标在桌上的武将牌，或使用头颅精准选择。'),
+        f'execute unless entity {T} run '+fail('请先瞄准目标玩家或其桌上的武将牌，或使用头颅精准选择。'),
         f'execute unless score {T} sgs_alive matches 1 run '+fail('不能对已阵亡的玩家使用这张牌。'),
         f'execute if score {A} sgs_seat = {T} sgs_seat run '+fail('这张牌不能对自己使用。'),
         'return 1',

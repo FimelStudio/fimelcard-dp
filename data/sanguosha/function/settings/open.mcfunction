@@ -39,7 +39,7 @@ function sanguosha:settings/choice {"key":"teams","value":1,"code":21,"label":"�
 data modify storage sanguosha:settings dialog.body append value {type:"minecraft:plain_message",width:440,contents:{text:""}}
 data modify storage sanguosha:settings dialog.body[-1].contents set from storage sanguosha:settings row
 data modify storage sanguosha:settings row set value {"text":"指定玩家\n","color":"white","extra":[]}
-function sanguosha:settings/choice {"key":"aimmode","value":0,"code":30,"label":"瞄准桌上武将牌，保留2.5秒"}
+function sanguosha:settings/choice {"key":"aimmode","value":0,"code":30,"label":"瞄准玩家或桌上武将牌，保留2.5秒"}
 function sanguosha:settings/choice {"key":"aimmode","value":1,"code":31,"label":"玩家头颅精准选择"}
 data modify storage sanguosha:settings dialog.body append value {type:"minecraft:plain_message",width:440,contents:{text:""}}
 data modify storage sanguosha:settings dialog.body[-1].contents set from storage sanguosha:settings row

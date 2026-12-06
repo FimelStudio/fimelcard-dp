@@ -8,6 +8,7 @@ scoreboard players operation #ray_table sgs_ctx = @e[type=minecraft:marker,tag=s
 kill @e[type=minecraft:marker,tag=sgs.ray]
 execute anchored eyes positioned ^ ^ ^ run summon minecraft:marker ~ ~ ~ {Tags:["sgs.ray"]}
 function sanguosha:targeting/project
+execute if score #aim_found sgs_ctx matches 0 run function sanguosha:targeting/players
 kill @e[type=minecraft:marker,tag=sgs.ray]
 execute store result score #pitch sgs_ctx run data get entity @s Rotation[1]
 execute if score #aim_found sgs_ctx matches 0 if score #pitch sgs_ctx matches 80.. run scoreboard players set @s sgs_aim 0

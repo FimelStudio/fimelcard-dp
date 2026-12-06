@@ -62,7 +62,7 @@ public final class GamePickerPlayTest extends SanguoshaPlayTest {
         eq("about_names_both_authors",text.contains("歪浪Ylong")&&text.contains("水晶Cesmos")?1:0,1);
         var about=(net.minecraft.server.dialog.MultiActionDialog)one.lastDialog;
         eq("about_four_website_buttons",about.actions().size(),4);
-        String[] urls={"https://studiofimel.com/works","https://qm.qq.com/q/WVvNr3OocQ","https://discord.gg/X9aVJJVvA","https://space.bilibili.com/313686648"};
+        String[] urls={"https://studiofimel.com/works","https://qm.qq.com/q/WVvNr3OocQ","https://discord.gg/FNPQY5wCGS","https://space.bilibili.com/313686648"};
         for(int i=0;i<urls.length;i++) {
             var event=about.actions().get(i).action().orElseThrow().createAction(java.util.Map.of()).orElseThrow();
             eq("about_native_url_"+i,event instanceof net.minecraft.network.chat.ClickEvent.OpenUrl link&&link.uri().toString().equals(urls[i])?1:0,1);

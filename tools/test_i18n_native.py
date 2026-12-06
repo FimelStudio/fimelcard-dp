@@ -83,6 +83,30 @@ def main():
     bootstrap+=check('data storage fimel_title:io text{translate:"fimel_card.game.10.doudizhu.hud.row_text.text_009"}','doudizhu_hud_replaces_previous_row')
     bootstrap+=check('data storage fimel_title:io text.extra[{text:"HUD Player"}]','doudizhu_hud_keeps_player_name')
 
+    # Run the real Splendor -> BetterTitle chain. A syntactically valid
+    # translation key still renders as a key when its required args are absent.
+    bootstrap.extend([f'tag {marker} add sp.current',f'scoreboard players set {marker} sp_state 1',
+        f'data modify entity {marker} data.splendor set value {{round:1,turn:1,p1:{{name:{{text:"HUD Player"}}}}}}',
+        'data modify storage splendor:hud anchor set value {x:0,y:0,origin:"default",align:"middle"}',
+        'scoreboard players set #hud_y sp_ctx 0'])
+    for name,fonts in [('hud/status',('minecraft:default_mod','minecraft:default_neg')),
+                       ('game/hud_show',('card:splendor/hud','card:splendor/hud_neg'))]:
+        key='fimel_card.game.22.splendor.'+name.replace('/','.')+'.text_002'
+        bindings=[{'keybind':'key.use'},{'keybind':'key.attack' if name=='hud/status' else 'key.drop'}]
+        hint={'translate':key,'with':bindings}
+        bootstrap.extend(['data modify storage fimel_title:io panel_buffer set value []',
+            'data modify storage fimel_title:io text_buffer set value []',
+            'data modify storage fimel_title:io neg_text_buffer set value []',
+            'function splendor:'+name+' {round:1,turn:1}'])
+        label='splendor_'+name.replace('/','_')
+        bootstrap+=check('data storage fimel_title:io text.extra['+i18n.js(hint)+']',label+'_passes_keybinds')
+        for index,font in enumerate(fonts):
+            # BetterTitle appends each complete text_buffer as a nested list
+            # between the displacement objects; inspect its inner entries.
+            part={'font':font,'extra':[{'extra':[hint]}]}
+            bootstrap+=check('data storage fimel_title:io panel_buffer[]['+i18n.js(part)+']',label+'_font_layer_'+str(index))
+    bootstrap.append(f'tag {marker} remove sp.current')
+
     def compile_macro(function_id,source,arguments,label):
         name=f'macro/{len(expected):04d}'
         lines=[]
