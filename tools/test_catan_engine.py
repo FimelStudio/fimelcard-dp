@@ -80,6 +80,8 @@ def run(suite,full=False,prepare_target=None,prefix='fimel-catan-engine-',setup_
     output=Path(tempfile.mkdtemp(prefix=prefix));target=output/'packs/fimel_cards'
     if full:shutil.copytree(PACK/'data',target/'data')
     else:shutil.copytree(PACK/'data/catan/function/engine',target/'data/catan/function/engine')
+    if not full and (PACK/'data/catan/function/_compact').exists():
+        shutil.copytree(PACK/'data/catan/function/_compact',target/'data/catan/function/_compact')
     shutil.copy2(PACK/'pack.mcmeta',target/'pack.mcmeta')
     for name,body in suite.files.items():
         path=target/'data/catan_engine_test/function'/(name+'.mcfunction');path.parent.mkdir(parents=True,exist_ok=True);path.write_text(body,encoding='utf-8')

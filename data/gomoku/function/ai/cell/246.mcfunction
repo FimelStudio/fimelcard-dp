@@ -1,21 +1,2 @@
-execute unless score #b246 gm_ctx matches 0 run return 0
-scoreboard players set #neighbor gm_ctx 0
-execute if score #b206 gm_ctx matches -1..1 unless score #b206 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b207 gm_ctx matches -1..1 unless score #b207 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b208 gm_ctx matches -1..1 unless score #b208 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b225 gm_ctx matches -1..1 unless score #b225 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b226 gm_ctx matches -1..1 unless score #b226 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b227 gm_ctx matches -1..1 unless score #b227 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b244 gm_ctx matches -1..1 unless score #b244 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b245 gm_ctx matches -1..1 unless score #b245 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b263 gm_ctx matches -1..1 unless score #b263 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b264 gm_ctx matches -1..1 unless score #b264 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b265 gm_ctx matches -1..1 unless score #b265 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b282 gm_ctx matches -1..1 unless score #b282 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b283 gm_ctx matches -1..1 unless score #b283 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b284 gm_ctx matches -1..1 unless score #b284 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute unless score #neighbor gm_ctx matches 1 run return 0
-scoreboard players set #candidate gm_ctx 246
-execute if score #stage gm_ctx matches 2 run return run function gomoku:ai/reply {sq:246}
-function gomoku:ai/score {sq:246}
-function gomoku:ai/consider
+# fimel:shared-v1
+return run function gomoku:_compact/857530796f7a98c4 {"a":246,"b":206,"c":207,"d":208,"e":225,"f":226,"g":227,"h":244,"i":245,"j":263,"k":264,"l":265,"m":282,"n":283,"o":284}

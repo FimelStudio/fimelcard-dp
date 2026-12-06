@@ -1,15 +1,2 @@
-scoreboard players set #from xq_ctx 37
-execute if score #found xq_ctx matches 0 if score #b37 xq_ctx matches 1 run function xiangqi:engine/search/side1/p1/s37
-execute if score #found xq_ctx matches 0 if score #b37 xq_ctx matches 2 run function xiangqi:engine/search/common/p2/s37
-execute if score #found xq_ctx matches 0 if score #b37 xq_ctx matches 3 run function xiangqi:engine/search/common/p3/s37
-execute if score #found xq_ctx matches 0 if score #b37 xq_ctx matches 4 run function xiangqi:engine/search/common/p4/s37
-execute if score #found xq_ctx matches 0 if score #b37 xq_ctx matches 5 run function xiangqi:engine/search/common/p5/s37
-execute if score #found xq_ctx matches 0 if score #b37 xq_ctx matches 6 run function xiangqi:engine/search/side1/p6/s37
-execute if score #found xq_ctx matches 0 if score #b37 xq_ctx matches 7 run function xiangqi:engine/search/common/p7/s37
-execute if score #found xq_ctx matches 0 if score #b37 xq_ctx matches -1 run function xiangqi:engine/search/side-1/p1/s37
-execute if score #found xq_ctx matches 0 if score #b37 xq_ctx matches -2 run function xiangqi:engine/search/common/p2/s37
-execute if score #found xq_ctx matches 0 if score #b37 xq_ctx matches -3 run function xiangqi:engine/search/common/p3/s37
-execute if score #found xq_ctx matches 0 if score #b37 xq_ctx matches -4 run function xiangqi:engine/search/common/p4/s37
-execute if score #found xq_ctx matches 0 if score #b37 xq_ctx matches -5 run function xiangqi:engine/search/common/p5/s37
-execute if score #found xq_ctx matches 0 if score #b37 xq_ctx matches -6 run function xiangqi:engine/search/side-1/p6/s37
-execute if score #found xq_ctx matches 0 if score #b37 xq_ctx matches -7 run function xiangqi:engine/search/common/p7/s37
+# fimel:shared-v1
+return run function xiangqi:_compact/bdc2c512842cea46 {"a":37}

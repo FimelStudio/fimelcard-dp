@@ -1,0 +1,25 @@
+# fimel:shared-v1
+$function sanguosha:visual/ensure {id:$(a),x:$(b),z:$(c),yaw:$(d),seat:$(e),slot:0,scale:0.34,width:0.21250}
+$function sanguosha:visual/update {id:$(a),seat:$(e),slot:"hero",index:0}
+$function sanguosha:visual/ensure {id:$(f),x:$(g),z:$(h),yaw:$(d),seat:$(e),slot:1,scale:0.34,width:0.21250}
+$function sanguosha:visual/update {id:$(f),seat:$(e),slot:"role",index:0}
+$function sanguosha:visual/ensure {id:$(i),x:$(j),z:$(k),yaw:$(d),seat:$(e),slot:2,scale:0.34,width:0.21250}
+$function sanguosha:visual/update {id:$(i),seat:$(e),slot:"health",index:0}
+$function sanguosha:visual/ensure {id:$(l),x:$(m),z:$(n),yaw:$(d),seat:$(e),slot:3,scale:0.26,width:0.16250}
+$function sanguosha:visual/update {id:$(l),seat:$(e),slot:"weapon",index:0}
+$function sanguosha:visual/ensure {id:$(o),x:$(p),z:$(q),yaw:$(d),seat:$(e),slot:4,scale:0.26,width:0.16250}
+$function sanguosha:visual/update {id:$(o),seat:$(e),slot:"armor",index:0}
+$function sanguosha:visual/ensure {id:$(r),x:$(s),z:$(t),yaw:$(d),seat:$(e),slot:5,scale:0.26,width:0.16250}
+$function sanguosha:visual/update {id:$(r),seat:$(e),slot:"offhorse",index:0}
+$function sanguosha:visual/ensure {id:$(u),x:$(v),z:$(w),yaw:$(d),seat:$(e),slot:6,scale:0.26,width:0.16250}
+$function sanguosha:visual/update {id:$(u),seat:$(e),slot:"defhorse",index:0}
+$function sanguosha:visual/ensure {id:$(x),x:$(y),z:$(z),yaw:$(d),seat:$(e),slot:7,scale:0.18,width:0.11250}
+$function sanguosha:visual/update {id:$(x),seat:$(e),slot:"judge",index:0}
+$function sanguosha:visual/ensure {id:$(aa),x:$(ab),z:$(ac),yaw:$(d),seat:$(e),slot:8,scale:0.18,width:0.11250}
+$function sanguosha:visual/update {id:$(aa),seat:$(e),slot:"judge",index:1}
+$function sanguosha:visual/ensure {id:$(ad),x:$(ae),z:$(af),yaw:$(d),seat:$(e),slot:9,scale:0.18,width:0.11250}
+$function sanguosha:visual/update {id:$(ad),seat:$(e),slot:"judge",index:2}
+$function sanguosha:visual/ensure {id:$(ag),x:$(ah),z:$(ai),yaw:$(d),seat:$(e),slot:10,scale:0.25,width:0.15625}
+$function sanguosha:visual/update {id:$(ag),seat:$(e),slot:"last",index:3}
+$function sanguosha:visual/ensure {id:$(aj),x:$(ak),z:$(al),yaw:$(d),seat:$(e),slot:11,scale:0.25,width:0.15625}
+$function sanguosha:visual/update {id:$(aj),seat:$(e),slot:"last_material",index:4}

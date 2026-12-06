@@ -70,7 +70,7 @@ def build():
     put('input/choose_stack','$function sanguosha:input/stack_$(id) with storage sanguosha:input')
     for card in deck():
         stack='minecraft:paper[minecraft:item_model="card:sanguosha/hand/'+f'{card["id"]:03}'+'",minecraft:max_stack_size=1,minecraft:custom_name='+js({'text':card['label'],'color':'red' if card['red'] else 'white','italic':False,'font':'card:sanguosha/hud'})+',minecraft:lore='+js([
-            *[{'text':line,'color':'gray','italic':False} for line in wrap(card['description'],26)],
+            *[description_component(line,'gray',italic=False) for line in wrap(card['description'],26)],
             {'text':'','italic':False,'color':'yellow','extra':[{'keybind':'key.drop'},{'text':' 使用／响应 · '},{'keybind':'key.swapOffhand'},{'text':' 弃牌（仅限合法时机）'}]},
             {'text':'潜行并使用出牌键可打开完整手牌窗口。','color':'dark_gray','italic':False},
         ])+',minecraft:custom_data={sanguosha:{mirror:1b,hand:1b,id:'+str(card['id'])+',table:$(table),owner:$(owner),epoch:$(epoch)}}]'

@@ -7,7 +7,7 @@ from build_sanguosha_cards import prompt
 
 
 def rich(name,description,color='yellow'):
-    return {'text':name,'color':color,'hover_event':{'action':'show_text','value':{'text':description,'color':'white'}}}
+    return {'text':name,'color':color,'hover_event':{'action':'show_text','value':description_component(description)}}
 
 
 def card_messages():

@@ -1,3 +1,5 @@
+scoreboard players set @a[tag=ct.switch_actor,limit=1] ct_ui_close 0
+scoreboard players enable @a[tag=ct.switch_actor,limit=1] ct_ui_close
 # 控制器执行；窗口只交给本次点击者，触发指令无需OP。
 scoreboard players add #pick_nonce ct_ctx 100
 execute if score #pick_nonce ct_ctx matches 2000000000.. run scoreboard players set #pick_nonce ct_ctx 10
@@ -77,6 +79,9 @@ execute store result storage cardtable:picker p23 int 1 run scoreboard players g
 scoreboard players operation #pick_button ct_ctx = #pick_nonce ct_ctx
 scoreboard players add #pick_button ct_ctx 24
 execute store result storage cardtable:picker p24 int 1 run scoreboard players get #pick_button ct_ctx
+scoreboard players operation #pick_button ct_ctx = #pick_nonce ct_ctx
+scoreboard players add #pick_button ct_ctx 49
+execute store result storage cardtable:picker about int 1 run scoreboard players get #pick_button ct_ctx
 function cardtable:menu/picker/filters with storage cardtable:picker
 execute if score @s ct_capacity matches 8 run return run function cardtable:menu/picker/prepare8 with storage cardtable:picker
 function cardtable:menu/picker/prepare4 with storage cardtable:picker

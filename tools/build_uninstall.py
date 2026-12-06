@@ -28,6 +28,10 @@ def inventory():
     for p in DATA.rglob('*.mcfunction'):
         if p.is_relative_to(ROOT) or p==DATA/'cardtable/function/admin/uninstall.mcfunction':continue
         text=i18n_read_text(p, encoding='utf-8-sig')
+        if text.startswith('# fimel:shared-v1\n'):
+            if p.parent.name=='_compact':continue
+            from compact_game_functions import expand
+            text=expand(p,text)
         text='\n'.join(line for line in text.splitlines() if not line.lstrip().startswith('#'))
         objectives.update(o for o in re.findall(r'\bscoreboard objectives add\s+([^\s]+)',text) if '$(' not in o)
         storages.update(s for s in re.findall(r'\bstorage\s+([a-z0-9_.-]+:[a-z0-9_./-]+)',text) if s.split(':')[0] in namespaces)

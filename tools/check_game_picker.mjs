@@ -85,11 +85,16 @@ for(const cap of [4,8]){
  const src=read('menu/picker/show'+cap),dialog=JSON.parse(src.slice(src.indexOf('{')));
  const meta=JSON.parse(fs.readFileSync(`docs/game-icons/picker${cap}-original.json`,'utf8'));
  const labels=new Map(meta.actions.map(a=>[Number(a.action.command.match(/p(\d+)/)[1]),a.label]));
- assert.equal(dialog.type,'minecraft:notice');assert.equal(dialog.pause,false);assert.equal(dialog.after_action,'close');
- assert.equal(dialog.body.length,4);
+ assert.equal(dialog.type,'minecraft:notice');assert.equal(dialog.pause,false);assert.equal(dialog.after_action,'none');
+ assert.equal(dialog.action.action.command,'trigger ct_ui_close set 1');
+ assert.equal(dialog.body.length,3);
+ assert.equal(dialog.body[0].contents.click_event.command,'trigger ct_game_pick set $(about)');
+ assert.equal(dialog.body[0].contents.hover_event.action,'show_text');
+ assert.equal(dialog.body[1].contents.extra[1].text,'\n');
+ assert.equal(dialog.body[1].contents.extra[3].text,'\n');
  assert.equal(text(dialog.title),`\u9009\u62e9\u6e38\u620f \u00b7 ${cap}\u4eba\u684c`);
  for(const [row,base,length] of [[0,30,3],[1,40,9]]){
-  const options=dialog.body[row].contents.extra;
+  const options=dialog.body[1].contents.extra[row*2].extra;
   assert.equal(options.length,length);assert.equal(options[0].color,'gold');assert.equal(options[0].bold,true);
   assert.equal(options[0].click_event,undefined);
   for(let n=1;n<length;n++){
@@ -97,7 +102,7 @@ for(const cap of [4,8]){
    assert.equal(options[n].click_event.command,`trigger ct_game_pick set $(f${base+n})`);
   }
  }
- const block=dialog.body[3];
+ const block=dialog.body[2];
  assert.equal(block.type,'minecraft:plain_message');assert.equal(block.width,466);
  const pieces=block.contents.extra;let offset=0;
  for(let row=0;row<Math.ceil(count/6);row++){

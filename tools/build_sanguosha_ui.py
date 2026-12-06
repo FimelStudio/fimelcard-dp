@@ -118,7 +118,7 @@ def build():
         for strip in range(8):
             text={'text':dialog_manifest['fragments'][f'{card["id"]:03}'][strip],'font':'card:sanguosha/dialog','shadow_color':0,
                   'click_event':{'action':'run_command','command':''},
-                  'hover_event':{'action':'show_text','value':{'text':card['label']+'\n'+card['description'],'color':'yellow'}}}
+                  'hover_event':{'action':'show_text','value':description_component(card['label']+'\n'+card['description'],'yellow')}}
             fragments.append(f'$execute if predicate {{condition:"minecraft:value_check",value:$(slice),range:{strip}}} run data modify storage sanguosha:ui fragment set value '+js(text))
         put('ui/glyph_'+str(card['id']),[
             f'$execute if predicate {{condition:"minecraft:value_check",value:$(slice),range:0}} run data modify entity {A} data.sgs.allowed append value {{code:{100+card["id"]}}}',

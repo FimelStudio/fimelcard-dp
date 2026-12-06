@@ -52,7 +52,8 @@ def fixture():
     def add(name,body,lines,row_width,bitmap_x,**extra):
         cases.append({'name':name,**body,'lines':lines,'row_width':row_width,'bitmap_x':bitmap_x,**extra})
     for path in sorted((PACK/'data/sanguosha/function/inspect/images').rglob('*.mcfunction')):
-        command=next(line for line in path.read_text(encoding='utf8').splitlines() if 'dialog.body append value ' in line)
+        from compact_game_functions import expand
+        command=next(line for line in expand(path).splitlines() if 'dialog.body append value ' in line)
         body=json.loads(command.split('dialog.body append value ',1)[1]);body.pop('type')
         text=''.join(component['text'] for component in body['contents']['extra'])
         rows=text.count('\n')+1
@@ -122,6 +123,11 @@ def fixture():
         step=110 if rows==16 else 54
         count=len(images)//rows
         add('gallery/'+str(index),{'width':block['width'],'contents':block['contents']},rows,count*step,[n*step for n in range(count)])
+    from game_picker_about import dialog as author_dialog
+    fonts['card:authors']=metrics('card:authors')
+    logo=author_dialog()['body'][0].copy();logo.pop('type')
+    width=fonts['card:authors']['advances'][str(0xE900)]
+    add('authors/studio_logo',logo,5,width,[],bitmap_x_rows=[[0],[],[],[],[]])
     return {'fonts':fonts,'cases':cases}
 
 

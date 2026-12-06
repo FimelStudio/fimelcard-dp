@@ -1,21 +1,2 @@
-execute unless score #b57 gm_ctx matches 0 run return 0
-scoreboard players set #neighbor gm_ctx 0
-execute if score #b19 gm_ctx matches -1..1 unless score #b19 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b20 gm_ctx matches -1..1 unless score #b20 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b21 gm_ctx matches -1..1 unless score #b21 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b38 gm_ctx matches -1..1 unless score #b38 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b39 gm_ctx matches -1..1 unless score #b39 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b40 gm_ctx matches -1..1 unless score #b40 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b58 gm_ctx matches -1..1 unless score #b58 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b59 gm_ctx matches -1..1 unless score #b59 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b76 gm_ctx matches -1..1 unless score #b76 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b77 gm_ctx matches -1..1 unless score #b77 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b78 gm_ctx matches -1..1 unless score #b78 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b95 gm_ctx matches -1..1 unless score #b95 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b96 gm_ctx matches -1..1 unless score #b96 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute if score #b97 gm_ctx matches -1..1 unless score #b97 gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1
-execute unless score #neighbor gm_ctx matches 1 run return 0
-scoreboard players set #candidate gm_ctx 57
-execute if score #stage gm_ctx matches 2 run return run function gomoku:ai/reply {sq:57}
-function gomoku:ai/score {sq:57}
-function gomoku:ai/consider
+# fimel:shared-v1
+return run function gomoku:_compact/39631e0e026bd6f0 {"a":57,"b":19,"c":20,"d":21,"e":38,"f":39,"g":40,"h":58,"i":59,"j":76,"k":77,"l":78,"m":95,"n":96,"o":97}

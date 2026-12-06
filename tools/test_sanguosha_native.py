@@ -707,6 +707,9 @@ def main():
         code+=[f'scoreboard players set {C} sgs_wait 0',f'data remove entity {C} data.sgs.prompt']
     # Parse every expanded macro, rather than relying on Python string checks.
     for index,path in enumerate(sorted((PACK/'data/sanguosha/function').rglob('*.mcfunction'))):
+        # Fixed literal variants are parsed exhaustively by test_function_compaction.py.
+        # Arbitrary placeholder values cannot represent their quoted JSON tokens.
+        if '_compact' in path.parts:continue
         source=path.read_text(encoding='utf8');variables=set(re.findall(r'\$\((\w+)\)',source))
         if not variables:continue
         params=dict(FRAME,**{'index':0,'id':1,'slot':'weapon','key':'caocao','n':1,'to':0,'table':9876,'owner':1,'epoch':1,

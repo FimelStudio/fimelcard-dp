@@ -1441,6 +1441,102 @@
     "space_after": true
   },
   {
+    "key": "fimel_card.common.cardtable.menu.picker.about.text_001",
+    "namespace": "cardtable",
+    "context": "menu/picker/about",
+    "kind": "text",
+    "zh_cn": "数据包作者：Fimel Studio",
+    "en_us": "Datapack by Fimel Studio"
+  },
+  {
+    "key": "fimel_card.common.cardtable.menu.picker.about.text_002",
+    "namespace": "cardtable",
+    "context": "menu/picker/about",
+    "kind": "text",
+    "zh_cn": "了解作者、查看作品，或加入社区反馈问题。",
+    "en_us": "Meet the authors, browse our work, or join the community to share feedback."
+  },
+  {
+    "key": "fimel_card.common.cardtable.menu.picker.about.text_003",
+    "namespace": "cardtable",
+    "context": "menu/picker/about",
+    "kind": "text",
+    "zh_cn": "关于作者 · Fimel Studio",
+    "en_us": "About the authors · Fimel Studio"
+  },
+  {
+    "key": "fimel_card.common.cardtable.menu.picker.about.text_004",
+    "namespace": "cardtable",
+    "context": "menu/picker/about",
+    "kind": "text",
+    "zh_cn": "Fimel Card · 数据包制作",
+    "en_us": "Fimel Card · Datapack creators"
+  },
+  {
+    "key": "fimel_card.common.cardtable.menu.picker.about.text_005",
+    "namespace": "cardtable",
+    "context": "menu/picker/about",
+    "kind": "text",
+    "zh_cn": "\n歪浪Ylong  ·  水晶Cesmos\n",
+    "en_us": "\n歪浪Ylong  ·  水晶Cesmos\n"
+  },
+  {
+    "key": "fimel_card.common.cardtable.menu.picker.about.text_006",
+    "namespace": "cardtable",
+    "context": "menu/picker/about",
+    "kind": "text",
+    "zh_cn": "由 Fimel Studio 共同制作与维护。",
+    "en_us": "Created and maintained together by Fimel Studio."
+  },
+  {
+    "key": "fimel_card.common.cardtable.menu.picker.about.text_007",
+    "namespace": "cardtable",
+    "context": "menu/picker/about",
+    "kind": "text",
+    "zh_cn": "欢迎到工作室作品页看看我们的其他作品。\n遇到 Bug、有建议或想交流玩法，欢迎加入 QQ 群或 Discord。\n喜欢这个数据包的话，也欢迎关注我们的 B 站账号！",
+    "en_us": "Visit our studio page to discover more of our work.\nJoin QQ or Discord to report bugs, share ideas, or chat about the games.\nEnjoying the datapack? Follow us on Bilibili!"
+  },
+  {
+    "key": "fimel_card.common.cardtable.menu.picker.about.text_008",
+    "namespace": "cardtable",
+    "context": "menu/picker/about",
+    "kind": "text",
+    "zh_cn": "工作室作品",
+    "en_us": "Studio works"
+  },
+  {
+    "key": "fimel_card.common.cardtable.menu.picker.about.text_009",
+    "namespace": "cardtable",
+    "context": "menu/picker/about",
+    "kind": "text",
+    "zh_cn": "加入 QQ 群",
+    "en_us": "Join QQ group"
+  },
+  {
+    "key": "fimel_card.common.cardtable.menu.picker.about.text_010",
+    "namespace": "cardtable",
+    "context": "menu/picker/about",
+    "kind": "text",
+    "zh_cn": "加入 Discord",
+    "en_us": "Join Discord"
+  },
+  {
+    "key": "fimel_card.common.cardtable.menu.picker.about.text_011",
+    "namespace": "cardtable",
+    "context": "menu/picker/about",
+    "kind": "text",
+    "zh_cn": "关注 B 站",
+    "en_us": "Follow on Bilibili"
+  },
+  {
+    "key": "fimel_card.common.cardtable.menu.picker.about.text_012",
+    "namespace": "cardtable",
+    "context": "menu/picker/about",
+    "kind": "text",
+    "zh_cn": "返回选游",
+    "en_us": "Back to game selection"
+  },
+  {
     "key": "fimel_card.common.cardtable.menu.picker.filters.text_001",
     "namespace": "cardtable",
     "context": "menu/picker/filters",
@@ -1575,7 +1671,8 @@
     "context": "menu/picker/prepare4",
     "kind": "text",
     "zh_cn": "点击图标选择游戏；悬停查看人数。",
-    "en_us": "Click the icon to select a game; hover to see the number of people."
+    "en_us": "Click the icon to select a game; hover to see the number of people.",
+    "space_before": true
   },
   {
     "key": "fimel_card.common.cardtable.menu.picker.prepare4.text_002",
@@ -1599,7 +1696,8 @@
     "context": "menu/picker/prepare8",
     "kind": "text",
     "zh_cn": "点击图标选择游戏；悬停查看人数。",
-    "en_us": "Click the icon to select a game; hover to see the number of people."
+    "en_us": "Click the icon to select a game; hover to see the number of people.",
+    "space_before": true
   },
   {
     "key": "fimel_card.common.cardtable.menu.picker.prepare8.text_002",
@@ -1629,7 +1727,8 @@
     "namespace": "cardtable",
     "context": "menu/picker/show4",
     "zh_cn": "点击图标选择游戏；悬停查看人数。",
-    "en_us": "Click the icon to select a game; hover to see the number of people."
+    "en_us": "Click the icon to select a game; hover to see the number of people.",
+    "space_before": true
   },
   {
     "key": "fimel_card.common.cardtable.menu.picker.show4.text_003",
@@ -1918,7 +2017,8 @@
     "context": "menu/picker/show8",
     "kind": "text",
     "zh_cn": "点击图标选择游戏；悬停查看人数。",
-    "en_us": "Click the icon to select a game; hover to see the number of people."
+    "en_us": "Click the icon to select a game; hover to see the number of people.",
+    "space_before": true
   },
   {
     "key": "fimel_card.common.cardtable.menu.picker.show8.text_017",

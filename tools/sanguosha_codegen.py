@@ -27,6 +27,18 @@ def js(value):
     return json.dumps(value,ensure_ascii=False,separators=(',',':'))
 
 
+def description_component(text,color='white',**style):
+    """Keep rule terminology hoverable in ordinary text and fixed-width rows."""
+    component={'text':text,'color':color,**style}
+    if '横置' not in text:return component
+    parts=text.split('横置');component['text']='';component['extra']=[]
+    for index,part in enumerate(parts):
+        if index:component['extra'].append({'text':'横置','hover_event':{'action':'show_text',
+            'value':{'text':'目标角色进入连环状态，武将牌横向摆','color':'yellow'}}})
+        if part:component['extra'].append({'text':part})
+    return component
+
+
 def put(name,body):
     path=ROOT/'function'/(name+'.mcfunction');path.parent.mkdir(parents=True,exist_ok=True)
     if not isinstance(body,str):body='\n'.join(body)
