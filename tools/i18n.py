@@ -559,7 +559,10 @@ def refresh_bindings(namespace, context, line):
         for member in _members(line[obj.start:obj.end]):
             member_key = re.match(r'''\s*["']?([A-Za-z_]+)["']?\s*:''',member)
             if not member_key or member_key[1] not in ('translate','fallback','with'):
-                members.append(member)
+                # An outer translated HUD row may contain independently
+                # translated extra/hover components with their own keybinds.
+                # Refresh these before replacing the enclosing object.
+                members.append(refresh_bindings(namespace,context,member) if '{' in member else member)
         replacements.append((obj.start,obj.end,'{'+','.join(members)+'}'))
     for start,end,value in sorted(replacements,reverse=True):
         line = line[:start]+value+line[end:]

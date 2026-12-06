@@ -1,7 +1,7 @@
 """Check shared source pixels, composed glyphs, privacy, upload bounds and links."""
 from functools import lru_cache
 from pathlib import Path
-import argparse,hashlib,json,math
+import argparse,hashlib,io,json,math,zipfile
 from PIL import Image,ImageDraw
 from boardgame_assets import CARD,RP,PACK
 from audit_texture_sharing import audit
@@ -20,7 +20,12 @@ def resource(identifier,kind='textures',suffix=''):
     return RP/'assets'/ns/kind/(name+suffix)
 
 @lru_cache(None)
-def bitmap(file):return Image.open(resource(file)).convert('RGBA')
+def bitmap(file):
+    path=resource(file)
+    if path.is_file():return Image.open(path).convert('RGBA')
+    version=PACK.parents[3]
+    with zipfile.ZipFile(version/(version.name+'.jar')) as client:
+        return Image.open(io.BytesIO(client.read(path.relative_to(RP).as_posix()))).convert('RGBA')
 
 @lru_cache(None)
 def glyphs(font):
@@ -115,10 +120,12 @@ def main():
             check(item['cases'][0]['model']['model']==f'card:item/skull/set{seat}/back','Skull third-person privacy')
             check(not (CARD/f'textures/item/{path}_hand.png').exists(),'Duplicate padded hand texture removed')
     check(not list((CARD/'textures/font/splendor').rglob('*.png')),'Retired Splendor card thumbnails removed')
-    for variant in ('small','cards'):
-        font=read(CARD/f'font/splendor/{variant}.json')
+    from build_splendor_assets import TOKEN_ITEMS
+    for variant,height in (('',16),('/small',10),('/cards',20)):
+        font=read(CARD/f'font/splendor{variant}.json')
         check(len(font['providers'])==6,'Only live gem glyphs')
-        check(all(p['file'].startswith('card:item/splendor/token/') for p in font['providers']),'Splendor shares full model sprites')
+        for i,(provider,item) in enumerate(zip(font['providers'],TOKEN_ITEMS)):
+            check(provider=={'type':'bitmap','file':f'minecraft:item/{item}.png','height':height,'ascent':height-2,'chars':[chr(0xE980+i)]},'Splendor keeps original vanilla HUD mineral '+item)
     negative=read(CARD/'font/splendor/hud_neg.json')['providers'][0]['advances']
     for char,advance in negative.items():check(advance==-glyphs('card:splendor/small')[char]['advance']/2,'BetterTitle doubled negative-width alignment')
     output={'checks':checks,'all_font_glyphs':cells,'retained_pngs_identical':retained,'missing_references':0,'png_bytes':report['runtime_png_bytes']}

@@ -7,6 +7,23 @@ import i18n
 
 
 class LocalizationTests(unittest.TestCase):
+    def test_argument_audit_counts_placeholders_and_empty_arrays(self):
+        from audit_translation_arguments import arguments_required,nodes
+        self.assertEqual(arguments_required('100%% · %2$s · %1$s'),2)
+        component={'translate':'fimel_card.test','with':[]}
+        self.assertEqual(list(nodes(i18n.js(component))),[('fimel_card.test',0,'translate')])
+        self.assertEqual(list(nodes(i18n.js({'stack':i18n.js(component)}))),[('fimel_card.test',0,'translate')])
+
+    def test_nested_translated_hud_hint_receives_its_keybind_arguments(self):
+        line='$data modify storage fimel_title:io text set value {translate:"fimel_card.game.22.splendor.hud.status.text_001",with:[{text:"$(round)"}],extra:[{nbt:"data.splendor.p$(turn).name",entity:"@s",interpret:true},{translate:"fimel_card.game.22.splendor.hud.status.text_002",color:"yellow"}]}'
+        result=i18n.refresh_bindings('splendor','hud/status',line)
+        nested=next(obj for obj in i18n.spans(result)[0] if 'text_002' in result[obj.start:obj.end] and 'with' in obj.keys and obj.start>result.index('{'))
+        body=result[nested.start:nested.end]
+        self.assertIn('"keybind":"key.use"',body)
+        self.assertIn('"keybind":"key.attack"',body)
+        self.assertIn('nbt:"data.splendor.p$(turn).name"',result)
+        self.assertEqual(result,i18n.refresh_bindings('splendor','hud/status',result))
+
     def test_question_metadata_stays_string_valued(self):
         line='data modify storage wenfei:bank questions set value [{id:7,text:"测试问题"}]'
         result,_=i18n.localize_line('wenfei','test/metadata',line)
@@ -218,7 +235,11 @@ class LocalizationTests(unittest.TestCase):
         for record in rows:
             self.assertRegex(record['key'],r'^fimel_card\.(?:common\.[a-z_]+|game\.\d{2}\.[a-z_]+)\.[a-z0-9_.]+$')
             self.assertTrue(record['en_us'],record['key'])
-            self.assertNotRegex(record['en_us'],r'[\u3400-\u9fff]',record['key'])
+            english=record['en_us']
+            if record['namespace']=='cardtable' and record['context']=='menu/picker/about':
+                # Creator display names are proper names, retained in both locales.
+                english=english.replace('歪浪Ylong','Ylong').replace('水晶Cesmos','Cesmos')
+            self.assertNotRegex(english,r'[\u3400-\u9fff]',record['key'])
             self.assertEqual(sorted(i18n.MACRO.findall(record['zh_cn'])),sorted(i18n.MACRO.findall(record['en_us'])),record['key'])
         for locale in ('zh_cn','en_us'):
             path=i18n.RP/f'assets/card/lang/{locale}.json'
