@@ -1,4 +1,6 @@
 scoreboard players set @s dc_sync 0
+data modify entity @s data.decrypto.book_binding_version set value 1b
+data remove entity @s data.decrypto.legacy_books
 data remove entity @s data.decrypto.sync_history
 # 原中文：["[谍报风云] ","需要3至8名玩家入座。"]
 execute unless score @s ct_joined matches 3..8 run tellraw @a[tag=ct.start_actor,limit=1] [{"translate":"fimel_card.game.06.decrypto.game.start.text_005","fallback":"[谍报风云] ",color:'aqua'},{"translate":"fimel_card.game.06.decrypto.game.start.text_001","fallback":"需要3至8名玩家入座。",color:'yellow'}]

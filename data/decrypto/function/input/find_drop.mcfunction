@@ -5,6 +5,9 @@ execute on origin if score @s ct_paused matches 1 run return 0
 # table-pause: end
 scoreboard players set @s dc_drop 0
 scoreboard players set @s dc_drop_guess 0
+execute unless entity @s[tag=dc.player,tag=ct.player] run return 0
+execute if entity @s[tag=ct.paused_return] run return 0
+execute unless score @s dc_id = @s ct_id run return 0
 scoreboard players operation #ctx dc_ctx = @s dc_id
 tag @e[tag=dc.guess_drop] remove dc.guess_drop
 execute at @s as @e[type=minecraft:item,distance=..3,sort=nearest] if items entity @s contents minecraft:purple_dye[minecraft:custom_data~{decrypto:{tool:'guess'}}] run tag @s add dc.guess_drop

@@ -1,0 +1,1 @@
+data modify storage decrypto:guess dialog.body append value {type:"minecraft:plain_message",width:320,contents:{"translate":"fimel_card.game.06.decrypto.timer.show_notice.text_002","fallback":"加密超时的队伍记一次失误。该队密码的解密及对手对该密码的拦截取消。已提交提示的密码照常解密和拦截，首轮只解密。",color:"yellow"}}

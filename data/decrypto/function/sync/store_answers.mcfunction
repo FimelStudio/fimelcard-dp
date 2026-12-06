@@ -1,3 +1,6 @@
+execute unless score @s dc_state matches 5 run return 0
+execute unless data storage decrypto:guess {phase:5} unless data storage decrypto:guess {phase:6} unless data storage decrypto:guess {phase:7} unless data storage decrypto:guess {phase:8} run return 0
+$execute if data entity @s data.decrypto.sync.answers.p$(phase) run return 0
 $data modify entity @s data.decrypto.sync.answers.p$(phase) set from storage decrypto:guess answer
 function decrypto:player/audience
 # 原中文：[" 已提交一组答案。"]

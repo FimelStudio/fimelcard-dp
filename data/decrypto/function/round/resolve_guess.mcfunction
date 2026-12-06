@@ -1,3 +1,4 @@
+execute unless score @s dc_sync matches 1 run function decrypto:round/load_clues
 function decrypto:player/audience
 scoreboard players operation #phase dc_ctx = @s dc_state
 execute if score #phase dc_ctx matches 6 run function decrypto:hud/clear_clues

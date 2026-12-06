@@ -1,6 +1,9 @@
+data remove entity @s data.decrypto.legacy_books
+data remove entity @s data.decrypto.round
 execute if score @s dc_mode matches 4 run return run function decrypto:sync/begin
 execute if score @s dc_encode_limit matches 1.. run return run function decrypto:sync/begin
 execute if score @s dc_guess_limit matches 1.. run return run function decrypto:sync/begin
+function decrypto:input/new_book_token
 scoreboard players set @s dc_state 2
 function decrypto:title/update_all
 scoreboard players set @s dc_clue 0

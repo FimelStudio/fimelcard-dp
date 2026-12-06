@@ -1,5 +1,5 @@
 # 宏只插入内部阵营键和数字编号，玩家文字始终通过NBT复制。
-$data modify storage decrypto:notes $(side).$(digit) append from storage decrypto:input name
+# 原始记录只保存在本桌，公开历史由sync/archive保存。
 # 接着本编号最后一行未满的位置写入，不在每条提示结束时强制起新行。
 $data modify storage decrypto:wrap rows set from entity @s data.decrypto.note_lines.$(side).$(digit)
 data modify storage decrypto:wrap line set value {text:"",extra:[]}
