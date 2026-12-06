@@ -738,30 +738,61 @@ def atomic_component_merges(line):
     match = re.match(r'^(?P<prefix>.*?)data merge (?P<source>storage|entity) (?P<target>\S+) (?P<body>\{.*\})\s*$', line)
     if not match or 'store ' in match['prefix']:
         return line
-    remaining, components = [], []
     content = {'text', 'translate', 'selector', 'score', 'nbt', 'keybind', 'object'}
-    for member in _members(match['body']):
-        field = re.match(r'''\s*("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[\w.:-]+)\s*:\s*(.*)$''', member)
-        value = field[2].strip() if field else ''
-        keys = set()
-        if value.startswith('{') and value.endswith('}'):
-            for child in _members(value):
-                key = re.match(r'\s*([^:]+):', child)
-                if key:
-                    keys.add(key[1].strip().strip('\'"'))
-        if field and keys & content:
-            components.append((field[1], value))
-        else:
-            remaining.append(member)
+    allowed = STYLE | content | {'translate','fallback','with','entity','block','storage','separator'}
+    components = []
+    def extract(body, path=''):
+        remaining = []
+        for member in _members(body):
+            field = re.match(r'''\s*("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[\w.:-]+)\s*:\s*(.*)$''', member)
+            value = field[2].strip() if field else ''
+            if field and value.startswith('{') and value.endswith('}'):
+                keys = {m.group(1).strip('\'"') for child in _members(value)
+                        if (m := re.match(r'''\s*("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[\w.:-]+)\s*:''',child))}
+                child_path = path + field[1]
+                if keys & content and keys <= allowed:
+                    components.append((child_path, value))
+                    continue
+                rest = extract(value, child_path + '.')
+                remaining.append(field[1] + ':' + rest)
+            else:
+                remaining.append(member)
+        return '{' + ','.join(remaining) + '}'
+    remaining = extract(match['body'])
     if not components:
         return line
     prefix = match['prefix']
     destination = match['source'] + ' ' + match['target']
     result = []
-    if remaining:
-        result.append(prefix + 'data merge ' + destination + ' {' + ','.join(remaining) + '}')
+    if remaining != '{}':
+        result.append(prefix + 'data merge ' + destination + ' ' + remaining)
     result.extend(prefix + 'data modify ' + destination + ' ' + key + ' set value ' + value for key, value in components)
     return '\n'.join(result)
+
+
+def reset_component_content(line):
+    """A text-leaf replacement keeps style/siblings, but no old content type.
+
+    Removing only .text leaves an earlier translate/with/nbt in the compound.
+    In particular a later literal player answer can remain hidden by translate.
+    """
+    match = re.match(r'^(?P<prefix>\$?(?:execute .*? run )?)data remove (?P<source>storage|entity) (?P<target>\S+) (?P<path>\S+)\.text$', line)
+    if not match:
+        return line
+    args = {key: match[key] for key in ('source', 'target', 'path')}
+    return match['prefix'] + 'function cardtable:i18n/clear_content ' + js(args)
+
+
+def guard_font_writes(line):
+    """NBT list wildcards create a new compound when their list is empty."""
+    match = re.search(r'data modify storage fimel_title:io (\S*extra\[(?:\]|\{.*?\}\]))\.font set value ', line)
+    if not match:
+        return line
+    path = match[1]
+    guard = 'if data storage fimel_title:io ' + path
+    if guard in line[:match.start()]:
+        return line
+    return line[:match.start()] + 'execute ' + guard + ' run ' + line[match.start():]
 
 
 def localize_output(path, text):
@@ -823,6 +854,8 @@ def localize_output(path, text):
         localized = normalize_copies(namespace, context, localized)
         localized = bridge_scalars(namespace, context, localized)
         localized = "\n".join(atomic_component_merges(part) for part in localized.splitlines())
+        localized = '\n'.join(reset_component_content(part) for part in localized.splitlines())
+        localized = '\n'.join(guard_font_writes(part) for part in localized.splitlines())
         localized = '\n'.join(normalize_macro_call(part) for part in localized.splitlines())
         localized = '\n'.join(part[1:] if part.startswith('$') and not MACRO.search(part) else part
                               for part in localized.splitlines())
@@ -853,6 +886,10 @@ def _members(value):
 
 def source_line(namespace,line):
     """Restore Chinese source for legacy postprocessors that edit existing files."""
+    reset=re.search(r'function cardtable:i18n/clear_content (\{.*\})$',line)
+    if reset:
+        args=json.loads(reset[1])
+        line=line[:reset.start()]+'data remove '+args['source']+' '+args['target']+' '+args['path']+'.text'
     call=re.search(r'function cardtable:i18n/call (\{.*\})$',line)
     if call:
         args=json.loads(call[1])

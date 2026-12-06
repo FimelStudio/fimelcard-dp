@@ -28,6 +28,14 @@ def build(apply=False, prune=False):
             path.write_bytes(after.encode('utf-8'))
         helper = i18n.PACK / 'data/cardtable/function/i18n/coerce.mcfunction'
         helper.parent.mkdir(parents=True, exist_ok=True)
+        # Preserve color/font/extra when replacing a component's text leaf,
+        # while dropping every competing content discriminator and old args.
+        (helper.parent/'clear_content.mcfunction').write_text(
+            '# 原中文：替换文字内容前清除旧内容类型和翻译参数，保留样式与兄弟组件。\n' +
+            '\n'.join('$data remove $(source) $(target) $(path).' + key for key in
+                      ('type','text','translate','fallback','with','selector','score','nbt',
+                       'block','entity','storage','interpret','separator','keybind','object')) + '\n',
+            encoding='utf-8')
         helper.write_text('''# 原中文：将动态显示文字转为翻译组件；玩家输入及数字按原值显示。
 data modify storage cardtable:i18n component set value {translate:""}
 data modify storage cardtable:i18n component.translate set string storage cardtable:i18n value

@@ -3,7 +3,7 @@ $data modify entity @s data.wenfei.used.p$(points) set value 1b
 # 原中文：["$(points)分："]
 $data modify storage wenfei:io placement.component set value {"translate":"fimel_card.game.08.wenfei.round.place_at.text_001","fallback":"%1$s分：","with":[{"translate":"$(points)","fallback":"$(points)"}],extra:[]}
 data modify storage wenfei:io question set value {text:""}
-data remove storage wenfei:io question.text
+function cardtable:i18n/clear_content {"source":"storage","target":"wenfei:io","path":"question"}
 data modify storage wenfei:io question.translate set from entity @s data.wenfei.current.text
 data modify storage wenfei:io placement.component.extra append from storage wenfei:io question
 data modify storage wenfei:io placement.component.extra append value {text:"\n"}

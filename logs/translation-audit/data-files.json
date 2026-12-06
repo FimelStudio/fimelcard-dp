@@ -1,0 +1,11 @@
+{
+  "files": 16564,
+  "invalid_json": [],
+  "translated_merge_commands": [
+    [
+      "data\\hanabi\\function\\hud\\render_info.mcfunction",
+      "$data merge entity @s {background:0,default_background:0b,alignment:\"center\",line_width:120,text:[{\"translate\":\"fimel_card.game.03.hanabi.hud.render_info.text_001\",\"fallback\":\"提示：\",color:\"aqua\"},{\"translate\":\"$(clues)\",\"fallback\":\"$(clues)\",color:\"white\"},{\"translate\":\"fimel_card.game.03.hanabi.hud."
+    ]
+  ],
+  "note": "Remaining Hanabi text is a list; list merge replaces the whole list rather than merging component fields."
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "font": "minecraft:default_neg",
+    "covered": 39575,
+    "provider_types": [
+      "reference",
+      "space"
+    ],
+    "missing": []
+  },
+  {
+    "font": "card:splendor/hud_neg",
+    "covered": 39575,
+    "provider_types": [
+      "reference",
+      "space"
+    ],
+    "missing": []
+  }
+]

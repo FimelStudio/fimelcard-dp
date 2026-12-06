@@ -24,7 +24,7 @@ data modify storage fimel_title:io text set value {text:"",color:"gray",shadow_c
 # Resolve the label now, not later in the viewer context.
 data modify storage cardtable:i18n value set from entity @s data.last_label
 function cardtable:i18n/coerce
-data remove storage fimel_title:io text.text
+function cardtable:i18n/clear_content {"source":"storage","target":"fimel_title:io","path":"text"}
 data modify storage fimel_title:io text merge from storage cardtable:i18n component
 data modify storage fimel_title:io font set value "minecraft:default_mod"
 data modify storage fimel_title:io neg_font set value "minecraft:default_neg"

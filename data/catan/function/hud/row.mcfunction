@@ -3,7 +3,7 @@ $data modify storage fimel_title:io text set value {"text":"","bold":false,"extr
 $function catan:hud/name_color {side:$(side),index:0}
 $execute if score @s ca_side matches $(side) run data modify storage fimel_title:io text.extra[2] set value {"nbt":"data.catan.p$(side).vp","entity":"@e[tag=ca.current,limit=1]","color":"gold"}
 # 原中文：["分（本人）"]
-$execute if score @s ca_side matches $(side) run data remove storage fimel_title:io text.extra[3].text
+$execute if score @s ca_side matches $(side) run function cardtable:i18n/clear_content {"source":"storage","target":"fimel_title:io","path":"text.extra[3]"}
 $execute if score @s ca_side matches $(side) run data modify storage fimel_title:io text.extra[3] merge value {"translate":"fimel_card.game.21.catan.hud.row.text_008","fallback":"分（本人）"}
 $execute if entity @e[tag=ca.current,scores={ca_turn=$(side),ca_state=1..8},limit=1] run data modify storage fimel_title:io text.extra insert 1 value {text:" ▶",color:"yellow"}
 $function catan:hud/line {x:$(x),y:$(y),origin:"$(origin)",align:"$(align)"}

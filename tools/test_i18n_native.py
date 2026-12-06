@@ -34,7 +34,53 @@ def main():
         expected.append(name)
         return [f'execute if {condition} run say I18N_PASS {name}',f'execute unless {condition} run say I18N_FAIL {name}']
     bootstrap=['scoreboard objectives add i18n_test dummy','summon minecraft:marker 0 80 0 {Tags:["i18n.fixture"]}']
+    bootstrap.extend([
+        'data modify storage i18n_test:state legacy set value {text:"old literal",translate:"old.key",fallback:"old fallback",with:[{text:"old argument"}],nbt:"old.path",storage:"old:source",interpret:true,color:"gold",extra:[{text:"kept sibling"}]}',
+        'function cardtable:i18n/clear_content {source:"storage",target:"i18n_test:state",path:"legacy"}',
+        'data modify storage i18n_test:state legacy merge value {translate:"new.key",with:[{keybind:"key.use"}]}',
+    ])
+    for field in ('text','fallback','nbt','storage','interpret'):
+        expected.append('legacy_clears_'+field)
+        bootstrap.extend([
+            'execute unless data storage i18n_test:state legacy.'+field+' run say I18N_PASS legacy_clears_'+field,
+            'execute if data storage i18n_test:state legacy.'+field+' run say I18N_FAIL legacy_clears_'+field])
+    bootstrap+=check('data storage i18n_test:state legacy{color:"gold",extra:[{text:"kept sibling"}],with:[{keybind:"key.use"}]}','legacy_keeps_style_and_new_binding')
     marker='@e[type=minecraft:marker,tag=i18n.fixture,limit=1]'
+    bootstrap.append('data modify storage fimel_title:io neg_text_buffer set value [{text:"",extra:[{text:"",extra:[]}]}]')
+    font_write='data modify storage fimel_title:io neg_text_buffer[-1].extra[0].extra[].font set value "card:doudizhu/hand_neg"'
+    bootstrap.append(i18n.guard_font_writes(font_write))
+    expected.append('empty_hand_no_font_only_component')
+    bootstrap.extend([
+        'execute unless data storage fimel_title:io neg_text_buffer[-1].extra[0].extra[0] run say I18N_PASS empty_hand_no_font_only_component',
+        'execute if data storage fimel_title:io neg_text_buffer[-1].extra[0].extra[0] run say I18N_FAIL empty_hand_no_font_only_component',
+        'data modify storage fimel_title:io neg_text_buffer[-1].extra[0].extra append value {text:"card",font:"card:doudizhu/hand"}',
+        i18n.guard_font_writes(font_write),
+    ])
+    bootstrap+=check('data storage fimel_title:io neg_text_buffer[-1].extra[0].extra[{text:"card",font:"card:doudizhu/hand_neg"}]','nonempty_hand_rewinds_font')
+    bootstrap.extend([
+        'data modify storage fimel_title:io text set value {text:"",extra:[]}',
+        'data modify storage fimel_title:io font set value "minecraft:default_mod"',
+        'data modify storage fimel_title:io neg_font set value "minecraft:default_neg"',
+        'data modify storage fimel_title:io text_buffer set value []',
+        'data modify storage fimel_title:io neg_text_buffer set value []',
+        'function fimel_title:new_part',
+    ])
+    expected.append('empty_hand_extra_removed_before_panel')
+    bootstrap.extend([
+        'execute unless data storage fimel_title:io text_buffer[-1].extra[0].extra run say I18N_PASS empty_hand_extra_removed_before_panel',
+        'execute if data storage fimel_title:io text_buffer[-1].extra[0].extra run say I18N_FAIL empty_hand_extra_removed_before_panel',
+    ])
+    item_checks = [
+        'data merge entity @s {item:{id:"minecraft:gold_nugget",count:1,components:{"minecraft:item_name":{text:"stale bullet name"}}}}',
+        'function liars_holdem:hud/init_bullet {rot:0,x:0,z:0,seat:1}',
+        *check('data entity @s item.components."minecraft:item_name"{translate:"fimel_card.game.02.liars_holdem.items.text_001"}','nested_item_name_updated'),
+        'execute unless data entity @s item.components."minecraft:item_name".text run say I18N_PASS nested_item_old_literal_removed',
+        'execute if data entity @s item.components."minecraft:item_name".text run say I18N_FAIL nested_item_old_literal_removed',
+        'kill @s',
+    ]
+    expected.append('nested_item_old_literal_removed')
+    write('function/item_migration.mcfunction', '\n'.join(item_checks)+'\n')
+    bootstrap.append('execute summon minecraft:item_display run function i18n_test:item_migration')
     for label,value,expected_value in [('number',7,'7'),('key','fimel_card.game.17.love_letter.items.text_001','fimel_card.game.17.love_letter.items.text_001'),('literal','Player supplied text','Player supplied text')]:
         bootstrap.extend(['data modify storage cardtable:i18n value set value '+i18n.js(value),'function cardtable:i18n/coerce'])
         bootstrap+=check('data storage cardtable:i18n component'+i18n.js({'translate':expected_value}),'coerce_'+label)
@@ -177,7 +223,9 @@ def main():
         if artifact.get('path'):
             path=args.minecraft_root/'libraries'/artifact['path']
             if path.is_file():classpath.append(path)
-    options=['-Xms256M','-Xmx2048M','-Djava.awt.headless=true','-Dfile.encoding=UTF-8','--enable-native-access=ALL-UNNAMED','-cp',';'.join(map(str,classpath)),'net.minecraft.gametest.Main','--packs',str(output/'packs'),'--universe',str(output/'universe'),'--tests',namespace+':*','--report',str(output/'gametest.xml')]
+    # Java reads argument files using the Windows native encoding. Relative
+    # ASCII paths avoid corrupting a Chinese world path before the JVM starts.
+    options=['-Xms256M','-Xmx2048M','-Djava.awt.headless=true','-Dfile.encoding=UTF-8','--enable-native-access=ALL-UNNAMED','-cp',';'.join(map(str,classpath)),'net.minecraft.gametest.Main','--packs','packs','--universe','universe','--tests',namespace+':*','--report','gametest.xml']
     argfile=output/'java-args.txt'
     argfile.write_text('\n'.join('"'+value.replace('\\','\\\\').replace('"','\\"')+'"' for value in options),encoding='utf-8')
     print(f'Native localization: {output}; {len(expected)} assertions',flush=True)

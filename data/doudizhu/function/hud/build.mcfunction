@@ -31,7 +31,7 @@ data modify storage fimel_title:io text set from storage doudizhu:ui hand
 data modify storage fimel_title:io font set value "minecraft:default_mod"
 data modify storage fimel_title:io neg_font set value "card:doudizhu/hand_neg"
 function fimel_title:new_part
-data modify storage fimel_title:io neg_text_buffer[-1].extra[0].extra[].font set value "card:doudizhu/hand_neg"
+execute if data storage fimel_title:io neg_text_buffer[-1].extra[0].extra[] run data modify storage fimel_title:io neg_text_buffer[-1].extra[0].extra[].font set value "card:doudizhu/hand_neg"
 data modify storage fimel_title:io tempx set value 4000
 data modify storage fimel_title:io tempy set value 2500
 data modify storage fimel_title:io origin set value "default"

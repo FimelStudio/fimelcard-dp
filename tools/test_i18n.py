@@ -7,6 +7,33 @@ import i18n
 
 
 class LocalizationTests(unittest.TestCase):
+    def test_empty_font_list_writes_are_guarded(self):
+        source = 'data modify storage fimel_title:io neg_text_buffer[-1].extra[0].extra[].font set value "card:doudizhu/hand_neg"'
+        result = i18n.guard_font_writes(source)
+        self.assertTrue(result.startswith('execute if data storage fimel_title:io neg_text_buffer[-1].extra[0].extra[] run '))
+        self.assertEqual(i18n.guard_font_writes(result), result)
+
+    def test_nested_item_name_is_replaced_without_leaving_old_literal(self):
+        source = '$data merge entity @s {item:{id:"minecraft:paper",components:{"minecraft:item_name":{translate:"label"}}},view_range:18f}'
+        result = i18n.atomic_component_merges(source)
+        self.assertIn('$data modify entity @s item.components."minecraft:item_name" set value {translate:"label"}', result)
+        self.assertIn('view_range:18f', result)
+        self.assertIn('id:"minecraft:paper"', result)
+        metadata = 'data merge storage example:game {player:{score:4,name:"player",seat:2}}'
+        self.assertEqual(i18n.atomic_component_merges(metadata), metadata)
+
+    def test_text_leaf_reset_clears_prior_translation_and_keeps_macro_context(self):
+        source = '$execute if score @s ca_side matches $(side) run data remove storage fimel_title:io text.extra[3].text'
+        result = i18n.reset_component_content(source)
+        self.assertIn('$execute if score @s ca_side matches $(side) run function cardtable:i18n/clear_content ', result)
+        self.assertIn('"path":"text.extra[3]"', result)
+        self.assertEqual(i18n.reset_component_content(result), result)
+        helper = (i18n.PACK/'data/cardtable/function/i18n/clear_content.mcfunction').read_text(encoding='utf8')
+        for field in ('text', 'translate', 'with', 'nbt', 'selector', 'keybind', 'fallback'):
+            self.assertIn('$(path).'+field+'\n', helper)
+        for field in ('font', 'color', 'extra', 'bold'):
+            self.assertNotIn('$(path).'+field, helper)
+
     def test_component_merge_is_atomic_and_keeps_rule_metadata(self):
         source = 'execute if score #ui_card ll_ctx matches 2 run data merge storage love_letter:ui {role_name:"priest",role:{translate:"card.priest",fallback:"Priest"},glyph:"x"}'
         result = i18n.atomic_component_merges(source)

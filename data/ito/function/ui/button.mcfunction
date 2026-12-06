@@ -7,6 +7,6 @@ execute store result storage ito:ui action int 1 run scoreboard players get #but
 function ito:ui/button_value with storage ito:ui
 data modify storage cardtable:i18n value set from storage ito:ui label
 function cardtable:i18n/coerce
-data remove storage ito:ui button.label.text
+function cardtable:i18n/clear_content {"source":"storage","target":"ito:ui","path":"button.label"}
 data modify storage ito:ui button.label merge from storage cardtable:i18n component
 data modify storage ito:ui dialog.actions append from storage ito:ui button

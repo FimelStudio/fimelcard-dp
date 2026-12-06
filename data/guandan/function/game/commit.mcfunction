@@ -6,7 +6,7 @@ data modify entity @s data.guandan.action.point set from entity @s data.guandan.
 data modify entity @s data.guandan.action.text set value {text:""}
 data modify storage cardtable:i18n value set from entity @s data.guandan.chosen.label
 function cardtable:i18n/coerce
-data remove entity @s data.guandan.action.text.text
+function cardtable:i18n/clear_content {"source":"entity","target":"@s","path":"data.guandan.action.text"}
 data modify entity @s data.guandan.action.text merge from storage cardtable:i18n component
 execute store result entity @s data.guandan.action.seat int 1 run scoreboard players get #actor gd_ctx
 execute store result entity @s data.guandan.action.kind int 1 run scoreboard players get @s gd_kind

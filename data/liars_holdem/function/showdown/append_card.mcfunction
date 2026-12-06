@@ -10,7 +10,7 @@ data modify storage liars_holdem:showdown line append from storage liars_holdem:
 data modify storage liars_holdem:showdown chat_card set value {text:"?",color:"white"}
 data modify storage cardtable:i18n value set from storage liars_holdem:card def.name
 function cardtable:i18n/coerce
-data remove storage liars_holdem:showdown chat_card.text
+function cardtable:i18n/clear_content {"source":"storage","target":"liars_holdem:showdown","path":"chat_card"}
 data modify storage liars_holdem:showdown chat_card merge from storage cardtable:i18n component
 data modify storage liars_holdem:showdown chat append from storage liars_holdem:showdown chat_card
 # 原中文：["$(separator)"]
