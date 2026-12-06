@@ -29,14 +29,20 @@ assert.deepEqual(baseDialog.inputs.map(x=>x.key),['a','b','c']);
 for(const input of baseDialog.inputs){assert.equal(input.type,'minecraft:text');assert.equal(input.max_length,24);assert.equal(input.initial,'');}
 assert.equal(baseDialog.yes.action.type,'minecraft:dynamic/run_command');
 const labels=read('prompt/labels');
-for(let i=0;i<3;i++)assert.ok(labels.includes(`dialog.inputs[${i}].label set value {text:"$(d${i+1})："`));
+for(let i=0;i<3;i++){
+ const line=labels.split(/\r?\n/).find(l=>l.startsWith(`$data modify storage decrypto:form dialog.inputs[${i}].label set value `));
+ assert.ok(line?.includes(`$(d${i+1})`));
+ const component=JSON.parse(line.split(' set value ')[1].replace(/([{,])\s*(text|color|bold|translate|fallback|with):/g,'$1"$2":'));
+ assert.ok(component.text===`$(d${i+1})：` || (component.fallback==='%1$s：' && component.with?.[0]?.fallback===`$(d${i+1})`));
+}
 assert.match(build,/dc_state matches 2.*data.decrypto.keywords.white/);
 assert.match(build,/dc_state matches 4.*data.decrypto.keywords.black/);
 const auth=read('prompt/authorize');
 assert.match(auth,/dc_encoder=1/);assert.match(auth,/ct_id = @s dc_id/);
 assert.match(auth,/dc_team matches 1.*dc_state=2,dc_input=1.*dc_id = #ctx/);
 assert.match(auth,/dc_team matches 2.*dc_state=4,dc_input=1.*dc_id = #ctx/);
-assert.match(read('prompt/drop'),/on origin.*function decrypto:prompt\/open/);
+assert.match(read('prompt/drop'),/on origin.*function decrypto:prompt\/(open|drop_open)/);
+assert.match(read('prompt/drop_open'),/function decrypto:prompt\/open/);
 assert.match(read('prompt/receive'),/dc_form = #form_token/);
 assert.equal((read('prompt/receive').match(/#form_length dc_ctx matches 1\.\.24/g)||[]).length,3);
 assert.equal((read('prompt/accept').match(/function decrypto:input\/save_prompt/g)||[]).length,3);

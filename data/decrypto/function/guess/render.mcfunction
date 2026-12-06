@@ -18,6 +18,8 @@ data modify storage decrypto:guess clues[1] set from entity @e[type=minecraft:ma
 data modify storage decrypto:guess clues[2] set from entity @e[type=minecraft:marker,tag=dc.guess_table,limit=1] data.decrypto.active_clues.3
 execute if score @e[type=minecraft:marker,tag=dc.guess_table,limit=1] dc_sync matches 1 if score #guess_phase dc_ctx matches 5..6 run data modify storage decrypto:guess clues set from entity @e[type=minecraft:marker,tag=dc.guess_table,limit=1] data.decrypto.sync.white.clues
 execute if score @e[type=minecraft:marker,tag=dc.guess_table,limit=1] dc_sync matches 1 if score #guess_phase dc_ctx matches 7..8 run data modify storage decrypto:guess clues set from entity @e[type=minecraft:marker,tag=dc.guess_table,limit=1] data.decrypto.sync.black.clues
+execute if data entity @e[tag=dc.guess_table,limit=1] data.decrypto.sync.white.timed_out run function decrypto:timer/append_guess_notice
+execute unless data entity @e[tag=dc.guess_table,limit=1] data.decrypto.sync.white.timed_out if data entity @e[tag=dc.guess_table,limit=1] data.decrypto.sync.black.timed_out run function decrypto:timer/append_guess_notice
 scoreboard players operation #guess_selected dc_ctx = @s dc_g1
 scoreboard players operation #guess_command dc_ctx = #guess_base dc_ctx
 scoreboard players add #guess_command dc_ctx 10

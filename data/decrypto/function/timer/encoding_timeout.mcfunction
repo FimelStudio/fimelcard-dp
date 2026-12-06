@@ -1,5 +1,7 @@
 scoreboard players set @s dc_seconds 0
 function decrypto:player/audience
+execute store result storage decrypto:timer notice.table int 1 run scoreboard players get @s dc_id
+execute store result storage decrypto:timer notice.token int 1 run scoreboard players get @s dc_form
 execute store result storage decrypto:timer notice.round int 1 run scoreboard players get @s dc_round
 # 原中文：["合作队"]
 execute if score @s dc_mode matches 3 unless data entity @s data.decrypto.sync.white.clues run function decrypto:timer/miss_encoding {side:"white",team:1,opponent:2,error:"dc_we",decode:6,intercept:5,name:"fimel_card.game.06.decrypto.timer.encoding_timeout.name_001"}

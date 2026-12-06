@@ -1,3 +1,4 @@
+function decrypto:input/new_book_token
 scoreboard players set @s dc_state 4
 function decrypto:title/update_all
 scoreboard players set @s dc_clue 0

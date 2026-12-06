@@ -11,6 +11,7 @@ execute if data entity @s data.decrypto.sync.black.clues run tellraw @a[tag=dc.a
 tag @e[tag=dc.sync_controller] remove dc.sync_controller
 tag @s add dc.sync_controller
 execute as @a[tag=dc.audience] run function decrypto:sync/give_guess
+execute as @a[tag=dc.audience] run function decrypto:timer/coalesce_tools
 # 原中文：["[谍报风云] 首轮只解密。解密者按Q使用紫色染料提交，答案交齐后统一公布结果。"]
 execute if score @s dc_round matches 1 run tellraw @a[tag=dc.audience] {"translate":"fimel_card.game.06.decrypto.sync.open_guesses.text_004","fallback":"[谍报风云] 首轮只解密。解密者按%1$s使用紫色染料提交，答案交齐后统一公布结果。","with":[{"keybind":"key.drop"}],color:"yellow"}
 # 原中文：["[谍报风云] 已公开的密码提示可同时解密和拦截。负责的玩家按Q使用紫色染料提交，答案交齐后统一公布结果。"]

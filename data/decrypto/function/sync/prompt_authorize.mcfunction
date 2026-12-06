@@ -1,5 +1,6 @@
 function decrypto:sync/bind
 scoreboard players set #form_ok dc_ctx 0
+execute if entity @s[tag=ct.paused_return] run return 0
 tag @e[tag=dc.form_controller] remove dc.form_controller
 execute unless score #sync_ok dc_ctx matches 1 run return 0
 execute unless score @s dc_encoder matches 1 run return 0
