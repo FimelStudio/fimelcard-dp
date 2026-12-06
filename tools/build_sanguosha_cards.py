@@ -85,6 +85,10 @@ def build():
         'function sanguosha:queue/copy',
         '$data modify storage sanguosha:runtime cost set value {id:$(card),zone:"$(zone)"}',
         'function sanguosha:card/commit_from with storage sanguosha:runtime cost',
+        # A manually armed conversion applies to one committed card. Keep it
+        # while choosing targets or correcting an invalid play, then disarm.
+        f'scoreboard players operation #caster_seat sgs_ctx = {A} sgs_seat',
+        f'execute as {U} if score @s sgs_seat = #caster_seat sgs_ctx run scoreboard players set @s sgs_cast 0',
         'function sanguosha:feedback/card with storage sanguosha:runtime frame',
         'function sanguosha:hooks/used with storage sanguosha:runtime frame',
     ])

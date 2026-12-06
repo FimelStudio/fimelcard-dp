@@ -332,6 +332,56 @@ public class SanguoshaPlayTest extends TestFunctionLoader {
         cmd("scoreboard players set "+P1+" sgs_aim 3");
         cmd("scoreboard players set "+P1+" sgs_aimttl 50");
     }
+    void conversionChecks() {
+        cmd("data modify storage sanguosha:test saved_conversion_hero set from entity "+A+" data.sgs.hero");
+        cmd("tp "+P1+" 12 79 9");cmd("tp "+P2+" 12 79 15");
+        one.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES,two.getEyePosition());
+        // hero, skill button, conversion kind, material, unsuitable material
+        for(int[] row:new int[][]{{9,314,1,3,39},{12,318,1,3,19},{16,325,8,39,19},{20,330,19,53,19}}) {
+            String label="conversion_"+row[0];
+            resetAction();cmd("scoreboard players set "+A+" sgs_hero "+row[0]);
+            cmd("data modify entity "+A+" data.sgs.hero set from storage sanguosha:catalog heroes[{id:"+row[0]+"}]");
+            cmd("data modify entity "+A+" data.sgs.hand set value []");
+            for(int id:row[4]==39?new int[]{row[3],19,39}:new int[]{row[3],19})cmd("data modify entity "+A+" data.sgs.hand append from storage sanguosha:catalog cards[{id:"+id+"}]");
+            cmd("data modify entity "+T+" data.sgs.hand set value []");cmd("data modify entity "+T+" data.sgs.hand append from storage sanguosha:catalog cards[{id:4}]");
+            cmd("data modify entity "+T+" data.sgs.judges set value []");
+            sync();click(one,P1,row[1]);
+            check(label+"_click_arms_one_use","score "+P1+" sgs_cast matches "+row[2]);
+            as(P1,"sanguosha:input/context");cmd("data modify storage sanguosha:input dropped set value {id:"+row[4]+"}");
+            as(P1,"sanguosha:input/play with storage sanguosha:input dropped");
+            check(label+"_wrong_material_keeps_selection","score "+P1+" sgs_cast matches "+row[2]);
+            cmd("scoreboard players set "+P1+" sgs_aim 0");
+            cmd("data modify storage sanguosha:input dropped set value {id:"+row[3]+"}");
+            as(P1,"sanguosha:input/context");as(P1,"sanguosha:input/play with storage sanguosha:input dropped");
+            check(label+"_invalid_target_keeps_selection","score "+P1+" sgs_cast matches "+row[2]);
+            check(label+"_invalid_target_keeps_material","data entity "+A+" data.sgs.hand[{id:"+row[3]+"}]");
+            cmd("scoreboard players set "+P2+" sgs_cast 19");
+            sync();drop(one,0);
+            check(label+"_success_disarms","score "+P1+" sgs_cast matches 0");
+            eq(label+"_success_spends_material",cmd("execute if data entity "+A+" data.sgs.hand[{id:"+row[3]+"}]"),-999);
+            check(label+"_keeps_other_player_selection","score "+P2+" sgs_cast matches 19");
+            cmd("scoreboard players set "+P2+" sgs_cast 0");
+            resetAction();cmd("scoreboard players set "+A+" sgs_hero "+row[0]);
+            sync();drop(one,0);
+            check(label+"_next_card_uses_printed_kind","data entity "+A+" data.sgs.last_play{kind:1,public_label:\"杀\",cards:[{id:19}]}");
+            eq(label+"_next_card_is_spent",cmd("execute if data entity "+A+" data.sgs.hand[{id:19}]"),-999);
+            resetAction();cmd("scoreboard players set "+A+" sgs_hero "+row[0]);
+            click(one,P1,row[1]);
+            check(label+"_next_click_rearms","score "+P1+" sgs_cast matches "+row[2]);
+            cmd("scoreboard players set "+P1+" sgs_cast 0");
+        }
+        resetAction();cmd("scoreboard players set "+A+" sgs_hero 12");
+        cmd("data modify entity "+A+" data.sgs.hero set from storage sanguosha:catalog heroes[{id:12}]");
+        cmd("data modify entity "+A+" data.sgs.hand set value []");cmd("data modify entity "+A+" data.sgs.hand append from storage sanguosha:catalog cards[{id:3}]");
+        sync();click(one,P1,318);cmd("scoreboard players set "+C+" sgs_aimmode 1");drop(one,0);
+        check("head_conversion_keeps_mode_until_confirmation","score "+P1+" sgs_cast matches 1");
+        check("head_conversion_keeps_material_until_confirmation","data entity "+A+" data.sgs.hand[{id:3}]");
+        drop(one,1);one.getInventory().setSelectedSlot(1);swap(one);as(P1,"sanguosha:input/tick");
+        check("head_conversion_confirmation_disarms","score "+P1+" sgs_cast matches 0");
+        eq("head_conversion_confirmation_spends_material",cmd("execute if data entity "+A+" data.sgs.hand[{id:3}]"),-999);
+        cmd("data modify entity "+A+" data.sgs.hero set from storage sanguosha:test saved_conversion_hero");
+        resetAction();
+    }
     void continuousDialogChecks() {
         resetAction();as(P1,"sanguosha:input/context");
         cmd("scoreboard players set "+P1+" sgs_headmode 0");
@@ -993,6 +1043,7 @@ public class SanguoshaPlayTest extends TestFunctionLoader {
             drop(one,1);one.getInventory().setSelectedSlot(1);swap(one);as(P1,"sanguosha:input/tick");
             check("variable_cost_head_selection_confirms","score "+C+" sgs_wait matches 0");
             continuousDialogChecks();
+            conversionChecks();
             resetAction();as(P1,"sanguosha:input/context");
             cmd("scoreboard players set "+C+" sgs_music 1");cmd("scoreboard players set "+P1+" sgs_musicttl 0");
             int musicBefore=one.observedConnection.recordSounds;as(P1,"sanguosha:audio/tick");

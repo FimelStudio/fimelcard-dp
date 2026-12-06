@@ -31,7 +31,7 @@ def build():
     put('skill/cast_mode',[
         f'scoreboard players operation #caster_seat sgs_ctx = {A} sgs_seat',
         f'$execute as {U} if score @s sgs_seat = #caster_seat sgs_ctx run scoreboard players set @s sgs_cast $(kind)',
-        f'execute as {O} run function sanguosha:feedback/notice '+js({'text':{'text':'已启用技能转换；选择符合条件的牌并指定目标后出牌。可在手牌窗口取消。','color':'light_purple'}}),
+        f'execute as {O} run function sanguosha:feedback/notice '+js({'text':{'text':'已启用本次技能转换；选择符合条件的牌并指定目标后出牌。成功使用一次后自动取消，下次转换需重新点击技能，也可在手牌窗口取消。','color':'light_purple'}}),
         'function sanguosha:system/dirty',
     ])
     put('skill/validate',[

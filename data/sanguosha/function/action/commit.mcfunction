@@ -12,5 +12,7 @@ data modify storage sanguosha:runtime frame.fn set value "sanguosha:action/resol
 function sanguosha:queue/copy
 $data modify storage sanguosha:runtime cost set value {id:$(card),zone:"$(zone)"}
 function sanguosha:card/commit_from with storage sanguosha:runtime cost
+scoreboard players operation #caster_seat sgs_ctx = @e[type=minecraft:marker,tag=sgs.actor,limit=1] sgs_seat
+execute as @a[tag=sgs.audience] if score @s sgs_seat = #caster_seat sgs_ctx run scoreboard players set @s sgs_cast 0
 function sanguosha:feedback/card with storage sanguosha:runtime frame
 function sanguosha:hooks/used with storage sanguosha:runtime frame
