@@ -42,7 +42,11 @@ def make_dialog(namespace):
     body=[]
     for section in record['sections']:
         paragraphs=record['sections'].get(section,[])
-        if section=='暂停与结束':paragraphs=[{'text':PAUSE}]+paragraphs
+        if section=='暂停与结束':
+            pause=PAUSE
+            if namespace=='sanguosha':
+                pause='存活玩家离线时整桌暂停，存活玩家全部回来后继续。阵亡即退出行动、转为观战，阵亡者离线不暂停对局；在线或重连同局时仍能看到本桌公开信息与BetterTitle，并按本桌设置播放音乐。对局结束后清理观战状态。下椅不等于退出，重载保留当前对局。'
+            paragraphs=[{'text':pause}]+paragraphs
         if section=='管理命令':paragraphs=[{'text':f'有命令权限的管理员可在同维度牌桌8格内执行 /function {namespace}:admin/abort，中止最近一场本游戏并保留牌桌。普通玩家通过桌边菜单和游戏操作物游玩。'}]
         if not paragraphs:continue
         contents=[{'text':section+'\n','color':'aqua','bold':True}]

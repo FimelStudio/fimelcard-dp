@@ -45,7 +45,7 @@ def sections():
         for index,hero in enumerate(HEROES):
             if hero['kingdom']!=kingdom:continue
             tooltip={'text':hero['name'],'color':'gold','extra':[
-                {'text':f'\n{label}势力 · 基础体力：{hero["hp"]} · '+('女' if hero['gender']=='female' else '男'),'color':'aqua'},
+                {'text':f'\n阵营：{label}势力 · 基础体力：{hero["hp"]} · '+('女' if hero['gender']=='female' else '男'),'color':'aqua'},
                 *[{'text':'\n【'+s['name']+'】','color':'light_purple',
                    'extra':[{'text':s['description'],'color':'white'}]} for s in hero['skills']]]}
             parts=[chr(manifest['hero_dialog']['base']+index*8+j)+chr(manifest['hero_dialog']['spacing_base']+index*8+j) for j in range(8)]

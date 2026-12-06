@@ -5,6 +5,19 @@ from build_sanguosha_cards import prompt
 
 
 def build():
+    put('session/count_living',[
+        'scoreboard players set #sgs_expected ct_ctx 0',
+        'scoreboard players set #session_online ct_ctx 0',
+        'execute as @e[type=minecraft:marker,tag=sgs.part,scores={sgs_alive=1}] if score @s ct_id = #session_table ct_ctx run function sanguosha:session/count_member',
+        'scoreboard players operation @s ct_expected = #sgs_expected ct_ctx',
+    ])
+    put('session/count_member',[
+        'scoreboard players add #sgs_expected ct_ctx 1',
+        'execute if data entity @s data.sgs.uuid run function sanguosha:session/count_online with entity @s data.sgs',
+    ])
+    put('session/count_online',[
+        '$execute as @a[tag=ct.player,tag=!ct.rejoining] if data entity @s {UUID:$(uuid)} if score @s ct_id = #session_table ct_ctx if score @s ct_session = #session_id ct_ctx run scoreboard players add #session_online ct_ctx 1',
+    ])
     put('system/load',[
         *[f'scoreboard objectives add {n} dummy' for n in ['sgs_ctx',*OBJECTIVES]],
         'scoreboard objectives add sgs_drop minecraft.dropped:minecraft.paper',

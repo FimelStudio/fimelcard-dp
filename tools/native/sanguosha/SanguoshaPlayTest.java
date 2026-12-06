@@ -76,11 +76,22 @@ public class SanguoshaPlayTest extends TestFunctionLoader {
         // GameTestHelper's convenience method gives every player the same
         // profile name, which would make them share Minecraft scoreboard data.
         GameProfile profile=new GameProfile(UUID.randomUUID(),name);
+        return connect(helper,profile);
+    }
+    ObservedPlayer connect(GameTestHelper helper,GameProfile profile) {
         ObservedPlayer player=new ObservedPlayer(server,helper,profile);
         ObservedConnection connection=new ObservedConnection();player.observedConnection=connection;
         new EmbeddedChannel(connection);
         server.getPlayerList().placeNewPlayer(connection,player,CommonListenerCookie.createInitial(profile,false));
         return player;
+    }
+    ObservedPlayer reconnect(GameTestHelper helper,ObservedPlayer previous) {
+        // GameTest does not write playerdata files. Restore only the entity
+        // tags a normal login would load; UUID, scoreboard and production
+        // session reconciliation remain unchanged.
+        ObservedPlayer next=connect(helper,previous.getGameProfile());
+        for(String tag:previous.entityTags())next.addTag(tag);
+        return next;
     }
 
     public static void main(String[] args) throws Exception {
@@ -177,6 +188,7 @@ public class SanguoshaPlayTest extends TestFunctionLoader {
         for(var body:player.lastDialog.common().body())if(body instanceof PlainMessage message)((net.minecraft.network.chat.MutableComponent)merged).append(message.contents());
         hover("gallery_slash_explanation",merged,"", "攻击范围内");
         hover("gallery_hero_complete_skills",merged,"", "【武圣】");
+        for(String kingdom:List.of("魏","蜀","吴","群"))hover("gallery_kingdom_"+kingdom,merged,"","阵营："+kingdom+"势力");
         hover("gallery_last_card_explanation",merged,"", "紫骍");
         hover("gallery_health_explanation",merged,"", "濒死");
         eq("gallery_does_not_pause_game",player.lastDialog.common().pause()?1:0,0);
@@ -320,6 +332,85 @@ public class SanguoshaPlayTest extends TestFunctionLoader {
         eq("finished_guanxing_closes_dialog",one.observedConnection.clearedDialogs,cleared+1);
         resetAction();
     }
+    void spectatorDeath(int seat) {
+        as(C,"sanguosha:system/context");
+        cmd("data modify storage sanguosha:runtime frame merge value {actor:1,source:1,target:"+seat+"}");
+        cmd("function sanguosha:queue/context with storage sanguosha:runtime frame");
+        cmd("function sanguosha:death/resolve with storage sanguosha:runtime frame");
+        as(C,"cardtable:session/check_table");
+    }
+    void spectatorChecks(GameTestHelper helper) {
+        ObservedPlayer three=player(helper,"SGS_Test_Three"),four=player(helper,"SGS_Test_Four");
+        String p3="@a[name=SGS_Test_Three,limit=1]",p4="@a[name=SGS_Test_Four,limit=1]";
+        int table=cmd("scoreboard players get "+C+" ct_id");
+        for(String selector:List.of(P1,P2,p3,p4)) {
+            cmd("tag "+selector+" add ct.player");cmd("scoreboard players set "+selector+" ct_id "+table);
+            for(int slot=0;slot<9;slot++)cmd("item replace entity "+selector+" hotbar."+slot+" with minecraft:air");
+        }
+        cmd("scoreboard players set "+p3+" ct_seat 2");cmd("scoreboard players set "+p4+" ct_seat 4");
+        cmd("scoreboard players set "+C+" ct_joined 4");cmd("scoreboard players set "+C+" sgs_teams 1");
+        as(C,"cardtable:game/start");
+        check("spectator_fixture_starts_four_player_match","score "+C+" ct_state matches 1");
+        for(int i=0;i<4;i++) {
+            int seat=cmd("scoreboard players get "+C+" sgs_need");
+            int hero=cmd("data get entity "+C+" data.sgs.prompt.choices[0].id");
+            ObservedPlayer choosing=switch(seat){case 1->one;case 2->three;case 3->two;default->four;};
+            String selecting=switch(seat){case 1->P1;case 2->p3;case 3->P2;default->p4;};
+            click(choosing,selecting,700+hero);
+        }
+        pump(15);as(C,"sanguosha:system/context");
+        spectatorDeath(3);
+        check("deceased_player_becomes_observer_without_ending_match","score "+C+" sgs_state matches 2");
+        check("deceased_player_is_not_required_online","score "+C+" ct_expected matches 3");
+        check("deceased_player_retains_public_audience","entity @a[tag=sgs.test.p2,tag=sgs.audience]");
+        check("deceased_observer_cannot_submit_actions","score "+P2+" sgs_alive matches 0");
+        as(P2,"sanguosha:input/context");check("deceased_observer_action_context_is_rejected","score #input_ok sgs_ctx matches 0");
+        as(P2,"sanguosha:hud/build");
+        check("deceased_observer_keeps_bettertitle","entity @a[tag=sgs.test.p2,tag=sgs.hud]");
+        check("deceased_observer_uses_own_bettertitle_panel","score "+P2+" fbt_panel = "+P2+" sgs_panel");
+        eq("deceased_observer_has_no_hand_mirrors",cmd("execute if items entity "+P2+" hotbar.* *[minecraft:custom_data~{sanguosha:{mirror:1b}}]"),-999);
+        eq("deceased_observer_has_no_backend_hand",cmd("data get entity "+T+" data.sgs.hand"),0);
+        cmd("scoreboard players set "+C+" sgs_music 1");cmd("scoreboard players set "+P2+" sgs_musicttl 0");
+        as(C,"sanguosha:system/context");int sounds=two.observedConnection.recordSounds;
+        as(C,"sanguosha:system/slow_tick");
+        eq("deceased_observer_still_receives_music",two.observedConnection.recordSounds,sounds+1);
+
+        cmd("scoreboard players set "+p3+" ct_online 0");server.getPlayerList().remove(three);
+        as(C,"cardtable:session/check_table");
+        check("online_observer_does_not_mask_living_disconnect","score "+C+" ct_paused matches 1");
+        three=reconnect(helper,three);
+        as(p3,"cardtable:session/begin_rejoin");as(p3,"cardtable:session/reconcile_player");as(C,"cardtable:session/check_table");
+        check("living_reconnect_resumes_without_observer_requirement","score "+C+" ct_paused matches 0");
+
+        cmd("scoreboard players set "+P2+" ct_online 0");server.getPlayerList().remove(two);
+        as(C,"cardtable:session/check_table");
+        check("dead_disconnect_does_not_pause_match","score "+C+" ct_paused matches 0");
+        cmd("scoreboard players set "+C+" sgs_clock 0");pump(1);
+        check("engine_advances_while_dead_observer_is_offline","score "+C+" sgs_clock matches 1");
+        two=reconnect(helper,two);
+        as(P2,"cardtable:session/begin_rejoin");as(P2,"cardtable:session/reconcile_player");as(C,"cardtable:session/check_table");
+        check("dead_reconnect_retains_spectator_association","entity @a[tag=sgs.test.p2,tag=sgs.player,tag=!ct.rejoining]");
+        check("dead_reconnect_does_not_rejoin_living_roster","score "+C+" ct_expected matches 3");
+        check("dead_reconnect_resets_music_for_fresh_client","score "+P2+" sgs_musicttl matches 0");
+        sounds=two.observedConnection.recordSounds;as(C,"sanguosha:system/context");as(C,"sanguosha:system/slow_tick");
+        eq("reconnected_observer_receives_music",two.observedConnection.recordSounds,sounds+1);
+        check("reconnected_observer_receives_bettertitle","entity @a[tag=sgs.test.p2,tag=sgs.hud]");
+        cmd("scoreboard players set "+C+" ct_expected 4");as(C,"cardtable:session/check_table");
+        check("old_required_roster_is_repaired_from_living_markers","score "+C+" ct_expected matches 3");
+
+        spectatorDeath(2);
+        cmd("scoreboard players set "+p3+" ct_online 0");server.getPlayerList().remove(three);
+        as(C,"cardtable:session/check_table");
+        check("two_deceased_viewers_do_not_pause_living_match","score "+C+" ct_paused matches 0");
+        int stopped=two.observedConnection.stoppedSounds;as(C,"sanguosha:game/abort");
+        eq("ending_match_stops_online_observer_music",two.observedConnection.stoppedSounds>stopped?1:0,1);
+        eq("ending_match_clears_online_observer_hud",cmd("execute if entity @a[tag=sgs.test.p2,tag=sgs.hud]"),-999);
+        eq("ending_match_clears_online_observer_association",cmd("execute if entity @a[tag=sgs.test.p2,tag=sgs.player]"),-999);
+        three=reconnect(helper,three);
+        as(p3,"cardtable:session/begin_rejoin");as(p3,"cardtable:session/reconcile_player");
+        eq("late_observer_reconnect_cleans_finished_match",cmd("execute if entity @a[name=SGS_Test_Three,tag=sgs.player]"),-999);
+        eq("late_observer_reconnect_releases_finished_seat",cmd("execute if entity @a[name=SGS_Test_Three,tag=ct.player]"),-999);
+    }
     void run(GameTestHelper helper) {
         try {
             server=helper.getLevel().getServer();
@@ -422,6 +513,7 @@ public class SanguoshaPlayTest extends TestFunctionLoader {
             eq("own_hero_skills_share_image_content",one.lastDialog.common().body().size(),1);
             PlainMessage heroBody=(PlainMessage)one.lastDialog.common().body().getFirst();
             String heroText=heroBody.contents().getString();
+            eq("own_hero_inspection_names_kingdom",heroText.contains("阵营：蜀势力")?1:0,1);
             eq("skill_follows_intro_in_same_content",heroText.indexOf("【武圣】")>heroText.indexOf("下方列出全部技能")?1:0,1);
             Style ownSkill=dialogSegmentStyle(one,"【武圣】");
             eq("own_inline_skill_retains_click",ownSkill.getClickEvent() instanceof ClickEvent.RunCommand?1:0,1);
@@ -431,6 +523,7 @@ public class SanguoshaPlayTest extends TestFunctionLoader {
             cmd("scoreboard players set "+P1+" sgs_cast 0");
             cmd("execute as "+P2+" at @s run function sanguosha:inspect/open {table:"+table+",seat:1,slot:0}");
             eq("other_inline_active_skill_is_readonly",dialogSegmentStyle(two,"【武圣】").getClickEvent()==null?1:0,1);
+            eq("other_hero_inspection_names_kingdom",((PlainMessage)two.lastDialog.common().body().getFirst()).contents().getString().contains("阵营：蜀势力")?1:0,1);
             cmd("data modify entity "+A+" data.sgs.hero set from storage sanguosha:test saved_hero");
             check("tabletop_cards_compensate_renderer_rotation","data entity @e[type=minecraft:item_display,tag=sgs.visual,scores={sgs_vid=20},limit=1] {transformation:{right_rotation:[0f,1f,0f,0f]}}");
             emptySeat(table,2,"four_seat_empty");emptySeat(table,4,"four_seat_empty");
@@ -949,6 +1042,7 @@ public class SanguoshaPlayTest extends TestFunctionLoader {
             beforeWait=one.shown;
             cmd("execute as "+P1+" run function magical_athlete:ui/show with storage magical_athlete:ui");
             eq("athlete_empty_selection_window_opens",one.shown,beforeWait+1);
+            spectatorChecks(helper);
             System.out.println("SGS_PLAY_FINISHED "+passed);helper.succeed();
         } catch(Throwable error) {
             error.printStackTrace();System.out.println("SGS_PLAY_FAILED "+error.getMessage());helper.fail(error.toString());

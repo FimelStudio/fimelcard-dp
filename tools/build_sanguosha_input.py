@@ -20,6 +20,7 @@ def build():
         'scoreboard players operation #input_seat sgs_ctx = @s sgs_seat',
         f'execute as {B} if score @s sgs_seat = #input_seat sgs_ctx run tag @s add sgs.actor',
         'scoreboard players set #input_ok sgs_ctx 0',
+        f'execute unless score {A} sgs_alive matches 1 run return 0',
         'execute unless entity @s[tag=ct.player] run return 0',
         f'execute unless score @s ct_id = {C} ct_id run return 0',
         f'execute unless score @s ct_session = {C} ct_session run return 0',

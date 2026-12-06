@@ -237,7 +237,7 @@ def build():
     for hero in HEROES:
         index=hero['id']-1
         tooltip={'text':hero['name'],'font':'minecraft:default','color':'gold','extra':[
-            {'text':f'  {kingdoms[hero["kingdom"]]} · 基础体力 {hero["hp"]}','color':'yellow'},
+            {'text':f'\n阵营：{kingdoms[hero["kingdom"]]}势力 · 基础体力 {hero["hp"]}','color':'yellow'},
             *[{'text':'\n【'+skill['name']+'】'+skill['description'],'color':'white'} for skill in hero['skills']],
             {'text':'\n点击选用这名武将','color':'green'},
         ]}

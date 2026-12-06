@@ -156,8 +156,11 @@ def build():
     put('death/player',[
         'clear @s *[minecraft:custom_data~{sanguosha:{}}]',
         'scoreboard players set @s sgs_alive 0',
-        # Keep the frozen human roster until the match ends. Otherwise a dead
-        # viewer can mask a disconnected living player in the online count.
+        'dialog clear @s',
+        'scoreboard players reset @s sgs_nonce',
+        *[f'scoreboard players set @s {key} 0' for key in ('sgs_ui','sgs_cast','sgs_headmode','sgs_aim','sgs_aimttl','sgs_pick','sgs_selected')],
+        # Keep the association for public spectator information; the session
+        # checker counts only the UUIDs of living participant markers.
     ])
     put('death/reward',[
         f'execute unless score {S} sgs_alive matches 1 run return 0',

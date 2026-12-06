@@ -20,7 +20,8 @@ def inspection_images():
     manifest=json.loads((RP/'.source/sanguosha/glyph_manifest.json').read_text(encoding='utf8'))['inspection']
     entries={f'cards/{key}':(c['name']+'\n\n'+c['description'],'yellow') for key,c in CARDS.items()}
     entries.update({f'public/{c["id"]:03}':(c['label']+'\n\n'+c['description'],'white') for c in deck()})
-    entries.update({'heroes/'+h['key']:(h['name']+'\n基础体力：'+str(h['hp'])+'\n\n下方列出全部技能。自己的主动技能文字可直接点击发动。','gold') for h in HEROES})
+    kingdoms={'wei':'魏','shu':'蜀','wu':'吴','qun':'群'}
+    entries.update({'heroes/'+h['key']:(h['name']+'\n阵营：'+kingdoms[h['kingdom']]+'势力\n基础体力：'+str(h['hp'])+'\n\n下方列出全部技能。自己的主动技能文字可直接点击发动。','gold') for h in HEROES})
     for role,name,description in (
         ('unknown','未公开身份','身份尚未公开。其他玩家阵亡后才会亮出身份。'),
         ('lord','主公','与忠臣一起消灭所有反贼和内奸。主公阵亡通常使反贼获胜。'),
@@ -327,7 +328,7 @@ def build():
         'function sanguosha:ui/show with storage sanguosha:ui dialog',
     ])
     put('inspect/hero_image',[
-        '$function sanguosha:inspect/image '+js({'model':'heroes/$(key)','description':{'text':'$(name)\n体力上限：$(hp)\n\n下方列出全部技能。自己的主动技能文字可直接点击发动。','color':'gold'}}),
+        '$function sanguosha:inspect/image '+js({'model':'heroes/$(key)'}),
     ])
     put('inspect/own_skills','$function sanguosha:inspect/own_skills/$(key)')
     put('inspect/last',[

@@ -182,13 +182,19 @@ def build():
     put('session/reattach_player',[
         'scoreboard players operation @s ct_session = #rejoin_session ct_ctx',
         'scoreboard players set @s ct_online 1','scoreboard players set @s ct_rejoin 0',
-        'tag @s remove ct.rejoining','function cardtable:seat/mount'])
+        'tag @s remove ct.rejoining','function cardtable:seat/mount',
+        # A reconnecting client has no playing sound or response screen.
+        'execute if entity @s[tag=sgs.player] run scoreboard players set @s sgs_musicttl 0',
+        'execute if entity @s[tag=sgs.player] run scoreboard players reset @s sgs_prompt_epoch'])
     put('session/check_table',[
         'execute if score @s ct_finishing matches 1 run return 0',
         'scoreboard players operation #session_table ct_ctx = @s ct_id',
         'scoreboard players operation #session_id ct_ctx = @s ct_session',
         'scoreboard players set #session_online ct_ctx 0',
         'execute as @a[tag=ct.player,tag=!ct.rejoining] if score @s ct_id = #session_table ct_ctx if score @s ct_session = #session_id ct_ctx run scoreboard players add #session_online ct_ctx 1',
+        # Sanguosha retains deceased viewers' association for public HUD,
+        # audio and reconnects, but only living players can pause the match.
+        'execute if score @s ct_game matches 24 run function sanguosha:session/count_living',
         'scoreboard players operation #was_paused ct_ctx = @s ct_paused',
         'scoreboard players set @s ct_paused 0',
         'execute if score #session_online ct_ctx < @s ct_expected run scoreboard players set @s ct_paused 1',
