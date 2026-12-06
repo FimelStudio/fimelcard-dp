@@ -28,7 +28,7 @@ def sections():
             copies=[c for c in physical if c['key']==card['key']]
             tooltip={'text':card['name'],'color':'yellow','extra':[
                 {'text':'\n'+label+' · '+str(len(copies))+'张','color':'gray'},
-                {'text':'\n'+card['description'],'color':'white'}]}
+                description_component('\n'+card['description'])]}
             if category=='weapon':tooltip['extra'].append({'text':'\n攻击范围：'+str(card['range']),'color':'aqua'})
             for suit in range(4):
                 ranks=[RANKS[c['rank']] for c in copies if c['suit']==suit]

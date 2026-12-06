@@ -187,6 +187,7 @@ public class SanguoshaPlayTest extends TestFunctionLoader {
         Component merged=Component.empty();
         for(var body:player.lastDialog.common().body())if(body instanceof PlainMessage message)((net.minecraft.network.chat.MutableComponent)merged).append(message.contents());
         hover("gallery_slash_explanation",merged,"", "攻击范围内");
+        hover("gallery_chain_same_source_amount_element",merged,"", "同来源、同数值、同属性");
         hover("gallery_hero_complete_skills",merged,"", "【武圣】");
         for(String kingdom:List.of("魏","蜀","吴","群"))hover("gallery_kingdom_"+kingdom,merged,"","阵营："+kingdom+"势力");
         hover("gallery_last_card_explanation",merged,"", "紫骍");
@@ -235,6 +236,9 @@ public class SanguoshaPlayTest extends TestFunctionLoader {
         throw new AssertionError("Missing tabletop card for seat "+seat);
     }
     void tabletopOrientation(GameTestHelper helper,int capacity,String label) throws Exception {
+        tabletopOrientation(helper,capacity,label,false);
+    }
+    void tabletopOrientation(GameTestHelper helper,int capacity,String label,boolean chained) throws Exception {
         var method=net.minecraft.world.entity.Display.class.getDeclaredMethod("createTransformation",net.minecraft.network.syncher.SynchedEntityData.class);
         method.setAccessible(true);
         for(int seat=1;seat<=capacity;seat++) {
@@ -255,9 +259,38 @@ public class SanguoshaPlayTest extends TestFunctionLoader {
                 case 2 -> new org.joml.Vector3f(0,0,-1);
                 default -> new org.joml.Vector3f(1,0,0);
             };
+            if(chained)inward=new org.joml.Vector3f(-inward.z,0,inward.x);
             eq(label+"_front_faces_up_"+seat,front.y>.9999f?1:0,1);
             eq(label+"_top_faces_table_center_"+seat,top.dot(inward)>.9999f?1:0,1);
         }
+    }
+    void chainPoseChecks(GameTestHelper helper,int capacity) throws Exception {
+        String label="chain_pose_"+capacity;
+        UUID original=tabletop(helper,1).getUUID();
+        cmd("scoreboard players set @e[tag=sgs.board] sgs_chain 1");
+        for(int i=0;i<3;i++)as(C,"sanguosha:visual/refresh");
+        tabletopOrientation(helper,capacity,label+"_repeated_refresh",true);
+        eq(label+"_keeps_display_identity",tabletop(helper,1).getUUID().equals(original)?1:0,1);
+        check(label+"_role_stays_upright","data entity @e[type=minecraft:item_display,tag=sgs.visual,scores={sgs_vid=21},limit=1] {Rotation:[0f,0f]}");
+        int table=cmd("scoreboard players get "+C+" ct_id");
+        String hit="@e[type=minecraft:interaction,tag=sgs.visual,scores={ct_id="+table+",sgs_vid=20},limit=1]";
+        check(label+"_hit_covers_horizontal_card","data entity "+hit+" {response:1b}");
+        int width=cmd("data get entity "+hit+" width 10000");
+        eq(label+"_expanded_hit_width",width>=(capacity==4?2998:3398)?1:0,1);
+        var card=tabletop(helper,1);
+        int x=(int)Math.floor(card.getX()*64),z=(int)Math.floor(card.getZ()*64);
+        // Seat 1's long edge points along X only while chained. This point
+        // lies outside the upright card but inside the horizontal one.
+        cmd("scoreboard players set #ray_x sgs_ctx "+(x+9));cmd("scoreboard players set #ray_z sgs_ctx "+z);
+        cmd("scoreboard players set #aim_found sgs_ctx 0");as("@e[tag=sgs.pose_test,limit=1]","sanguosha:targeting/card");
+        eq(label+"_aim_hits_horizontal_edge",cmd("scoreboard players get #aim_found sgs_ctx"),1);
+        cmd("scoreboard players set @e[tag=sgs.board] sgs_chain 0");as(C,"sanguosha:visual/refresh");
+        tabletopOrientation(helper,capacity,label+"_released");
+        width=cmd("data get entity "+hit+" width 10000");
+        eq(label+"_hit_width_restored",width<(capacity==4?2000:2200)?1:0,1);
+        tabletop(helper,1);cmd("scoreboard players set #aim_found sgs_ctx 0");
+        as("@e[tag=sgs.pose_test,limit=1]","sanguosha:targeting/card");
+        eq(label+"_released_edge_no_longer_hits",cmd("scoreboard players get #aim_found sgs_ctx"),0);
     }
     Component chat(ObservedPlayer player,String contains) {
         var messages=player.observedConnection.chat;
@@ -525,11 +558,17 @@ public class SanguoshaPlayTest extends TestFunctionLoader {
             eq("other_inline_active_skill_is_readonly",dialogSegmentStyle(two,"【武圣】").getClickEvent()==null?1:0,1);
             eq("other_hero_inspection_names_kingdom",((PlainMessage)two.lastDialog.common().body().getFirst()).contents().getString().contains("阵营：蜀势力")?1:0,1);
             cmd("data modify entity "+A+" data.sgs.hero set from storage sanguosha:test saved_hero");
+            cmd("data modify storage sanguosha:ui dialog.body set value []");
+            cmd("function sanguosha:inspect/images/cards/iron_chain");
+            as(P1,"sanguosha:ui/show with storage sanguosha:ui dialog");
+            Style chainTerm=dialogSegmentStyle(one,"横置");
+            eq("inspect_chain_term_has_requested_hover",chainTerm.getHoverEvent() instanceof net.minecraft.network.chat.HoverEvent.ShowText hint&&hint.value().getString().equals("目标角色进入连环状态，武将牌横向摆")?1:0,1);
             check("tabletop_cards_compensate_renderer_rotation","data entity @e[type=minecraft:item_display,tag=sgs.visual,scores={sgs_vid=20},limit=1] {transformation:{right_rotation:[0f,1f,0f,0f]}}");
             emptySeat(table,2,"four_seat_empty");emptySeat(table,4,"four_seat_empty");
             poseParticipant(table,2);poseParticipant(table,4);
             as(C,"sanguosha:system/context");as(C,"sanguosha:visual/refresh");
             tabletopOrientation(helper,4,"four_seat_pose");
+            chainPoseChecks(helper,4);
             UUID originalCard=tabletop(helper,2).getUUID();
             cmd("data merge entity @e[tag=sgs.pose_test,limit=1] {Rotation:[-90f,0f],transformation:{left_rotation:[-0.7071068f,0f,0f,0.7071068f],right_rotation:[0f,0f,0f,1f]}}");
             as(C,"sanguosha:system/context");as(C,"sanguosha:visual/refresh");
@@ -539,6 +578,7 @@ public class SanguoshaPlayTest extends TestFunctionLoader {
             for(int seat=5;seat<=8;seat++)poseParticipant(table,seat);
             as(C,"sanguosha:system/context");as(C,"sanguosha:visual/refresh");
             tabletopOrientation(helper,8,"eight_seat_pose");
+            chainPoseChecks(helper,8);
             // Preserve old populated visuals while removing participants, as
             // in a world upgraded from the previous unconditional layout.
             cmd("kill @e[tag=sgs.pose_fixture]");
@@ -891,6 +931,8 @@ public class SanguoshaPlayTest extends TestFunctionLoader {
                 pump(24);
                 eq(caseName+"_source_chain",cmd("scoreboard players get "+A+" sgs_chain"),count==2?1:0);
                 eq(caseName+"_victim_chain",cmd("scoreboard players get "+T+" sgs_chain"),count>=1?1:0);
+                eq(caseName+"_source_tabletop_turn",(int)tabletop(helper,1).getYRot(),count==2?90:0);
+                eq(caseName+"_victim_tabletop_turn",(int)tabletop(helper,3).getYRot(),count>=1?-90:-180);
                 eq(caseName+"_recast_draws_only_when_empty",cmd("data get entity "+A+" data.sgs.hand"),count==0?1:0);
                 check(caseName+"_finishes_choice","score "+C+" sgs_wait matches 0");
                 eq(caseName+"_restores_hand_mode",cmd("scoreboard players get "+P1+" sgs_headmode"),0);

@@ -72,8 +72,8 @@ def inspection_images():
                 extra.append({'text':chr(INSPECT_PADDING_BASE+INSPECT_TEXT_COLUMNS-len(line)),
                               'font':'card:sanguosha/inspect_text','bold':False})
             else:
-                extra.append({'text':line+chr(INSPECT_PADDING_BASE+INSPECT_TEXT_COLUMNS-len(line)),
-                              'font':'card:sanguosha/inspect_text','color':color,'bold':False})
+                extra.append(description_component(line+chr(INSPECT_PADDING_BASE+INSPECT_TEXT_COLUMNS-len(line)),
+                              color,font='card:sanguosha/inspect_text',bold=False))
         put('inspect/images/'+model,'data modify storage sanguosha:ui dialog.body append value '+js({'type':'minecraft:plain_message','width':INSPECT_PANEL_WIDTH,'contents':{'text':'','extra':extra}}))
         if hero:
             own=[]
@@ -226,6 +226,12 @@ def build():
     put('visual/update',body)
     put('visual/slot_hero',[
         f'execute unless data entity {I} data.sgs.hero.key run return 0',
+        # ensure() restores the seat's normal pose first, so redraws never
+        # accumulate rotation. Targeting reads the resulting actual entity yaw.
+        f'execute if score {I} sgs_chain matches 1 as {E} at @s run tp @s ~ ~ ~ ~90 0',
+        f'scoreboard players operation #hero_hit_vid sgs_ctx = {E} sgs_vid',
+        f'execute as @e[type=minecraft:interaction,tag=sgs.visual] if score @s ct_id = #vis_table sgs_ctx if score @s sgs_vid = #hero_hit_vid sgs_ctx store result entity @s width float 0.0001 run data get entity {E} transformation.scale[0] 6250',
+        f'execute if score {I} sgs_chain matches 1 as @e[type=minecraft:interaction,tag=sgs.visual] if score @s ct_id = #vis_table sgs_ctx if score @s sgs_vid = #hero_hit_vid sgs_ctx store result entity @s width float 0.0001 run data get entity {E} transformation.scale[0] 10000',
         f'data modify storage sanguosha:visual model set from entity {I} data.sgs.hero.key',
         'function sanguosha:visual/hero_model with storage sanguosha:visual',
     ])
