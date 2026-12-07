@@ -6,9 +6,7 @@ A multiplayer card and board game datapack for Minecraft Java 26.2. Created by *
 
 [Download datapack and resource pack](https://studiofimel.com/#/works/fimel-card) · [Documentation](https://github.com/FimelStudio/fimelcard-dp/blob/main/docs/README.md) · [Datapack repository](https://github.com/FimelStudio/fimelcard-dp) · [Resource pack repository](https://github.com/FimelStudio/fimelcard-rp)
 
-New to these games? See the [beginner manuals and component galleries for all 24 games](docs/releases/rules/README.md). Each game has its own guide covering setup, turns, controls, card or racer abilities, and component images. The linked manuals are currently in Chinese.
-
-The original 23 games support Simplified Chinese and English; the newly added Sanguosha currently uses Chinese only. Install the matching resource pack and select **English (US)** in your client language settings for translated games. Each player can use a different language at the same table. Card and board textures are not translated. See the [localization guide](docs/多语言接入规范.md) for translation sources, terminology, and maintenance.
+All 24 games support Simplified Chinese and English (US). With the matching resource pack installed, in-game text follows each player's client language settings. Players at the same table can use different languages. Contributions to translate the project into more languages are welcome.
 
 Q, F, Shift, and mouse buttons in this README refer to the default controls. In-game control hints display each player's actual key bindings.
 
@@ -17,11 +15,8 @@ Q, F, Shift, and mouse buttons in this README refer to the default controls. In-
 1. Put `fimelcard-datapack` in your world's `datapacks` directory. Its `pack.mcmeta` must be directly inside the pack's root folder.
 2. Every player must put the matching `fimelcard-resourcepack` in their client's `resourcepacks` directory and enable it.
 3. Enter the world and run `/reload`. After updating the resource pack, press `F3+T`.
-4. Clear the hotbar slots required by your game. If unsure, clear all nine. UNO uses slot 1 on your turn. Chess, Xiangqi, Gomoku, and Go use the last slot for the match menu. Aeroplane Chess uses slot 1 for rolling with Q. Love Letter displays your hand in the first two slots; aim at a target and press Q to play. Splendor uses direct right-clicks on tabletop gems and cards, with gems and reserved cards in the hotbar. CATAN uses all nine slots for building, trading, turn controls, and dice. ito requires slots 1-6 and 9; Avalon requires slots 1, 2, and 8. Hanabi also needs an empty offhand. Creating/removing tables and debugging require command permission; gameplay permissions are listed below.
-
-**Magical Athlete:** clear all nine hotbar slots and leave inventory space for your team's racers. Recruitment, lineup selection, and ability targets use 3D racer models. Press Q with the die on your turn. Press Q once with an ability target's racer model to select it. Genius guesses appear directly as die faces 1-6 in the first six slots; slot 7 skips the guess. Mild and Wild boards have 3D stands and lighting rigs. Upright player-skin portraits above racers identify their owners.
-
-**Love Letter:** aiming selection is the default. Targets remain selected for three seconds and the actionbar shows their name. Before starting, you may switch to precise head selection. This requires all nine hotbar slots: drop a targeted card with Q, then drop a player's head with Q to confirm. The last slot cancels.
+4. Clear the hotbar slots and offhand required by your game's rules. If unsure, clear all nine hotbar slots and your offhand. Creating/removing tables and debugging require command permission; normal gameplay permissions are listed below.
+5. Keep the gamerules `minecraft:max_command_sequence_length` and `minecraft:max_command_forks` at their default value of `65536`. Lower values may prevent some games from running correctly.
 
 The required [text animation library](https://space.bilibili.com/648638421), [BetterTitle](https://github.com/Huoyuyuyu/BetterTitle), and [SK Firework](https://space.bilibili.com/1546917549) components are bundled. No separate dependency datapacks are needed.
 
@@ -38,6 +33,8 @@ The following applies to Minecraft Java 26.2. Fabric and Sodium compatibility wa
 | Sodium | Tested |
 | Forge | Expected to work |
 | OptiFine | Expected to work |
+
+Some mods bundle datapacks that override content in the `minecraft` namespace. These may conflict with this pack and cause loading problems. After removing conflicting mods, run the uninstall function described below, then run `/reload` to reinstall this pack.
 
 Shader packs and resource pack combinations that override fonts or text shaders need separate testing.
 
@@ -67,13 +64,13 @@ To register an existing tabletop without changing its blocks, stand on the cente
 /function cardtable:admin/create8_safe
 ```
 
-Right-click an empty chair to sit, then use the central menu to choose a game, adjust settings, and start. How to Play at the table edge is always available. Sneak to dismount in the lobby and leave your seat. Dismounting during a game retains your participation; right-click your original chair to return. End Game starts an early-ending vote, with progress reported in chat.
+Click an empty chair to sit, then use the central menu to choose a game, adjust settings, and start. How to Play at the table edge is always available. Sneak in the lobby to leave the table. Leaving your seat during a game retains your participation; click your original chair to sit down again. Click End Game to start a vote to end the match early; progress is shown in chat.
 
 The game picker shows six icons per row. Use the two text rows at the top to filter by **All / Cooperative / Competitive** and **All / 1–8 players**. Clicking an option refreshes your own window immediately; selected options are bold gold. Both filters reset to All whenever you reopen the picker. Player counts include supported bot-filled modes; four-seat tables cannot match 5–8 human players. Filtering does not change the selected game or its settings.
 
 Game settings use a single page of text options. Click to apply changes immediately; use plus/minus for numbers. Below Table Theme, adjust the **seat count** while in the lobby. Four/eight seats are enabled by default. Keep at least the game's minimum seats and enough for seated players; occupied chairs are retained. If only one chair remains along a side of an eight-seat table, it centers automatically. Switching games enables enough seats for the new game's minimum.
 
-**If any participant disconnects, the whole table pauses until all original players return. There is no timeout ending.** Actions, clocks, bots, and dealing freeze. A table vote or administrator abort can end the paused game. If it ended while someone was offline, their old items, role, and tags are cleared when they return. This applies to every game.
+**If a participant disconnects, the whole table pauses until all required players return. There is no timeout ending.** In Sanguosha, defeated players remain as spectators, and their disconnection does not pause the match. Actions, clocks, bots, and dealing freeze during a pause. A table vote or administrator abort can end the paused game. If the match ends while a player is offline, their old items, role, and tags are cleared when they return.
 
 ## Games
 
@@ -104,13 +101,15 @@ Four-seat tables hold at most four players; use an eight-seat table for larger g
 | [CATAN](docs/releases/rules/21-卡坦岛.md) | 2-4 | No OP needed | Dice production, player/harbor trading, roads, settlements, and development cards; reach 10 points on your turn |
 | [Splendor](docs/releases/rules/22-璀璨宝石.md) | 2-4 | No OP needed | Collect gems, reserve/buy developments, gain bonuses and nobles; 15 points triggers an equal-turn final round |
 | [Magical Athlete](docs/releases/rules/23-胡闹运动会.md) | 2-6 | No OP needed | Draft unusual racers, roll, and resolve ability chains on two tracks; highest four-race total wins |
-| [Sanguosha](docs/releases/rules/24-三国杀.md) | Identity: 5–8; teams: 2/4/6/8 | No OP needed | 25 heroes, 160 standard and maneuver cards, held-card controls and commander/vanguard 3v3; Chinese only |
+| [Sanguosha](docs/releases/rules/24-三国杀.md) | Identity: 5–8; teams: 2/4/6/8 | No OP needed | 25 heroes, 160 standard and maneuver cards; Q to play, F to end the play phase; commander/vanguard 3v3 supported |
 
 **Every game is playable without OP under its default settings.** Decrypto, Off-Topic Answers, and ito default to Book mode. Switching to dialog-based free-text input requires the submitting player to have OP. Chess and Xiangqi assign sides by seat by default; White/Red moves first.
 
 ## Uninstalling and Reinstalling
 
-Before uninstalling, have all previous participants join and load the chunks containing tables. An administrator can then run:
+Use the uninstall function to clean up when you no longer want to use this pack, or encounter loading problems or a game state you cannot recover from.
+
+Before uninstalling, load the chunks containing tables. An administrator can then run:
 
 ```mcfunction
 /function cardtable:admin/uninstall
@@ -118,11 +117,13 @@ Before uninstalling, have all previous participants join and load the chunks con
 
 This ends games at all loaded tables, unseats online players, removes project items and interfaces, deletes loaded functional entities across dimensions, cancels scheduled project functions, clears game/bundled-library storage, and finally removes project scoreboard objectives. Cleanup is spread across ticks. **Wait for the Uninstall Complete chat message before removing the datapack.** Only force-loaded chunks recorded as added by this project are released; pre-existing force-loads, external datapack state, and ordinary player items are retained. Themed tables return to wood; tabletop blocks and player builds remain.
 
-Vanilla functions cannot directly edit offline inventories/tags or entities in unloaded chunks. Those are outside cleanup unless the players join and chunks load as described above. The command does not delete the ZIP or folder itself. After completion, remove it from `datapacks` and run `/reload`. If the files remain, `/reload` installs it again.
+Vanilla functions cannot directly edit offline players' inventories or tags, or remove entities in unloaded chunks. These are outside the scope of cleanup. Leftover items and tags do not prevent normal play and can be removed manually when players return.
+
+The command does not delete the datapack ZIP or folder itself. After cleanup finishes, you can remove it from `datapacks` and run `/reload`. If the files remain, running `/reload` reinstalls the pack.
 
 To reinstall later, put the datapack back and run `/reload` for a fresh installation, then create tables. The resource pack can still be used. Developers adding games or resources should run `python tools/build_uninstall.py` last to refresh the cleanup manifest and entry guards.
 
-The v1.1 [changelog](docs/releases/v1.1/更新日志.md) and [release description](docs/releases/v1.1/发布页正文.md) also cover uninstalling.
+The [changelog](docs/releases/更新日志.md) and [release description](docs/releases/发布页正文.md) also cover uninstalling.
 
 ## Debugging and In-Game Command Templates
 
@@ -163,8 +164,8 @@ Game IDs and namespaces are in the [documentation index](docs/README.md); availa
 
 Only players tagged `ct.debug` receive logs; sitting down does not enable them. When reporting a stuck table, include the game, table ID, phase, and logs. For missing seats, try `/reload`; if play still cannot resume, use that game's abort command.
 
-See [Tables and Interaction](docs/牌桌与互动.md) for themes, emotes, voices, and bundled libraries; the [game integration guide](docs/新卡牌游戏接入规范.md) for development; and the [acceptance checklist](docs/验收清单.md) before release.
+See [Tables and Interaction](docs/牌桌与互动.md) for themes, emotes, voices, and bundled libraries, and the [game integration guide](docs/新卡牌游戏接入规范.md) for development.
 
 ## License
 
-Free play, use, modification, and sharing are allowed. Modifications and redistribution must retain author credits, identify an original repository or release page, and preserve the license notice. Selling the pack or directly charging for gameplay is prohibited; ordinary file-host sharing, platform advertising, and revenue sharing are allowed. See the [English license](LICENSE.en.md) / [中文许可](LICENSE.md). Separately identified third-party material keeps its original license.
+Free play, use, modification, and sharing are allowed. Modifications and redistribution must retain author credits, identify an original repository or release page, and preserve the license notice. Selling the pack or directly charging for gameplay is prohibited; ordinary file-host sharing, platform advertising, and revenue sharing are allowed. See the [license](LICENSE.md). Separately identified third-party material keeps its original license.

@@ -12,6 +12,7 @@ import re
 
 import test_uno as base
 from build_uno_hud import stack_text
+from build_bettertitle_displacement import raw_advance
 
 
 def check_layout_geometry():
@@ -25,7 +26,7 @@ def check_layout_geometry():
     def shift(y):
         glyph = chr(int(str(2500 + 2*y), 16))
         # core/text.vsh 从顶点 X 解码 Y：正位移字形使画面向上移动。
-        return -advances[glyph] / 30000
+        return -raw_advance(advances[glyph]) / 30000
 
     checks = 0
     dd_advances = json.loads((pack / 'assets/card/font/doudizhu/hand_neg.json').read_text(encoding='utf-8'))['providers'][0]['advances']
