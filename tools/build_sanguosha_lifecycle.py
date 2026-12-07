@@ -219,7 +219,7 @@ def build():
         f'data modify entity {A} data.sgs.kingdom set value {{key:""}}',
         f'data modify entity {A} data.sgs.kingdom.key set from entity {A} data.sgs.hero.kingdom',
         f'scoreboard players set {A} sgs_chosen 1',
-        f'tellraw {U} [{{text:"[三国杀] ",color:"gold"}},{{nbt:"data.sgs.name",entity:"{A}",interpret:true}},{{text:" 选择了 ",color:"yellow"}},{{nbt:"data.sgs.hero.name",entity:"{A}"}}]',
+        f'tellraw {U} [{{text:"[三国杀] ",color:"gold"}},{{nbt:"data.sgs.name",entity:"{A}",interpret:true}},{{text:" 选择了 ",color:"yellow"}},{{nbt:"data.sgs.hero.name",entity:"{A}",interpret:true,color:"white"}}]',
         'function sanguosha:system/bump',
     ])
     put('setup/deal',[

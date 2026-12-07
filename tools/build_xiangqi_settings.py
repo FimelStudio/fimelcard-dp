@@ -86,7 +86,7 @@ $data modify storage xiangqi:settings $(row).extra append from storage xiangqi:s
     # multi_action 要求 actions 非空；正文链接 + 一个完成按钮应使用 notice。
     dialog = {
         "type": "minecraft:notice", "title": {"text": "中国象棋 · 游戏设置", "color": "gold"},
-        "body": [{"type": "minecraft:plain_message", "width": 460, "contents": {"text": "【牌桌皮肤 · 点击选择】", "color": "aqua", "underlined": True, "click_event": {"action": "run_command", "command": "trigger ct_skin_pick set 4"}}}]
+        "body": [{"type": "minecraft:plain_message", "width": 460, "contents": {"text": "【牌桌皮肤】", "color": "aqua", "underlined": True, "click_event": {"action": "run_command", "command": "trigger ct_skin_pick set 4"}}}]
                 + [{"type": "minecraft:plain_message", "width": 460, "contents": "__" + key + "_row__"} for _, key, _, _ in fields],
         "action": {"label": {"text": "完成"}, "width": 140, "action": {"type": "minecraft:run_command", "command": "trigger xq_settings set $(close)"}},
         "pause": False, "can_close_with_escape": True, "after_action": "none",

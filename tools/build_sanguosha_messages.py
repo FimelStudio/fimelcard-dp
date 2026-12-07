@@ -119,7 +119,7 @@ def fire_attack():
         'function sanguosha:prompt/open',
     ])
     put('fire/no_cost',[
-        f'execute as {U} if score @s sgs_seat = {S} sgs_seat run function sanguosha:feedback/notice '+js({'text':{'text':'没有与展示牌同花色的手牌，火攻结算结束。','color':'gray'}}),
+        f'execute as {U} if score @s sgs_seat = {S} sgs_seat run function sanguosha:feedback/notice '+js({'text':{'text':'没有与展示牌同花色的手牌，火攻结算结束。','color':'yellow'}}),
         f'tellraw {U} [{{text:"[三国杀] 火攻结算结束，未造成伤害。",color:"gray"}}]',
     ])
     put('fire/cost_description',[

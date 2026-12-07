@@ -304,6 +304,38 @@ public class SanguoshaPlayTest extends TestFunctionLoader {
         return message.visit((style,text)->text.contains(contains)?Optional.of(style):Optional.empty(),Style.EMPTY)
             .orElseThrow(()->new AssertionError("Missing visible chat segment: "+contains));
     }
+    void hudPresentationChecks() {
+        cmd("scoreboard players operation #test_role sgs_ctx = "+T+" sgs_role");
+        cmd("scoreboard players operation #test_mode sgs_ctx = "+C+" sgs_mode");
+        cmd("scoreboard players operation #test_alive sgs_ctx = "+T+" sgs_alive");
+        cmd("scoreboard players operation #test_face sgs_ctx = "+T+" sgs_face");
+        cmd("data modify storage sanguosha:test hero_name set from entity "+T+" data.sgs.hero.name");
+        cmd("data modify entity "+T+" data.sgs.hero.name set value \"张飞\"");
+        cmd("scoreboard players set "+C+" sgs_mode 0");
+        cmd("scoreboard players set #viewer_seat sgs_ctx 3");
+        String[] names={"主公","忠臣","反贼","内奸"},colors={"red","yellow","green","blue"};
+        int[] rgb={0xff5555,0xffff55,0x55ff55,0x5555ff};
+        for(int i=0;i<names.length;i++) {
+            cmd("scoreboard players set "+T+" sgs_role "+(i+1));
+            as(T,"sanguosha:hud/row");
+            check("hud_role_color_"+(i+1),"data storage sanguosha:hud header.extra[{text:\""+names[i]+"\",color:\""+colors[i]+"\"}]");
+            check("hud_hero_is_white_"+(i+1),"data storage sanguosha:hud header.extra[{text:\"张飞\",color:\"white\"}]");
+            as(T,"sanguosha:feedback/reveal_role");
+            Component line=one.observedConnection.chat.getLast();
+            eq("revealed_hero_has_no_snbt_quotes_"+(i+1),line.getString().equals("SGS_Test_Two · 张飞 · "+names[i])?1:0,1);
+            eq("revealed_role_color_"+(i+1),segment(line,names[i]).getColor().getValue(),rgb[i]);
+        }
+        cmd("scoreboard players set "+T+" sgs_alive 0");cmd("scoreboard players set "+T+" sgs_face 1");
+        as(T,"sanguosha:hud/row");
+        check("hud_death_is_readable_red","data storage sanguosha:hud header.extra[{text:\" 阵亡\",color:\"red\"}]");
+        check("hud_facedown_is_readable_aqua","data storage sanguosha:hud header.extra[{text:\" 翻面\",color:\"aqua\"}]");
+        cmd("scoreboard players operation "+T+" sgs_role = #test_role sgs_ctx");
+        cmd("scoreboard players operation "+C+" sgs_mode = #test_mode sgs_ctx");
+        cmd("scoreboard players operation "+T+" sgs_alive = #test_alive sgs_ctx");
+        cmd("scoreboard players operation "+T+" sgs_face = #test_face sgs_ctx");
+        cmd("data modify entity "+T+" data.sgs.hero.name set from storage sanguosha:test hero_name");
+        cmd("scoreboard players set #viewer_seat sgs_ctx 1");
+    }
     void hover(String name,Component message,String segment,String description) {
         // The prefix "三国杀" also contains "杀"; inspect the actual linked
         // card/skill segment instead of stopping at the unlinked chat prefix.
@@ -655,6 +687,7 @@ public class SanguoshaPlayTest extends TestFunctionLoader {
             check("right_header_places_head_at_right_edge","data storage sanguosha:test head{object:\"player\"}");
             check("right_header_keeps_name_reading_order","data storage sanguosha:test name{text:\"SGS_Test_Two\"}");
             eq("right_alignment_copy_does_not_draw_duplicate_head",cmd("execute if data storage fimel_title:io panel_buffer[3][0].extra[0].extra[{object:\"player\"}]"),-999);
+            hudPresentationChecks();
             eq("ordinary_item_count_survives_start",one.getInventory().getItem(9).getCount(),5);
             cmd("data modify entity "+A+" data.sgs.hand set value []");
             for(int i=0;i<40;i++)cmd("data modify entity "+A+" data.sgs.hand append from storage sanguosha:catalog cards["+i+"]");
@@ -662,6 +695,10 @@ public class SanguoshaPlayTest extends TestFunctionLoader {
             eq("backend_keeps_forty_cards",cmd("data get entity "+A+" data.sgs.hand"),40);
             check("overflow_keeps_eighth_card_in_hotbar","items entity "+P1+" hotbar.7 minecraft:paper[minecraft:custom_data~{sanguosha:{hand:1b,id:8}}]");
             check("overflow_menu_uses_ninth_slot","items entity "+P1+" hotbar.8 minecraft:paper[minecraft:custom_data~{sanguosha:{menu:1b}}]");
+            cmd("data modify storage fimel_title:io panel_buffer set value []");
+            as(P1,"sanguosha:hud/overflow");
+            check("overflow_bottom_row_is_lowered_over_xp_bar","data storage fimel_title:io panel_buffer[{text:\"\u2420\",font:\"title:y_displace\"}]");
+            check("overflow_second_row_stacks_above_actionbar","data storage fimel_title:io panel_buffer[{text:\"\u2528\",font:\"title:y_displace\"}]");
             ItemStack stable=one.getInventory().getItem(0),stableMenu=one.getInventory().getItem(8);
             sync();
             eq("idle_sync_keeps_same_hand_stack",one.getInventory().getItem(0)==stable?1:0,1);
@@ -1112,6 +1149,7 @@ public class SanguoshaPlayTest extends TestFunctionLoader {
             }
             check("real_players_finish_a_match","score "+C+" sgs_state matches 3");
             check("opponent_elimination_awards_correct_team","score "+C+" sgs_win matches 1");
+            eq("victory_message_has_no_snbt_quotes",chat(one,"红队获胜").getString().equals("[三国杀] 红队获胜")?1:0,1);
             pump(160);
             check("finished_match_returns_to_lobby","score "+C+" ct_state matches 0");
             check("return_to_lobby_restores_cloth","entity @e[tag=sgs.visual,scores={sgs_vid=1}]");

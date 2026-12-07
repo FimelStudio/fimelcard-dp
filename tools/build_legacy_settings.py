@@ -3,6 +3,7 @@ from i18n import read_text as i18n_read_text
 from i18n import write_text as i18n_write_text, write_bytes as i18n_write_bytes
 from pathlib import Path
 import json
+from table_chair_settings import APPEARANCE_ROW
 
 PACK = Path(__file__).resolve().parents[1]
 ROOT = PACK / 'data/cardtable/function/settings'
@@ -194,8 +195,7 @@ tag @e[tag=ct.setting_controller] remove ct.setting_controller
                     commands += [f'function cardtable:settings/numeric_choice {{field:{index},delta:10,label:"+10"}}']
         commands += [f'function cardtable:settings/show_{game} with storage cardtable:settings']
         put('render_' + str(game), '\n'.join(commands))
-        body = [{'type': 'minecraft:plain_message', 'width': 440, 'contents': {'text': '【牌桌皮肤 · 点击选择】', 'color': 'aqua', 'underlined': True, 'click_event': {'action': 'run_command', 'command': 'trigger ct_skin_pick set 4'}}},
-                {'type': 'minecraft:plain_message', 'width': 440, 'contents': {'text': '【椅子数量 · 点击调整】', 'color': 'aqua', 'underlined': True, 'click_event': {'action': 'run_command', 'command': 'trigger ct_chair_pick set 1'}}}]
+        body = [json.loads(APPEARANCE_ROW)]
         body += [{'type': 'minecraft:plain_message', 'width': 440, 'contents': f'__field{index}__'} for index in range(1, len(fields) + 1)]
         body += [{'type': 'minecraft:plain_message', 'width': 440, 'contents': {'text': description, 'color': 'gray'}}]
         dialog = {'type': 'minecraft:notice', 'title': {'text': title + ' · 游戏设置', 'color': 'gold'}, 'body': body,

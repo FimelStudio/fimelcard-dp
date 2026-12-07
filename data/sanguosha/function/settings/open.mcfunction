@@ -21,8 +21,7 @@ scoreboard players set #setting_factor sgs_ctx 100
 scoreboard players operation #setting_base sgs_ctx = #setting_serial sgs_ctx
 scoreboard players operation #setting_base sgs_ctx *= #setting_factor sgs_ctx
 data modify storage sanguosha:settings dialog set value {title:{text:"三国杀 · 游戏设置",color:"gold"},body:[]}
-data modify storage sanguosha:settings dialog.body append value {"type":"minecraft:plain_message","width":440,"contents":{"text":"【牌桌皮肤 · 点击选择】","color":"aqua","underlined":true,"click_event":{"action":"run_command","command":"trigger ct_skin_pick set 4"}}}
-data modify storage sanguosha:settings dialog.body append value {"type":"minecraft:plain_message","width":440,"contents":{"text":"【椅子数量 · 点击调整】","color":"aqua","underlined":true,"click_event":{"action":"run_command","command":"trigger ct_chair_pick set 1"}}}
+data modify storage sanguosha:settings dialog.body append value {"type":"minecraft:plain_message","width":440,"contents":{"text":"","extra":[{"text":"【牌桌皮肤】","color":"aqua","underlined":true,"click_event":{"action":"run_command","command":"trigger ct_skin_pick set 4"}},{"text":"      ","underlined":false},{"text":"【椅子数量】","color":"aqua","underlined":true,"click_event":{"action":"run_command","command":"trigger ct_chair_pick set 1"}}]}}
 data modify storage sanguosha:settings row set value {"text":"游戏模式\n","color":"white","extra":[]}
 function sanguosha:settings/choice {"key":"mode","value":0,"code":10,"label":"身份模式（5～8人）"}
 function sanguosha:settings/choice {"key":"mode","value":1,"code":11,"label":"团战模式（偶数人数）"}

@@ -3359,15 +3359,15 @@
     "key": "fimel_card.game.01.fast_card.table.settings.show_1.text_002",
     "namespace": "cardtable",
     "context": "settings/show_1",
-    "zh_cn": "【牌桌皮肤 · 点击选择】",
-    "en_us": "[Card table skin · Click to select]"
+    "zh_cn": "【牌桌皮肤】",
+    "en_us": "[Card table skin]"
   },
   {
     "key": "fimel_card.game.01.fast_card.table.settings.show_1.text_003",
     "namespace": "cardtable",
     "context": "settings/show_1",
-    "zh_cn": "【椅子数量 · 点击调整】",
-    "en_us": "[Number of chairs · Click to adjust]"
+    "zh_cn": "【椅子数量】",
+    "en_us": "[Number of chairs]"
   },
   {
     "key": "fimel_card.game.01.fast_card.table.settings.show_1.text_004",
@@ -4800,16 +4800,16 @@
     "namespace": "cardtable",
     "context": "settings/show_2",
     "kind": "text",
-    "zh_cn": "【牌桌皮肤 · 点击选择】",
-    "en_us": "[Card table skin · Click to select]"
+    "zh_cn": "【牌桌皮肤】",
+    "en_us": "[Card table skin]"
   },
   {
     "key": "fimel_card.game.02.liars_holdem.table.settings.show_2.text_004",
     "namespace": "cardtable",
     "context": "settings/show_2",
     "kind": "text",
-    "zh_cn": "【椅子数量 · 点击调整】",
-    "en_us": "[Number of chairs · Click to adjust]"
+    "zh_cn": "【椅子数量】",
+    "en_us": "[Number of chairs]"
   },
   {
     "key": "fimel_card.game.02.liars_holdem.table.settings.show_2.text_005",
@@ -7230,16 +7230,16 @@
     "namespace": "cardtable",
     "context": "settings/show_3",
     "kind": "text",
-    "zh_cn": "【牌桌皮肤 · 点击选择】",
-    "en_us": "[Card table skin · Click to select]"
+    "zh_cn": "【牌桌皮肤】",
+    "en_us": "[Card table skin]"
   },
   {
     "key": "fimel_card.game.03.hanabi.table.settings.show_3.text_004",
     "namespace": "cardtable",
     "context": "settings/show_3",
     "kind": "text",
-    "zh_cn": "【椅子数量 · 点击调整】",
-    "en_us": "[Number of chairs · Click to adjust]"
+    "zh_cn": "【椅子数量】",
+    "en_us": "[Number of chairs]"
   },
   {
     "key": "fimel_card.game.03.hanabi.table.settings.show_3.text_005",
@@ -8488,16 +8488,16 @@
     "namespace": "cardtable",
     "context": "settings/show_4",
     "kind": "text",
-    "zh_cn": "【牌桌皮肤 · 点击选择】",
-    "en_us": "[Card table skin · Click to select]"
+    "zh_cn": "【牌桌皮肤】",
+    "en_us": "[Card table skin]"
   },
   {
     "key": "fimel_card.game.04.abraca.table.settings.show_4.text_004",
     "namespace": "cardtable",
     "context": "settings/show_4",
     "kind": "text",
-    "zh_cn": "【椅子数量 · 点击调整】",
-    "en_us": "[Number of chairs · Click to adjust]"
+    "zh_cn": "【椅子数量】",
+    "en_us": "[Number of chairs]"
   },
   {
     "key": "fimel_card.game.04.abraca.table.settings.show_4.text_005",
@@ -13196,16 +13196,16 @@
     "namespace": "cardtable",
     "context": "settings/show_5",
     "kind": "text",
-    "zh_cn": "【牌桌皮肤 · 点击选择】",
-    "en_us": "[Card table skin · Click to select]"
+    "zh_cn": "【牌桌皮肤】",
+    "en_us": "[Card table skin]"
   },
   {
     "key": "fimel_card.game.05.bullshit.table.settings.show_5.text_004",
     "namespace": "cardtable",
     "context": "settings/show_5",
     "kind": "text",
-    "zh_cn": "【椅子数量 · 点击调整】",
-    "en_us": "[Number of chairs · Click to adjust]"
+    "zh_cn": "【椅子数量】",
+    "en_us": "[Number of chairs]"
   },
   {
     "key": "fimel_card.game.05.bullshit.table.settings.show_5.text_005",
@@ -15320,16 +15320,16 @@
     "namespace": "cardtable",
     "context": "settings/show_6",
     "kind": "text",
-    "zh_cn": "【牌桌皮肤 · 点击选择】",
-    "en_us": "[Card table skin · Click to select]"
+    "zh_cn": "【牌桌皮肤】",
+    "en_us": "[Card table skin]"
   },
   {
     "key": "fimel_card.game.06.decrypto.table.settings.show_6.text_004",
     "namespace": "cardtable",
     "context": "settings/show_6",
     "kind": "text",
-    "zh_cn": "【椅子数量 · 点击调整】",
-    "en_us": "[Number of chairs · Click to adjust]"
+    "zh_cn": "【椅子数量】",
+    "en_us": "[Number of chairs]"
   },
   {
     "key": "fimel_card.game.06.decrypto.table.settings.show_6.text_005",
@@ -17811,16 +17811,16 @@
     "namespace": "cardtable",
     "context": "settings/show_7",
     "kind": "text",
-    "zh_cn": "【牌桌皮肤 · 点击选择】",
-    "en_us": "[Card table skin · Click to select]"
+    "zh_cn": "【牌桌皮肤】",
+    "en_us": "[Card table skin]"
   },
   {
     "key": "fimel_card.game.07.critical_point.table.settings.show_7.text_004",
     "namespace": "cardtable",
     "context": "settings/show_7",
     "kind": "text",
-    "zh_cn": "【椅子数量 · 点击调整】",
-    "en_us": "[Number of chairs · Click to adjust]"
+    "zh_cn": "【椅子数量】",
+    "en_us": "[Number of chairs]"
   },
   {
     "key": "fimel_card.game.07.critical_point.table.settings.show_7.text_005",
@@ -26675,16 +26675,16 @@
     "namespace": "cardtable",
     "context": "settings/show_8",
     "kind": "text",
-    "zh_cn": "【牌桌皮肤 · 点击选择】",
-    "en_us": "[Card table skin · Click to select]"
+    "zh_cn": "【牌桌皮肤】",
+    "en_us": "[Card table skin]"
   },
   {
     "key": "fimel_card.game.08.wenfei.table.settings.show_8.text_004",
     "namespace": "cardtable",
     "context": "settings/show_8",
     "kind": "text",
-    "zh_cn": "【椅子数量 · 点击调整】",
-    "en_us": "[Number of chairs · Click to adjust]"
+    "zh_cn": "【椅子数量】",
+    "en_us": "[Number of chairs]"
   },
   {
     "key": "fimel_card.game.08.wenfei.table.settings.show_8.text_005",
@@ -27393,16 +27393,16 @@
     "namespace": "cardtable",
     "context": "settings/show_9",
     "kind": "text",
-    "zh_cn": "【牌桌皮肤 · 点击选择】",
-    "en_us": "[Card table skin · Click to select]"
+    "zh_cn": "【牌桌皮肤】",
+    "en_us": "[Card table skin]"
   },
   {
     "key": "fimel_card.game.09.skull.table.settings.show_9.text_004",
     "namespace": "cardtable",
     "context": "settings/show_9",
     "kind": "text",
-    "zh_cn": "【椅子数量 · 点击调整】",
-    "en_us": "[Number of chairs · Click to adjust]"
+    "zh_cn": "【椅子数量】",
+    "en_us": "[Number of chairs]"
   },
   {
     "key": "fimel_card.game.09.skull.table.settings.show_9.text_005",
@@ -30027,16 +30027,16 @@
     "namespace": "cardtable",
     "context": "settings/show_10",
     "kind": "text",
-    "zh_cn": "【牌桌皮肤 · 点击选择】",
-    "en_us": "[Card table skin · Click to select]"
+    "zh_cn": "【牌桌皮肤】",
+    "en_us": "[Card table skin]"
   },
   {
     "key": "fimel_card.game.10.doudizhu.table.settings.show_10.text_004",
     "namespace": "cardtable",
     "context": "settings/show_10",
     "kind": "text",
-    "zh_cn": "【椅子数量 · 点击调整】",
-    "en_us": "[Number of chairs · Click to adjust]"
+    "zh_cn": "【椅子数量】",
+    "en_us": "[Number of chairs]"
   },
   {
     "key": "fimel_card.game.10.doudizhu.table.settings.show_10.text_005",
@@ -31345,15 +31345,15 @@
     "key": "fimel_card.game.11.uno.settings.root_show.text_002",
     "namespace": "uno",
     "context": "settings/root_show",
-    "zh_cn": "【牌桌皮肤 · 点击选择】",
-    "en_us": "[Card table skin · Click to select]"
+    "zh_cn": "【牌桌皮肤】",
+    "en_us": "[Card table skin]"
   },
   {
     "key": "fimel_card.game.11.uno.settings.root_show.text_003",
     "namespace": "uno",
     "context": "settings/root_show",
-    "zh_cn": "【椅子数量 · 点击调整】",
-    "en_us": "[Number of chairs · Click to adjust]"
+    "zh_cn": "【椅子数量】",
+    "en_us": "[Number of chairs]"
   },
   {
     "key": "fimel_card.game.11.uno.settings.root_show.text_004",
@@ -33708,15 +33708,15 @@
     "key": "fimel_card.game.12.chess.settings.root_show.text_002",
     "namespace": "chess",
     "context": "settings/root_show",
-    "zh_cn": "【牌桌皮肤 · 点击选择】",
-    "en_us": "[Card table skin · Click to select]"
+    "zh_cn": "【牌桌皮肤】",
+    "en_us": "[Card table skin]"
   },
   {
     "key": "fimel_card.game.12.chess.settings.root_show.text_003",
     "namespace": "chess",
     "context": "settings/root_show",
-    "zh_cn": "【椅子数量 · 点击调整】",
-    "en_us": "[Number of chairs · Click to adjust]"
+    "zh_cn": "【椅子数量】",
+    "en_us": "[Number of chairs]"
   },
   {
     "key": "fimel_card.game.12.chess.settings.root_show.text_004",
@@ -35184,15 +35184,15 @@
     "key": "fimel_card.game.13.xiangqi.settings.root_show.text_002",
     "namespace": "xiangqi",
     "context": "settings/root_show",
-    "zh_cn": "【牌桌皮肤 · 点击选择】",
-    "en_us": "[Card table skin · Click to select]"
+    "zh_cn": "【牌桌皮肤】",
+    "en_us": "[Card table skin]"
   },
   {
     "key": "fimel_card.game.13.xiangqi.settings.root_show.text_003",
     "namespace": "xiangqi",
     "context": "settings/root_show",
-    "zh_cn": "【椅子数量 · 点击调整】",
-    "en_us": "[Number of chairs · Click to adjust]"
+    "zh_cn": "【椅子数量】",
+    "en_us": "[Number of chairs]"
   },
   {
     "key": "fimel_card.game.13.xiangqi.settings.root_show.text_004",
@@ -36381,15 +36381,15 @@
     "key": "fimel_card.game.14.gomoku.settings.root_show.text_002",
     "namespace": "gomoku",
     "context": "settings/root_show",
-    "zh_cn": "【牌桌皮肤 · 点击选择】",
-    "en_us": "[Card table skin · Click to select]"
+    "zh_cn": "【牌桌皮肤】",
+    "en_us": "[Card table skin]"
   },
   {
     "key": "fimel_card.game.14.gomoku.settings.root_show.text_003",
     "namespace": "gomoku",
     "context": "settings/root_show",
-    "zh_cn": "【椅子数量 · 点击调整】",
-    "en_us": "[Number of chairs · Click to adjust]"
+    "zh_cn": "【椅子数量】",
+    "en_us": "[Number of chairs]"
   },
   {
     "key": "fimel_card.game.14.gomoku.settings.root_show.text_004",
@@ -37305,15 +37305,15 @@
     "key": "fimel_card.game.15.aeroplane_chess.settings.root_show.text_002",
     "namespace": "aeroplane_chess",
     "context": "settings/root_show",
-    "zh_cn": "【牌桌皮肤 · 点击选择】",
-    "en_us": "[Card table skin · Click to select]"
+    "zh_cn": "【牌桌皮肤】",
+    "en_us": "[Card table skin]"
   },
   {
     "key": "fimel_card.game.15.aeroplane_chess.settings.root_show.text_003",
     "namespace": "aeroplane_chess",
     "context": "settings/root_show",
-    "zh_cn": "【椅子数量 · 点击调整】",
-    "en_us": "[Number of chairs · Click to adjust]"
+    "zh_cn": "【椅子数量】",
+    "en_us": "[Number of chairs]"
   },
   {
     "key": "fimel_card.game.15.aeroplane_chess.settings.root_show.text_004",
@@ -38545,16 +38545,16 @@
     "namespace": "cardtable",
     "context": "settings/show_16",
     "kind": "text",
-    "zh_cn": "【牌桌皮肤 · 点击选择】",
-    "en_us": "[Card table skin · Click to select]"
+    "zh_cn": "【牌桌皮肤】",
+    "en_us": "[Card table skin]"
   },
   {
     "key": "fimel_card.game.16.avalon.table.settings.show_16.text_004",
     "namespace": "cardtable",
     "context": "settings/show_16",
     "kind": "text",
-    "zh_cn": "【椅子数量 · 点击调整】",
-    "en_us": "[Number of chairs · Click to adjust]"
+    "zh_cn": "【椅子数量】",
+    "en_us": "[Number of chairs]"
   },
   {
     "key": "fimel_card.game.16.avalon.table.settings.show_16.text_005",
@@ -40050,15 +40050,15 @@
     "key": "fimel_card.game.17.love_letter.settings.show.text_002",
     "namespace": "love_letter",
     "context": "settings/show",
-    "zh_cn": "【牌桌皮肤 · 点击选择】",
-    "en_us": "[Card table skin · Click to select]"
+    "zh_cn": "【牌桌皮肤】",
+    "en_us": "[Card table skin]"
   },
   {
     "key": "fimel_card.game.17.love_letter.settings.show.text_003",
     "namespace": "love_letter",
     "context": "settings/show",
-    "zh_cn": "【椅子数量 · 点击调整】",
-    "en_us": "[Number of chairs · Click to adjust]"
+    "zh_cn": "【椅子数量】",
+    "en_us": "[Number of chairs]"
   },
   {
     "key": "fimel_card.game.17.love_letter.settings.show.text_004",
@@ -43600,15 +43600,15 @@
     "key": "fimel_card.game.18.guandan.settings.show.text_002",
     "namespace": "guandan",
     "context": "settings/show",
-    "zh_cn": "【牌桌皮肤 · 点击选择】",
-    "en_us": "[Card table skin · Click to select]"
+    "zh_cn": "【牌桌皮肤】",
+    "en_us": "[Card table skin]"
   },
   {
     "key": "fimel_card.game.18.guandan.settings.show.text_003",
     "namespace": "guandan",
     "context": "settings/show",
-    "zh_cn": "【椅子数量 · 点击调整】",
-    "en_us": "[Number of chairs · Click to adjust]"
+    "zh_cn": "【椅子数量】",
+    "en_us": "[Number of chairs]"
   },
   {
     "key": "fimel_card.game.18.guandan.settings.show.text_004",
@@ -45104,16 +45104,16 @@
     "namespace": "cardtable",
     "context": "settings/show_19",
     "kind": "text",
-    "zh_cn": "【牌桌皮肤 · 点击选择】",
-    "en_us": "[Card table skin · Click to select]"
+    "zh_cn": "【牌桌皮肤】",
+    "en_us": "[Card table skin]"
   },
   {
     "key": "fimel_card.game.19.ito.table.settings.show_19.text_004",
     "namespace": "cardtable",
     "context": "settings/show_19",
     "kind": "text",
-    "zh_cn": "【椅子数量 · 点击调整】",
-    "en_us": "[Number of chairs · Click to adjust]"
+    "zh_cn": "【椅子数量】",
+    "en_us": "[Number of chairs]"
   },
   {
     "key": "fimel_card.game.19.ito.table.settings.show_19.text_005",
@@ -50157,15 +50157,15 @@
     "key": "fimel_card.game.20.weiqi.settings.root_show.text_002",
     "namespace": "weiqi",
     "context": "settings/root_show",
-    "zh_cn": "【牌桌皮肤 · 点击选择】",
-    "en_us": "[Card table skin · Click to select]"
+    "zh_cn": "【牌桌皮肤】",
+    "en_us": "[Card table skin]"
   },
   {
     "key": "fimel_card.game.20.weiqi.settings.root_show.text_003",
     "namespace": "weiqi",
     "context": "settings/root_show",
-    "zh_cn": "【椅子数量 · 点击调整】",
-    "en_us": "[Number of chairs · Click to adjust]"
+    "zh_cn": "【椅子数量】",
+    "en_us": "[Number of chairs]"
   },
   {
     "key": "fimel_card.game.20.weiqi.settings.root_show.text_004",
@@ -52897,15 +52897,15 @@
     "key": "fimel_card.game.21.catan.settings.root_show.text_002",
     "namespace": "catan",
     "context": "settings/root_show",
-    "zh_cn": "【牌桌皮肤 · 点击选择】",
-    "en_us": "[Card table skin · Click to select]"
+    "zh_cn": "【牌桌皮肤】",
+    "en_us": "[Card table skin]"
   },
   {
     "key": "fimel_card.game.21.catan.settings.root_show.text_003",
     "namespace": "catan",
     "context": "settings/root_show",
-    "zh_cn": "【椅子数量 · 点击调整】",
-    "en_us": "[Number of chairs · Click to adjust]"
+    "zh_cn": "【椅子数量】",
+    "en_us": "[Number of chairs]"
   },
   {
     "key": "fimel_card.game.21.catan.settings.root_show.text_004",
@@ -57401,15 +57401,15 @@
     "key": "fimel_card.game.22.splendor.settings.root_show.text_002",
     "namespace": "splendor",
     "context": "settings/root_show",
-    "zh_cn": "【牌桌皮肤 · 点击选择】",
-    "en_us": "[Card table skin · Click to select]"
+    "zh_cn": "【牌桌皮肤】",
+    "en_us": "[Card table skin]"
   },
   {
     "key": "fimel_card.game.22.splendor.settings.root_show.text_003",
     "namespace": "splendor",
     "context": "settings/root_show",
-    "zh_cn": "【椅子数量 · 点击调整】",
-    "en_us": "[Number of chairs · Click to adjust]"
+    "zh_cn": "【椅子数量】",
+    "en_us": "[Number of chairs]"
   },
   {
     "key": "fimel_card.game.22.splendor.settings.root_show.text_004",
@@ -59332,15 +59332,15 @@
     "key": "fimel_card.game.23.magical_athlete.settings.root_show.text_002",
     "namespace": "magical_athlete",
     "context": "settings/root_show",
-    "zh_cn": "【牌桌皮肤 · 点击选择】",
-    "en_us": "[Card table skin · Click to select]"
+    "zh_cn": "【牌桌皮肤】",
+    "en_us": "[Card table skin]"
   },
   {
     "key": "fimel_card.game.23.magical_athlete.settings.root_show.text_003",
     "namespace": "magical_athlete",
     "context": "settings/root_show",
-    "zh_cn": "【椅子数量 · 点击调整】",
-    "en_us": "[Number of chairs · Click to adjust]"
+    "zh_cn": "【椅子数量】",
+    "en_us": "[Number of chairs]"
   },
   {
     "key": "fimel_card.game.23.magical_athlete.settings.root_show.text_004",

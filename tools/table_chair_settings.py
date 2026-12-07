@@ -19,18 +19,57 @@ def row(label, command):
                      ensure_ascii=False, separators=(',', ':'))
 
 
-CHAIR_ROW = row('【椅子数量 · 点击调整】', 'trigger ct_chair_pick set 1')
-SKIN_ROW = row('【牌桌皮肤 · 点击选择】', 'trigger ct_skin_pick set 4')
+CHAIR_ROW = row('【椅子数量】', 'trigger ct_chair_pick set 1')
+SKIN_ROW = row('【牌桌皮肤】', 'trigger ct_skin_pick set 4')
+
+
+def appearance_row(skin=None, chair=None):
+    return {'type': 'minecraft:plain_message', 'width': 440,
+            'contents': {'text': '', 'extra': [
+                skin if skin is not None else json.loads(SKIN_ROW)['contents'],
+                {'text': '      ', 'underlined': False},
+                chair if chair is not None else json.loads(CHAIR_ROW)['contents']]}}
+
+
+APPEARANCE_ROW = json.dumps(appearance_row(), ensure_ascii=False, separators=(',', ':'))
+
+
+def row_end(text, begin):
+    """Find one JSON/SNBT entry without crossing quoted or nested brackets."""
+    depth, quoted, escape = 0, None, False
+    for index in range(begin, len(text)):
+        char = text[index]
+        if quoted:
+            if escape: escape = False
+            elif char == '\\': escape = True
+            elif char == quoted: quoted = None
+        elif char in ('"', "'"): quoted = char
+        elif char in '{[': depth += 1
+        elif char in '}]':
+            depth -= 1
+            if depth == 0: return index + 1
+    raise ValueError('Unclosed settings body entry')
 
 
 def augment_dialog(text):
-    """在实际游戏设置 Dialog 的皮肤行后插入公共入口，保留现有 SNBT/宏。"""
+    """Keep both public actions on one row, preserving translations and macros."""
+    lines = text.splitlines()
+    # Sanguosha appends its body entries in separate commands.
+    for index in range(len(lines)-1):
+        first, second = lines[index:index+2]
+        delimiter = 'dialog.body append value '
+        if first is not None and second is not None and delimiter in first and delimiter in second and 'ct_skin_pick' in first and 'ct_chair_pick' in second:
+            skin = json.loads(first.split(delimiter, 1)[1])['contents']
+            chair = json.loads(second.split(delimiter, 1)[1])['contents']
+            lines[index] = first.split(delimiter, 1)[0] + delimiter + json.dumps(appearance_row(skin, chair), ensure_ascii=False, separators=(',', ':'))
+            lines[index+1] = None
     result = []
-    for line in text.splitlines():
+    for line in lines:
+        if line is None: continue
         is_dialog = 'dialog show' in line or ('data modify storage' in line and 'dialog set value' in line)
-        if is_dialog and '设置' in line:
+        if is_dialog:
             line = re.sub(r'("width"\s*:\s*)(?:400|460|480)\b', r'\g<1>440', line)
-        if not is_dialog or '设置' not in line or 'ct_chair_pick' in line:
+        if not is_dialog:
             result.append(line)
             continue
         match = re.search(r'(?:"body"|body)\s*:\s*\[', line)
@@ -38,30 +77,37 @@ def augment_dialog(text):
             result.append(line)
             continue
         begin = match.end()
-        if 'ct_skin_pick' not in line:
-            line = line[:begin] + SKIN_ROW + ',' + CHAIR_ROW + ',' + line[begin:]
+        # Empty bodies are populated by later append commands.
+        if line[begin:].lstrip().startswith(']'):
+            if 'dialog.body append value ' not in text:
+                line = line[:begin] + APPEARANCE_ROW + line[begin:]
+            result.append(line)
+            continue
+        if 'ct_skin_pick' not in line and 'ct_chair_pick' not in line:
+            result.append(line[:begin] + APPEARANCE_ROW + ',' + line[begin:])
+            continue
+        end = row_end(line, begin)
+        first = line[begin:end]
+        if 'ct_skin_pick' in first and 'ct_chair_pick' in first:
+            result.append(line)
+            continue
+        if 'ct_skin_pick' not in first and 'ct_chair_pick' not in first:
+            line = line[:begin] + APPEARANCE_ROW + ',' + line[begin:]
         else:
-            # 第一项为皮肤入口；尊重字符串内的括号和转义，不用贪婪正则截 JSON。
-            depth, quoted, escape, end = 0, None, False, begin
-            for index in range(begin, len(line)):
-                char = line[index]
-                if quoted:
-                    if escape:
-                        escape = False
-                    elif char == '\\':
-                        escape = True
-                    elif char == quoted:
-                        quoted = None
-                elif char in ('"', "'"):
-                    quoted = char
-                elif char in '{[':
-                    depth += 1
-                elif char in '}]':
-                    depth -= 1
-                    if depth == 0:
-                        end = index + 1
-                        break
-            line = line[:end] + ',' + CHAIR_ROW + line[end:]
+            component = json.loads(first)['contents']
+            skin = component if 'ct_skin_pick' in first else None
+            chair = component if 'ct_chair_pick' in first else None
+            tail = end
+            next_start = end + len(line[end:]) - len(line[end:].lstrip(' ,'))
+            if next_start < len(line) and line[next_start] == '{':
+                next_end = row_end(line, next_start)
+                second = line[next_start:next_end]
+                if skin is not None and 'ct_chair_pick' in second:
+                    chair = json.loads(second)['contents']; tail = next_end
+                elif chair is not None and 'ct_skin_pick' in second:
+                    skin = json.loads(second)['contents']; tail = next_end
+            combined = json.dumps(appearance_row(skin, chair), ensure_ascii=False, separators=(',', ':'))
+            line = line[:begin] + combined + line[tail:]
         result.append(line)
     return '\n'.join(result)
 

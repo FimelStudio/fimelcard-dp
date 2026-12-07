@@ -1,4 +1,4 @@
-data modify storage fimel_title:io text set value {text:"等待行动",color:"gray",extra:[]}
+data modify storage fimel_title:io text set value {text:"等待行动",color:"yellow",extra:[]}
 scoreboard players operation #active_seat sgs_ctx = @e[type=minecraft:marker,tag=sgs.current,limit=1] sgs_turn
 execute if score @e[type=minecraft:marker,tag=sgs.current,limit=1] sgs_wait matches 1 run scoreboard players operation #active_seat sgs_ctx = @e[type=minecraft:marker,tag=sgs.current,limit=1] sgs_need
 execute as @e[type=minecraft:marker,tag=sgs.board] if score @s sgs_seat = #active_seat sgs_ctx run data modify storage fimel_title:io text.extra append from entity @s data.sgs.name
