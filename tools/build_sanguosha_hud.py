@@ -63,7 +63,7 @@ def build():
         'execute store result storage sanguosha:hud anchor.y int 1 run scoreboard players get #hud_index sgs_ctx',
         'execute if score #hud_side sgs_ctx matches 0 run scoreboard players add #hud_left sgs_ctx 1',
         'execute if score #hud_side sgs_ctx matches 1 run scoreboard players add #hud_right sgs_ctx 1',
-        'data modify storage sanguosha:hud header set value {text:"",shadow_color:0,bold:false,extra:[{object:"player",player:{},hat:true},{text:" "},{text:""},{text:" · "},{text:"选将中",color:"gray"},{text:" · "},{text:"?",color:"gray"},{text:" "}]}',
+        'data modify storage sanguosha:hud header set value {text:"",color:"white",shadow_color:0,bold:false,extra:[{object:"player",player:{},hat:true},{text:" "},{text:""},{text:" · "},{text:"选将中",color:"white"},{text:" · "},{text:"?",color:"yellow"},{text:" "}]}',
         'data modify storage sanguosha:hud header.extra[0].player set from entity @s data.sgs.profile',
         'data modify storage sanguosha:hud header.extra[2] set from entity @s data.sgs.name',
         'execute if data entity @s data.sgs.hero.name run data modify storage sanguosha:hud header.extra[4].text set from entity @s data.sgs.hero.name',
@@ -72,14 +72,14 @@ def build():
         'execute if score @s sgs_role matches 1 run scoreboard players set #show_role sgs_ctx 1',
         'execute if score @s sgs_alive matches 0 run scoreboard players set #show_role sgs_ctx 1',
         f'execute if score {C} sgs_state matches 3 run scoreboard players set #show_role sgs_ctx 1',
-        *[f'execute if score #show_role sgs_ctx matches 1 if score @s sgs_role matches {role} run data modify storage sanguosha:hud header.extra[6] set value '+js({'text':name,'color':color}) for role,name,color in ((1,'主公','gold'),(2,'忠臣','yellow'),(3,'反贼','red'),(4,'内奸','light_purple'))],
+        *[f'execute if score #show_role sgs_ctx matches 1 if score @s sgs_role matches {role} run data modify storage sanguosha:hud header.extra[6] set value '+js({'text':name,'color':color}) for role,name,color in ((1,'主公','red'),(2,'忠臣','yellow'),(3,'反贼','green'),(4,'内奸','blue'))],
         *[f'execute if score {C} sgs_mode matches 1 if score @s sgs_team matches {team} run data modify storage sanguosha:hud header.extra[6] set value '+js({'text':name,'color':color}) for team,name,color in ((1,'红队','red'),(2,'蓝队','aqua'))],
         f'execute if score #hud_side sgs_ctx matches 0 if score {C} sgs_mode matches 1 if score {C} sgs_count matches 6 if score @s sgs_leader matches 1 run data modify storage sanguosha:hud header.extra append value {{text:"·主帅",color:"gold"}}',
         f'execute if score #hud_side sgs_ctx matches 1 if score {C} sgs_mode matches 1 if score {C} sgs_count matches 6 if score @s sgs_leader matches 1 run data modify storage sanguosha:hud header.extra[6].extra set value [{{text:"·主帅",color:"gold"}}]',
         'execute if score @s sgs_chain matches 1 run data modify storage sanguosha:hud header.extra append value {text:"\uEA02"}',
         *[f'execute if data entity @s data.sgs.judges[{{as_key:"{key}"}}] run data modify storage sanguosha:hud header.extra append value {{text:"{chr(code)}"}}' for key,code in (('lightning',0xEA03),('indulgence',0xEA04),('supply_shortage',0xEA05))],
-        'execute if score @s sgs_face matches 1 run data modify storage sanguosha:hud header.extra append value {text:" 翻面",color:"gray"}',
-        'execute if score @s sgs_alive matches 0 run data modify storage sanguosha:hud header.extra append value {text:" 阵亡",color:"dark_gray"}',
+        'execute if score @s sgs_face matches 1 run data modify storage sanguosha:hud header.extra append value {text:" 翻面",color:"aqua"}',
+        'execute if score @s sgs_alive matches 0 run data modify storage sanguosha:hud header.extra append value {text:" 阵亡",color:"red"}',
         f'scoreboard players operation #active_seat sgs_ctx = {C} sgs_turn',
         f'execute if score {C} sgs_wait matches 1 run scoreboard players operation #active_seat sgs_ctx = {C} sgs_need',
         f'execute if score @s sgs_seat = #active_seat sgs_ctx if score {C} sgs_state matches 2 run data modify storage sanguosha:hud header.extra append value {{text:" ◀",color:"yellow"}}',
@@ -112,8 +112,8 @@ def build():
     ])
     put('hud/hand_count','$data modify storage fimel_title:io text.extra append value {text:" 手牌$(count)",color:"white"}')
     put('hud/equipment',[
-        'data modify storage fimel_title:io text.extra append value {text:" · ",color:"dark_gray"}',
-        'data modify storage fimel_title:io text.extra append value {text:"",color:"gray"}',
+        'data modify storage fimel_title:io text.extra append value {text:" · ",color:"white"}',
+        'data modify storage fimel_title:io text.extra append value {text:"",color:"aqua"}',
         '$data modify storage fimel_title:io text.extra[-1].text set from entity @s data.sgs.equipment.$(slot).name',
     ])
     put('hud/line',[
@@ -141,7 +141,7 @@ def build():
         'function sanguosha:hud/line',
     ])
     put('hud/status',[
-        'data modify storage fimel_title:io text set value {text:"等待行动",color:"gray",extra:[]}',
+        'data modify storage fimel_title:io text set value {text:"等待行动",color:"yellow",extra:[]}',
         f'scoreboard players operation #active_seat sgs_ctx = {C} sgs_turn',
         f'execute if score {C} sgs_wait matches 1 run scoreboard players operation #active_seat sgs_ctx = {C} sgs_need',
         f'execute as {B} if score @s sgs_seat = #active_seat sgs_ctx run data modify storage fimel_title:io text.extra append from entity @s data.sgs.name',
@@ -184,7 +184,11 @@ def build():
         'execute store result storage sanguosha:hud hand_style.size int 1 run scoreboard players get #hand_size sgs_ctx',
         'function sanguosha:hud/hand_font with storage sanguosha:hud hand_style',
         'scoreboard players operation #hand_y sgs_ctx = #hand_row sgs_ctx','scoreboard players operation #hand_y sgs_ctx *= #hand_size sgs_ctx',
-        'scoreboard players operation #hand_y sgs_ctx *= #minus_one sgs_ctx','scoreboard players remove #hand_y sgs_ctx 32',
+        # The bottom row ends at the hotbar, over the XP bar. Additional rows
+        # stack upward, leaving the actionbar's text band clear.
+        'scoreboard players remove #hand_y sgs_ctx 40',
+        'execute if score #hand_row sgs_ctx matches 1.. run scoreboard players operation #hand_y sgs_ctx -= #hand_size sgs_ctx',
+        'execute if score #hand_row sgs_ctx matches 1.. run scoreboard players add #hand_y sgs_ctx 54',
         'execute store result storage sanguosha:hud hand_style.y int 1 run scoreboard players get #hand_y sgs_ctx',
         'function sanguosha:hud/hand_line with storage sanguosha:hud hand_style',
         'scoreboard players add #hand_row sgs_ctx 1',
@@ -195,7 +199,7 @@ def build():
         '$data modify storage fimel_title:io neg_font set value "card:sanguosha/hand_$(size)_neg"',
     ])
     put('hud/hand_line',[
-        'data modify storage sanguosha:hud anchor set value {x:0,y:-32,origin:"default",align:"middle"}',
+        'data modify storage sanguosha:hud anchor set value {x:0,y:-40,origin:"default",align:"middle"}',
         '$data modify storage sanguosha:hud anchor.y set value $(y)',
         'function sanguosha:hud/line_at with storage sanguosha:hud anchor',
     ])

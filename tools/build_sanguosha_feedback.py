@@ -67,15 +67,15 @@ def build():
     put('feedback/victory',[
         'data modify storage sanguosha:runtime outcome set value {name:"本局结束"}',
         *[f'execute if score {C} sgs_win matches {i} run data modify storage sanguosha:runtime outcome.name set value "{name}"' for i,name in ((1,'红队获胜'),(2,'蓝队获胜'),(3,'反贼获胜'),(4,'主公与忠臣获胜'),(5,'内奸独自获胜'))],
-        f'tellraw {U} [{{text:"[三国杀] ",color:"gold"}},{{nbt:"outcome.name",storage:"sanguosha:runtime"}}]',
+        f'tellraw {U} [{{text:"[三国杀] ",color:"gold"}},{{nbt:"outcome.name",storage:"sanguosha:runtime",interpret:true,color:"green"}}]',
         f'execute as {B} run function sanguosha:feedback/reveal_role',
         f'execute as {U} run function sanguosha:feedback/result_player',
     ])
     put('feedback/reveal_role',[
-        'data modify storage sanguosha:runtime revealed set value {text:"未知",color:"gray"}',
-        *[f'execute if score @s sgs_role matches {i} run data modify storage sanguosha:runtime revealed set value '+js({'text':name,'color':color}) for i,name,color in ((1,'主公','gold'),(2,'忠臣','yellow'),(3,'反贼','red'),(4,'内奸','light_purple'))],
+        'data modify storage sanguosha:runtime revealed set value {text:"未知",color:"yellow"}',
+        *[f'execute if score @s sgs_role matches {i} run data modify storage sanguosha:runtime revealed set value '+js({'text':name,'color':color}) for i,name,color in ((1,'主公','red'),(2,'忠臣','yellow'),(3,'反贼','green'),(4,'内奸','blue'))],
         *[f'execute if score {C} sgs_mode matches 1 if score @s sgs_team matches {i} run data modify storage sanguosha:runtime revealed set value '+js({'text':name,'color':color}) for i,name,color in ((1,'红队','red'),(2,'蓝队','aqua'))],
-        f'tellraw {U} [{{nbt:"data.sgs.name",entity:"@s",interpret:true}},{{text:" · ",color:"gray"}},{{nbt:"data.sgs.hero.name",entity:"@s"}},{{text:" · "}},{{nbt:"revealed",storage:"sanguosha:runtime",interpret:true}}]',
+        f'tellraw {U} [{{nbt:"data.sgs.name",entity:"@s",interpret:true}},{{text:" · ",color:"white"}},{{nbt:"data.sgs.hero.name",entity:"@s",interpret:true,color:"white"}},{{text:" · ",color:"white"}},{{nbt:"revealed",storage:"sanguosha:runtime",interpret:true}}]',
     ])
     put('feedback/result_player',[
         'function sanguosha:audio/stop_music',
@@ -84,7 +84,7 @@ def build():
         f'execute as {B} if score @s sgs_seat = #result_seat sgs_ctx run function sanguosha:feedback/check_winner',
         'title @s times 10 100 20','title @s title {text:"三国杀 · 对局结束",color:"gold"}',
         'execute if score #won sgs_ctx matches 1 run title @s subtitle {text:"你所在的阵营获胜！",color:"green"}',
-        'execute unless score #won sgs_ctx matches 1 run title @s subtitle {text:"本局惜败，下次再战。",color:"gray"}',
+        'execute unless score #won sgs_ctx matches 1 run title @s subtitle {text:"本局惜败，下次再战。",color:"yellow"}',
         'execute if score #won sgs_ctx matches 1 at @s run playsound minecraft:ui.toast.challenge_complete master @s ~ ~ ~ 0.45',
         'execute unless score #won sgs_ctx matches 1 at @s run playsound minecraft:block.note_block.bass master @s ~ ~ ~ 0.5',
         'execute if score #won sgs_ctx matches 1 at @s run particle minecraft:firework ~ ~1.5 ~ 0.2 0.3 0.2 0.02 12 force @s',

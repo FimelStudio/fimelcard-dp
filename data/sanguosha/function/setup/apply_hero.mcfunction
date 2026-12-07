@@ -5,5 +5,5 @@ scoreboard players operation @e[type=minecraft:marker,tag=sgs.actor,limit=1] sgs
 data modify entity @e[type=minecraft:marker,tag=sgs.actor,limit=1] data.sgs.kingdom set value {key:""}
 data modify entity @e[type=minecraft:marker,tag=sgs.actor,limit=1] data.sgs.kingdom.key set from entity @e[type=minecraft:marker,tag=sgs.actor,limit=1] data.sgs.hero.kingdom
 scoreboard players set @e[type=minecraft:marker,tag=sgs.actor,limit=1] sgs_chosen 1
-tellraw @a[tag=sgs.audience] [{text:"[三国杀] ",color:"gold"},{nbt:"data.sgs.name",entity:"@e[type=minecraft:marker,tag=sgs.actor,limit=1]",interpret:true},{text:" 选择了 ",color:"yellow"},{nbt:"data.sgs.hero.name",entity:"@e[type=minecraft:marker,tag=sgs.actor,limit=1]"}]
+tellraw @a[tag=sgs.audience] [{text:"[三国杀] ",color:"gold"},{nbt:"data.sgs.name",entity:"@e[type=minecraft:marker,tag=sgs.actor,limit=1]",interpret:true},{text:" 选择了 ",color:"yellow"},{nbt:"data.sgs.hero.name",entity:"@e[type=minecraft:marker,tag=sgs.actor,limit=1]",interpret:true,color:"white"}]
 function sanguosha:system/bump
