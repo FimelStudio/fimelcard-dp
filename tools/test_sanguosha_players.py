@@ -13,7 +13,7 @@ def main():
     parser.add_argument('--version',default='26.2-Fabric_0.19.3')
     parser.add_argument('--java',type=Path,default=Path.home()/'AppData/Roaming/.minecraft/runtime/java-runtime-epsilon/bin/java.exe')
     parser.add_argument('--reuse',type=Path)
-    parser.add_argument('--suite',choices=('sanguosha','picker'),default='sanguosha',help='复用原版玩家夹具，独立验证选游筛选。')
+    parser.add_argument('--suite',choices=('sanguosha','picker','avalon'),default='sanguosha',help='复用原版玩家夹具验证交互与结算。')
     args=parser.parse_args()
     output=args.reuse.resolve() if args.reuse else Path(tempfile.mkdtemp(prefix='fimel-sgs-players-'))
     if args.reuse and (not output.name.startswith('fimel-sgs-players-') or not (output/'result.json').is_file()):
@@ -24,7 +24,7 @@ def main():
         if universe.exists():shutil.rmtree(universe)
     target=output/'packs/fimel_cards';target.mkdir(parents=True,exist_ok=True)
     if args.reuse:
-        for namespace in ('sanguosha','cardtable','minecraft','sgs_playtest','uno','doudizhu','skull','catan','magical_athlete'):
+        for namespace in ('sanguosha','cardtable','minecraft','sgs_playtest','uno','doudizhu','skull','catan','magical_athlete','avalon'):
             disposable=(target/'data'/namespace).resolve()
             if not disposable.is_relative_to(output):raise ValueError('Fixture escaped temporary directory')
             if disposable.exists():shutil.rmtree(disposable)
@@ -48,11 +48,12 @@ def main():
         p=output/name;p.write_text('\n'.join('"'+str(s).replace('\\','\\\\').replace('"','\\"')+'"' for s in options),encoding='utf8');return p
     sources=[PACK/'tools/native/sanguosha/SanguoshaPlayTest.java']
     if args.suite=='picker':sources.append(PACK/'tools/native/sanguosha/GamePickerPlayTest.java')
+    if args.suite=='avalon':sources.append(PACK/'tools/native/sanguosha/AvalonResultPlayTest.java')
     compile_args=argfile('javac-args.txt',['-encoding','UTF-8','-classpath',';'.join(map(str,classpath)),'-d',classes,*sources])
     compiled=subprocess.run([str(args.java.with_name('javac.exe')),'@'+str(compile_args)],capture_output=True,text=True,encoding='utf8',errors='replace')
     if compiled.returncode:
         print(compiled.stdout+compiled.stderr);return compiled.returncode
-    entry='GamePickerPlayTest' if args.suite=='picker' else 'SanguoshaPlayTest'
+    entry={'picker':'GamePickerPlayTest','avalon':'AvalonResultPlayTest'}.get(args.suite,'SanguoshaPlayTest')
     options=['-Xms256M','-Xmx2048M','-Djava.awt.headless=true','-Dfile.encoding=UTF-8','--enable-native-access=ALL-UNNAMED','-cp',';'.join(map(str,[classes,*classpath])),entry,'--packs',str(output/'packs'),'--universe',str(output/'universe'),'--tests','sgs_playtest:*','--report',str(output/'gametest.xml')]
     java_args=argfile('java-args.txt',options)
     print(f'Real-player SGS fixture: {output}',flush=True);start=time.monotonic()

@@ -19,7 +19,7 @@ function skull:round/reset_seat {seat:6}
 function skull:round/reset_seat {seat:7}
 function skull:round/reset_seat {seat:8}
 # 原中文：["[骷髅牌] 第 ","@s"," 轮：每人选中一张手牌按Q秘密扣下；紫色染料按Q打开叫号等操作界面。"]
-tellraw @a[tag=sk.audience] [{"translate":"fimel_card.game.09.skull.round.begin.text_001","fallback":"[骷髅牌] 第 ",color:"gold"},{score:{name:"@s",objective:"sk_round"}},{"translate":"fimel_card.game.09.skull.round.begin.text_002","fallback":" 轮：每人选中一张手牌按%1$s秘密扣下；紫色染料按%1$s打开叫号等操作界面。","with":[{"keybind":"key.drop"}]}]
+tellraw @a[tag=sk.audience] [{"translate":"fimel_card.game.09.skull.round.begin.text_001","fallback":"[骷髅牌] 第 ",color:"gold"},{score:{name:"@s",objective:"sk_round"}},{"translate":"fimel_card.game.09.skull.round.begin.text_002","fallback":" 轮：每人选中一张手牌按%1$s秘密扣下；轮到自己叫花时才会获得紫色染料。","with":[{"keybind":"key.drop"}]}]
 execute as @a[tag=sk.audience] run function skull:hand/sync
 function skull:hud/update
 function skull:ui/refresh

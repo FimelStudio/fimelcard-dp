@@ -27173,8 +27173,8 @@
     "key": "fimel_card.game.09.skull.round.begin.text_002",
     "namespace": "skull",
     "context": "round/begin",
-    "zh_cn": " 轮：每人选中一张手牌按Q秘密扣下；紫色染料按Q打开叫号等操作界面。",
-    "en_us": ": Each player selects a card in his hand and presses Q to deduct it secretly; for purple dye, press Q to open the operation interface such as number calling.",
+    "zh_cn": " 轮：每人选中一张手牌按%1$s秘密扣下；轮到自己叫花时才会获得紫色染料。",
+    "en_us": " Round: each player presses %1$s on a card to place it face down. Purple dye is issued only on your bidding turn.",
     "space_before": true
   },
   {
@@ -27245,8 +27245,8 @@
     "key": "fimel_card.game.09.skull.rules.show.text_006",
     "namespace": "skull",
     "context": "rules/show",
-    "zh_cn": "扣牌用Q；叫号、翻牌、弃牌用对话框，紫色染料按Q重开。桌心显示各玩家扣牌数量，牌堆放在各玩家前方，未翻开时显示牌背，翻开后显示花或骷髅。",
-    "en_us": " Press Q to place a disc face down. Bidding, revealing and choosing a discard use dialogs; press Q with purple dye to reopen them. The center display shows stack sizes. Stacks sit in front of their owners, showing backs until revealed as Flowers or Skulls.",
+    "zh_cn": "扣牌、选人和弃牌均按%1$s使用对应牌或玩家头颅；只有叫花数量使用对话框，紫色染料只在轮到你可以叫花时出现。桌心显示扣牌数量，各玩家前方展示牌堆。",
+    "en_us": "Press %1$s on a card or player head to play, choose a stack or discard. Only flower bids use a dialog. Purple dye is issued only on your bidding turn. The center shows card counts and stacks sit in front of their owners.",
     "space_before": true
   },
   {
@@ -27288,8 +27288,8 @@
     "key": "fimel_card.game.09.skull.rules.show.text_011",
     "namespace": "skull",
     "context": "rules/show",
-    "zh_cn": "用紫色染料按Q打开对话框，选择愿意翻开的数量。叫号不能小于自己扣牌数，也不能超过桌面总牌数。\n开始叫号后，全桌不能加牌，只能提高叫号或放弃竞标；放弃者的牌仍参与挑战。叫到桌面总数时直接成为挑战者。",
-    "en_us": " Press Q with purple dye to bid how many discs you can reveal safely. Your bid cannot be below your own stack size or above the total on the table.\nOnce bidding starts, no one may add discs. Raise or pass; a passed player's discs still count. Bidding the full table total immediately makes you the challenger.",
+    "zh_cn": "轮到自己叫花时，用紫色染料按%1$s选择数量或放弃竞标。叫花不能小于自己扣牌数，也不能超过桌面总牌数。\n开始叫花后，全桌不能加牌，只能提高叫花或放弃；放弃者的牌仍参与挑战。叫到桌面总数时直接成为挑战者。",
+    "en_us": "On your bidding turn, press %1$s on the purple dye to choose a bid or pass. A bid must include your own cards and cannot exceed all cards on the table.\nAfter bidding starts, no more cards may be played. Players raise or pass; passed players' cards remain in play. Bidding the total starts the challenge immediately.",
     "space_before": true,
     "space_after": true
   },
@@ -27306,8 +27306,8 @@
     "key": "fimel_card.game.09.skull.rules.show.text_013",
     "namespace": "skull",
     "context": "rules/show",
-    "zh_cn": "挑战者先从上往下自动翻自己的全部牌，再通过对话框选择其他人的牌堆，每次翻堆顶一张。\n翻够叫号数量且全是花牌：成功一次。翻到任意骷髅：立即失败。",
-    "en_us": " The challenger automatically reveals their entire stack from the top down, then uses the dialog to choose other stacks, revealing one top disc at a time.\nReveal the bid number with only Flowers to succeed. Reveal any Skull to fail immediately.",
+    "zh_cn": "挑战者先从上往下自动翻自己的全部牌，再丢出对应玩家的头颅选择其他牌堆，每次翻堆顶一张。翻牌阶段不会发放紫色染料。\n翻够叫花数量且全是花牌：成功一次。翻到任意骷髅：立即失败。",
+    "en_us": "The challenger automatically reveals their own stack first, then drops a player head to reveal one top card from that player's stack. No purple dye is issued during reveals.\nReveal the bid number of flowers to succeed. Any skull fails the challenge.",
     "space_before": true
   },
   {
@@ -27331,8 +27331,8 @@
     "key": "fimel_card.game.09.skull.rules.show.text_016",
     "namespace": "skull",
     "context": "rules/show",
-    "zh_cn": "翻到别人的骷髅：从挑战者全部剩余牌中等概率随机永久弃一张。\n翻到自己的骷髅：自己秘密选一张永久弃掉，包含本轮已扣牌。弃牌内容仅本人可见，无牌者淘汰。\n剩余牌收回，永久弃牌不补。挑战者先开始下一轮；若已淘汰，则顺时针下一人开始。",
-    "en_us": " Reveal someone else's Skull: permanently lose one random disc from all your remaining discs.\nReveal your own Skull: secretly choose one of your discs to lose, including discs placed this round. Only you see the lost disc. Lose all your discs and you are eliminated.\nReturn surviving discs to their owners; lost discs never return. The challenger starts next round, or the next clockwise player if eliminated.",
+    "zh_cn": "翻到别人的骷髅：从挑战者全部剩余牌中等概率随机永久弃一张。\n翻到自己的骷髅：秘密选一张牌丢出，确认永久弃掉，包含本轮已扣牌。弃牌内容仅本人可见，无牌者淘汰。\n剩余牌收回，永久弃牌不补。挑战者先开始下一轮；若已淘汰，则顺时针下一人开始。",
+    "en_us": "Another player's skull: randomly lose one of your remaining cards permanently.\nYour own skull: privately drop any owned card, including one already played, to discard it permanently. Only you see the discarded card. Lose all cards and you are eliminated.\nRemaining cards return for the next round; discarded cards are never replaced. The challenger starts next, or the next living player clockwise if eliminated.",
     "space_before": true
   },
   {
@@ -60570,5 +60570,40 @@
     "kind": "text",
     "zh_cn": "胡闹运动会",
     "en_us": "Magical Athlete"
+  },
+  {
+    "key": "fimel_card.game.09.skull.controls.menu",
+    "namespace": "skull",
+    "context": "controls",
+    "zh_cn": "叫几张花（%1$s打开）",
+    "en_us": "Bid flowers (%1$s to open)"
+  },
+  {
+    "key": "fimel_card.game.09.skull.controls.head",
+    "namespace": "skull",
+    "context": "controls",
+    "zh_cn": " · %1$s翻此人的堆顶",
+    "en_us": " · %1$s to reveal this stack"
+  },
+  {
+    "key": "fimel_card.game.09.skull.controls.discard",
+    "namespace": "skull",
+    "context": "controls",
+    "zh_cn": "[仅你可见] 翻到了自己的骷髅。选中要永久弃掉的牌，按%1$s确认；包括本轮已扣下的牌。",
+    "en_us": "[Private] You revealed your own skull. Select any owned card, including one already played, and press %1$s to discard it permanently."
+  },
+  {
+    "key": "fimel_card.game.09.skull.controls.bid_hint",
+    "namespace": "skull",
+    "context": "controls",
+    "zh_cn": "轮到你：可以扣牌时选中手牌按%1$s；紫色染料按%1$s叫花。",
+    "en_us": "Your turn: press %1$s on a card to play when allowed, or on the purple dye to bid."
+  },
+  {
+    "key": "fimel_card.game.09.skull.controls.title",
+    "namespace": "skull",
+    "context": "controls",
+    "zh_cn": "叫几张花",
+    "en_us": "Bid flowers"
   }
 ]

@@ -60,8 +60,11 @@ public class SanguoshaPlayTest extends TestFunctionLoader {
         int subtitles,particles,recordSounds,stoppedSounds;
         float lastRecordVolume;
         final List<Component> chat=new ArrayList<>();
+        final List<Component> titles=new ArrayList<>(), subtitleTexts=new ArrayList<>();
         ObservedConnection() {super(PacketFlow.SERVERBOUND);}
         @Override public void send(Packet<?> packet,ChannelFutureListener listener,boolean flush) {
+            if(packet instanceof net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket title)titles.add(title.text());
+            if(packet instanceof net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket subtitle)subtitleTexts.add(subtitle.text());
             if(packet instanceof net.minecraft.network.protocol.game.ClientboundSystemChatPacket message && !message.overlay())chat.add(message.content());
             if(packet instanceof ClientboundClearDialogPacket)clearedDialogs++;
             if(packet instanceof net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket)subtitles++;

@@ -37,4 +37,6 @@ def build():
  f=F/'visual/card.mcfunction';s=i18n_read_text(f, encoding='utf8');line='$execute if data storage skull:visual {model:"card:skull/back"} run data modify storage skull:visual model set value "card:skull/set$(seat)/back"'
  if line not in s:s=s.replace('\n$execute positioned','\n'+line+'\n$execute positioned')
  i18n_write_text(f, s,encoding='utf8')
+ from fix_table_card_models import build_skull_models
+ build_skull_models()
 if __name__=='__main__':build()
