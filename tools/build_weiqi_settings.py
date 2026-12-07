@@ -73,7 +73,7 @@ $execute if score #ui_setting_current go_ctx matches $(value) run data modify st
 $data modify storage weiqi:settings $(row).extra append from storage weiqi:settings option
 ''')
  put('settings/command','$data modify storage weiqi:settings option.click_event set value {action:"run_command",command:"trigger go_settings set $(code)"}')
- dialog={'type':'minecraft:notice','title':{'text':'围棋 · 游戏设置','color':'gold'},'body':[{'type':'minecraft:plain_message','width':460,'contents':{'text':'【牌桌皮肤 · 点击选择】','color':'aqua','underlined':True,'click_event':{'action':'run_command','command':'trigger ct_skin_pick set 4'}}}]+[{'type':'minecraft:plain_message','width':460,'contents':'__'+key+'_row__'} for _,key,_,_ in FIELDS],'action':{'label':{'text':'完成'},'width':140,'action':{'type':'minecraft:run_command','command':'trigger go_settings set $(close)'}},'pause':False,'can_close_with_escape':True,'after_action':'none'}
+ dialog={'type':'minecraft:notice','title':{'text':'围棋 · 游戏设置','color':'gold'},'body':[{'type':'minecraft:plain_message','width':460,'contents':{'text':'【牌桌皮肤】','color':'aqua','underlined':True,'click_event':{'action':'run_command','command':'trigger ct_skin_pick set 4'}}}]+[{'type':'minecraft:plain_message','width':460,'contents':'__'+key+'_row__'} for _,key,_,_ in FIELDS],'action':{'label':{'text':'完成'},'width':140,'action':{'type':'minecraft:run_command','command':'trigger go_settings set $(close)'}},'pause':False,'can_close_with_escape':True,'after_action':'none'}
  text=js(dialog)
  for _,key,_,_ in FIELDS:text=text.replace('"__'+key+'_row__"','$('+key+'_row)')
  put('settings/root_show','$dialog show @a[tag=ct.settings_actor,limit=1] '+text)

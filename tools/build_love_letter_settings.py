@@ -71,7 +71,7 @@ $data modify storage love_letter:settings $(key)_row.extra append from storage l
 ''')
     put('command', '$data modify storage love_letter:settings option.click_event set value {action:"run_command",command:"trigger ll_settings set $(code)"}')
     dialog = {'type':'minecraft:notice','title':{'text':'情书 · 游戏设置','color':'gold'},'body':[
-        {'type':'minecraft:plain_message','width':460,'contents':{'text':'【牌桌皮肤 · 点击选择】','color':'aqua','underlined':True,'click_event':{'action':'run_command','command':'trigger ct_skin_pick set 4'}}}]
+        {'type':'minecraft:plain_message','width':460,'contents':{'text':'【牌桌皮肤】','color':'aqua','underlined':True,'click_event':{'action':'run_command','command':'trigger ct_skin_pick set 4'}}}]
         + [{'type':'minecraft:plain_message','width':460,'contents':'__'+key+'_row__'} for _,key,_,_ in fields]
         + [{'type':'minecraft:plain_message','width':460,'contents':{'text':'自动目标：2人6枚、3人5枚、4人4枚、5～6人3枚。下轮由本轮胜者先手，并列则从胜者中随机。','color':'gray'}}],
         'action':{'label':{'text':'完成'},'width':140,'action':{'type':'minecraft:run_command','command':'trigger ll_settings set $(close)'}},

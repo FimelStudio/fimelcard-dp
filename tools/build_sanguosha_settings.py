@@ -1,6 +1,6 @@
 """开局前同桌即时设置，使用独立一次性窗口与重载代号。"""
 from sanguosha_codegen import *
-from table_chair_settings import SKIN_ROW,CHAIR_ROW
+from table_chair_settings import APPEARANCE_ROW
 from build_sanguosha_gallery import GALLERY_BUTTON
 
 
@@ -39,8 +39,7 @@ def build():
         'scoreboard players operation #setting_base sgs_ctx = #setting_serial sgs_ctx',
         'scoreboard players operation #setting_base sgs_ctx *= #setting_factor sgs_ctx',
         'data modify storage sanguosha:settings dialog set value {title:{text:"三国杀 · 游戏设置",color:"gold"},body:[]}',
-        'data modify storage sanguosha:settings dialog.body append value '+SKIN_ROW,
-        'data modify storage sanguosha:settings dialog.body append value '+CHAIR_ROW,
+        'data modify storage sanguosha:settings dialog.body append value '+APPEARANCE_ROW,
         *[line for i in (1,5,2,3,4) for key,label,choices in [FIELDS[i-1]] for line in (
             'data modify storage sanguosha:settings row set value '+js({'text':label+'\n','color':'white','extra':[]}),
             *[f'function sanguosha:settings/choice '+js({'key':key,'value':value,'code':i*10+value,'label':name}) for value,name in enumerate(choices)],

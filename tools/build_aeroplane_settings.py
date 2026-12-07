@@ -70,7 +70,7 @@ $execute if score #setting_current ac_ctx matches $(value) run data modify stora
 $data modify storage aeroplane_chess:settings $(key)_row.extra append from storage aeroplane_chess:settings option
 ''')
  put('settings/command','$data modify storage aeroplane_chess:settings option.click_event set value {action:"run_command",command:"trigger ac_settings set $(code)"}')
- dialog={'type':'minecraft:notice','title':{'text':'飞行棋 · 游戏设置','color':'gold'},'body':[{'type':'minecraft:plain_message','width':460,'contents':{'text':'【牌桌皮肤 · 点击选择】','color':'aqua','underlined':True,'click_event':{'action':'run_command','command':'trigger ct_skin_pick set 4'}}}]+[{'type':'minecraft:plain_message','width':460,'contents':'__'+key+'__'} for _,key,_,_ in FIELDS if key!='palette'],
+ dialog={'type':'minecraft:notice','title':{'text':'飞行棋 · 游戏设置','color':'gold'},'body':[{'type':'minecraft:plain_message','width':460,'contents':{'text':'【牌桌皮肤】','color':'aqua','underlined':True,'click_event':{'action':'run_command','command':'trigger ct_skin_pick set 4'}}}]+[{'type':'minecraft:plain_message','width':460,'contents':'__'+key+'__'} for _,key,_,_ in FIELDS if key!='palette'],
  'action':{'label':{'text':'完成'},'width':140,'action':{'type':'minecraft:run_command','command':'trigger ac_settings set $(close)'}},'pause':False,'can_close_with_escape':True,'after_action':'none'}
  body=js(dialog)
  for _,key,_,_ in FIELDS:body=body.replace('"__'+key+'__"','$('+key+'_row)')

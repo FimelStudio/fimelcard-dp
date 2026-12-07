@@ -81,7 +81,7 @@ $data modify storage catan:settings $(key)_row.extra append from storage catan:s
     put('settings/command', '$data modify storage catan:settings option.click_event set value {action:"run_command",command:"trigger ca_settings set $(code)"}')
     dialog = {'type': 'minecraft:notice', 'title': {'text': '卡坦岛 · 游戏设置', 'color': 'gold'},
         'body': [{'type': 'minecraft:plain_message', 'width': 400, 'contents': {
-            'text': '【牌桌皮肤 · 点击选择】', 'color': 'aqua', 'underlined': True,
+            'text': '【牌桌皮肤】', 'color': 'aqua', 'underlined': True,
             'click_event': {'action': 'run_command', 'command': 'trigger ct_skin_pick set 4'}}}] + [
             {'type': 'minecraft:plain_message', 'width': 400, 'contents': '__' + key + '__'} for _, key, _, _ in FIELDS],
         'action': {'label': {'text': '完成'}, 'width': 140, 'action': {
