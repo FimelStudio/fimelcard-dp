@@ -1537,6 +1537,38 @@
     "en_us": "Back to game selection"
   },
   {
+    "key": "fimel_card.common.cardtable.menu.picker.about.text_013",
+    "namespace": "cardtable",
+    "context": "menu/picker/about",
+    "kind": "text",
+    "zh_cn": "建筑与美术：",
+    "en_us": "Building & art: "
+  },
+  {
+    "key": "fimel_card.common.cardtable.menu.picker.about.text_014",
+    "namespace": "cardtable",
+    "context": "menu/picker/about",
+    "kind": "text",
+    "zh_cn": "歪浪Ylong",
+    "en_us": "歪浪Ylong"
+  },
+  {
+    "key": "fimel_card.common.cardtable.menu.picker.about.text_015",
+    "namespace": "cardtable",
+    "context": "menu/picker/about",
+    "kind": "text",
+    "zh_cn": "水晶Cesmos",
+    "en_us": "水晶Cesmos"
+  },
+  {
+    "key": "fimel_card.common.cardtable.menu.picker.about.text_016",
+    "namespace": "cardtable",
+    "context": "menu/picker/about",
+    "kind": "text",
+    "zh_cn": "橙子炒面包",
+    "en_us": "橙子炒面包"
+  },
+  {
     "key": "fimel_card.common.cardtable.menu.picker.filters.text_001",
     "namespace": "cardtable",
     "context": "menu/picker/filters",

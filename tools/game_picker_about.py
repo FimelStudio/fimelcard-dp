@@ -25,6 +25,10 @@ def tr(zh,en):
 def js(value):return json.dumps(value,ensure_ascii=False,separators=(',',':'))
 
 
+def player_head(name):
+    return {'object':'player','player':{'name':name},'hat':True,'color':'white','shadow_color':0}
+
+
 def entry_body():
     from game_picker_ui import ICON_ROW_WIDTH
     return {'type':'minecraft:plain_message','width':ICON_ROW_WIDTH,'contents':{
@@ -43,11 +47,17 @@ def dialog():
             {'type':'minecraft:plain_message','width':ICON_ROW_WIDTH,'contents':{
                 'text':'','extra':[
                     {**tr('Fimel Card · 数据包制作','Fimel Card · Datapack creators'),'color':'gold'},
-                    {**tr('\n歪浪Ylong  ·  水晶Cesmos\n','\n歪浪Ylong  ·  水晶Cesmos\n'),'color':'white'},
-                    {**tr('由 Fimel Studio 共同制作与维护。','Created and maintained together by Fimel Studio.'),'color':'gray'}]}},
+                    {'text':'\n'},player_head('YYYlong'),{'text':' '},
+                    {**tr('歪浪Ylong','歪浪Ylong'),'color':'white'},{'text':'  ·  '},
+                    player_head('crystal215'),{'text':' '},
+                    {**tr('水晶Cesmos','水晶Cesmos'),'color':'white'},{'text':'\n'},
+                    {**tr('建筑与美术：','Building & art: '),'color':'white'},
+                    player_head('chengzi_bucheng'),{'text':' '},
+                    {**tr('橙子炒面包','橙子炒面包'),'color':'white'},{'text':'\n'},
+                    {**tr('由 Fimel Studio 共同制作与维护。','Created and maintained together by Fimel Studio.'),'color':'white'}]}},
             {'type':'minecraft:plain_message','width':ICON_ROW_WIDTH,'contents':{
                 **tr('欢迎到工作室作品页看看我们的其他作品。\n遇到 Bug、有建议或想交流玩法，欢迎加入 QQ 群或 Discord。\n喜欢这个数据包的话，也欢迎关注我们的 B 站账号！',
-                     'Visit our studio page to discover more of our work.\nJoin QQ or Discord to report bugs, share ideas, or chat about the games.\nEnjoying the datapack? Follow us on Bilibili!'),'color':'gray'}},
+                     'Visit our studio page to discover more of our work.\nJoin QQ or Discord to report bugs, share ideas, or chat about the games.\nEnjoying the datapack? Follow us on Bilibili!'),'color':'white'}},
         ],'columns':2,'actions':[
             {'label':{'text':'','extra':[
                 {'text':glyph,'font':FONT,'color':'white','shadow_color':0},{**tr(zh,en),'color':'white'}]},
