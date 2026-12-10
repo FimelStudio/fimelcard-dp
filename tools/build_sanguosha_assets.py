@@ -9,11 +9,12 @@ import argparse
 import hashlib
 import json
 import math
+import re
 import shutil
 import copy
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
-from sanguosha_catalog import CARDS,HEROES,SKILLS,ROLE_NAMES,deck,SUITS,RANKS
+from sanguosha_catalog import CARDS,HEROES,DISPLAY_HEROES,SKILLS,ROLE_NAMES,deck,SUITS,RANKS
 from sanguosha_codegen import INSPECT_TEXT_COLUMNS,INSPECT_TEXT_ADVANCE,INSPECT_PADDING_BASE
 
 PACK=Path(__file__).resolve().parents[1]
@@ -265,7 +266,7 @@ def window_fonts(faces,cards,pip_images):
     return {'atlas':{'strategy':'shared_item_textures','tiles':len(names),'models':len(models),
                      'pages':[{'texture':file,'indices':[index]} for index,file in files.items()]},
             'dialog':{'base':0xE400,'slices':8,'count':160,'cell':[256,46],'codes':codes,'fragments':hand_fragments},
-            'hero_dialog':{'base':0xEC00,'spacing_base':0xEE00,'slices':8,'count':25,'cell':[256,46],'step':54},
+            'hero_dialog':{'base':0xEC00,'spacing_base':0xEE00,'slices':8,'count':len(HEROES),'cell':[256,46],'step':54},
             'inspection':{'blank':'\ubfff','base':0xA000,'spacing_base':0xB400,'slices':16,'step':110,'cell':[256,23],'models':models,'fragments':inspect_fragments}}
 
 
@@ -314,7 +315,7 @@ def fonts(faces,pip_images):
 
 def previews(faces,cards):
     dest=PACK/'docs/releases/rules/images/sanguosha';dest.mkdir(parents=True,exist_ok=True)
-    for name,entries in [('cards',[(c['name'],faces['cards/'+c['key']]) for c in CARDS.values()]),('heroes',[(h['name'],faces['heroes/'+h['key']]) for h in HEROES])]:
+    for name,entries in [('cards',[(c['name'],faces['cards/'+c['key']]) for c in CARDS.values()]),('heroes',[(h['name'],faces['heroes/'+h['key']]) for h in DISPLAY_HEROES])]:
         for page in range(0,len(entries),12):
             subset=entries[page:page+12];im=Image.new('RGB',(6*155,math.ceil(len(subset)/6)*242),'#18232c');d=ImageDraw.Draw(im)
             for i,(label,bitmap) in enumerate(subset):
@@ -407,6 +408,17 @@ def audio():
     source_manifest=json.loads((ROOT/'asset_sources.json').read_text(encoding='utf8'))
     overrides=json.loads((ROOT/'audio_overrides.json').read_text(encoding='utf8'))
     rows=[r for r in source_manifest['assets'] if r['path'].startswith('audio/') and r['status']=='verified' and r['path'] not in overrides['excluded']]
+    ol=json.loads((ROOT/'ol_audio_sources.json').read_text(encoding='utf8'))
+    old_skills={s['key'] for h in HEROES[:25] for s in h['skills']}
+    new_skills={s['key'] for h in HEROES[25:] for s in h['skills']}-old_skills
+    new_heroes={h['key'] for h in HEROES[25:]}
+    def original_voice(row):
+        path=Path(row['path'])
+        if path.parent.as_posix()=='audio/death':return path.stem not in new_heroes
+        if path.parent.as_posix()=='audio/skill':return re.sub(r'\d+$','',path.stem) not in new_skills
+        return True
+    rows=[r for r in rows if original_voice(r)]
+    rows += [dict(path=r['path'],destination=r['destination'],ol=True,sha256=r['sha256']) for r in ol['assets']]
     for row in rows:
         if row['path'] in overrides['replacements']:
             expected=overrides['replacements'][row['path']]['sha256']
@@ -420,7 +432,9 @@ def audio():
         (ROOT/'audio_build'/relative.with_suffix('.build.json')).unlink(missing_ok=True)
     report=[]
     def convert(record):
-        src=SOURCE/record['path'];relative=Path(Path(record['path']).relative_to('audio').as_posix().lower());dest=ASSETS/'sounds/sanguosha'/relative
+        src=(ROOT if record.get('ol') else SOURCE)/record['path']
+        if record.get('ol'):assert hashlib.sha256(src.read_bytes()).hexdigest()==record['sha256']
+        relative=Path(record['destination'] if record.get('ol') else Path(record['path']).relative_to('audio').as_posix().lower());dest=ASSETS/'sounds/sanguosha'/relative
         dest.parent.mkdir(parents=True,exist_ok=True)
         music=relative.as_posix()=='system/background.ogg'
         filter_arg='loudnorm=I=-24:TP=-2:LRA=9' if music else 'loudnorm=I=-18:TP=-1.5:LRA=7'
@@ -436,6 +450,13 @@ def audio():
             report.append(row)
     write_json(sounds_path,sounds)
     write_json(ROOT/'audio_manifest.json',report)
+    # Remove only superseded new-general voices, never the original 25 voices.
+    used={r['file']+'.ogg' for r in report}
+    for path in (ASSETS/'sounds/sanguosha').rglob('*.ogg'):
+        relative=path.relative_to(ASSETS/'sounds').as_posix()
+        if relative in used:continue
+        if path.parent.name=='death' and path.stem in new_heroes:path.unlink()
+        elif path.parent.name=='skill' and re.sub(r'\d+$','',path.stem) in new_skills:path.unlink()
 
 
 def build():

@@ -1,5 +1,6 @@
 execute unless score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_alive matches 1 run return 0
 execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hp matches 1.. run return 0
+execute if data entity @e[type=minecraft:marker,tag=sgs.target,limit=1] data.sgs.hero.skills[{key:"niepan"}] unless data entity @e[type=minecraft:marker,tag=sgs.target,limit=1] data.sgs.ext{niepan:1b} unless data storage sanguosha:runtime frame{niepan_asked:1b} run return run function sanguosha:ext/niepan_offer
 scoreboard players set @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_dying 1
 function sanguosha:feedback/dying
 data modify storage sanguosha:runtime frame.fn set value "sanguosha:dying/seek"

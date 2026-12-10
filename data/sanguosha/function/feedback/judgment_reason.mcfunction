@@ -5,3 +5,5 @@ execute if data storage sanguosha:runtime frame{reason:"eight_diagram"} run data
 execute if data storage sanguosha:runtime frame{reason:"tieji"} run data modify storage sanguosha:runtime judgment_reason set from storage sanguosha:catalog messages.judgments.tieji
 execute if data storage sanguosha:runtime frame{reason:"ganglie"} run data modify storage sanguosha:runtime judgment_reason set from storage sanguosha:catalog messages.judgments.ganglie
 execute if data storage sanguosha:runtime frame{reason:"luoshen"} run data modify storage sanguosha:runtime judgment_reason set from storage sanguosha:catalog messages.judgments.luoshen
+execute if data storage sanguosha:runtime frame{reason:"leiji"} run data modify storage sanguosha:runtime judgment_reason set from storage sanguosha:catalog messages.judgments.leiji
+execute if data storage sanguosha:runtime frame{reason:"shuangxiong"} run data modify storage sanguosha:runtime judgment_reason set from storage sanguosha:catalog messages.judgments.shuangxiong

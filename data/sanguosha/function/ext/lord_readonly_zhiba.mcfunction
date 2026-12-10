@@ -1,0 +1,1 @@
+data modify storage sanguosha:ui dialog.body append value {"type":"minecraft:plain_message","width":470,"contents":{"text":"【制霸】","color":"light_purple","extra":[{"text":" 主公技：其他吴势力角色各自出牌阶段限一次，可与你拼点；其没赢时，你可获得两张拼点牌。魂姿觉醒后可拒绝该拼点。","color":"white"}]}}

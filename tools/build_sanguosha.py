@@ -2,13 +2,14 @@
 import importlib
 from sanguosha_codegen import *
 
-GENERATORS=('engine','cards','health','responses','judgments','skills','skill_actions','combat','feedback','lifecycle','input','ui','hud','visual','team','history','settings','experience','messages','gallery')
+GENERATORS=('engine','cards','health','responses','judgments','skills','skill_actions','combat','feedback','lifecycle','input','ui','hud','visual','team','history','settings','experience','messages','gallery','expansion')
 
 
 def build():
     for name in GENERATORS:importlib.import_module('build_sanguosha_'+name).build()
-    put('load','function sanguosha:system/load')
-    put('tick','function sanguosha:system/tick')
+    from build_uninstall import BEGIN,END
+    put('load',[BEGIN,'execute if data storage cardtable:uninstall active run return 0',END,'function sanguosha:system/load'])
+    put('tick',[BEGIN,'execute if data storage cardtable:uninstall active run return 0','execute unless score #version ct_ctx matches 1.. run return 0',END,'function sanguosha:system/tick'])
     importlib.import_module('build_sanguosha_rules').build()
     print('Sanguosha runtime and rules generated; public hooks are maintained by register_sanguosha.py.')
 

@@ -4,9 +4,10 @@
 不进入他人的对话框。玩家本人武将牌说明中的技能文字可点击发动。
 """
 from sanguosha_codegen import *
-from sanguosha_catalog import CARDS,HEROES,SKILLS,deck,SUIT_NAMES
+from sanguosha_catalog import CARDS,HEROES,DISPLAY_HEROES,SKILLS,deck,SUIT_NAMES
 
 ACTIVE_SKILLS={'rende','zhiheng','kurou','fanjian','jieyin','qingnang','lijian','wusheng','longdan','qixi','guose','jijiang'}
+ACTIVE_SKILLS.update({'qiangxi','tianyi','luanji','duanliang','lianhuan','quhu','tiaoxin','luanwu','shuangxiong','huangtian','zhiba'})
 
 def button(label,code,color='yellow'):
     return f'function sanguosha:ui/button '+js({'label':{'text':label,'color':color},'code':code})
@@ -197,11 +198,17 @@ def build():
         f'execute if score {C} sgs_heromode matches 1 run function sanguosha:ui/text '+js({'text':{'text':'自选武将：以下列出所有尚未被选用的武将，向下滚动可查看全部。','color':'aqua'}}),
         'function sanguosha:ui/text '+js({'text':{'text':'鼠标悬停武将牌查看体力与完整技能，点击牌面确认选择。','color':'yellow'}}),
         'data modify storage sanguosha:ui heroes set from storage sanguosha:runtime frame.choices',
+        'function sanguosha:ui/sort_heroes',
         'data modify storage sanguosha:ui grid set value {text:"",extra:[]}',
         'scoreboard players set #hero_grid_row sgs_ctx 0',
         'function sanguosha:ui/hero_grid_rows',
         'data modify storage sanguosha:ui dialog.body append value {type:"minecraft:plain_message",width:470,contents:{text:""}}',
         'data modify storage sanguosha:ui dialog.body[-1].contents set from storage sanguosha:ui grid',
+    ])
+    put('ui/sort_heroes',[
+        'data modify storage sanguosha:ui hero_pool set from storage sanguosha:ui heroes',
+        'data modify storage sanguosha:ui heroes set value []',
+        *[f'execute if data storage sanguosha:ui hero_pool[{{id:{hero["id"]}}}] run data modify storage sanguosha:ui heroes append from storage sanguosha:ui hero_pool[{{id:{hero["id"]}}}]' for hero in DISPLAY_HEROES],
     ])
     put('ui/hero_identity',[
         *[f'execute if score {A} sgs_role matches {code} run function sanguosha:ui/text '+js({'text':{'text':'你的身份：'+name+('。你先选将，体力上限额外增加1。' if code==1 else '。请勿向其他玩家透露你的身份。'),'color':color}}) for code,name,color in ((1,'主公','gold'),(2,'忠臣','yellow'),(3,'反贼','red'),(4,'内奸','light_purple'))],
@@ -408,7 +415,7 @@ def build():
         'execute if score #code sgs_ctx matches 301..399 run return run function sanguosha:ui/click_skill',
         'execute if score #code sgs_ctx matches 401..408 run return run function sanguosha:ui/click_target',
         'execute if score #code sgs_ctx matches 500..599 run return run function sanguosha:ui/click_option',
-        'execute if score #code sgs_ctx matches 701..725 run return run function sanguosha:ui/click_hero',
+        f'execute if score #code sgs_ctx matches 701..{700+len(HEROES)} run return run function sanguosha:ui/click_hero',
         'execute if score #code sgs_ctx matches 800..803 run return run function sanguosha:ui/click_number',
         'execute if score #code sgs_ctx matches 901..1060 run return run function sanguosha:ui/click_gx_top',
         'execute if score #code sgs_ctx matches 1101..1260 run return run function sanguosha:ui/click_gx_bottom',

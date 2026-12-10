@@ -13,6 +13,9 @@ scoreboard players set @e[type=minecraft:marker,tag=sgs.actor,limit=1] sgs_rende
 scoreboard players set @e[type=minecraft:marker,tag=sgs.actor,limit=1] sgs_rendeheal 0
 scoreboard players set @e[type=minecraft:marker,tag=sgs.actor,limit=1] sgs_wineused 0
 data modify entity @e[type=minecraft:marker,tag=sgs.actor,limit=1] data.sgs.used set value []
+data remove entity @e[type=minecraft:marker,tag=sgs.actor,limit=1] data.sgs.ext.tianyi
+data remove entity @e[type=minecraft:marker,tag=sgs.actor,limit=1] data.sgs.ext.shuangxiong
+data remove entity @e[type=minecraft:marker,tag=sgs.actor,limit=1] data.sgs.ext.skip_judge
 tellraw @a[tag=sgs.audience] [{"text":"[三国杀] ","color":"gold"},{"nbt":"data.sgs.name","entity":"@e[type=minecraft:marker,tag=sgs.actor,limit=1]","interpret":true},{"text":"的回合开始。","color":"yellow"}]
 $function sanguosha:queue/push {"event":{"fn":"sanguosha:turn/after_prepare","actor":$(actor)}}
 function sanguosha:hooks/prepare with storage sanguosha:runtime frame

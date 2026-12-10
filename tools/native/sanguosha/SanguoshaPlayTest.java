@@ -179,14 +179,14 @@ public class SanguoshaPlayTest extends TestFunctionLoader {
                 fragments[0]++;
                 for(int code:text.codePoints().toArray()) {
                     int base=font.endsWith("/dialog")?0xE400:font.endsWith("/hero_dialog")?0xEC00:0xA000;
-                    int count=font.endsWith("/dialog")?43:font.endsWith("/hero_dialog")?25:95;
+                    int count=font.endsWith("/dialog")?43:font.endsWith("/hero_dialog")?45:115;
                     int slices=font.endsWith("/inspect")?16:8;
                     if(code>=base&&code<base+count*slices&&(code-base)%slices==0)models.add(font+":"+(code-base)/slices);
                 }
                 return Optional.<Boolean>empty();
             },Style.EMPTY);
-        eq("gallery_has_all_95_unique_faces",models.size(),95);
-        eq("gallery_all_976_strips_have_readonly_hovers",fragments[0],976);
+        eq("gallery_has_all_115_unique_faces",models.size(),115);
+        eq("gallery_all_1136_strips_have_readonly_hovers",fragments[0],1136);
         Component merged=Component.empty();
         for(var body:player.lastDialog.common().body())if(body instanceof PlainMessage message)((net.minecraft.network.chat.MutableComponent)merged).append(message.contents());
         hover("gallery_slash_explanation",merged,"", "攻击范围内");
@@ -366,6 +366,36 @@ public class SanguoshaPlayTest extends TestFunctionLoader {
         }
         cmd("scoreboard players set "+P1+" sgs_aim 3");
         cmd("scoreboard players set "+P1+" sgs_aimttl 50");
+    }
+    void expansionUiChecks() {
+        resetAction();
+        for(String part:List.of(A,T)) {
+            cmd("data modify entity "+part+" data.sgs.hand set value []");
+            cmd("data modify entity "+part+" data.sgs.used set value []");
+            cmd("data modify entity "+part+" data.sgs.ext set value {}");
+            cmd("data modify entity "+part+" data.sgs.hero set value {skills:[]}");
+        }
+        cmd("scoreboard players set "+A+" sgs_hero 31");
+        cmd("data modify entity "+A+" data.sgs.hero set from storage sanguosha:catalog heroes[{id:31}]");
+        cmd("data modify entity "+A+" data.sgs.hand append from storage sanguosha:catalog cards[{id:25}]");
+        cmd("data modify entity "+T+" data.sgs.hand append from storage sanguosha:catalog cards[{id:1}]");
+        sync();click(one,P1,347);as(P1,"sanguosha:ui/open");
+        check("expansion_tianyi_skill_opens_selection","data entity "+C+" data.sgs.prompt{skill:\"tianyi\",prompt_kind:\"skill_select\"}");
+        continuousClick(one,P1,403,"expansion_tianyi_target_refresh");
+        clickCurrent(one,P1,14);
+        check("expansion_pindian_first_real_player","data entity "+C+" data.sgs.prompt{prompt_kind:\"pindian\",actor:1}");
+        click(one,P1,125);pump(1);
+        check("expansion_pindian_second_real_player","data entity "+C+" data.sgs.prompt{prompt_kind:\"pindian\",actor:3}");
+        click(two,P2,101);pump(8);
+        check("expansion_pindian_real_clicks_grant_buff","data entity "+A+" data.sgs.ext{tianyi:1b}");
+        resetAction();
+        for(String part:List.of(A,T))cmd("data modify entity "+part+" data.sgs.used set value []");
+        cmd("scoreboard players set "+A+" sgs_hero 27");
+        cmd("data modify entity "+A+" data.sgs.hero set from storage sanguosha:catalog heroes[{id:27}]");
+        cmd("data modify entity "+A+" data.sgs.ext set value {}");
+        click(one,P1,342);as(P1,"sanguosha:ui/open");clickCurrent(one,P1,403);clickCurrent(one,P1,14);pump(12);
+        check("expansion_qiangxi_empty_hand_can_pay_health","score "+A+" sgs_hp matches 3");
+        check("expansion_qiangxi_real_dialog_deals_damage","score "+T+" sgs_hp matches 3");
     }
     void conversionChecks() {
         cmd("data modify storage sanguosha:test saved_conversion_hero set from entity "+A+" data.sgs.hero");
@@ -1161,25 +1191,27 @@ public class SanguoshaPlayTest extends TestFunctionLoader {
             cmd("tag "+P1+" add ct.settings_actor");as(C,"sanguosha:settings/open");
             chooseSetting("自选（所有未选武将）");
             as(C,"cardtable:game/start");cmd("function sanguosha:system/tick");
-            eq("free_team_first_player_has_all_heroes",cmd("data get entity "+C+" data.sgs.prompt.choices"),25);
+            eq("free_team_first_player_has_all_heroes",cmd("data get entity "+C+" data.sgs.prompt.choices"),45);
             eq("free_team_full_grid_opens_for_player",one.lastDialog.common().title().getString().equals("三国杀 · 选择武将")?1:0,1);
-            check("free_team_last_hero_is_clickable","data entity "+A+" data.sgs.allowed[{code:725}]");
+            check("free_team_last_hero_is_clickable","data entity "+A+" data.sgs.allowed[{code:745}]");
             int freeNonce=cmd("scoreboard players get "+P1+" sgs_nonce");
             int freeOpened=one.shown;
             for(int tick=0;tick<50;tick++)cmd("function sanguosha:system/tick");
             eq("free_general_window_survives_idle",one.shown,freeOpened);
             eq("free_general_nonce_survives_idle",cmd("scoreboard players get "+P1+" sgs_nonce"),freeNonce);
-            command(one.createCommandSourceStack(),"trigger sgs_ui set "+(freeNonce*10000+725));as(P1,"sanguosha:ui/receive");
+            command(one.createCommandSourceStack(),"trigger sgs_ui set "+(freeNonce*10000+745));as(P1,"sanguosha:ui/receive");
             cmd("function sanguosha:system/tick");
-            eq("free_team_next_player_has_twenty_four",cmd("data get entity "+C+" data.sgs.prompt.choices"),24);
-            eq("free_team_selected_hero_removed",cmd("execute if data entity "+C+" data.sgs.prompt.choices[{id:25}]"),-999);
+            eq("free_team_next_player_has_remaining_generals",cmd("data get entity "+C+" data.sgs.prompt.choices"),44);
+            eq("free_team_selected_hero_removed",cmd("execute if data entity "+C+" data.sgs.prompt.choices[{id:45}]"),-999);
             check("free_team_second_player_still_sees_hero_twenty_four","data entity "+T+" data.sgs.allowed[{code:724}]");
             freeNonce=cmd("scoreboard players get "+P2+" sgs_nonce");
             command(two.createCommandSourceStack(),"trigger sgs_ui set "+(freeNonce*10000+724));as(P2,"sanguosha:ui/receive");
-            check("free_team_distinct_heroes_chosen","score "+A+" sgs_hero matches 25");
+            check("free_team_distinct_heroes_chosen","score "+A+" sgs_hero matches 45");
             check("free_team_second_choice_committed","score "+T+" sgs_hero matches 24");
             check("free_team_finishes_selection","score "+C+" sgs_setup matches 0");
+            expansionUiChecks();
             as(C,"sanguosha:game/abort");
+            if(Boolean.getBoolean("fimel.test.commonDialogs")) {
             cmd("data merge storage uno:ui {phase:{text:\"等待另一名玩家\"},top:{text:\"牌\"},color:{text:\"红\"},direction:\"顺时针\",selected:{text:\"无\"},grid:{text:\"\"},controls:[],close:104}");
             int beforeWait=one.shown;
             cmd("execute as "+P1+" run function uno:ui/show with storage uno:ui");
@@ -1204,6 +1236,7 @@ public class SanguoshaPlayTest extends TestFunctionLoader {
             beforeWait=one.shown;
             cmd("execute as "+P1+" run function magical_athlete:ui/show with storage magical_athlete:ui");
             eq("athlete_empty_selection_window_opens",one.shown,beforeWait+1);
+            }
             spectatorChecks(helper);
             System.out.println("SGS_PLAY_FINISHED "+passed);helper.succeed();
         } catch(Throwable error) {

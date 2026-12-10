@@ -1,6 +1,6 @@
 execute unless score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_alive matches 1 run return 0
 $scoreboard players set #ignore_armor sgs_ctx $(ignore_armor)
-$execute if score #ignore_armor sgs_ctx matches 0 if data entity @e[type=minecraft:marker,tag=sgs.target,limit=1] data.sgs.equipment.armor{key:"renwang_shield"} if predicate {condition:"minecraft:value_check",value:$(red),range:0} run return run function sanguosha:combat/armor_stopped {key:"renwang_shield"}
+$execute if score #ignore_armor sgs_ctx matches 0 if data entity @e[type=minecraft:marker,tag=sgs.target,limit=1] data.sgs.equipment.armor{key:"renwang_shield"} unless data storage sanguosha:runtime frame{skill:"shensu"} if predicate {condition:"minecraft:value_check",value:$(red),range:0} run return run function sanguosha:combat/armor_stopped {key:"renwang_shield"}
 execute if score #ignore_armor sgs_ctx matches 0 if data entity @e[type=minecraft:marker,tag=sgs.target,limit=1] data.sgs.equipment.armor{key:"vine"} if data storage sanguosha:runtime frame{element:"normal"} run return run function sanguosha:combat/armor_stopped {key:"vine"}
 execute if data storage sanguosha:runtime frame{unavoidable:1} run return run function sanguosha:slash/hit with storage sanguosha:runtime frame
 data modify storage sanguosha:runtime frame.need set value 1

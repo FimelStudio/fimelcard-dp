@@ -79,7 +79,7 @@ def inspection_images():
             own=[]
             for skill in hero['skills']:
                 key=skill['key']
-                if key not in ACTIVE_SKILLS:continue
+                if key not in ACTIVE_SKILLS or key in ('huangtian','zhiba'):continue
                 code=300+SKILLS[key]['id']
                 own += [f'data modify entity {A} data.sgs.allowed append value {{code:{code}}}',
                         'scoreboard players operation #ui_code sgs_ctx = #ui_base sgs_ctx',

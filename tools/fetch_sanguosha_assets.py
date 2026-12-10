@@ -76,8 +76,9 @@ def main():
     for key in CARDS:
         wanted.update((f'image/card/{key}.png',f'image/big-card/{key}.png'))
     wanted.update(f'image/fullskin/generals/full/{h["key"]}.png' for h in HEROES)
-    wanted.update(f'audio/death/{h["key"]}.ogg' for h in HEROES)
-    for skill in SKILLS:
+    wanted.update(f'audio/death/{h["key"]}.ogg' for h in HEROES[:25])
+    # Additional generals use OL's official CDN, fetched separately.
+    for skill in {s['key'] for h in HEROES[:25] for s in h['skills']}:
         wanted.update(p for p in rows if p.startswith('audio/skill/'+skill) and p.endswith('.ogg') and p.rsplit('/',1)[-1][:-4].removeprefix(skill) in ('','1','2','3'))
     for key in ('slash','jink','peach','analeptic','fire_slash','thunder_slash','duel','dismantlement','snatch','ex_nihilo','savage_assault','archery_attack','god_salvation','amazing_grace','collateral','nullification','fire_attack','iron_chain','indulgence','supply_shortage','lightning'):
         wanted.update(f'audio/card/{gender}/{key}.ogg' for gender in ('male','female'))

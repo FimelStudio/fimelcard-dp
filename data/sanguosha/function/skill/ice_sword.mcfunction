@@ -1,5 +1,4 @@
-data modify storage sanguosha:runtime pending_damage set from entity @e[type=minecraft:marker,tag=sgs.current,limit=1] data.sgs.queue[0]
-execute if data storage sanguosha:runtime pending_damage{fn:"sanguosha:damage/apply"} run data remove entity @e[type=minecraft:marker,tag=sgs.current,limit=1] data.sgs.queue[0]
+function sanguosha:ext/cancel_damage with storage sanguosha:runtime frame
 data modify storage sanguosha:runtime frame.actor set from storage sanguosha:runtime frame.source
 data modify storage sanguosha:runtime frame.kind set value 8
 data modify storage sanguosha:runtime frame.flags set value 1

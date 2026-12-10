@@ -185,7 +185,7 @@ def build():
     put('setup/lord_choices',[
         'data modify storage sanguosha:runtime frame.choices set value []',
         *[f'execute if data entity {C} data.sgs.hero_pool[{{key:"{key}"}}] run data modify storage sanguosha:runtime frame.choices append from entity {C} data.sgs.hero_pool[{{key:"{key}"}}]' for key in ('caocao','liubei','sunquan')],
-        *[f'execute unless data storage sanguosha:runtime frame.choices[4] run function sanguosha:setup/lord_extra {{index:{i}}}' for i in range(25)],
+        *[f'execute unless data storage sanguosha:runtime frame.choices[4] run function sanguosha:setup/lord_extra {{index:{i}}}' for i in range(len(HEROES))],
     ])
     put('setup/lord_extra',[
         '$data modify storage sanguosha:runtime lord_extra set from storage sanguosha:shuffle output[$(index)]',

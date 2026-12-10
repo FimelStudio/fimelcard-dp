@@ -27013,6 +27013,41 @@
     "space_after": true
   },
   {
+    "key": "fimel_card.game.09.skull.controls.bid_hint",
+    "namespace": "skull",
+    "context": "controls",
+    "zh_cn": "轮到你：可以扣牌时选中手牌按%1$s；紫色染料按%1$s叫花。",
+    "en_us": "Your turn: press %1$s on a card to play when allowed, or on the purple dye to bid."
+  },
+  {
+    "key": "fimel_card.game.09.skull.controls.discard",
+    "namespace": "skull",
+    "context": "controls",
+    "zh_cn": "[仅你可见] 翻到了自己的骷髅。选中要永久弃掉的牌，按%1$s确认；包括本轮已扣下的牌。",
+    "en_us": "[Private] You revealed your own skull. Select any owned card, including one already played, and press %1$s to discard it permanently."
+  },
+  {
+    "key": "fimel_card.game.09.skull.controls.head",
+    "namespace": "skull",
+    "context": "controls",
+    "zh_cn": " · %1$s翻此人的堆顶",
+    "en_us": " · %1$s to reveal this stack"
+  },
+  {
+    "key": "fimel_card.game.09.skull.controls.menu",
+    "namespace": "skull",
+    "context": "controls",
+    "zh_cn": "叫几张花（%1$s打开）",
+    "en_us": "Bid flowers (%1$s to open)"
+  },
+  {
+    "key": "fimel_card.game.09.skull.controls.title",
+    "namespace": "skull",
+    "context": "controls",
+    "zh_cn": "叫几张花",
+    "en_us": "Bid flowers"
+  },
+  {
     "key": "fimel_card.game.09.skull.deck.init_seat.name_001",
     "namespace": "skull",
     "context": "deck/init_seat",
@@ -60602,40 +60637,5 @@
     "kind": "text",
     "zh_cn": "胡闹运动会",
     "en_us": "Magical Athlete"
-  },
-  {
-    "key": "fimel_card.game.09.skull.controls.menu",
-    "namespace": "skull",
-    "context": "controls",
-    "zh_cn": "叫几张花（%1$s打开）",
-    "en_us": "Bid flowers (%1$s to open)"
-  },
-  {
-    "key": "fimel_card.game.09.skull.controls.head",
-    "namespace": "skull",
-    "context": "controls",
-    "zh_cn": " · %1$s翻此人的堆顶",
-    "en_us": " · %1$s to reveal this stack"
-  },
-  {
-    "key": "fimel_card.game.09.skull.controls.discard",
-    "namespace": "skull",
-    "context": "controls",
-    "zh_cn": "[仅你可见] 翻到了自己的骷髅。选中要永久弃掉的牌，按%1$s确认；包括本轮已扣下的牌。",
-    "en_us": "[Private] You revealed your own skull. Select any owned card, including one already played, and press %1$s to discard it permanently."
-  },
-  {
-    "key": "fimel_card.game.09.skull.controls.bid_hint",
-    "namespace": "skull",
-    "context": "controls",
-    "zh_cn": "轮到你：可以扣牌时选中手牌按%1$s；紫色染料按%1$s叫花。",
-    "en_us": "Your turn: press %1$s on a card to play when allowed, or on the purple dye to bid."
-  },
-  {
-    "key": "fimel_card.game.09.skull.controls.title",
-    "namespace": "skull",
-    "context": "controls",
-    "zh_cn": "叫几张花",
-    "en_us": "Bid flowers"
   }
 ]

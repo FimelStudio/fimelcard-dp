@@ -5,3 +5,4 @@ $execute unless data storage sanguosha:runtime cost{zone:"hand"} unless data ent
 execute unless data storage sanguosha:runtime cost{zone:"hand"} if data storage sanguosha:runtime frame.spec{equipment:0} run scoreboard players set #selection_ok sgs_ctx 0
 execute if data storage sanguosha:runtime frame{skill:"axe_cost"} if data storage sanguosha:runtime cost{zone:"weapon"} run scoreboard players set #selection_ok sgs_ctx 0
 $execute if data storage sanguosha:runtime frame{skill:"yiji"} unless data entity @e[type=minecraft:marker,tag=sgs.actor,limit=1] data.sgs.yiji[{id:$(id)}] run scoreboard players set #selection_ok sgs_ctx 0
+function sanguosha:ext/check_card with storage sanguosha:runtime cost

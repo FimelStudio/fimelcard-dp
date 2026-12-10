@@ -9,7 +9,7 @@
     "magical_athlete_characters": 36,
     "sanguosha_card_types": 43,
     "sanguosha_physical_cards": 160,
-    "sanguosha_heroes": 25
+    "sanguosha_heroes": 45
   },
   "images": [
     {
@@ -2254,19 +2254,25 @@
       "image": "images/sanguosha/heroes-01.png",
       "source": "tools/build_sanguosha_assets.py",
       "kind": "native-resource-preview",
-      "sha256": "92cd9c25912744982fd1e0df5d4f6933614f3a6c1dd1029da3067ff05db577bd"
+      "sha256": "d71262073d25e63c0f05bc9a578f49c8715c0fc0a47f34c7ddabc80648515c01"
     },
     {
       "image": "images/sanguosha/heroes-02.png",
       "source": "tools/build_sanguosha_assets.py",
       "kind": "native-resource-preview",
-      "sha256": "33576516652ffa1a0a4aa5f843bf475d8298c1debf31e2ee69d56d57933093ee"
+      "sha256": "c5c36b2b752b691b013794e10b366cdbf90c46866abfaaa4db719af40d11eb90"
     },
     {
       "image": "images/sanguosha/heroes-03.png",
       "source": "tools/build_sanguosha_assets.py",
       "kind": "native-resource-preview",
-      "sha256": "1928fc3a2e5596817a2930872a84fc48f1b0eefceb83b0cb1fb45b4e77a5be4d"
+      "sha256": "0cd244a2a179814383bf8d744ff6b5a300ac8794f71e95b4a60f6f79449c1671"
+    },
+    {
+      "image": "images/sanguosha/heroes-04.png",
+      "source": "tools/build_sanguosha_assets.py",
+      "kind": "native-resource-preview",
+      "sha256": "81229516218a1be624f0b022252926849fb8c8ee2cab333db62ce6af06d09125"
     },
     {
       "image": "images/sanguosha/role-cards.png",

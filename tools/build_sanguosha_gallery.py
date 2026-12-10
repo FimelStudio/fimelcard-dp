@@ -1,6 +1,6 @@
 """只读卡牌图鉴；所有字形和PNG都复用现有资源。"""
 from sanguosha_codegen import *
-from sanguosha_catalog import CARDS,HEROES,SUIT_NAMES,SUIT_CHARS,RANKS,deck
+from sanguosha_catalog import CARDS,HEROES,DISPLAY_HEROES,SUIT_NAMES,SUIT_CHARS,RANKS,deck
 
 
 CATEGORIES=(('basic','基本牌'),('trick','普通锦囊'),('delayed','延时锦囊'),
@@ -42,8 +42,9 @@ def sections():
         groups.append((label,entries))
     for kingdom,label in KINGDOMS.items():
         entries=[]
-        for index,hero in enumerate(HEROES):
+        for hero in DISPLAY_HEROES:
             if hero['kingdom']!=kingdom:continue
+            index=hero['id']-1
             tooltip={'text':hero['name'],'color':'gold','extra':[
                 {'text':f'\n阵营：{label}势力 · 基础体力：{hero["hp"]} · '+('女' if hero['gender']=='female' else '男'),'color':'aqua'},
                 *[{'text':'\n【'+s['name']+'】','color':'light_purple',
@@ -77,7 +78,7 @@ def sections():
     groups.append(('体力牌',health))
     groups.append(('牌背',[auxiliary('back','三国杀 · 牌背','隐藏尚未公开的牌面，不透露对方手牌。')]))
     models=[e['model'] for _,entries in groups for e in entries]
-    assert len(models)==len(set(models))==95
+    assert len(models)==len(set(models))==70+len(HEROES)
     assert set(models)=={key for key in inspection['models'] if not key.startswith('public/')}
     assert sum(len([c for c in physical if c['key']==card['key']]) for card in CARDS.values())==160
     return groups
@@ -85,7 +86,7 @@ def sections():
 
 def make_dialog():
     body=[{'type':'minecraft:plain_message','width':440,'contents':{
-        'text':'按类别展示43种手牌、25名武将及全部身份、队伍、体力牌。鼠标悬停查看介绍；同名手牌合并，悬浮中列出整副160张牌的数量与花色点数。',
+        'text':f'按类别展示43种手牌、{len(HEROES)}名武将及全部身份、队伍、体力牌。鼠标悬停查看介绍；同名手牌合并，悬浮中列出整副160张牌的数量与花色点数。',
         'color':'gray'}}]
     for label,entries in sections():
         body.append({'type':'minecraft:plain_message','width':440,

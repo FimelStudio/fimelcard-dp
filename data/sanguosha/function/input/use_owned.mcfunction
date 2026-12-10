@@ -8,5 +8,8 @@ execute if score @e[type=minecraft:marker,tag=sgs.current,limit=1] sgs_wait matc
 function sanguosha:input/prepare
 execute if score #conversion_bad sgs_ctx matches 1 run return 0
 execute if data storage sanguosha:runtime frame{kind:18} run return run function sanguosha:trick/chain_selection
+execute if data entity @e[type=minecraft:marker,tag=sgs.actor,limit=1] data.sgs.ext{tianyi:1b} if data storage sanguosha:runtime frame{kind:1} run return run function sanguosha:ext/tianyi_select
+execute if data entity @e[type=minecraft:marker,tag=sgs.actor,limit=1] data.sgs.ext{tianyi:1b} if data storage sanguosha:runtime frame{kind:5} run return run function sanguosha:ext/tianyi_select
+execute if data entity @e[type=minecraft:marker,tag=sgs.actor,limit=1] data.sgs.ext{tianyi:1b} if data storage sanguosha:runtime frame{kind:6} run return run function sanguosha:ext/tianyi_select
 execute if score @e[type=minecraft:marker,tag=sgs.current,limit=1] sgs_aimmode matches 1 if score #needs_target sgs_ctx matches 1 run return run function sanguosha:targeting/start
 function sanguosha:action/commit with storage sanguosha:runtime frame

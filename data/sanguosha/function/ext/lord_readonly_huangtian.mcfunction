@@ -1,0 +1,1 @@
+data modify storage sanguosha:ui dialog.body append value {"type":"minecraft:plain_message","width":470,"contents":{"text":"【黄天】","color":"light_purple","extra":[{"text":" 主公技：其他群势力角色各自出牌阶段限一次，可交给你一张闪或闪电。","color":"white"}]}}

@@ -5,7 +5,7 @@ data modify storage sanguosha:runtime duel.source set from storage sanguosha:run
 data modify storage sanguosha:runtime duel.target set from storage sanguosha:runtime frame.targets[1]
 data modify storage sanguosha:runtime duel.kind set value 7
 data modify storage sanguosha:runtime duel.amount set value 1
-data modify storage sanguosha:runtime duel.fn set value "sanguosha:trick/duel"
+data modify storage sanguosha:runtime duel.fn set value "sanguosha:ext/lijian_duel"
 data modify entity @e[type=minecraft:marker,tag=sgs.current,limit=1] data.sgs.queue prepend from storage sanguosha:runtime duel
 function sanguosha:skill/discard_selected
 function sanguosha:feedback/skill {key:"lijian"}

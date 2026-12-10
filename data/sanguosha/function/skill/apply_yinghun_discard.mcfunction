@@ -1,0 +1,1 @@
+function sanguosha:skill/discard_selected

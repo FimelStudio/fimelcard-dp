@@ -5,6 +5,7 @@ import argparse,json,math,re,subprocess,tempfile
 from PIL import Image
 from boardgame_assets import RP,PACK
 from build_love_letter_shared import fragments
+from sanguosha_catalog import HEROES
 
 
 @lru_cache(None)
@@ -79,7 +80,7 @@ def fixture():
     fonts['card:sanguosha/inspect']=metrics('card:sanguosha/inspect')
     for key,parts in manifest['dialog']['fragments'].items():
         for count in range(1,7):grid('hand/'+key+'/'+str(count),'card:sanguosha/dialog',parts,count,54,layered=True)
-    for index in range(25):
+    for index in range(len(HEROES)):
         parts=[chr(0xEC00+index*8+j)+chr(0xEE00+index*8+j) for j in range(8)]
         for count in range(1,7):grid('hero/'+str(index)+'/'+str(count),'card:sanguosha/hero_dialog',parts,count,54)
     for count in range(1,9):

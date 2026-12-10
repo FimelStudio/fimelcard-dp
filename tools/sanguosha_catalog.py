@@ -129,10 +129,20 @@ HERO_ROWS = [
   ('lijian','离间','出牌阶段限一次，弃一张手牌或装备，令两名其他男性角色进行一次决斗。','active'),
   ('biyue','闭月','结束阶段可摸一张牌。','finish')]),
 ]
+from sanguosha_expansion_catalog import HERO_ROWS as EXPANSION_HERO_ROWS
+HERO_ROWS += EXPANSION_HERO_ROWS
 HEROES = [dict(id=i+1,key=r[0],name=r[1],kingdom=r[2],hp=r[3],gender=r[4],
               skills=[dict(zip(('key','name','description','timing'),s)) for s in r[5]]) for i,r in enumerate(HERO_ROWS)]
 HERO_BY_KEY = {h['key']:h for h in HEROES}
-SKILLS = {s['key']:dict(s,hero=h['key'],id=i+1) for i,(h,s) in enumerate((h,s) for h in HEROES for s in h['skills'])}
+# Presentation order is separate from permanent IDs and source/audio scopes.
+KINGDOM_ORDER = ('wei','shu','wu','qun')
+DISPLAY_HEROES = sorted(HEROES,key=lambda h:(KINGDOM_ORDER.index(h['kingdom']),h['id']))
+# Shared skills (e.g. Mashu) keep their original command IDs and description.
+SKILLS = {}
+for h in HEROES:
+    for s in h['skills']:
+        if s['key'] not in SKILLS:
+            SKILLS[s['key']] = dict(s,hero=h['key'],id=len(SKILLS)+1)
 
 # 每一行按 A～K 顺序；标准牌每点两张，附加四张 EX。
 STANDARD = {

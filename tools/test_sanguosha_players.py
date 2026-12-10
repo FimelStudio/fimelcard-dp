@@ -14,6 +14,7 @@ def main():
     parser.add_argument('--java',type=Path,default=Path.home()/'AppData/Roaming/.minecraft/runtime/java-runtime-epsilon/bin/java.exe')
     parser.add_argument('--reuse',type=Path)
     parser.add_argument('--suite',choices=('sanguosha','picker','avalon'),default='sanguosha',help='复用原版玩家夹具验证交互与结算。')
+    parser.add_argument('--common-dialogs',action='store_true',help='Also run the independent legacy dialog smoke tests for other games.')
     args=parser.parse_args()
     output=args.reuse.resolve() if args.reuse else Path(tempfile.mkdtemp(prefix='fimel-sgs-players-'))
     if args.reuse and (not output.name.startswith('fimel-sgs-players-') or not (output/'result.json').is_file()):
@@ -55,6 +56,7 @@ def main():
         print(compiled.stdout+compiled.stderr);return compiled.returncode
     entry={'picker':'GamePickerPlayTest','avalon':'AvalonResultPlayTest'}.get(args.suite,'SanguoshaPlayTest')
     options=['-Xms256M','-Xmx2048M','-Djava.awt.headless=true','-Dfile.encoding=UTF-8','--enable-native-access=ALL-UNNAMED','-cp',';'.join(map(str,[classes,*classpath])),entry,'--packs',str(output/'packs'),'--universe',str(output/'universe'),'--tests','sgs_playtest:*','--report',str(output/'gametest.xml')]
+    if args.common_dialogs:options.insert(0,'-Dfimel.test.commonDialogs=true')
     java_args=argfile('java-args.txt',options)
     print(f'Real-player SGS fixture: {output}',flush=True);start=time.monotonic()
     with (output/'game.log').open('w',encoding='utf8') as log:

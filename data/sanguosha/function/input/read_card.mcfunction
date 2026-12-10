@@ -8,3 +8,4 @@ $execute unless data entity @e[type=minecraft:marker,tag=sgs.actor,limit=1] data
 $data modify storage sanguosha:runtime response set from entity @e[type=minecraft:marker,tag=sgs.actor,limit=1] data.sgs.hand[{id:$(id)}]
 data modify storage sanguosha:runtime response.zone set value "hand"
 scoreboard players set #owned sgs_ctx 1
+function sanguosha:ext/hongyan_response

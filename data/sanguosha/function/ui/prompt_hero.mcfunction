@@ -8,6 +8,7 @@ execute if score @e[type=minecraft:marker,tag=sgs.current,limit=1] sgs_mode matc
 execute if score @e[type=minecraft:marker,tag=sgs.current,limit=1] sgs_heromode matches 1 run function sanguosha:ui/text {"text":{"text":"自选武将：以下列出所有尚未被选用的武将，向下滚动可查看全部。","color":"aqua"}}
 function sanguosha:ui/text {"text":{"text":"鼠标悬停武将牌查看体力与完整技能，点击牌面确认选择。","color":"yellow"}}
 data modify storage sanguosha:ui heroes set from storage sanguosha:runtime frame.choices
+function sanguosha:ui/sort_heroes
 data modify storage sanguosha:ui grid set value {text:"",extra:[]}
 scoreboard players set #hero_grid_row sgs_ctx 0
 function sanguosha:ui/hero_grid_rows

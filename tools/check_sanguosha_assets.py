@@ -7,6 +7,7 @@ import re
 from PIL import Image
 from sanguosha_codegen import RP,PACK,DIALOG_TEXT_PADDING,INSPECT_CONTENT_WIDTH
 from sanguosha_catalog import HEROES,deck
+from compact_game_functions import expand
 
 
 ASSETS=RP/'assets'
@@ -75,7 +76,7 @@ def font_advances(identifier):
 def inspection_layout():
     panels=rows_checked=0
     for path in (PACK/'data/sanguosha/function/inspect/images').rglob('*.mcfunction'):
-        command=next(line for line in path.read_text(encoding='utf8').splitlines() if 'dialog.body append value ' in line)
+        command=next(line for line in expand(path,path.read_text(encoding='utf8')).splitlines() if 'dialog.body append value ' in line)
         body=json.loads(command.split('dialog.body append value ',1)[1]);row_widths=[0]
         def components(component,font='minecraft:default'):
             component={**component,'font':component.get('font',font)}
@@ -204,9 +205,26 @@ def main():
         for sound in event['sounds']:
             name=sound['name'] if isinstance(sound,dict) else sound
             assert resource(name,'sounds','.ogg').is_file(),name
+    ol=read(sources/'ol_audio_sources.json')
+    assert ol['game']=='三国杀 OL' and ol['scope']=='new_generals_only'
+    new_heroes={h['key'] for h in HEROES[25:]}
+    old_skills={s['key'] for h in HEROES[:25] for s in h['skills']}
+    assert {r['hero'] for r in ol['assets']}==new_heroes
+    assert {r['skill'].split('/',1)[1] for r in ol['assets'] if r['skill'].startswith('death/')}==new_heroes
+    for record in ol['assets']:
+        assert record['source'].startswith('https://web.sanguosha.com/220/'),record
+        assert record['reference'].startswith('https://wiki.biligame.com/sgsol/'),record
+        assert record['skill'] not in old_skills,record
+        original=sources/record['path']
+        assert original.resolve().is_relative_to((sources/'ol').resolve()),original
+        assert hashlib.sha256(original.read_bytes()).hexdigest()==record['sha256'],original
+        runtime=root/'sounds/sanguosha'/record['destination']
+        assert runtime.is_file(),runtime
+        sound='sanguosha.'+Path(record['destination']).with_suffix('').as_posix().replace('/','.')
+        assert sound in sounds,sound
     panels,rows_checked=inspection_layout()
     runtime_files=[p for folder in ('font/sanguosha','items/sanguosha','models/item/sanguosha','sounds/sanguosha','textures/font/sanguosha','textures/item/sanguosha') for p in (root/folder).rglob('*') if p.is_file()]
-    print(json.dumps({'models':len(models),'items':len(items),'cards':160,'hero_portrait_slices':200,'sound_events':len(sounds),
+    print(json.dumps({'models':len(models),'items':len(items),'cards':160,'hero_portrait_slices':len(HEROES)*8,'sound_events':len(sounds),
                       'runtime_bytes':sum(p.stat().st_size for p in runtime_files),'window_atlas_tiles':manifest['atlas']['tiles'],
                       'window_atlas_pages':len(manifest['atlas']['pages']),'inspection_panels':panels,'inspection_rows':rows_checked,'errors':0}))
 

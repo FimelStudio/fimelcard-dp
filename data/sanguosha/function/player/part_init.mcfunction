@@ -13,3 +13,4 @@ scoreboard players set @s sgs_drunk 0
 scoreboard players set @s sgs_luoyi 0
 scoreboard players set @s sgs_wineused 0
 scoreboard players set @s sgs_alive 1
+data modify entity @s data.sgs.ext set value {}

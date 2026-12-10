@@ -11,3 +11,4 @@ execute if data storage sanguosha:runtime frame.spec{target:"wounded_male_other"
 execute if data storage sanguosha:runtime frame.spec{target:"other_hand"} unless data entity @e[type=minecraft:marker,tag=sgs.check_target,limit=1] data.sgs.hand[0] run scoreboard players set #selection_ok sgs_ctx 0
 execute if data storage sanguosha:runtime frame.spec{target:"attack"} run function sanguosha:skill/check_attack_target
 execute if data storage sanguosha:runtime frame.spec{target:"liuli"} run function sanguosha:skill/check_liuli_target
+function sanguosha:ext/check_target with storage sanguosha:runtime frame

@@ -5,5 +5,5 @@ execute if data entity @e[type=minecraft:marker,tag=sgs.current,limit=1] data.sg
 execute if data entity @e[type=minecraft:marker,tag=sgs.current,limit=1] data.sgs.deck[0] run data remove entity @e[type=minecraft:marker,tag=sgs.current,limit=1] data.sgs.deck[0]
 data modify storage sanguosha:runtime frame.fn set value "sanguosha:judge/finish"
 function sanguosha:queue/copy
-execute as @e[type=minecraft:marker,tag=sgs.board] if score @s sgs_alive matches 1 if score @s sgs_hero matches 2 if data entity @s data.sgs.hand[0] run function sanguosha:judge/offer_guicai with storage sanguosha:runtime frame
+function sanguosha:ext/judge_reactions
 function sanguosha:system/dirty

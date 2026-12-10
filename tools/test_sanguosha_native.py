@@ -5,7 +5,7 @@
 from pathlib import Path
 import argparse,json,re,shutil,subprocess,tempfile,time
 from sanguosha_codegen import PACK,FRAME,js,INSPECT_PANEL_WIDTH,INSPECT_PADDING_BASE,INSPECT_TEXT_COLUMNS
-from sanguosha_catalog import deck,SKILLS
+from sanguosha_catalog import deck,SKILLS,HEROES
 
 
 def main():
@@ -14,6 +14,7 @@ def main():
     parser.add_argument('--version',default='26.2-Fabric_0.19.3')
     parser.add_argument('--java',type=Path,default=Path.home()/'AppData/Roaming/.minecraft/runtime/java-runtime-epsilon/bin/java.exe')
     parser.add_argument('--reuse',type=Path,help='Reuse a completed temporary fixture; refresh Sanguosha and common integration namespaces.')
+    parser.add_argument('--timeout',type=int,default=360,help='Allow cold JVM/datapack loading before native assertions run.')
     args=parser.parse_args()
     function_root=PACK/'data/sanguosha/function'
     macro_names={p.relative_to(function_root).with_suffix('').as_posix()
@@ -221,24 +222,27 @@ def main():
              f'scoreboard players operation #lord_seat sgs_ctx = {C} sgs_turn',
              'function sanguosha:setup/hero_next',
              f'execute store result score #choices sgs_ctx run data get entity {C} data.sgs.prompt.choices']
-    code+=check('score #choices sgs_ctx matches 25','free_identity_offers_all_twenty_five')
+    code+=check(f'score #choices sgs_ctx matches {len(HEROES)}','free_identity_offers_all_generals')
     code+=check(f'score {C} sgs_need = #lord_seat sgs_ctx','free_identity_lord_still_selects_first')
     code += ['execute as @e[tag=sgs.actor,limit=1] run function sanguosha:ui/nonce',
              f'data modify storage sanguosha:runtime frame set from entity {C} data.sgs.prompt',
              'function sanguosha:ui/prompt_hero',
              'execute store result score #hero_fragments sgs_ctx run data get storage sanguosha:ui grid.extra']
-    code+=check('score #hero_fragments sgs_ctx matches 240','free_grid_renders_all_twenty_five_portraits')
-    code+=check('data entity @e[tag=sgs.actor,limit=1] data.sgs.allowed[{code:725}]','free_grid_last_hero_clickable')
+    code+=check(f'score #hero_fragments sgs_ctx matches {(len(HEROES)+(len(HEROES)+5)//6)*8}','free_grid_renders_all_portraits')
+    for index,hero_id in ((7,26),(11,38),(12,8),(25,15),(37,23)):
+        code += [f'execute store result score #hero_order_check sgs_ctx run data get storage sanguosha:ui heroes[{index}].id']
+        code+=check(f'score #hero_order_check sgs_ctx matches {hero_id}',f'hero_display_kingdom_order_{index}')
+    code+=check('data entity @e[tag=sgs.actor,limit=1] data.sgs.allowed[{code:'+str(700+len(HEROES))+'}]','free_grid_last_hero_clickable')
     code += [f'data modify entity {C} data.sgs.prompt.offered_card set value 25','function sanguosha:prompt/accept',
              f'execute store result score #choices sgs_ctx run data get entity {C} data.sgs.prompt.choices']
-    code+=check('score #choices sgs_ctx matches 24','free_next_player_sees_twenty_four')
+    code+=check(f'score #choices sgs_ctx matches {len(HEROES)-1}','free_next_player_sees_remaining_generals')
     code += ['function sanguosha:ui/hero_submit {id:25}',
              f'execute store success score #duplicate sgs_ctx run data get entity {C} data.sgs.prompt.choices[{{id:25}}]']
     code+=check('score #duplicate sgs_ctx matches 0','free_selected_hero_cannot_be_selected_again')
     for _ in range(7):
         code += [f'data modify entity {C} data.sgs.prompt.offered_card set from entity {C} data.sgs.prompt.choices[0].id','function sanguosha:prompt/accept']
     code += [f'execute store result score #choices sgs_ctx run data get entity {C} data.sgs.hero_pool',f'scoreboard players set {C} sgs_heromode 0']
-    code+=check('score #choices sgs_ctx matches 17','free_identity_eight_unique_heroes_leave_seventeen')
+    code+=check(f'score #choices sgs_ctx matches {len(HEROES)-8}','free_identity_eight_unique_heroes_leave_remaining')
     # An active Jijiang uses the helper's actual elemental Slash. Keeping it
     # out of the discard pile until resolution also lets Jianxiong recover it.
     helper='@e[tag=sgs.fixture_seat_2,limit=1]'
@@ -495,7 +499,7 @@ def main():
     code+=check(f'data entity {C} data.sgs.prompt{{prompt_kind:"hero"}}','free_six_player_bypasses_commander_draft')
     for i in range(6):
         code += [f'execute store result score #choices sgs_ctx run data get entity {C} data.sgs.prompt.choices']
-        code+=check(f'score #choices sgs_ctx matches {25-i}',f'free_six_player_remaining_pool_{i}')
+        code+=check(f'score #choices sgs_ctx matches {len(HEROES)-i}',f'free_six_player_remaining_pool_{i}')
         code += [f'data modify entity {C} data.sgs.prompt.offered_card set from entity {C} data.sgs.prompt.choices[0].id','function sanguosha:prompt/accept']
     code+=check(f'data entity {C} data.sgs.prompt{{prompt_kind:"team_start"}}','free_six_player_keeps_starting_side_choice')
     code += [f'data modify entity {C} data.sgs.prompt.offered_card set value 2','function sanguosha:prompt/accept']
@@ -705,6 +709,8 @@ def main():
         code+=check('data entity '+C+' data.sgs.prompt{target:5}','nullification_keeps_individual_victim_'+str(kind))
         if source==0:code+=check('data entity '+C+' data.sgs.prompt.prompt_text.extra[{text:"延时锦囊判定："}]','nullification_names_delayed_judgment')
         code+=[f'scoreboard players set {C} sgs_wait 0',f'data remove entity {C} data.sgs.prompt']
+    from sanguosha_expansion_tests import scenarios
+    code+=scenarios(C,A,T,check)
     # Parse every expanded macro, rather than relying on Python string checks.
     for index,path in enumerate(sorted((PACK/'data/sanguosha/function').rglob('*.mcfunction'))):
         # Fixed literal variants are parsed exhaustively by test_function_compaction.py.
@@ -788,7 +794,7 @@ def main():
     argfile=output/'java-args.txt';argfile.write_text('\n'.join('"'+s.replace('\\','\\\\').replace('"','\\"')+'"' for s in options),encoding='utf8')
     print(f'Native SGS: {output}; {len(expected)} assertions',flush=True)
     start=time.monotonic()
-    p=subprocess.run([str(args.java),'@'+str(argfile)],cwd=output,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf8',errors='replace',timeout=240)
+    p=subprocess.run([str(args.java),'@'+str(argfile)],cwd=output,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf8',errors='replace',timeout=args.timeout)
     (output/'game.log').write_text(p.stdout,encoding='utf8')
     passed=set(re.findall(r'SGS_PASS ([a-z0-9_]+)',p.stdout));failed=sorted(set(re.findall(r'SGS_FAIL ([a-z0-9_]+)',p.stdout)))
     errors=[line for line in p.stdout.splitlines() if any(t in line for t in ('/ERROR]','[ERROR]','Failed to load function','Whilst parsing command','Failed to instantiate','Error whilst instantiating','Failed to decode value','Command execution stopped due to limit'))]

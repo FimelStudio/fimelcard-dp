@@ -7,7 +7,7 @@ execute if score #code sgs_ctx matches 101..260 run return run function sanguosh
 execute if score #code sgs_ctx matches 301..399 run return run function sanguosha:ui/click_skill
 execute if score #code sgs_ctx matches 401..408 run return run function sanguosha:ui/click_target
 execute if score #code sgs_ctx matches 500..699 run return run function sanguosha:ui/click_option
-execute if score #code sgs_ctx matches 701..725 run return run function sanguosha:ui/click_hero
+execute if score #code sgs_ctx matches 701..745 run return run function sanguosha:ui/click_hero
 execute if score #code sgs_ctx matches 800..803 run return run function sanguosha:ui/click_number
 execute if score #code sgs_ctx matches 901..1060 run return run function sanguosha:ui/click_gx_top
 execute if score #code sgs_ctx matches 1101..1260 run return run function sanguosha:ui/click_gx_bottom

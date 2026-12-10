@@ -1,4 +1,6 @@
-$scoreboard players set #mass_source sgs_ctx $(source)
+execute if data storage sanguosha:runtime mass{kind:11} if data entity @s data.sgs.hero.skills[{key:"huoshou"}] run return 0
+execute if data storage sanguosha:runtime mass{kind:11} if data entity @s data.sgs.hero.skills[{key:"juxiang"}] run return 0
+$scoreboard players set #mass_source sgs_ctx $(actor)
 execute if score @s sgs_seat = #mass_source sgs_ctx if data storage sanguosha:runtime mass{kind:11} run return 0
 execute if score @s sgs_seat = #mass_source sgs_ctx if data storage sanguosha:runtime mass{kind:12} run return 0
 execute if data entity @s data.sgs.equipment.armor{key:"vine"} if data storage sanguosha:runtime mass{kind:11} run return 0

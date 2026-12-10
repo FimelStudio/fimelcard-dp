@@ -101,7 +101,7 @@ Four-seat tables hold at most four players; use an eight-seat table for larger g
 | [CATAN](docs/releases/rules/21-卡坦岛.md) | 2-4 | No OP needed | Dice production, player/harbor trading, roads, settlements, and development cards; reach 10 points on your turn |
 | [Splendor](docs/releases/rules/22-璀璨宝石.md) | 2-4 | No OP needed | Collect gems, reserve/buy developments, gain bonuses and nobles; 15 points triggers an equal-turn final round |
 | [Magical Athlete](docs/releases/rules/23-胡闹运动会.md) | 2-6 | No OP needed | Draft unusual racers, roll, and resolve ability chains on two tracks; highest four-race total wins |
-| [Sanguosha](docs/releases/rules/24-三国杀.md) | Identity: 5–8; teams: 2/4/6/8 | No OP needed | 25 heroes, 160 standard and maneuver cards; Q to play, F to end the play phase; commander/vanguard 3v3 supported |
+| [Sanguosha](docs/releases/rules/24-三国杀.md) | Identity: 5–8; teams: 2/4/6/8 | No OP needed | 45 classic heroes, 160 standard and maneuver cards; Q to play, F to end the play phase; commander/vanguard 3v3 supported |
 
 **Every game is playable without OP under its default settings.** Decrypto, Off-Topic Answers, and ito default to Book mode. Switching to dialog-based free-text input requires the submitting player to have OP. Chess and Xiangqi assign sides by seat by default; White/Red moves first.
 
