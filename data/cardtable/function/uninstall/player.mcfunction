@@ -1348,6 +1348,7 @@ tag @s remove dd.actor
 tag @s remove dd.actors
 tag @s remove dd.audience
 tag @s remove dd.bot
+tag @s remove dd.ai_candidate
 tag @s remove dd.bot_best
 tag @s remove dd.bottom
 tag @s remove dd.bottom_card

@@ -7,6 +7,8 @@ tag @s remove dd.low_cards_announced
 execute unless score @s dd_audio matches 0 as @a[tag=dd.audience] run function doudizhu:music/start_normal
 # 新一局或全不叫重发时清除旧出牌记录，累计分数保持。
 data modify entity @s data.doudizhu set value {}
+execute as @e[tag=dd.actors] run scoreboard players set @s dd_ai_shape 0
+execute as @e[tag=dd.actors] run scoreboard players set @s dd_ai_pass 0
 execute as @e[tag=dd.actors] run scoreboard players set @s dd_action 0
 execute as @a[tag=dd.audience] run dialog clear @s
 function doudizhu:deck/prepare

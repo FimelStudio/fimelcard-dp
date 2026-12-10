@@ -36,6 +36,8 @@ scoreboard objectives add dd_turn_clock dummy
 scoreboard objectives add dd_autopass dummy
 scoreboard objectives add dd_auto_seat dummy
 scoreboard objectives add dd_audio dummy
+scoreboard objectives add dd_ai_shape dummy
+scoreboard objectives add dd_ai_pass dummy
 scoreboard objectives add dd_ctx dummy
 execute unless score #version dd_ctx matches 1.. run function doudizhu:system/install
 execute if score #version dd_ctx matches 1 run function doudizhu:system/upgrade_v2
