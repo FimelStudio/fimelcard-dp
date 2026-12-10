@@ -74,7 +74,7 @@ def sections():
     for maximum in range(3,6):
         for hp in range(maximum,-1,-1):
             health.append(auxiliary(f'health/{maximum}_{hp}',f'体力 {hp}／{maximum}',
-                '体力不等于Minecraft生命值。降到0或以下进入濒死并依次询问救援；无人救回才会阵亡。弃牌阶段通常需将手牌弃至当前体力值。'))
+                '降到0或以下进入濒死并依次询问救援；无人救回才会阵亡。弃牌阶段通常需将手牌弃至当前体力值。'))
     groups.append(('体力牌',health))
     groups.append(('牌背',[auxiliary('back','三国杀 · 牌背','隐藏尚未公开的牌面，不透露对方手牌。')]))
     models=[e['model'] for _,entries in groups for e in entries]

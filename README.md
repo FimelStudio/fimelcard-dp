@@ -1,10 +1,10 @@
 # Fimel Card 26.2
 
-Minecraft Java 26.2 多人卡牌桌游数据包。作者：歪浪Ylong、水晶Cesmos。
+Minecraft Java 26.2 多人卡牌桌游数据包。作者：歪浪Ylong、水晶Cesmos、橙子炒面包。
 
 [简体中文](README.md) | [English](README.en.md)
 
-[下载数据包和资源包](https://studiofimel.com/#/works/fimel-card) · [完整文档](https://github.com/FimelStudio/fimelcard-dp/blob/main/docs/README.md) · [数据包仓库](https://github.com/FimelStudio/fimelcard-dp) · [资源包仓库](https://github.com/FimelStudio/fimelcard-rp)
+[下载数据包和资源包](https://studiofimel.com/works/fimel-card) · [完整文档](https://github.com/FimelStudio/fimelcard-dp/blob/main/docs/README.md) · [数据包仓库](https://github.com/FimelStudio/fimelcard-dp) · [资源包仓库](https://github.com/FimelStudio/fimelcard-rp)
 
 目前收录的 24 款游戏支持简体中文和English (US)。安装配套资源包后，游戏内文字会根据各自客户端的语言设置显示，同桌玩家可以使用不同语言。也欢迎参与翻译，为项目添加更多语言支持。
 

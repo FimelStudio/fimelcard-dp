@@ -67,9 +67,8 @@ def build():
   if folder.endswith('/font'):shutil.copy2(R/folder/'game_icons.json',R.parent/'Fimel桌游馆'/folder/'game_icons.json')
   else:shutil.copytree(R/folder,R.parent/'Fimel桌游馆'/folder,dirs_exist_ok=True)
  for id in range(1,22):shutil.copy2(dest/f'{id}.png',D/f'{id}.png')
- preview=Image.new('RGBA',(256*4,256*6),'#151725')
- for id in range(1,22):preview.paste(Image.open(dest/f'{id}.png'),(((id-1)%4)*256,((id-1)//4)*256))
- preview.save(D/'preview.png')
+ from build_splendor_icon import preview
+ preview(D)
  # 21号已有独立高细节矢量源；公共旧模板生成后必须重新应用，避免资源地块图标回退。
  from build_catan_icon import build as build_catan_icon
  build_catan_icon(refresh_preview=True)

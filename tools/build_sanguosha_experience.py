@@ -495,7 +495,7 @@ def feedback():
     ])
     # Respect the local zero music slider without changing the user's client
     # settings; the game's optional BGM uses the records channel at low volume.
-    edit('audio/start_music','music @s ~ ~ ~ 0.22','record @s ~ ~ ~ 0.10')
+    edit('audio/start_music','music @s ~ ~ ~ 0.22','record @s ~ ~ ~ 0.16')
     edit('audio/stop_music','stopsound @s music card:sanguosha.system.background','stopsound @s music card:sanguosha.system.background\nstopsound @s record card:sanguosha.system.background')
     # Normal UI/session refresh also restores players; it must not restart BGM.
     # Reload recovery owns the explicit audio restart instead.

@@ -6,7 +6,7 @@
 
 许可版本：1.1 · 更新日期：2026-12-04
 
-版权所有 © Fimel Studio 及相应贡献者。主要作者：歪浪Ylong、水晶Cesmos。
+版权所有 © Fimel Studio 及相应贡献者。主要作者：歪浪Ylong、水晶Cesmos、橙子炒面包。
 
 ### 1. 适用范围与授权
 
@@ -52,7 +52,7 @@
 
 - [Fimel Card 数据包仓库](https://github.com/FimelStudio/fimelcard-dp)
 - [Fimel Card 资源包仓库](https://github.com/FimelStudio/fimelcard-rp)
-- [Fimel Card 原作品发布页](https://studiofimel.com/#/works/fimel-card)
+- [Fimel Card 原作品发布页](https://studiofimel.com/works/fimel-card)
 
 ---
 
@@ -73,7 +73,7 @@ Subject to the conditions below, you may use, play, copy, modify, translate, por
 When modifying or redistributing the material, retain author credits, copyright notices, and the license notice. When publishing the original project, a modified version, or a work using its material, provide the following in a reasonable manner:
 
 - Original work: **Fimel Card**.
-- Original authors: **歪浪Ylong and 水晶Cesmos (Fimel Studio)**. Retain existing credits for other contributors as well.
+- Original authors: **歪浪Ylong, 水晶Cesmos and 橙子炒面包 (Fimel Studio)**. Retain existing credits for other contributors as well.
 - At least one link to an original repository or the original work's release page, listed below.
 - If you made changes, identify the release as modified and briefly describe the main changes. Do not present it as an official release or imply endorsement by the original authors.
 
@@ -106,4 +106,4 @@ This is a custom Fimel Card project license, not a standard license such as MIT 
 
 - [Fimel Card datapack repository](https://github.com/FimelStudio/fimelcard-dp)
 - [Fimel Card resource pack repository](https://github.com/FimelStudio/fimelcard-rp)
-- [Original Fimel Card release page](https://studiofimel.com/#/works/fimel-card)
+- [Original Fimel Card release page](https://studiofimel.com/works/fimel-card)

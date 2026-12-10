@@ -2,9 +2,9 @@
 
 [简体中文](README.md) | [English](README.en.md)
 
-A multiplayer card and board game datapack for Minecraft Java 26.2. Created by **歪浪Ylong and 水晶Cesmos (Fimel Studio)**.
+A multiplayer card and board game datapack for Minecraft Java 26.2. Created by **歪浪Ylong, 水晶Cesmos and 橙子炒面包 (Fimel Studio)**.
 
-[Download datapack and resource pack](https://studiofimel.com/#/works/fimel-card) · [Documentation](https://github.com/FimelStudio/fimelcard-dp/blob/main/docs/README.md) · [Datapack repository](https://github.com/FimelStudio/fimelcard-dp) · [Resource pack repository](https://github.com/FimelStudio/fimelcard-rp)
+[Download datapack and resource pack](https://studiofimel.com/works/fimel-card) · [Documentation](https://github.com/FimelStudio/fimelcard-dp/blob/main/docs/README.md) · [Datapack repository](https://github.com/FimelStudio/fimelcard-dp) · [Resource pack repository](https://github.com/FimelStudio/fimelcard-rp)
 
 All 24 games support Simplified Chinese and English (US). With the matching resource pack installed, in-game text follows each player's client language settings. Players at the same table can use different languages. Contributions to translate the project into more languages are welcome.
 

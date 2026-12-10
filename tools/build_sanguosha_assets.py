@@ -437,10 +437,19 @@ def audio():
         relative=Path(record['destination'] if record.get('ol') else Path(record['path']).relative_to('audio').as_posix().lower());dest=ASSETS/'sounds/sanguosha'/relative
         dest.parent.mkdir(parents=True,exist_ok=True)
         music=relative.as_posix()=='system/background.ogg'
-        filter_arg='loudnorm=I=-24:TP=-2:LRA=9' if music else 'loudnorm=I=-18:TP=-1.5:LRA=7'
+        # Mild Magical Athlete music measures -21.04 LUFS and plays at 0.16.
+        # Keep this music about 0.5 LU quieter at the same playback volume.
+        filter_arg='aformat=channel_layouts=mono,loudnorm=I=-21.5:TP=-2:LRA=9' if music else 'loudnorm=I=-18:TP=-1.5:LRA=7'
         stamp=ROOT/'audio_build'/relative.with_suffix('.build.json');signature=hashlib.sha256(src.read_bytes()+filter_arg.encode()).hexdigest()
         if not dest.exists() or not stamp.exists() or json.loads(stamp.read_text())['signature']!=signature:
-            subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(src),'-ac','1','-ar','44100','-af',filter_arg,'-c:a','libvorbis','-q:a','4','-map_metadata','-1',str(dest)],check=True)
+            encoding_filter=filter_arg
+            if music:
+                measured=subprocess.run(['ffmpeg','-nostdin','-hide_banner','-nostats','-i',str(src),'-af',filter_arg+':print_format=json','-f','null','-'],capture_output=True,text=True,check=True)
+                levels=json.loads(re.search(r'\{\s*"input_i"[\s\S]*?\}',measured.stderr)[0])
+                encoding_filter+=(f':measured_I={levels["input_i"]}:measured_TP={levels["input_tp"]}'
+                                  f':measured_LRA={levels["input_lra"]}:measured_thresh={levels["input_thresh"]}'
+                                  f':offset={levels["target_offset"]}:linear=true')
+            subprocess.run(['ffmpeg','-nostdin','-hide_banner','-loglevel','error','-y','-i',str(src),'-ac','1','-ar','44100','-af',encoding_filter,'-c:a','libvorbis','-q:a','4','-map_metadata','-1',str(dest)],check=True)
             write_json(stamp,{'signature':signature})
         duration=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','default=noprint_wrappers=1:nokey=1',str(dest)],text=True))
         return {'key':'sanguosha.'+relative.with_suffix('').as_posix().replace('/','.'),'file':'sanguosha/'+relative.with_suffix('').as_posix(),'ticks':math.ceil(duration*20),'music':music}

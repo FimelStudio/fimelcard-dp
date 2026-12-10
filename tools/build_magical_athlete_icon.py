@@ -11,7 +11,7 @@ from pathlib import Path
 
 from PIL import Image
 from boardgame_assets import PACK, RP, CARD, export_model
-from build_splendor_icon import render, write
+from build_splendor_icon import render, write, preview
 from game_picker_ui import ICON_PITCH,build_fonts
 
 SOURCE=RP/'.source/magical_athlete'
@@ -77,16 +77,6 @@ def register_font(image):
 
 # 现行图标改用独立SVG模板，避免旧版圆形立牌插画在生成时复活。
 SVG=i18n_read_text(Path(__file__).with_name('magical_athlete_icon.svg'), encoding='utf-8')
-
-
-def preview(folder):
-    image=Image.new('RGBA',(1024,1536),'#151725')
-    for game in range(1,24):
-        path=folder/f'{game}.png'
-        if not path.exists():path=CARD/f'textures/gui/game_icons/{game}.png'
-        with Image.open(path) as icon:
-            image.paste(icon.convert('RGBA'),(((game-1)%4)*256,((game-1)//4)*256))
-    image.save(folder/'preview.png')
 
 
 def build(publish_dir=None,force_render=False):

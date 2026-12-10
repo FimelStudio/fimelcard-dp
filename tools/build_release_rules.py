@@ -608,8 +608,8 @@ def validate():
         if hashlib.sha256(path.read_bytes()).hexdigest()!=item['sha256']:
             problems.append('hash mismatch '+str(path))
     preview=Image.open(IMAGES/'icons/preview.png')
-    if preview.size!=(1280,1280):
-        problems.append(f'icon preview should be 5 columns, got {preview.size}')
+    if preview.size!=(1536,1024):
+        problems.append(f'icon preview should be 4 rows and 6 columns, got {preview.size}')
     icon=Image.open(IMAGES/'icons/22.png').convert('RGBA')
     if icon.getpixel((0,0))[3]!=0:
         problems.append('Splendor icon corners are not transparent')

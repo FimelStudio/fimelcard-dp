@@ -1,8 +1,8 @@
-"""三国杀简约矢量图标，同步游戏、规则与每行五个的总览。"""
+"""三国杀简约矢量图标，同步游戏、规则与每行六个的总览。"""
 import base64,hashlib,json,math
 from PIL import Image
 from sanguosha_codegen import PACK,RP
-from build_splendor_icon import render
+from build_splendor_icon import render,preview
 from game_picker_ui import ICON_PITCH,build_fonts
 
 
@@ -36,12 +36,8 @@ def build():
     font.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
     build_fonts()
     for folder in folders[:2]:
-        files=sorted((p for p in folder.glob('*.png') if p.stem.isdecimal()),key=lambda p:int(p.stem))
-        preview=Image.new('RGBA',(1280,math.ceil(len(files)/5)*256),'#151725')
-        for i,path in enumerate(files):
-            with Image.open(path) as image:preview.alpha_composite(image.convert('RGBA').resize((256,256),Image.Resampling.LANCZOS),((i%5)*256,(i//5)*256))
-        preview.save(folder/'preview.png')
-    print('Updated Sanguosha vector icon, resource pack and five-column previews.')
+        preview(folder)
+    print('Updated Sanguosha vector icon, resource pack and six-column previews.')
 
 
 if __name__=='__main__':build()
