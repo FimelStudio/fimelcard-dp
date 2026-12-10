@@ -87,47 +87,81 @@ def build():
               'scoreboard players operation #bot_cost dd_ctx += #shape_groups dd_ctx']
     put('shape', shape)
 
-    tactics = ['# Public upper bounds are certain; pass/shape observations are soft evidence.',
-               'scoreboard players set #bot_control dd_ctx 0',
-               'execute if score #type dd_ctx matches 1 unless score #high dd_ctx < #unseen_single dd_ctx run scoreboard players set #bot_control dd_ctx 1',
-               'execute if score #type dd_ctx matches 2 unless score #high dd_ctx < #unseen_pair dd_ctx run scoreboard players set #bot_control dd_ctx 1',
-               '# Prefer a guaranteed re-entry when the residual hand is small.',
-               'execute if score #bot_control dd_ctx matches 1 if score #bot_total dd_ctx matches ..6 run scoreboard players remove #bot_cost dd_ctx 34',
-               '# Upstream farmer: make the landlord spend control cards. Never split bombs just to top.',
-               'execute unless score #bot_seat dd_ctx = #bot_lord dd_ctx if score #bot_next dd_ctx = #bot_lord dd_ctx if score #type dd_ctx matches 1..2 if score #bot_type dd_ctx matches 1..2 if score #high dd_ctx matches 12..15 run scoreboard players remove #bot_cost dd_ctx 30',
-               'execute unless score #bot_seat dd_ctx = #bot_lord dd_ctx if score #bot_next dd_ctx = #bot_lord dd_ctx if score #type dd_ctx matches 1..2 if score #bot_type dd_ctx matches 1..2 if score #high dd_ctx matches 14..15 run scoreboard players remove #bot_cost dd_ctx 12',
-               '# Following a high single previously declined by landlord is slightly more attractive.',
-               'execute unless score #bot_seat dd_ctx = #bot_lord dd_ctx if score #type dd_ctx matches 1 if score #bot_lord_pass dd_ctx matches 11.. unless score #high dd_ctx < #bot_lord_pass dd_ctx run scoreboard players remove #bot_cost dd_ctx 8',
-               '# Lead low singles/pairs to the next-seat teammate with one/two cards.',
-               'execute if score #bot_type dd_ctx matches 0 if score #bot_next dd_ctx = #bot_mate dd_ctx if score #bot_mate_count dd_ctx matches 1 if score #type dd_ctx matches 1 run scoreboard players remove #bot_cost dd_ctx 140',
-               'execute if score #bot_type dd_ctx matches 0 if score #bot_next dd_ctx = #bot_mate dd_ctx if score #bot_mate_count dd_ctx matches 2 if score #bot_mate_shape dd_ctx matches 2 if score #type dd_ctx matches 2 run scoreboard players remove #bot_cost dd_ctx 95',
-               '# Matching teammate\'s observed sequence is only a small preference, not proof.',
-               'execute if score #bot_type dd_ctx matches 0 if score #bot_next dd_ctx = #bot_mate dd_ctx if score #type dd_ctx matches 6..10 if score #type dd_ctx = #bot_mate_shape dd_ctx run scoreboard players remove #bot_cost dd_ctx 16',
-               '# When nobody else has a higher pair, play AA before KK to keep flexible re-entry.',
-               'execute if score #type dd_ctx matches 2 if score #bot_control dd_ctx matches 1 if score #bot_total dd_ctx matches 7.. if score #high dd_ctx matches 14..15 run function doudizhu:bot/control_pair',
-               'execute if score #bot_type dd_ctx matches 2 if score #type dd_ctx matches 2 if score #high dd_ctx matches 14 if score #left13 dd_ctx matches 2 if score #bot_total dd_ctx matches 7.. run scoreboard players remove #bot_cost dd_ctx 12',
-              ]
-    put('tactics', tactics)
-    put('control_pair', [
-        'scoreboard players set #lower_pair dd_ctx 0',
-        *[f'execute if score #left{r} dd_ctx matches 2 run scoreboard players set #lower_pair dd_ctx 1' for r in range(11, 14)],
-        'execute if score #lower_pair dd_ctx matches 1 run scoreboard players remove #bot_cost dd_ctx 80',
+    # Compare covering against passing, using public upper bounds rather than
+    # claiming the landlord owns all unseen cards. Pass evidence is only a cost.
+    risk = ['scoreboard players set #cover_risk dd_ctx 0']
+    for r in range(3, 18):
+        risk += [f'scoreboard players set #cover_rank dd_ctx {r}',
+                 f'execute if score #cover_rank dd_ctx > #cover_threshold dd_ctx if score #bot_type dd_ctx matches 1 run scoreboard players operation #cover_risk dd_ctx += #unseen{r} dd_ctx',
+                 f'execute if score #cover_rank dd_ctx > #cover_threshold dd_ctx if score #bot_type dd_ctx matches 2 if score #unseen{r} dd_ctx matches 2.. run scoreboard players add #cover_risk dd_ctx 1']
+    risk += ['execute if score #bot_enemy_min dd_ctx < #bot_len dd_ctx run scoreboard players set #cover_risk dd_ctx 0']
+    put('cover_risk', risk)
+    # Count potential runs even when some ranks have extra copies. This catches
+    # breaking a straight hidden inside pairs, or breaking a consecutive airplane.
+    patterns = ['scoreboard players set #cover_patterns dd_ctx 0']
+    for kind, copies, minimum, weight in [('straight', 1, 5, 8), ('pairs', 2, 3, 12), ('plane', 3, 2, 16)]:
+        patterns += [f'scoreboard players set #cover_{kind} dd_ctx 0']
+        for r in range(3, 15):
+            patterns += [f'execute unless score #left{r} dd_ctx matches {copies}.. run scoreboard players set #cover_{kind} dd_ctx 0',
+                         f'execute if score #left{r} dd_ctx matches {copies}.. run scoreboard players add #cover_{kind} dd_ctx 1',
+                         f'execute if score #cover_{kind} dd_ctx matches {minimum}.. run scoreboard players add #cover_patterns dd_ctx {weight}']
+    put('cover_patterns', patterns)
+    put('cover_context', [
+        'scoreboard players operation #cover_threshold dd_ctx = #bot_high dd_ctx',
+        'function doudizhu:bot/cover_risk',
+        'scoreboard players operation #cover_before dd_ctx = #cover_risk dd_ctx',
+        'execute unless score #cover_before dd_ctx matches 1.. run return 0',
+        'scoreboard players set #bot_cover dd_ctx 1',
+        'scoreboard players set #bot_friend dd_ctx 0',
+        '# Baseline shape of keeping the entire hand. Actual selections are untouched.',
+        *[f'scoreboard players set #r{r} dd_ctx 0' for r in range(3, 18)],
+        'scoreboard players set #bot_cost dd_ctx 0',
+        'function doudizhu:bot/shape',
+        'scoreboard players operation #cover_shape dd_ctx = #shape_groups dd_ctx',
+        'function doudizhu:bot/cover_patterns',
+        'scoreboard players operation #cover_patterns_before dd_ctx = #cover_patterns dd_ctx',
     ])
-    put('finish_plan', [
-        '# Bounded two-move check: can the complete residual hand be played at once?',
-        'execute if score #n dd_ctx = #bot_total dd_ctx run return 0',
-        'tag @e[tag=dd.hand,scores={dd_selected=1}] add dd.ai_candidate',
-        'scoreboard players set @e[tag=dd.hand] dd_selected 1',
-        'scoreboard players set @e[tag=dd.hand,tag=dd.ai_candidate] dd_selected 0',
-        'function doudizhu:rules/classify',
-        'execute if score #type dd_ctx matches 1.. if score #bot_control dd_ctx matches 1 if score #unseen_bombs dd_ctx matches 0 if score #unseen_rocket dd_ctx matches 0 run scoreboard players remove #bot_cost dd_ctx 220',
-        'execute if score #type dd_ctx matches 1.. run scoreboard players remove #bot_cost dd_ctx 22',
-        'scoreboard players set @e[tag=dd.hand] dd_selected 0',
-        'scoreboard players set @e[tag=dd.hand,tag=dd.ai_candidate] dd_selected 1',
-        'tag @e[tag=dd.hand] remove dd.ai_candidate',
-        '# Restore every classification scratch score for consider and subsequent candidates.',
-        'function doudizhu:rules/classify',
-    ])
+    cover = [
+        'scoreboard players set #bot_cover_ok dd_ctx 0',
+        'execute if score #n dd_ctx = #bot_total dd_ctx run scoreboard players set #bot_cover_ok dd_ctx 1',
+        'execute if score #bot_cover_ok dd_ctx matches 1 run return 0',
+        'execute if score #bot_enemy_min dd_ctx matches ..2 if score #type dd_ctx matches 13..14 run scoreboard players set #bot_cover_ok dd_ctx 1',
+        'execute unless score #type dd_ctx = #bot_type dd_ctx run return 0',
+        'scoreboard players operation #cover_threshold dd_ctx = #high dd_ctx',
+        'function doudizhu:bot/cover_risk',
+        '# Benefit: reduction in potential replies, penalizing replies still above us.',
+        'scoreboard players operation #cover_score dd_ctx = #cover_before dd_ctx',
+        'scoreboard players operation #cover_score dd_ctx -= #cover_risk dd_ctx',
+        'scoreboard players operation #cover_score dd_ctx -= #cover_risk dd_ctx',
+        'scoreboard players set #cover_weight dd_ctx 2',
+        'execute if score #type dd_ctx matches 2 run scoreboard players set #cover_weight dd_ctx 8',
+        'scoreboard players operation #cover_score dd_ctx *= #cover_weight dd_ctx',
+        'execute if score #cover_risk dd_ctx matches 0 run scoreboard players add #cover_score dd_ctx 20',
+        '# Compare residual structure to passing; charge actual pair/triple/bomb splits.',
+        'scoreboard players operation #cover_score dd_ctx += #cover_shape dd_ctx',
+        'scoreboard players operation #cover_score dd_ctx -= #shape_groups dd_ctx',
+        'function doudizhu:bot/cover_patterns',
+        'scoreboard players operation #cover_score dd_ctx += #cover_patterns dd_ctx',
+        'scoreboard players operation #cover_score dd_ctx -= #cover_patterns_before dd_ctx',
+        'scoreboard players remove #cover_score dd_ctx 15',
+        'execute if score #high dd_ctx matches 14.. run scoreboard players remove #cover_score dd_ctx 12',
+        'execute if score #high dd_ctx matches 15.. run scoreboard players remove #cover_score dd_ctx 10',
+        'execute if score #high dd_ctx matches 16.. run scoreboard players remove #cover_score dd_ctx 30',
+    ]
+    for r in range(3, 16):
+        for count, cost in [(2, 18), (3, 28), (4, 160)]:
+            cover += [f'execute if score #r{r} dd_ctx matches 1.. if score #r{r} dd_ctx < #have{r} dd_ctx if score #have{r} dd_ctx matches {count} run scoreboard players remove #cover_score dd_ctx {cost}']
+    cover += [
+        'execute if score #have16 dd_ctx matches 1 if score #have17 dd_ctx matches 1 unless score #r16 dd_ctx = #r17 dd_ctx run scoreboard players remove #cover_score dd_ctx 180',
+        '# Landlord passing a lower/equal single reduces urgency, but proves no absence.',
+        'execute if score #type dd_ctx matches 1 if score #bot_lord_pass dd_ctx matches 1.. unless score #bot_lord_pass dd_ctx > #bot_high dd_ctx run scoreboard players remove #cover_score dd_ctx 40',
+        'execute if score #bot_enemy_min dd_ctx matches ..5 run scoreboard players add #cover_score dd_ctx 20',
+        'execute if score #bot_enemy_min dd_ctx matches ..2 run scoreboard players add #cover_score dd_ctx 70',
+        'execute if score #bot_mate_count dd_ctx matches ..2 unless score #bot_enemy_min dd_ctx = #bot_len dd_ctx run scoreboard players remove #cover_score dd_ctx 40',
+        'execute if score #cover_score dd_ctx matches 1.. run scoreboard players set #bot_cover_ok dd_ctx 1',
+        'scoreboard players operation #bot_cost dd_ctx -= #cover_score dd_ctx',
+    ]
+    put('cover_evaluate', cover)
 
     strength = ['# Auction uses the 17-card own hand only; no bottom cards or opponents.',
                 'function doudizhu:bot/counts',
@@ -154,6 +188,10 @@ def build():
                  'execute if score #bid_strength dd_ctx matches 12.. run scoreboard players set #bid_target dd_ctx 2',
                  'execute if score #bid_strength dd_ctx matches 19.. run scoreboard players set #bid_target dd_ctx 3']
     put('bid_strength', strength)
+    from build_doudizhu_planner import build as build_planner
+    build_planner()
+    from build_doudizhu_policy import build as build_policy
+    build_policy()
 
 
 if __name__ == '__main__':

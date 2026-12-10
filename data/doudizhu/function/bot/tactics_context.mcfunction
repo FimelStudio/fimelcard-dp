@@ -9,3 +9,4 @@ execute if score #bot_next dd_ctx matches 99 run scoreboard players operation #b
 scoreboard players set #bot_feed_single dd_ctx 0
 execute if score #bot_next dd_ctx = #bot_mate dd_ctx if score #bot_mate_count dd_ctx matches 1 run scoreboard players set #bot_feed_single dd_ctx 1
 function doudizhu:bot/memory
+function doudizhu:bot/resource_context

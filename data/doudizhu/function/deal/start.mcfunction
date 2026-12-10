@@ -9,6 +9,9 @@ execute unless score @s dd_audio matches 0 as @a[tag=dd.audience] run function d
 data modify entity @s data.doudizhu set value {}
 execute as @e[tag=dd.actors] run scoreboard players set @s dd_ai_shape 0
 execute as @e[tag=dd.actors] run scoreboard players set @s dd_ai_pass 0
+scoreboard players set @e[tag=dd.actors] dd_factor 1
+scoreboard players set @e[tag=dd.actors] dd_dchosen 0
+scoreboard players reset @a[tag=dd.audience] dd_double_pick
 execute as @e[tag=dd.actors] run scoreboard players set @s dd_action 0
 execute as @a[tag=dd.audience] run dialog clear @s
 function doudizhu:deck/prepare

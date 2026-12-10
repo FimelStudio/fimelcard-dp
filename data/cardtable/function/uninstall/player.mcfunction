@@ -1820,3 +1820,14 @@ tag @s remove xq.tile
 tag @s remove xq.visual
 tag @s remove ct.uninstall_member
 tag @s remove ct.uninstall_pending
+scoreboard players reset @s dd_double
+scoreboard players reset @s dd_factor
+scoreboard players reset @s dd_dchosen
+scoreboard players reset @s dd_dtime
+scoreboard players reset @s dd_depoch
+scoreboard players reset @s dd_double_pick
+tag @s remove dd.plan1
+tag @s remove dd.plan2
+tag @s remove dd.plan3
+tag @s remove dd.plan_pick
+tag @s remove dd.plan4

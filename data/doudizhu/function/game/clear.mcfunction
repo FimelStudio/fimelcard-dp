@@ -30,3 +30,5 @@ scoreboard players reset @s dd_void
 scoreboard players reset @s dd_pred_phase
 scoreboard players reset @s dd_pred_round
 scoreboard players reset @s dd_pred_token
+scoreboard players reset @s dd_dtime
+scoreboard players reset @s dd_depoch

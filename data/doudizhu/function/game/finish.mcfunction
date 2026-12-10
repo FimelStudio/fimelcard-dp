@@ -25,6 +25,7 @@ execute if score @s dd_lane matches 1..2 run return run function doudizhu:duplic
 scoreboard players operation #scoring dd_ctx = @s dd_scoring
 execute if score @s dd_humans matches 4 run function doudizhu:team/score_win
 execute if score @s dd_humans matches 4 run function doudizhu:team/totals
+execute unless score @s dd_humans matches 4 unless score #scoring dd_ctx matches 1 run function doudizhu:double/score
 execute unless score @s dd_humans matches 4 as @e[tag=dd.actors] run function doudizhu:game/score
 execute unless score @s dd_humans matches 4 unless score @s dd_audio matches 0 as @a[tag=dd.audience,scores={dd_points=1..}] run function doudizhu:music/start_win
 execute unless score @s dd_humans matches 4 unless score @s dd_audio matches 0 as @a[tag=dd.audience,scores={dd_points=..-1}] run function doudizhu:music/start_lose

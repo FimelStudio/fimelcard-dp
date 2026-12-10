@@ -25,7 +25,7 @@ execute if score #hud_pov dd_ctx = #hud_out dd_ctx run function doudizhu:hud/spe
 data modify storage doudizhu:hud label set value {"translate":"fimel_card.game.10.doudizhu.hud.build.label_004","fallback":"下家 "}
 data modify storage fimel_title:io y set value -48.0d
 execute as @e[tag=dd.actor] if score @s dd_id = #hud_table dd_ctx unless score @s dd_seat = #hud_out dd_ctx if score @s dd_seat = #hud_down dd_ctx at @s run function doudizhu:hud/row
-execute if entity @e[tag=dd.current,scores={dd_counter=1,dd_state=3..4},limit=1] run function doudizhu:hud/counter
+execute if entity @e[tag=dd.current,scores={dd_counter=1,dd_state=3..5},limit=1] run function doudizhu:hud/counter
 # Hand contains per-card fonts; explicitly replace them only in the invisible half-width rewind.
 data modify storage fimel_title:io text set from storage doudizhu:ui hand
 data modify storage fimel_title:io font set value "minecraft:default_mod"

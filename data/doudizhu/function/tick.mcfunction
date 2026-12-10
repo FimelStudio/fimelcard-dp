@@ -29,4 +29,6 @@ execute as @e[type=minecraft:marker,tag=dd.controller] unless score @s ct_paused
 
 execute as @e[type=minecraft:marker,tag=dd.controller,scores={dd_state=3}] unless score @s ct_paused matches 1 unless entity @s[tag=ct.paused_return] at @s run function doudizhu:autopass/tick
 execute as @e[type=minecraft:marker,tag=dd.controller,scores={dd_state=2..3,dd_turn_clock=1..}] unless score @s ct_paused matches 1 unless entity @s[tag=ct.paused_return] at @s run function doudizhu:clock/tick
+execute as @a[tag=dd.player,scores={dd_double_pick=1..}] unless score @s ct_paused matches 1 run function doudizhu:double/handle
+execute as @e[type=minecraft:marker,tag=dd.controller,scores={dd_state=5}] unless score @s ct_paused matches 1 at @s run function doudizhu:double/tick
 function doudizhu:music/tick

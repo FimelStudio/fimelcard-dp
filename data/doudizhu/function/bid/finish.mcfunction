@@ -19,5 +19,7 @@ tellraw @a[tag=dd.audience] [{"translate":"fimel_card.game.10.doudizhu.bid.finis
 scoreboard players set @e[tag=dd.bottom] dd_selected 0
 tag @e[tag=dd.bottom] remove dd.bottom
 tag @e[tag=dd.hand] remove dd.hand
+function doudizhu:double/begin
+execute if score @s dd_state matches 5 run return 0
 function doudizhu:round/announce
 function doudizhu:system/refresh

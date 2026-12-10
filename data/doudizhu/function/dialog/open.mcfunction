@@ -3,6 +3,8 @@ execute unless entity @e[tag=dd.current,limit=1] run return 0
 # 原中文：["正在发牌，请稍候。"]
 execute if score @e[tag=dd.current,limit=1] dd_state matches 1 run tellraw @s {"translate":"fimel_card.game.10.doudizhu.dialog.open.text_001","fallback":"正在发牌，请稍候。",color:"gray"}
 execute if score @e[tag=dd.current,limit=1] dd_state matches 1 run return run function doudizhu:action/clear_context
+execute if score @e[tag=dd.current,limit=1] dd_state matches 5 run function doudizhu:double/open
+execute if score @e[tag=dd.current,limit=1] dd_state matches 5 run return run function doudizhu:action/clear_context
 execute unless score @e[tag=dd.current,limit=1] dd_state matches 2..3 run return run function doudizhu:action/clear_context
 function doudizhu:bid/can_operate
 execute unless score #can_operate dd_ctx matches 1 run return run function doudizhu:input/reject

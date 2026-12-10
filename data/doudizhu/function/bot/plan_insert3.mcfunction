@@ -1,0 +1,5 @@
+tag @e[tag=dd.hand] remove dd.plan3
+tag @e[tag=dd.hand,scores={dd_selected=1}] add dd.plan3
+scoreboard players operation #plan_cost3 dd_ctx = #bot_cost dd_ctx
+scoreboard players operation #plan_shape3 dd_ctx = #shape_groups dd_ctx
+scoreboard players operation #plan_type3 dd_ctx = #type dd_ctx

@@ -139,4 +139,12 @@ scoreboard players operation #setting_fieldbase ct_ctx += #setting_base ct_ctx
 function cardtable:settings/choice {field:11,value:1,label:{"translate":"fimel_card.game.10.doudizhu.table.settings.render_10.label_020","fallback":"开启"}}
 # 原中文：["关闭"]
 function cardtable:settings/choice {field:11,value:0,label:{"translate":"fimel_card.game.10.doudizhu.table.settings.render_10.label_019","fallback":"关闭"}}
+execute unless score @s dd_double matches 0..1 run scoreboard players set @s dd_double 0
+scoreboard players operation #setting_current ct_ctx = @s dd_double
+data modify storage cardtable:settings field12 set value {text:"出牌前加倍（10秒）：",color:"gray",extra:[]}
+scoreboard players set #setting_fieldbase ct_ctx 12000
+scoreboard players operation #setting_fieldbase ct_ctx += #setting_base ct_ctx
+execute if score @s dd_mode matches 0 run function cardtable:settings/choice {field:12,value:0,label:{text:"关闭"}}
+execute if score @s dd_mode matches 0 run function cardtable:settings/choice {field:12,value:1,label:{text:"开启"}}
+execute unless score @s dd_mode matches 0 run data modify storage cardtable:settings field12 set value {text:"出牌前加倍：仅标准3人模式可选",color:"dark_gray"}
 function cardtable:settings/show_10 with storage cardtable:settings

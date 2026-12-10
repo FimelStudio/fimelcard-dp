@@ -19,3 +19,7 @@ scoreboard players reset @s dd_action
 scoreboard players reset @s dd_drop
 
 scoreboard players reset @s dd_drop_dye
+scoreboard players reset @s dd_factor
+scoreboard players reset @s dd_dchosen
+scoreboard players reset @s dd_depoch
+scoreboard players reset @s dd_double_pick

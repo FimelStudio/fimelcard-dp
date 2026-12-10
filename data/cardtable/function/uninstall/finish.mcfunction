@@ -413,6 +413,12 @@ scoreboard objectives remove dd_classic_bid
 scoreboard objectives remove dd_count
 scoreboard objectives remove dd_counter
 scoreboard objectives remove dd_counts
+scoreboard objectives remove dd_double
+scoreboard objectives remove dd_factor
+scoreboard objectives remove dd_dchosen
+scoreboard objectives remove dd_dtime
+scoreboard objectives remove dd_depoch
+scoreboard objectives remove dd_double_pick
 scoreboard objectives remove dd_ctx
 scoreboard objectives remove dd_deckpos
 scoreboard objectives remove dd_drop
