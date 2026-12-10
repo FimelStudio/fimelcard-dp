@@ -1,4 +1,4 @@
-function sanguosha:input/context
+function sanguosha:inspect/context
 execute unless score #input_ok sgs_ctx matches 1 run return 0
 $execute unless score @s sgs_table matches $(table) run return 0
 tag @e[type=minecraft:marker,tag=sgs.inspect_target,limit=1] remove sgs.inspect_target

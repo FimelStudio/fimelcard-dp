@@ -681,8 +681,59 @@ def flights():
     put('fx/finish',['function sanguosha:fx/find','kill @e[type=minecraft:item_display,tag=sgs.fx_display]','kill @s'])
 
 
+def spectators():
+    # Read-only inspection keeps table/session validation but permits dead
+    # participants. Action callbacks still use the living-only input/context.
+    context=(ROOT/'function/input/context.mcfunction').read_text(encoding='utf8')
+    gate=f'execute unless score {A} sgs_alive matches 1 run return 0'
+    assert gate in context
+    put('inspect/context',context.replace(gate,''))
+    edit('inspect/open','function sanguosha:input/context','function sanguosha:inspect/context')
+    own='execute if score @s sgs_seat = @e[type=minecraft:marker,tag=sgs.inspect_target,limit=1] sgs_seat'
+    edit('inspect/hero',own,own+f' if score {A} sgs_alive matches 1')
+    edit('input/sync',f'execute unless score {A} sgs_alive matches 1 run return run clear @s *[minecraft:custom_data~{{sanguosha:{{mirror:1b}}}}]',
+         f'execute unless score {A} sgs_alive matches 1 run return run function sanguosha:spectator/sync')
+    edit('input/tick','execute unless score #input_ok sgs_ctx matches 1 run return 0',
+         f'execute if entity @s[tag=sgs.player,tag=ct.player] if score {A} sgs_alive matches 0 run function sanguosha:spectator/sync\nexecute unless score #input_ok sgs_ctx matches 1 run return 0')
+    path=ROOT/'function/input/dropped.mcfunction'
+    put('input/dropped','execute if data storage sanguosha:input dropped{spectator_exit:1b} run return run function sanguosha:spectator/exit with storage sanguosha:input dropped\n'+path.read_text(encoding='utf8'))
+    put('spectator/sync',[
+        f'execute unless score {A} sgs_alive matches 0 run return 0',
+        'execute unless entity @s[tag=sgs.player,tag=ct.player] run return 0',
+        f'execute unless score @s ct_id = {C} ct_id run return 0',
+        f'execute unless score @s ct_session = {C} ct_session run return 0',
+        *[f'execute if items entity @s {slot} *[minecraft:custom_data~{{sanguosha:{{spectator_exit:1b}}}}] run return 0' for slot in ('hotbar.*','inventory.*','weapon.offhand')],
+        'clear @s *[minecraft:custom_data~{sanguosha:{mirror:1b}}]',
+        'execute store result storage sanguosha:input spectator.table int 1 run scoreboard players get @s ct_id',
+        'execute store result storage sanguosha:input spectator.owner int 1 run scoreboard players get @s sgs_seat',
+        'execute store result storage sanguosha:input spectator.session int 1 run scoreboard players get @s ct_session',
+        'function sanguosha:spectator/item with storage sanguosha:input spectator',
+    ])
+    stack='minecraft:paper[minecraft:item_model="card:sanguosha/back",minecraft:max_stack_size=1,minecraft:custom_name='+js({'text':'已阵亡，按Q退出对局','color':'yellow','italic':False})+',minecraft:lore='+js([
+        {'text':'仍可右键查看桌面公开牌，不能发动技能。','color':'white','italic':False},
+        {'text':'退出后不再接收本局信息与音乐，可加入其他牌桌。','color':'white','italic':False},
+        {'text':'','color':'yellow','italic':False,'extra':[{'keybind':'key.drop'},{'text':' 退出对局'}]},
+    ])+',minecraft:custom_data={sanguosha:{mirror:1b,spectator_exit:1b,table:$(table),owner:$(owner),session:$(session)}}]'
+    put('spectator/item',[
+        '$execute unless items entity @s hotbar.8 * run return run item replace entity @s hotbar.8 with '+stack,
+        '$give @s '+stack,
+    ])
+    put('spectator/exit',[
+        'function sanguosha:inspect/context','execute unless score #input_ok sgs_ctx matches 1 run return 0',
+        f'execute unless score {A} sgs_alive matches 0 run return 0',
+        '$execute unless score @s ct_id matches $(table) run return 0',
+        '$execute unless score @s ct_session matches $(session) run return 0',
+        '$execute unless score @s sgs_seat matches $(owner) run return 0',
+        'dialog clear @s','title @s clear','title @s actionbar {text:""}',
+        'function sanguosha:player/clear_state',
+        'function cardtable:seat/remove_player',
+        f'execute as {C} at @s run function cardtable:session/check_table',
+        msg('已退出本局三国杀，可以加入其他牌桌。','yellow'),
+    ])
+
+
 def build():
-    controls();zone_cards();targets();responses();feedback();flights()
+    controls();zone_cards();targets();responses();feedback();flights();spectators()
 
 
 if __name__=='__main__':build()

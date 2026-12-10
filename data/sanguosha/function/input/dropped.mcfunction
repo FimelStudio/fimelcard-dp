@@ -3,6 +3,7 @@ execute if score @s ct_paused matches 1 run return 0
 execute if entity @s[type=minecraft:item,tag=ct.paused_return] run return 0
 execute on origin if score @s ct_paused matches 1 run return 0
 # table-pause: end
+execute if data storage sanguosha:input dropped{spectator_exit:1b} run return run function sanguosha:spectator/exit with storage sanguosha:input dropped
 function sanguosha:input/context
 execute unless score #input_ok sgs_ctx matches 1 run return 0
 function sanguosha:input/validate_mirror with storage sanguosha:input dropped
