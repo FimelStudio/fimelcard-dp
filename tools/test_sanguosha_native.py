@@ -711,6 +711,32 @@ def main():
         code+=[f'scoreboard players set {C} sgs_wait 0',f'data remove entity {C} data.sgs.prompt']
     from sanguosha_expansion_tests import scenarios
     code+=scenarios(C,A,T,check)
+    # Both visual rows are bottom-to-top, unlike deck[0], which draws first.
+    code += [f'data modify entity {C} data.sgs.guanxing set value {{layout:2,top:[],bottom:[]}}',
+             f'data modify entity {C} data.sgs.deck set value [{{id:1}},{{id:2}},{{id:3}},{{id:4}},{{id:5}},{{id:6}},{{id:7}}]',
+             'scoreboard players set #gx_left sgs_ctx 5','function sanguosha:skill/guanxing_draw']
+    for index,id in enumerate((5,4,3,2,1)):
+        code+=[f'execute store result score #gx_test sgs_ctx run data get entity {C} data.sgs.guanxing.top[{index}].id']
+        code+=check(f'score #gx_test sgs_ctx matches {id}',f'guanxing_initial_visual_order_{index}')
+    code += ['function sanguosha:skill/guanxing_pick {id:2,from:"top",zone:"bottom"}',
+             'function sanguosha:skill/guanxing_pick {id:4,from:"top",zone:"bottom"}',
+             'function sanguosha:skill/guanxing_pick {id:2,from:"bottom",zone:"top"}',
+             'function sanguosha:skill/guanxing_pick {id:5,from:"top",zone:"bottom"}',
+             'function sanguosha:skill/guanxing_done']
+    for index,id in enumerate((2,1,3,6,7,5,4)):
+        code+=[f'execute store result score #gx_test sgs_ctx run data get entity {C} data.sgs.deck[{index}].id']
+        code+=check(f'score #gx_test sgs_ctx matches {id}',f'guanxing_completed_draw_order_{index}')
+    for name,state,expected_order in (
+        ('unchanged','{layout:2,top:[{id:3},{id:2},{id:1}],bottom:[]}',(1,2,3,6,7)),
+        ('all_bottom','{layout:2,top:[],bottom:[{id:1},{id:2},{id:3}]}',(6,7,3,2,1)),
+        ('legacy','{top:[{id:1}],remaining:[{id:2},{id:3}],bottom:[{id:4},{id:5}]}',(1,2,3,6,7,4,5)),
+    ):
+        code += [f'data modify entity {C} data.sgs.guanxing set value '+state,
+                 f'data modify entity {C} data.sgs.deck set value [{{id:6}},{{id:7}}]',
+                 'function sanguosha:skill/guanxing_done']
+        for index,id in enumerate(expected_order):
+            code+=[f'execute store result score #gx_test sgs_ctx run data get entity {C} data.sgs.deck[{index}].id']
+            code+=check(f'score #gx_test sgs_ctx matches {id}',f'guanxing_{name}_order_{index}')
     # Parse every expanded macro, rather than relying on Python string checks.
     for index,path in enumerate(sorted((PACK/'data/sanguosha/function').rglob('*.mcfunction'))):
         # Fixed literal variants are parsed exhaustively by test_function_compaction.py.
@@ -720,7 +746,7 @@ def main():
         if not variables:continue
         params=dict(FRAME,**{'index':0,'id':1,'slot':'weapon','key':'caocao','n':1,'to':0,'table':9876,'owner':1,'epoch':1,
                     'model':'back','scale':1,'x':0,'y':0,'z':0,'yaw':0,'seat':1,'code':1,'command':1,
-                    'slice':0,'row':0,'panel':1,'count':1,'maximum':4,'hp':4,'before':0,'size':22,
+                    'slice':0,'row':0,'panel':1,'count':1,'maximum':4,'hp':4,'before':0,'size':22,'from':'top','base':1100,
                     'name':'曹操','description':{'text':'说明'},'label':{'text':'示例'},'text':{'text':'提示'},
                     'origin':'default','align':'middle','color':'white','min_cards':0,'max_cards':160,'min_targets':0,'max_targets':8,
                     'event':dict(FRAME),'profile':{'id':[0,0,0,1]},'title':{'text':'示例'},'body':[],

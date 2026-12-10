@@ -292,24 +292,63 @@ def build():
         'execute store result storage sanguosha:ui equipped_button.code int 1 run scoreboard players get #equip_code sgs_ctx',
         'function sanguosha:ui/button with storage sanguosha:ui equipped_button',
     ])
+    for obsolete in ('guanxing_loop','guanxing_buttons'):
+        (ROOT/'function/ui'/(obsolete+'.mcfunction')).unlink(missing_ok=True)
     put('ui/prompt_guanxing',[
-        f'data modify storage sanguosha:ui choices set from entity {C} data.sgs.guanxing.remaining',
-        'function sanguosha:ui/guanxing_loop',button('完成观星',14),
+        'function sanguosha:skill/guanxing_layout',
+        'data modify storage sanguosha:ui dialog.title set value {text:"三国杀 · 观星",color:"gold"}',
+        'data modify storage sanguosha:ui dialog.body set value []',
+        'function sanguosha:ui/text '+js({'text':{'text':'牌顶区（右端最先摸到）','color':'gold'}}),
+        'function sanguosha:ui/guanxing_row {zone:"top",base:1100}',
+        'function sanguosha:ui/text '+js({'text':{'text':'牌底区（左端位于整个牌堆最底部）','color':'aqua'}}),
+        'function sanguosha:ui/guanxing_row {zone:"bottom",base:900}',
+        button('完成观星',14),
+        'function sanguosha:ui/text '+js({'text':{'text':'操作：点击上方牌面，移到下方牌底区；点击下方牌面，返回上方牌顶区。移动的牌追加到目标行最右侧，可来回移动调整顺序。两行均从左到右按“底→顶”排列；上方最右侧的牌最先摸到，下方最左侧的牌最后摸到。确认排列后点击“完成观星”。','color':'white'}}),
     ])
-    put('ui/guanxing_loop',[
-        'execute unless data storage sanguosha:ui choices[0] run return 0',
-        'data modify storage sanguosha:ui gx set from storage sanguosha:ui choices[0]','data remove storage sanguosha:ui choices[0]',
-        'function sanguosha:ui/guanxing_buttons with storage sanguosha:ui gx','function sanguosha:ui/guanxing_loop',
+    put('ui/guanxing_row',[
+        f'$data modify storage sanguosha:ui gx_cards set from entity {C} data.sgs.guanxing.$(zone)',
+        '$scoreboard players set #gx_base sgs_ctx $(base)',
+        'data modify storage sanguosha:ui grid set value {text:"",extra:[]}',
+        'scoreboard players set #gx_slice sgs_ctx 0',
+        'function sanguosha:ui/guanxing_slices',
+        'data modify storage sanguosha:ui dialog.body append value {type:"minecraft:plain_message",width:470,contents:{text:""}}',
+        'data modify storage sanguosha:ui dialog.body[-1].contents set from storage sanguosha:ui grid',
     ])
-    put('ui/guanxing_buttons',[
-        '$scoreboard players set #gx sgs_ctx $(id)','scoreboard players add #gx sgs_ctx 900',
-        '$data modify storage sanguosha:ui gx_button set value {label:{text:"$(label) → 顶"},code:0}',
-        'execute store result storage sanguosha:ui gx_button.code int 1 run scoreboard players get #gx sgs_ctx',
-        'function sanguosha:ui/button with storage sanguosha:ui gx_button',
-        'scoreboard players add #gx sgs_ctx 200',
-        '$data modify storage sanguosha:ui gx_button.label set value {text:"$(label) → 底"}',
-        'execute store result storage sanguosha:ui gx_button.code int 1 run scoreboard players get #gx sgs_ctx',
-        'function sanguosha:ui/button with storage sanguosha:ui gx_button',
+    put('ui/guanxing_slices',[
+        'execute store result storage sanguosha:ui gx_cell.slice int 1 run scoreboard players get #gx_slice sgs_ctx',
+        'scoreboard players set #gx_index sgs_ctx 0',
+        *['function sanguosha:ui/guanxing_cell']*5,
+        # Keep both rows eight lines tall even when every card is in one row.
+        'execute unless data storage sanguosha:ui gx_cards[0] run data modify storage sanguosha:ui grid.extra append value {text:" "}',
+        'execute if score #gx_slice sgs_ctx matches ..6 run data modify storage sanguosha:ui grid.extra append value '+js({'text':'\n'}),
+        'scoreboard players add #gx_slice sgs_ctx 1',
+        'execute if score #gx_slice sgs_ctx matches ..7 run function sanguosha:ui/guanxing_slices',
+    ])
+    put('ui/guanxing_cell',[
+        'execute store result storage sanguosha:ui gx_cell.index int 1 run scoreboard players get #gx_index sgs_ctx',
+        'function sanguosha:ui/guanxing_read with storage sanguosha:ui gx_cell',
+        'scoreboard players add #gx_index sgs_ctx 1',
+    ])
+    put('ui/guanxing_read',[
+        '$execute unless data storage sanguosha:ui gx_cards[$(index)] run return 0',
+        '$data modify storage sanguosha:ui gx_card set from storage sanguosha:ui gx_cards[$(index)]',
+        '$data modify storage sanguosha:ui gx_card.slice set value $(slice)',
+        'function sanguosha:ui/guanxing_fragment with storage sanguosha:ui gx_card',
+    ])
+    put('ui/guanxing_fragment',[
+        'data modify storage sanguosha:ui fragment set value {text:"",font:"card:sanguosha/dialog",color:"white",shadow_color:0,click_event:{action:"run_command",command:""},hover_event:{action:"show_text",value:{text:""}}}',
+        '$data modify storage sanguosha:ui fragment.text set from storage sanguosha:catalog public_glyphs.c$(id)[$(slice)]',
+        '$data modify storage sanguosha:ui fragment.hover_event.value set from storage sanguosha:catalog messages.cards.c$(id).hover_event.value',
+        'scoreboard players operation #gx_code sgs_ctx = #gx_base sgs_ctx',
+        '$scoreboard players add #gx_code sgs_ctx $(id)',
+        'data modify storage sanguosha:ui gx_allowed set value {code:0}',
+        'execute store result storage sanguosha:ui gx_allowed.code int 1 run scoreboard players get #gx_code sgs_ctx',
+        f'$execute if predicate {{condition:"minecraft:value_check",value:$(slice),range:0}} run data modify entity {A} data.sgs.allowed append from storage sanguosha:ui gx_allowed',
+        'scoreboard players operation #ui_code sgs_ctx = #ui_base sgs_ctx',
+        'scoreboard players operation #ui_code sgs_ctx += #gx_code sgs_ctx',
+        'execute store result storage sanguosha:ui gx_cell.command int 1 run scoreboard players get #ui_code sgs_ctx',
+        'function sanguosha:ui/fragment_command with storage sanguosha:ui gx_cell',
+        'data modify storage sanguosha:ui grid.extra append from storage sanguosha:ui fragment',
     ])
     put('ui/prompt_grace',[
         f'data modify storage sanguosha:ui cards set from entity {C} data.sgs.market',
@@ -530,11 +569,12 @@ def build():
         'function sanguosha:prompt/accept',
     ])
     for zone,base in [('top',900),('bottom',1100)]:
+        source_zone='bottom' if zone=='top' else 'top'
         put('ui/click_gx_'+zone,[
             f'execute unless score @s sgs_seat = {C} sgs_need run return 0',
             f'execute unless data entity {C} data.sgs.prompt{{prompt_kind:"guanxing"}} run return 0',
             'scoreboard players operation #gx_id sgs_ctx = #code sgs_ctx',f'scoreboard players remove #gx_id sgs_ctx {base}',
-            f'data modify storage sanguosha:ui picked set value {{id:0,zone:"{zone}"}}',
+            f'data modify storage sanguosha:ui picked set value {{id:0,zone:"{zone}",from:"{source_zone}"}}',
             'execute store result storage sanguosha:ui picked.id int 1 run scoreboard players get #gx_id sgs_ctx',
             'function sanguosha:skill/guanxing_pick with storage sanguosha:ui picked','function sanguosha:ui/open',
         ])

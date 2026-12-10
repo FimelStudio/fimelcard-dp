@@ -168,31 +168,67 @@ def build():
         'function sanguosha:system/bump',
     ])
     put('skill/guanxing',[
-        f'data modify entity {C} data.sgs.guanxing set value {{remaining:[],top:[],bottom:[]}}',
+        f'data modify entity {C} data.sgs.guanxing set value {{layout:2,top:[],bottom:[]}}',
         'scoreboard players set #gx_left sgs_ctx 0',
         f'execute as {B} if score @s sgs_alive matches 1 run scoreboard players add #gx_left sgs_ctx 1',
         'execute if score #gx_left sgs_ctx matches 6.. run scoreboard players set #gx_left sgs_ctx 5',
         'function sanguosha:skill/guanxing_draw',
-        *prompt('guanxing','观星：依次选择牌放到牌堆顶或底；未选择的牌按原序放回顶端。','skill/guanxing_done','skill/guanxing_done',actor='$(actor)'),
+        *prompt('guanxing','观星：点击牌面，在牌顶区与牌底区之间移动。','skill/guanxing_done','skill/guanxing_done',actor='$(actor)'),
     ])
     put('skill/guanxing_draw',[
         'execute if score #gx_left sgs_ctx matches ..0 run return 0','scoreboard players remove #gx_left sgs_ctx 1',
         'function sanguosha:deck/refill',f'execute unless data entity {C} data.sgs.deck[0] run return 0',
-        f'data modify entity {C} data.sgs.guanxing.remaining append from entity {C} data.sgs.deck[0]',
+        # Both visible rows run bottom-to-top, left-to-right. Keep the next
+        # draw at the right edge without changing the untouched deck order.
+        f'data modify entity {C} data.sgs.guanxing.top prepend from entity {C} data.sgs.deck[0]',
         f'data remove entity {C} data.sgs.deck[0]','function sanguosha:skill/guanxing_draw',
     ])
     put('skill/guanxing_pick',[
-        f'$execute unless data entity {C} data.sgs.guanxing.remaining[{{id:$(id)}}] run return 0',
-        f'$data modify entity {C} data.sgs.guanxing.$(zone) append from entity {C} data.sgs.guanxing.remaining[{{id:$(id)}}]',
-        f'$data remove entity {C} data.sgs.guanxing.remaining[{{id:$(id)}}]',
+        f'$execute unless data entity {C} data.sgs.guanxing.$(from)[{{id:$(id)}}] run return 0',
+        f'$data modify entity {C} data.sgs.guanxing.$(zone) append from entity {C} data.sgs.guanxing.$(from)[{{id:$(id)}}]',
+        f'$data remove entity {C} data.sgs.guanxing.$(from)[{{id:$(id)}}]',
         'function sanguosha:system/bump',
     ])
-    put('skill/guanxing_done',[
+    # Convert a pending pre-update selection once, preserving its old outcome.
+    put('skill/guanxing_layout',[
+        f'execute if data entity {C} data.sgs.guanxing{{layout:2}} run return 0',
         f'data modify entity {C} data.sgs.guanxing.top append from entity {C} data.sgs.guanxing.remaining[]',
-        f'data modify entity {C} data.sgs.guanxing.top append from entity {C} data.sgs.deck[]',
-        f'data modify entity {C} data.sgs.guanxing.top append from entity {C} data.sgs.guanxing.bottom[]',
-        f'data modify entity {C} data.sgs.deck set from entity {C} data.sgs.guanxing.top',
+        'function sanguosha:skill/guanxing_reverse {zone:"top"}',
+        'function sanguosha:skill/guanxing_reverse {zone:"bottom"}',
+        f'data remove entity {C} data.sgs.guanxing.remaining',
+        f'data modify entity {C} data.sgs.guanxing.layout set value 2',
+    ])
+    # Supply the zone explicitly before recursing; it must not depend on a
+    # stale UI row when a prompt is accepted without reopening its dialog.
+    put('skill/guanxing_reverse',[
+        '$data modify storage sanguosha:ui gx_migration set value {zone:"$(zone)"}',
+        'data modify storage sanguosha:ui gx_reversed set value []',
+        'function sanguosha:skill/guanxing_reverse_loop with storage sanguosha:ui gx_migration',
+        f'$data modify entity {C} data.sgs.guanxing.$(zone) set from storage sanguosha:ui gx_reversed',
+    ])
+    put('skill/guanxing_reverse_loop',[
+        f'$execute unless data entity {C} data.sgs.guanxing.$(zone)[-1] run return 0',
+        f'$data modify storage sanguosha:ui gx_reversed append from entity {C} data.sgs.guanxing.$(zone)[-1]',
+        f'$data remove entity {C} data.sgs.guanxing.$(zone)[-1]',
+        'function sanguosha:skill/guanxing_reverse_loop with storage sanguosha:ui gx_migration',
+    ])
+    put('skill/guanxing_done',[
+        'function sanguosha:skill/guanxing_layout',
+        'function sanguosha:skill/guanxing_restore_top',
+        'function sanguosha:skill/guanxing_restore_bottom',
         f'data remove entity {C} data.sgs.guanxing','function sanguosha:system/bump',
+    ])
+    put('skill/guanxing_restore_top',[
+        f'execute unless data entity {C} data.sgs.guanxing.top[0] run return 0',
+        f'data modify entity {C} data.sgs.deck prepend from entity {C} data.sgs.guanxing.top[0]',
+        f'data remove entity {C} data.sgs.guanxing.top[0]',
+        'function sanguosha:skill/guanxing_restore_top',
+    ])
+    put('skill/guanxing_restore_bottom',[
+        f'execute unless data entity {C} data.sgs.guanxing.bottom[-1] run return 0',
+        f'data modify entity {C} data.sgs.deck append from entity {C} data.sgs.guanxing.bottom[-1]',
+        f'data remove entity {C} data.sgs.guanxing.bottom[-1]',
+        'function sanguosha:skill/guanxing_restore_bottom',
     ])
     put('skill/yiji_offers',[
         '$scoreboard players set #yiji_left sgs_ctx $(amount)',

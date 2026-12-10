@@ -466,19 +466,61 @@ public class SanguoshaPlayTest extends TestFunctionLoader {
         eq("completed_skill_choice_closes_dialog",one.observedConnection.clearedDialogs,cleared+1);
         check("completed_skill_choice_finishes_wait","score "+C+" sgs_wait matches 0");
 
+        for(int hero:List.of(11,42))guanxingChecks(hero);
+        resetAction();
+    }
+    void guanxingRow(int bodyIndex,int base,List<Integer> ids,String label) {
+        var row=(PlainMessage)one.lastDialog.common().body().get(bodyIndex);
+        java.util.List<Integer> offered=new java.util.ArrayList<>();
+        row.contents().visit((style,text)->{
+            if(style.getClickEvent() instanceof ClickEvent.RunCommand click) {
+                offered.add(Integer.parseInt(click.command().substring(click.command().lastIndexOf(' ')+1))%10000);
+                if(!(style.getHoverEvent() instanceof net.minecraft.network.chat.HoverEvent.ShowText hover) || hover.value().getString().isBlank())throw new AssertionError("Missing Guanxing card description");
+                if(!(style.getFont() instanceof net.minecraft.network.chat.FontDescription.Resource font) || !font.id().toString().equals("card:sanguosha/dialog"))throw new AssertionError("Guanxing does not reuse card glyphs");
+            }
+            return Optional.<Boolean>empty();
+        },Style.EMPTY);
+        java.util.List<Integer> expected=new java.util.ArrayList<>();
+        for(int slice=0;slice<8;slice++)for(int id:ids)expected.add(base+id);
+        eq(label,offered.equals(expected)?1:0,1);
+    }
+    void guanxingClick(int code,String label) {
+        int nonce=cmd("scoreboard players get "+P1+" sgs_nonce");
+        String published=dialogCommand(one,"trigger sgs_ui set "+(nonce*10000+code));
+        int cleared=one.observedConnection.clearedDialogs,shown=one.shown;
+        command(one.createCommandSourceStack(),published);as(P1,"sanguosha:ui/receive");
+        eq(label+"_no_close_packet",one.observedConnection.clearedDialogs,cleared);
+        eq(label+"_same_callback_refresh",one.shown,shown+1);
+    }
+    void guanxingChecks(int hero) {
+        String label="guanxing_hero_"+hero;
         resetAction();as(P1,"sanguosha:input/context");
-        cmd("data modify entity "+C+" data.sgs.guanxing set value {remaining:[],top:[],bottom:[]}");
-        for(int id:List.of(1,2))cmd("data modify entity "+C+" data.sgs.guanxing.remaining append from storage sanguosha:catalog cards[{id:"+id+"}]");
+        cmd("scoreboard players set "+A+" sgs_hero "+hero);
+        cmd("data modify storage sanguosha:ui gx_saved_deck set from entity "+C+" data.sgs.deck");
+        cmd("data modify entity "+C+" data.sgs.deck set value [{id:6},{id:7}]");
+        cmd("data modify entity "+C+" data.sgs.guanxing set value {layout:2,top:[],bottom:[]}");
+        for(int id:List.of(5,4,3,2,1))cmd("data modify entity "+C+" data.sgs.guanxing.top append from storage sanguosha:catalog cards[{id:"+id+"}]");
         cmd("data modify entity "+C+" data.sgs.prompt set value {actor:1,source:1,target:3,prompt_kind:\"guanxing\",skill:\"guanxing\",accept:\"sanguosha:skill/guanxing_done\",reject:\"sanguosha:skill/guanxing_done\",prompt_text:{text:\"观星\"}}");
         cmd("scoreboard players set "+C+" sgs_wait 1");cmd("scoreboard players set "+C+" sgs_need 1");
         as(P1,"sanguosha:ui/open");
-        continuousClick(one,P1,901,"guanxing_first_card_to_top");
-        continuousClick(one,P1,1102,"guanxing_second_card_to_bottom");
-        check("guanxing_continuous_order_is_preserved","data entity "+C+" data.sgs.guanxing{remaining:[],top:[{id:1}],bottom:[{id:2}]}");
-        cleared=one.observedConnection.clearedDialogs;
-        clickCurrent(one,P1,14);
-        eq("finished_guanxing_closes_dialog",one.observedConnection.clearedDialogs,cleared+1);
-        resetAction();
+        eq(label+"_only_finish_button",((net.minecraft.server.dialog.MultiActionDialog)one.lastDialog).actions().size(),1);
+        var body=one.lastDialog.common().body();
+        eq(label+"_instructions_are_last",((PlainMessage)body.get(body.size()-1)).contents().getString().contains("底→顶")?1:0,1);
+        guanxingRow(1,1100,List.of(5,4,3,2,1),label+"_initial_top");
+        guanxingRow(3,900,List.of(),label+"_initial_bottom_empty");
+        guanxingClick(1102,label+"_move_two_down");guanxingClick(1104,label+"_move_four_down");
+        guanxingRow(3,900,List.of(2,4),label+"_bottom_order");
+        guanxingClick(902,label+"_return_two_up");
+        guanxingRow(1,1100,List.of(5,3,1,2),label+"_return_appends_on_right");
+        guanxingClick(1105,label+"_move_five_down");
+        guanxingRow(1,1100,List.of(3,1,2),label+"_final_top");
+        guanxingRow(3,900,List.of(4,5),label+"_final_bottom");
+        int cleared=one.observedConnection.clearedDialogs;clickCurrent(one,P1,14);
+        eq(label+"_finish_closes_dialog",one.observedConnection.clearedDialogs,cleared+1);
+        int index=0;
+        for(int id:List.of(2,1,3,6,7,5,4))eq(label+"_deck_"+index,cmd("data get entity "+C+" data.sgs.deck["+(index++)+"].id"),id);
+        eq(label+"_card_count_preserved",cmd("data get entity "+C+" data.sgs.deck"),7);
+        cmd("data modify entity "+C+" data.sgs.deck set from storage sanguosha:ui gx_saved_deck");
     }
     void spectatorDeath(int seat) {
         as(C,"sanguosha:system/context");
@@ -1118,7 +1160,7 @@ public class SanguoshaPlayTest extends TestFunctionLoader {
             cmd("scoreboard players set "+C+" sgs_music 1");cmd("scoreboard players set "+P1+" sgs_musicttl 0");
             int musicBefore=one.observedConnection.recordSounds;as(P1,"sanguosha:audio/tick");
             eq("bgm_uses_audible_records_channel",one.observedConnection.recordSounds,musicBefore+1);
-            eq("bgm_volume_is_quiet",one.observedConnection.lastRecordVolume<=0.10f?1:0,1);
+            eq("bgm_volume_matches_mild_track",Math.abs(one.observedConnection.lastRecordVolume-0.16f)<0.0001f?1:0,1);
             int musicDuration=cmd("scoreboard players get "+P1+" sgs_musicttl");
             int musicStarted=cmd("scoreboard players get "+P1+" sgs_musicat");
             int refreshStops=one.observedConnection.stoppedSounds;

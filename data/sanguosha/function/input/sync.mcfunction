@@ -5,7 +5,7 @@ tag @s add sgs.operator
 scoreboard players operation #input_seat sgs_ctx = @s sgs_seat
 tag @e[type=minecraft:marker,tag=sgs.actor,limit=1] remove sgs.actor
 execute as @e[type=minecraft:marker,tag=sgs.board] if score @s sgs_seat = #input_seat sgs_ctx run tag @s add sgs.actor
-execute unless score @e[type=minecraft:marker,tag=sgs.actor,limit=1] sgs_alive matches 1 run return run clear @s *[minecraft:custom_data~{sanguosha:{mirror:1b}}]
+execute unless score @e[type=minecraft:marker,tag=sgs.actor,limit=1] sgs_alive matches 1 run return run function sanguosha:spectator/sync
 execute if items entity @s inventory.0 *[minecraft:custom_data~{sanguosha:{mirror:1b}}] run item replace entity @s inventory.0 with minecraft:air
 execute if items entity @s inventory.1 *[minecraft:custom_data~{sanguosha:{mirror:1b}}] run item replace entity @s inventory.1 with minecraft:air
 execute if items entity @s inventory.2 *[minecraft:custom_data~{sanguosha:{mirror:1b}}] run item replace entity @s inventory.2 with minecraft:air

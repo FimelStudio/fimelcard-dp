@@ -4,6 +4,7 @@ execute if entity @s[type=minecraft:item,tag=ct.paused_return] run return 0
 execute on origin if score @s ct_paused matches 1 run return 0
 # table-pause: end
 function sanguosha:input/context
+execute if entity @s[tag=sgs.player,tag=ct.player] if score @e[type=minecraft:marker,tag=sgs.actor,limit=1] sgs_alive matches 0 run function sanguosha:spectator/sync
 execute unless score #input_ok sgs_ctx matches 1 run return 0
 execute if score @s sgs_notice matches 1.. run scoreboard players remove @s sgs_notice 1
 execute if score @s sgs_aimttl matches 1.. run scoreboard players remove @s sgs_aimttl 1
