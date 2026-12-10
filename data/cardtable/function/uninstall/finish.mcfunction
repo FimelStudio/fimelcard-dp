@@ -395,6 +395,8 @@ scoreboard objectives remove dc_wg3
 scoreboard objectives remove dc_wi
 scoreboard objectives remove dc_winter
 scoreboard objectives remove dc_wset
+scoreboard objectives remove dd_ai_shape
+scoreboard objectives remove dd_ai_pass
 scoreboard objectives remove dd_action
 scoreboard objectives remove dd_audio
 scoreboard objectives remove dd_auto_seat

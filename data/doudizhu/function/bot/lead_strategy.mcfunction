@@ -1,5 +1,7 @@
 # 主动领出：对手报单时，尽量用非单张牌型阻止其直接出完。
 execute if score #bot_enemy_min dd_ctx matches 1 if score #type dd_ctx matches 1 run scoreboard players add #bot_cost dd_ctx 100
+execute if score #bot_enemy_min dd_ctx matches 1 if score #type dd_ctx matches 1 unless score #bot_feed_single dd_ctx matches 1 run function doudizhu:bot/emergency
+execute if score #bot_enemy_min dd_ctx matches 1 if score #type dd_ctx matches 1 run return 0
 # 只针对单张、对子、三张及三带；长顺子等连牌不因最高点大而受罚。
 execute unless score #type dd_ctx matches 1..5 run return 0
 execute unless score #high dd_ctx matches 14..17 run return 0

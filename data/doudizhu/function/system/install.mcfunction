@@ -24,3 +24,5 @@ scoreboard objectives add dd_action trigger
 scoreboard objectives add dd_drop minecraft.dropped:minecraft.book
 scoreboard players set #version dd_ctx 1
 scoreboard players set #clock dd_ctx 0
+scoreboard objectives add dd_ai_shape dummy
+scoreboard objectives add dd_ai_pass dummy

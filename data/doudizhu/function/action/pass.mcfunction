@@ -8,6 +8,7 @@ execute unless score @s dd_seat = @e[tag=dd.current,limit=1] dd_turn run return 
 # 原中文：["你是本轮领出者，必须出牌。"]
 execute if score @e[tag=dd.current,limit=1] dd_type matches 0 run tellraw @s {"translate":"fimel_card.game.10.doudizhu.action.pass.text_001","fallback":"你是本轮领出者，必须出牌。",color:"red"}
 execute if score @e[tag=dd.current,limit=1] dd_type matches 0 run return 0
+function doudizhu:bot/observe_pass
 scoreboard players set #submitted dd_ctx 1
 function doudizhu:visual/clear_seat
 function doudizhu:hud/record_pass

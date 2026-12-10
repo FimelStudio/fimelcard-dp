@@ -17,6 +17,7 @@ execute if score #type dd_ctx = @e[tag=dd.current,limit=1] dd_type if score #n d
 # 原中文：["所选牌不能压过上一手。"]
 execute unless score #beats dd_ctx matches 1 run tellraw @s {"translate":"fimel_card.game.10.doudizhu.action.play.text_002","fallback":"所选牌不能压过上一手。",color:"red"}
 execute unless score #beats dd_ctx matches 1 run return 0
+function doudizhu:bot/observe_play
 scoreboard players set #submitted dd_ctx 1
 function doudizhu:visual/play
 function doudizhu:hud/record_play
