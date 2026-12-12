@@ -25,4 +25,5 @@ execute if score @s ct_game matches 23 run scoreboard players set #chair_min ct_
 # 飞行棋关闭电脑补位时须给至少两名真人留座。
 execute if score @s ct_game matches 15 if score @s ac_fill matches 2 run scoreboard players set #chair_min ct_ctx 2
 execute if score @s ct_game matches 24 run scoreboard players set #chair_min ct_ctx 2
-execute if score @s ct_game matches 24 if score @s ct_capacity matches 8 unless score @s sgs_mode matches 1 run scoreboard players set #chair_min ct_ctx 5
+execute if score @s ct_game matches 24 if score @s ct_capacity matches 8 if score @s sgs_mode matches 0 run scoreboard players set #chair_min ct_ctx 5
+execute if score @s ct_game matches 24 if score @s sgs_mode matches 2 run scoreboard players set #chair_min ct_ctx 3

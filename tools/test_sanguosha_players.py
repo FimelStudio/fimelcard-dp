@@ -13,7 +13,7 @@ def main():
     parser.add_argument('--version',default='26.2-Fabric_0.19.3')
     parser.add_argument('--java',type=Path,default=Path.home()/'AppData/Roaming/.minecraft/runtime/java-runtime-epsilon/bin/java.exe')
     parser.add_argument('--reuse',type=Path)
-    parser.add_argument('--suite',choices=('sanguosha','picker','avalon'),default='sanguosha',help='复用原版玩家夹具验证交互与结算。')
+    parser.add_argument('--suite',choices=('sanguosha','picker','avalon','landlord'),default='sanguosha',help='复用原版玩家夹具验证交互与结算。')
     parser.add_argument('--common-dialogs',action='store_true',help='Also run the independent legacy dialog smoke tests for other games.')
     args=parser.parse_args()
     output=args.reuse.resolve() if args.reuse else Path(tempfile.mkdtemp(prefix='fimel-sgs-players-'))
@@ -50,11 +50,12 @@ def main():
     sources=[PACK/'tools/native/sanguosha/SanguoshaPlayTest.java']
     if args.suite=='picker':sources.append(PACK/'tools/native/sanguosha/GamePickerPlayTest.java')
     if args.suite=='avalon':sources.append(PACK/'tools/native/sanguosha/AvalonResultPlayTest.java')
+    if args.suite=='landlord':sources.append(PACK/'tools/native/sanguosha/LandlordPlayTest.java')
     compile_args=argfile('javac-args.txt',['-encoding','UTF-8','-classpath',';'.join(map(str,classpath)),'-d',classes,*sources])
     compiled=subprocess.run([str(args.java.with_name('javac.exe')),'@'+str(compile_args)],capture_output=True,text=True,encoding='utf8',errors='replace')
     if compiled.returncode:
         print(compiled.stdout+compiled.stderr);return compiled.returncode
-    entry={'picker':'GamePickerPlayTest','avalon':'AvalonResultPlayTest'}.get(args.suite,'SanguoshaPlayTest')
+    entry={'picker':'GamePickerPlayTest','avalon':'AvalonResultPlayTest','landlord':'LandlordPlayTest'}.get(args.suite,'SanguoshaPlayTest')
     options=['-Xms256M','-Xmx2048M','-Djava.awt.headless=true','-Dfile.encoding=UTF-8','--enable-native-access=ALL-UNNAMED','-cp',';'.join(map(str,[classes,*classpath])),entry,'--packs',str(output/'packs'),'--universe',str(output/'universe'),'--tests','sgs_playtest:*','--report',str(output/'gametest.xml')]
     if args.common_dialogs:options.insert(0,'-Dfimel.test.commonDialogs=true')
     java_args=argfile('java-args.txt',options)

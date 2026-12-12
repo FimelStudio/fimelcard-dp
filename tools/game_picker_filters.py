@@ -18,7 +18,7 @@ GAME_FILTERS = {
     17: (False, True, list(range(2, 7))), 18: (False, True, [1, 2, 3, 4]),
     19: (True, True, list(range(2, 9))), 20: (False, True, [1, 2]),
     21: (False, True, [2, 3, 4]), 22: (False, True, [2, 3, 4]),
-    23: (False, True, list(range(2, 7))), 24: (False, True, [2, 4, 5, 6, 7, 8]),
+    23: (False, True, list(range(2, 7))), 24: (False, True, [2, 3, 4, 5, 6, 7, 8]),
 }
 OPTIONS = (
     ('kind', 30, [('全部', 'All'), ('合作', 'Cooperative'), ('对抗', 'Competitive')]),

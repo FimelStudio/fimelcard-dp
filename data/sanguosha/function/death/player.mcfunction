@@ -9,4 +9,3 @@ scoreboard players set @s sgs_aim 0
 scoreboard players set @s sgs_aimttl 0
 scoreboard players set @s sgs_pick 0
 scoreboard players set @s sgs_selected 0
-

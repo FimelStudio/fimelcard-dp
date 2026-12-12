@@ -3,6 +3,7 @@ execute if score @s ct_paused matches 1 run return 0
 execute if entity @s[type=minecraft:item,tag=ct.paused_return] run return 0
 execute on origin if score @s ct_paused matches 1 run return 0
 # table-pause: end
+execute if score #code sgs_ctx matches 1501 run return run function sanguosha:ddz/click_feiyang
 execute if score #code sgs_ctx matches 101..260 run return run function sanguosha:ui/click_card
 execute if score #code sgs_ctx matches 301..399 run return run function sanguosha:ui/click_skill
 execute if score #code sgs_ctx matches 401..408 run return run function sanguosha:ui/click_target

@@ -1,9 +1,10 @@
 function sanguosha:game/init_table
 function sanguosha:system/context
 scoreboard players set #start_ok sgs_ctx 1
+execute if score @s sgs_mode matches 2 unless score @s ct_joined matches 3 run scoreboard players set #start_ok sgs_ctx 0
 execute if score @s sgs_mode matches 0 unless score @s ct_joined matches 5..8 run scoreboard players set #start_ok sgs_ctx 0
 execute if score @s sgs_mode matches 1 unless score @s ct_joined matches 2 run function sanguosha:game/check_team_count
-execute unless score #start_ok sgs_ctx matches 1 run tellraw @a[tag=ct.start_actor,limit=1] {text:"[三国杀] 身份局需要5～8人；团战需要2、4、6或8人。请调整人数或游戏设置。",color:"red"}
+execute unless score #start_ok sgs_ctx matches 1 run tellraw @a[tag=ct.start_actor,limit=1] {text:"[三国杀] 身份局需要5～8人；团战需要2、4、6或8人；斗地主需要3人。请调整人数或游戏设置。",color:"red"}
 execute unless score #start_ok sgs_ctx matches 1 run return fail
 scoreboard players set #online sgs_ctx 0
 scoreboard players set #blocked sgs_ctx 0
@@ -50,7 +51,8 @@ function sanguosha:system/context
 execute if score @s sgs_mode matches 0 run function sanguosha:setup/identities
 execute if score @s sgs_mode matches 1 run function sanguosha:setup/teams
 execute if score @s sgs_mode matches 1 if score @s sgs_count matches 6 run function sanguosha:team/draft_start
-execute unless score @s sgs_mode matches 1 run function sanguosha:setup/hero_next
+execute if score @s sgs_mode matches 2 run function sanguosha:ddz/setup
+execute unless score @s sgs_mode matches 1 unless score @s sgs_mode matches 2 run function sanguosha:setup/hero_next
 execute if score @s sgs_mode matches 1 unless score @s sgs_count matches 6 run function sanguosha:setup/hero_next
 scoreboard players set @s ct_start 1
 function sanguosha:system/bump

@@ -2,7 +2,7 @@
 import importlib
 from sanguosha_codegen import *
 
-GENERATORS=('engine','cards','health','responses','judgments','skills','skill_actions','combat','feedback','lifecycle','input','ui','hud','visual','team','history','settings','experience','messages','gallery','expansion')
+GENERATORS=('engine','cards','health','responses','judgments','skills','skill_actions','combat','feedback','lifecycle','input','ui','hud','visual','team','history','settings','experience','messages','gallery','expansion','landlord')
 
 
 def build():

@@ -5,7 +5,7 @@ from build_sanguosha_gallery import GALLERY_BUTTON
 
 
 P='@a[tag=ct.settings_actor,tag=ct.player,limit=1]'
-FIELDS=[('mode','游戏模式',('身份模式（5～8人）','团战模式（偶数人数）')),
+FIELDS=[('mode','游戏模式',('身份模式（5～8人）','团战模式（偶数人数）','斗地主（3人）')),
         ('teams','团战分队',('随机分队','按座号前后各半分队')),
         ('aimmode','指定玩家',('瞄准玩家或桌上武将牌，保留2.5秒','玩家头颅精准选择')),
         ('music','背景音乐',('关闭','开启')),
@@ -46,7 +46,7 @@ def build():
             'data modify storage sanguosha:settings dialog.body append value {type:"minecraft:plain_message",width:440,contents:{text:""}}',
             'data modify storage sanguosha:settings dialog.body[-1].contents set from storage sanguosha:settings row',
         )],
-        'data modify storage sanguosha:settings dialog.body append value {type:"minecraft:plain_message",width:440,contents:{text:"身份局5～8人；团战2／4／6／8人。六人团战保留主帅／先锋行动规则。金色为当前选项，点击青色选项立即生效。",color:"gray"}}',
+        'data modify storage sanguosha:settings dialog.body append value {type:"minecraft:plain_message",width:440,contents:{text:"身份局5～8人；团战2／4／6／8人；斗地主固定3人，地主对抗两名农民。六人团战保留主帅／先锋行动规则。金色为当前选项，点击青色选项立即生效。",color:"white"}}',
         'function sanguosha:settings/show with storage sanguosha:settings dialog',
     ])
     put('settings/choice',[
@@ -86,7 +86,8 @@ def build():
         'scoreboard players operation #setting_value sgs_ctx %= #setting_ten sgs_ctx',
         'scoreboard players operation #setting_choice sgs_ctx /= #setting_ten sgs_ctx',
         f'execute unless score #setting_choice sgs_ctx matches 1..{len(FIELDS)} run return 0',
-        'execute unless score #setting_value sgs_ctx matches 0..1 run return 0',
+        'execute unless score #setting_value sgs_ctx matches 0..2 run return 0',
+        'execute unless score #setting_choice sgs_ctx matches 1 if score #setting_value sgs_ctx matches 2 run return 0',
         *[line for i,(key,_,_) in enumerate(FIELDS,1) for line in (
             f'execute if score #setting_choice sgs_ctx matches {i} run scoreboard players operation @s sgs_{key} = #setting_value sgs_ctx',)],
         'function sanguosha:settings/open',

@@ -1,3 +1,4 @@
+execute if score @e[type=minecraft:marker,tag=sgs.current,limit=1] sgs_mode matches 2 run return run function sanguosha:ddz/role
 data modify storage sanguosha:visual role set value {model:"roles/unknown",description:{text:"身份尚未公开。其他玩家阵亡后才会亮出身份。",color:"gray"}}
 scoreboard players set #show_role sgs_ctx 0
 execute if score @s sgs_seat = @e[type=minecraft:marker,tag=sgs.inspect_target,limit=1] sgs_seat run scoreboard players set #show_role sgs_ctx 1

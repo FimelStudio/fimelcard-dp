@@ -7,3 +7,6 @@ data modify entity @e[type=minecraft:marker,tag=sgs.actor,limit=1] data.sgs.king
 scoreboard players set @e[type=minecraft:marker,tag=sgs.actor,limit=1] sgs_chosen 1
 tellraw @a[tag=sgs.audience] [{text:"[三国杀] ",color:"gold"},{nbt:"data.sgs.name",entity:"@e[type=minecraft:marker,tag=sgs.actor,limit=1]",interpret:true},{text:" 选择了 ",color:"yellow"},{nbt:"data.sgs.hero.name",entity:"@e[type=minecraft:marker,tag=sgs.actor,limit=1]",interpret:true,color:"white"}]
 function sanguosha:system/bump
+
+execute if score @e[type=minecraft:marker,tag=sgs.current,limit=1] sgs_mode matches 2 if score @e[type=minecraft:marker,tag=sgs.actor,limit=1] sgs_team matches 1 run scoreboard players add @e[type=minecraft:marker,tag=sgs.actor,limit=1] sgs_maxhp 1
+execute if score @e[type=minecraft:marker,tag=sgs.current,limit=1] sgs_mode matches 2 run scoreboard players operation @e[type=minecraft:marker,tag=sgs.actor,limit=1] sgs_hp = @e[type=minecraft:marker,tag=sgs.actor,limit=1] sgs_maxhp

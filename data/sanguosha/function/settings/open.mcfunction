@@ -25,6 +25,7 @@ data modify storage sanguosha:settings dialog.body append value {"type":"minecra
 data modify storage sanguosha:settings row set value {"text":"游戏模式\n","color":"white","extra":[]}
 function sanguosha:settings/choice {"key":"mode","value":0,"code":10,"label":"身份模式（5～8人）"}
 function sanguosha:settings/choice {"key":"mode","value":1,"code":11,"label":"团战模式（偶数人数）"}
+function sanguosha:settings/choice {"key":"mode","value":2,"code":12,"label":"斗地主（3人）"}
 data modify storage sanguosha:settings dialog.body append value {type:"minecraft:plain_message",width:440,contents:{text:""}}
 data modify storage sanguosha:settings dialog.body[-1].contents set from storage sanguosha:settings row
 data modify storage sanguosha:settings row set value {"text":"武将选择\n","color":"white","extra":[]}
@@ -47,5 +48,5 @@ function sanguosha:settings/choice {"key":"music","value":0,"code":40,"label":"�
 function sanguosha:settings/choice {"key":"music","value":1,"code":41,"label":"开启"}
 data modify storage sanguosha:settings dialog.body append value {type:"minecraft:plain_message",width:440,contents:{text:""}}
 data modify storage sanguosha:settings dialog.body[-1].contents set from storage sanguosha:settings row
-data modify storage sanguosha:settings dialog.body append value {type:"minecraft:plain_message",width:440,contents:{text:"身份局5～8人；团战2／4／6／8人。六人团战保留主帅／先锋行动规则。金色为当前选项，点击青色选项立即生效。",color:"gray"}}
+data modify storage sanguosha:settings dialog.body append value {type:"minecraft:plain_message",width:440,contents:{text:"身份局5～8人；团战2／4／6／8人；斗地主固定3人，地主对抗两名农民。六人团战保留主帅／先锋行动规则。金色为当前选项，点击青色选项立即生效。",color:"white"}}
 function sanguosha:settings/show with storage sanguosha:settings dialog

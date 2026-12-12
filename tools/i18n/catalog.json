@@ -1723,6 +1723,14 @@
     "en_us": "Sanguosha (2/4 players, teams)"
   },
   {
+    "key": "fimel_card.common.cardtable.menu.picker.prepare4.text_004",
+    "namespace": "cardtable",
+    "context": "menu/picker/prepare4",
+    "kind": "text",
+    "zh_cn": "三国杀（斗地主3人／团战2、4人）",
+    "en_us": "Sanguosha (Landlord: 3; teams: 2/4)"
+  },
+  {
     "key": "fimel_card.common.cardtable.menu.picker.prepare8.text_001",
     "namespace": "cardtable",
     "context": "menu/picker/prepare8",
@@ -1746,6 +1754,14 @@
     "kind": "text",
     "zh_cn": "三国杀（身份5–8人／团战2、4、6、8人）",
     "en_us": "Sanguosha (5-8 players, roles / 2, 4, 6, 8 players, teams)"
+  },
+  {
+    "key": "fimel_card.common.cardtable.menu.picker.prepare8.text_004",
+    "namespace": "cardtable",
+    "context": "menu/picker/prepare8",
+    "kind": "text",
+    "zh_cn": "三国杀（身份5–8人／斗地主3人／团战2、4、6、8人）",
+    "en_us": "Sanguosha (Identity: 5–8; Landlord: 3; teams: 2/4/6/8)"
   },
   {
     "key": "fimel_card.common.cardtable.menu.picker.show4.text_001",
@@ -1937,6 +1953,14 @@
     "kind": "text",
     "zh_cn": "三国杀（2／4人团战）",
     "en_us": "Sanguosha (2/4 players, teams)"
+  },
+  {
+    "key": "fimel_card.common.cardtable.menu.picker.show4.text_028",
+    "namespace": "cardtable",
+    "context": "menu/picker/show4",
+    "kind": "text",
+    "zh_cn": "三国杀（斗地主3人／团战2、4人）",
+    "en_us": "Sanguosha (Landlord: 3; teams: 2/4)"
   },
   {
     "key": "fimel_card.common.cardtable.menu.picker.show8.text_001",
@@ -2139,6 +2163,14 @@
     "kind": "text",
     "zh_cn": "三国杀（身份5–8人／团战2、4、6、8人）",
     "en_us": "Sanguosha (5-8 players, roles / 2, 4, 6, 8 players, teams)"
+  },
+  {
+    "key": "fimel_card.common.cardtable.menu.picker.show8.text_028",
+    "namespace": "cardtable",
+    "context": "menu/picker/show8",
+    "kind": "text",
+    "zh_cn": "三国杀（身份5–8人／斗地主3人／团战2、4、6、8人）",
+    "en_us": "Sanguosha (Identity: 5–8; Landlord: 3; teams: 2/4/6/8)"
   },
   {
     "key": "fimel_card.common.cardtable.menu.render.text_001",
