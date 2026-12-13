@@ -1,4 +1,4 @@
-"""Verify tooltip positions and every BetterTitle Y glyph on the actual GPU."""
+"""Verify vanilla/mod UI transforms and every BetterTitle Y glyph on the GPU."""
 from pathlib import Path
 import argparse
 import json

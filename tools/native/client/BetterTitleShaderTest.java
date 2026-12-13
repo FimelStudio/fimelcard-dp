@@ -58,11 +58,14 @@ public class BetterTitleShaderTest {
         glDeleteShader(shader);return program;
     }
     static float[] transform(int program,List<float[]> positions,int width,int height) {
+        return transform(program,positions,width,height,new Matrix4f(),new float[]{1,1,1,1});
+    }
+    static float[] transform(int program,List<float[]> positions,int width,int height,Matrix4f model,float[] rgba) {
         glUseProgram(program);
         FloatBuffer matrix=BufferUtils.createFloatBuffer(16);
         new Matrix4f().setOrtho(0,width,height,0,-1000,1000).get(matrix);
         glUniformMatrix4fv(glGetUniformLocation(program,"ProjMat"),false,matrix);
-        new Matrix4f().get(matrix);glUniformMatrix4fv(glGetUniformLocation(program,"ModelViewMat"),false,matrix);
+        model.get(matrix);glUniformMatrix4fv(glGetUniformLocation(program,"ModelViewMat"),false,matrix);
         int vao=glGenVertexArrays();glBindVertexArray(vao);
         int vertices=glGenBuffers();glBindBuffer(GL_ARRAY_BUFFER,vertices);
         FloatBuffer points=BufferUtils.createFloatBuffer(positions.size()*3);
@@ -70,7 +73,7 @@ public class BetterTitleShaderTest {
         points.flip();glBufferData(GL_ARRAY_BUFFER,points,GL_STREAM_DRAW);
         int location=glGetAttribLocation(program,"Position");
         glEnableVertexAttribArray(location);glVertexAttribPointer(location,3,GL_FLOAT,false,0,0);
-        int color=glGetAttribLocation(program,"Color");if(color>=0)glVertexAttrib4f(color,1,1,1,1);
+        int color=glGetAttribLocation(program,"Color");if(color>=0)glVertexAttrib4f(color,rgba[0],rgba[1],rgba[2],rgba[3]);
         int uv=glGetAttribLocation(program,"UV0");if(uv>=0)glVertexAttrib2f(uv,0,0);
         int feedback=glGenBuffers();glBindBuffer(GL_TRANSFORM_FEEDBACK_BUFFER,feedback);
         glBufferData(GL_TRANSFORM_FEEDBACK_BUFFER,(long)positions.size()*16,GL_STREAM_READ);
@@ -107,6 +110,28 @@ public class BetterTitleShaderTest {
             tooltipVertices+=points.size();
         }
         check(reproduced>0,"Original tooltip disappearance was not reproduced");
+        // Mod UI coordinates can be large while the final vertex is on screen.
+        // Test both visible and clipped vertices under translated/scaled poses,
+        // as well as the old probe's cyan and shadow/transparent colours.
+        int modVertices=0;
+        float[][] colours={{1,1,1,1},{18f/255,254f/255,220f/255,1},
+            {0.065f,1,0.86f,1},{0.25f,0.25f,0.25f,1},{1,0,0,0.5f}};
+        for(float offset:new float[]{-22560000,-60000,-30001,0,30001,60000,22560000})
+            for(float scale:new float[]{0.5f,1,2}) {
+                Matrix4f model=new Matrix4f().scaling(scale,scale,1).translate(-offset,0,0);
+                List<float[]> points=new ArrayList<>();
+                for(float x:new float[]{-20,0,20,319,640,660})
+                    for(float y:new float[]{0,12,180,360})
+                        for(float z:new float[]{-10,0,10})points.add(new float[]{offset+x,y,z});
+                for(float[] colour:colours) {
+                    float[] vanillaMod=transform(vanilla,points,640,360,model,colour);
+                    float[] actualMod=transform(actual,points,640,360,model,colour);
+                    for(int i=0;i<actualMod.length;i++)
+                        check(Math.abs(vanillaMod[i]-actualMod[i])<0.00001,
+                            "Mod UI text changed: offset="+offset+", scale="+scale+", component="+i);
+                    modVertices+=points.size();
+                }
+            }
         List<float[]> before=new ArrayList<>(),after=new ArrayList<>();
         for(var entry:input.getAsJsonObject("advances").entrySet()) {
             float marked=entry.getValue().getAsFloat();
@@ -125,6 +150,7 @@ public class BetterTitleShaderTest {
         }
         JsonObject result=new JsonObject();result.addProperty("tooltip_vertices",tooltipVertices);
         result.addProperty("hud_vertices",after.size());result.addProperty("reproduced_old_errors",reproduced);
+        result.addProperty("mod_ui_vertices",modVertices);
         result.addProperty("max_hud_subpixel_drift",maxDrift);result.addProperty("assertions",assertions);
         result.addProperty("renderer",glGetString(GL_RENDERER));result.addProperty("errors",0);
         Files.writeString(Path.of(args[1]),result+"\n");System.out.println(result);
