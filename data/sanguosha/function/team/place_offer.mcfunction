@@ -15,5 +15,6 @@ execute if score #place_team sgs_ctx matches 1 run data modify storage sanguosha
 execute if score #place_team sgs_ctx matches 2 run data modify storage sanguosha:runtime frame.choices set from entity @e[type=minecraft:marker,tag=sgs.current,limit=1] data.sgs.draft.blue
 data modify storage sanguosha:runtime prompt set from storage sanguosha:runtime frame
 data modify storage sanguosha:runtime prompt.actor set from storage sanguosha:runtime frame.actor
-data modify storage sanguosha:runtime prompt merge value {"prompt_kind":"team_place","prompt_text":{"text":"主帅布阵：依次为本方主帅、第一先锋、第二先锋选将。主帅额外增加1点体力上限。","color":"yellow"},"accept":"sanguosha:team/place_chosen","reject":"sanguosha:team/place_first"}
+# 原中文：["主帅布阵：依次为本方主帅、第一先锋、第二先锋选将。主帅额外增加1点体力上限。"]
+data modify storage sanguosha:runtime prompt merge value {"prompt_kind":"team_place","prompt_text":{"translate":"fimel_card.game.24.sanguosha.team.place_offer.text_001","fallback":"主帅布阵：依次为本方主帅、第一先锋、第二先锋选将。主帅额外增加1点体力上限。","color":"yellow"},"accept":"sanguosha:team/place_chosen","reject":"sanguosha:team/place_first"}
 function sanguosha:prompt/open

@@ -4,7 +4,10 @@ execute if entity @s[type=minecraft:item,tag=ct.paused_return] run return 0
 execute on origin if score @s ct_paused matches 1 run return 0
 # table-pause: end
 data modify storage sanguosha:ui fragment set value {text:"",font:"card:sanguosha/dialog",color:"white",shadow_color:0,click_event:{action:"run_command",command:""},hover_event:{action:"show_text",value:{text:""}}}
-$data modify storage sanguosha:ui fragment.text set from storage sanguosha:catalog public_glyphs.c$(id)[$(slice)]
+$data modify storage cardtable:i18n value set from storage sanguosha:catalog public_glyphs.c$(id)[$(slice)]
+function sanguosha:i18n/coerce
+function cardtable:i18n/clear_content {"source":"storage","target":"sanguosha:ui","path":"fragment"}
+data modify storage sanguosha:ui fragment merge from storage cardtable:i18n component
 $data modify storage sanguosha:ui fragment.hover_event.value set from storage sanguosha:catalog messages.cards.c$(id).hover_event.value
 scoreboard players operation #gx_code sgs_ctx = #gx_base sgs_ctx
 $scoreboard players add #gx_code sgs_ctx $(id)

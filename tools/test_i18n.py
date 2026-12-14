@@ -100,10 +100,14 @@ class LocalizationTests(unittest.TestCase):
         for namespace in i18n.GAMES:
             source='dialog show @s '+i18n.js(build_game_rules.make_dialog(namespace))
             result,_=i18n.localize_line(namespace,i18n.RULE_CONTEXTS.get(namespace,'rules/show'),source)
-            label=json.loads(result[len('dialog show @s '):])['action']['label']
-            self.assertIn('translate',label,namespace)
-            self.assertNotIn('text',label,namespace)
-            self.assertIn(label['translate'],i18n._by_key,namespace)
+            dialog=json.loads(result[len('dialog show @s '):])
+            actions=dialog.get('actions',[dialog['action']] if 'action' in dialog else [])
+            self.assertTrue(actions,namespace)
+            for action in actions:
+                label=action['label']
+                self.assertIn('translate',label,namespace)
+                self.assertNotIn('text',label,namespace)
+                self.assertIn(label['translate'],i18n._by_key,namespace)
 
     def test_existing_rule_buttons_do_not_display_literal_translation_keys(self):
         import build_game_rules
@@ -202,7 +206,7 @@ class LocalizationTests(unittest.TestCase):
         self.assertNotIn('Q',fallback)
 
     def test_card_queen_and_debug_keys_are_not_input_hints(self):
-        for original in ('黑桃Q','10、J、Q、K、A','10, J, Q, K, A','F3+T','Q&A','Q'):
+        for original in ('黑桃Q','桃(♥Q)','Iron Chain(♠Q)','10、J、Q、K、A','10, J, Q, K, A','F3+T','Q&A','Q'):
             self.assertEqual(i18n.input_mentions(original),[],original)
         source='共10、J、Q、K四种点数；按Q出牌'
         result,args=i18n.template(source)
@@ -280,11 +284,12 @@ class LocalizationTests(unittest.TestCase):
         self.assertEqual(rows,sorted(rows,key=i18n.sort_key))
         for record in rows:
             self.assertRegex(record['key'],r'^fimel_card\.(?:common\.[a-z_]+|game\.\d{2}\.[a-z_]+)\.[a-z0-9_.]+$')
-            self.assertTrue(record['en_us'],record['key'])
+            if not record['en_us']:
+                self.assertEqual((record['namespace'],record.get('kind'),record.get('allow_empty_en')),('sanguosha','layout',True),record['key'])
             english=record['en_us']
             if record['namespace']=='cardtable' and record['context']=='menu/picker/about':
                 # Creator display names are proper names, retained in both locales.
-                english=english.replace('歪浪Ylong','Ylong').replace('水晶Cesmos','Cesmos')
+                english=english.replace('歪浪Ylong','Ylong').replace('水晶Cesmos','Cesmos').replace('橙子炒面包','chengzi_bucheng')
             self.assertNotRegex(english,r'[\u3400-\u9fff]',record['key'])
             self.assertEqual(sorted(i18n.MACRO.findall(record['zh_cn'])),sorted(i18n.MACRO.findall(record['en_us'])),record['key'])
         for locale in ('zh_cn','en_us'):

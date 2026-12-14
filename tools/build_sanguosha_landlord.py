@@ -1,6 +1,6 @@
 """Three-player Sanguosha: private candidates, bidding, Feiyang/Bahu and Gongku.
 
-Mode 2 uses existing teams 1/2 and role art, with public landlord/farmer labels.
+Mode 2 uses existing teams 1/2 and dedicated landlord/farmer role art.
 All setup and nested choices live on the table's persistent event state.
 """
 from sanguosha_codegen import *
@@ -226,22 +226,15 @@ def skills():
 def role_panels():
     manifest=json.loads((RP/'.source/sanguosha/glyph_manifest.json').read_text(encoding='utf8'))['inspection']
     for key,model,description in (
-        ('landlord','roles/red','地主\n独自击败两名农民即获胜。体力与上限＋1，先行动，不启用主公技。\n\n【飞扬】判定阶段开始时，可弃两张手牌并弃置自己判定区的一张牌。\n\n【跋扈】锁定技：准备阶段摸1张牌，出牌阶段使用杀的次数上限＋1。自动生效，无需点击。'),
-        ('farmer','roles/blue','农民\n与另一名农民合作击败地主，任一农民阵亡不影响其阵营获胜。\n\n【共苦】队友阵亡后，可回复1点体力或摸两张牌。满体力时摸两张牌。\n\n不启用主公技。'),
+        ('landlord','roles/landlord','地主\n独自击败两名农民即获胜。体力与上限＋1，先行动，不启用主公技。\n\n【飞扬】判定阶段开始时，可弃两张手牌并弃置自己判定区的一张牌。\n\n【跋扈】锁定技：准备阶段摸1张牌，出牌阶段使用杀的次数上限＋1。自动生效，无需点击。'),
+        ('farmer','roles/farmer','农民\n与另一名农民合作击败地主，任一农民阵亡不影响其阵营获胜。\n\n【共苦】队友阵亡后，可回复1点体力或摸两张牌。满体力时摸两张牌。\n\n不启用主公技。'),
     ):
-        lines=[]
-        for paragraph in description.split('\n'):
-            lines.extend([paragraph[n:n+36] for n in range(0,len(paragraph),36)] or [''])
+        from sanguosha_localization import panel
         for own in (False,True) if key=='landlord' else (False,):
-            extra=[]
-            for row in range(max(16,len(lines))):
-                if row:extra.append({'text':'\n'})
-                extra.append({'text':manifest['fragments'][model][row] if row<16 else manifest['blank'],'font':'card:sanguosha/inspect','color':'white','shadow_color':0})
-                line=lines[row] if row<len(lines) else ''
-                content={'text':line+chr(INSPECT_PADDING_BASE+36-len(line)),'font':'card:sanguosha/inspect_text','color':'white'}
-                if own and line.startswith('【飞扬】'):
-                    content.update(color='light_purple',click_event={'action':'run_command','command':'trigger sgs_ui set $(command)'},hover_event={'action':'show_text','value':{'text':'判定阶段有飞扬机会时点击发动；其他时机不能使用。','color':'yellow','font':'minecraft:default'}})
-                extra.append(content)
+            extra,_=panel(model,description,'white',manifest)
+            for content in extra:
+                if own and content.get('fallback','').startswith('\u3010\u98de\u626c\u3011'):
+                    content.update(color='light_purple',click_event={'action':'run_command','command':'trigger sgs_ui set $(command)'},hover_event={'action':'show_text','value':{'text':'\u5224\u5b9a\u9636\u6bb5\u6709\u98de\u626c\u673a\u4f1a\u65f6\u70b9\u51fb\u53d1\u52a8\uff1b\u5176\u4ed6\u65f6\u673a\u4e0d\u80fd\u4f7f\u7528\u3002','color':'yellow','font':'minecraft:default'}})
             put('ddz/panel_'+key+('_own' if own else ''),('$' if own else '')+'data modify storage sanguosha:ui dialog.body append value '+js({'type':'minecraft:plain_message','width':INSPECT_PANEL_WIDTH,'contents':{'text':'','extra':extra}}))
     prepend('inspect/role',[f'execute if score {C} sgs_mode matches 2 run return run function sanguosha:ddz/role'])
     put('ddz/role',[
@@ -273,7 +266,7 @@ def role_panels():
 
 
 def presentation():
-    # Mode 2 reuses red/blue role art while all visible labels say landlord/farmer.
+    # Teams keep their original art; mode 2 overrides only the role face.
     for name in ('hud/row','feedback/reveal_role','visual/slot_role'):
         path=ROOT/'function'/(name+'.mcfunction')
         text=path.read_text(encoding='utf8')
@@ -286,6 +279,12 @@ def presentation():
             boundary='data modify storage fimel_title:io text set from storage sanguosha:hud header' if name=='hud/row' else f'tellraw {U}'
             pos=text.index(boundary);text=text[:pos]+'\n'.join(replacements)+'\n'+text[pos:]
         put(name,text)
+    role_overrides=[
+        f'execute if score {C} sgs_mode matches 2 if score {I} sgs_team matches {team} run data modify storage sanguosha:visual model set value "roles/{role}"'
+        for team,role in ((1,'landlord'),(2,'farmer'))
+    ]
+    edit('visual/slot_role','function sanguosha:visual/model with storage sanguosha:visual',
+         '\n'.join(role_overrides+['function sanguosha:visual/model with storage sanguosha:visual']))
     edit('feedback/victory',f'tellraw {U}',
          f'execute if score {C} sgs_mode matches 2 if score {C} sgs_win matches 1 run data modify storage sanguosha:runtime outcome.name set value "地主获胜"\nexecute if score {C} sgs_mode matches 2 if score {C} sgs_win matches 2 run data modify storage sanguosha:runtime outcome.name set value "农民获胜"\ntellraw {U}')
 

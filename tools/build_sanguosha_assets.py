@@ -59,6 +59,38 @@ def card_edge(content):
     return im
 
 
+def landlord_face(role):
+    """Original vector-style role art, matching the generated team cards."""
+    landlord=role=='landlord'
+    name='地主' if landlord else '农民'
+    ink='#361f23' if landlord else '#172d29'
+    accent='#cf6151' if landlord else '#71ae79'
+    gold='#e1c17b'
+    im=Image.new('RGBA',(256,368),'#211e18');d=ImageDraw.Draw(im)
+    d.rounded_rectangle((4,4,251,363),radius=15,fill=ink,outline=gold,width=3)
+    d.rounded_rectangle((12,12,243,355),radius=10,outline=accent,width=2)
+    # Repeated fine lines stay subdued behind the large, legible role name.
+    for y in range(30,345,22):
+        d.line((24,y,232,y),fill='#492d30' if landlord else '#203c34',width=1)
+    d.ellipse((75,35,181,141),fill=ink,outline=gold,width=2)
+    if landlord:
+        d.polygon([(93,101),(87,68),(110,83),(128,57),(146,83),(169,68),(163,101)],fill=gold)
+        d.rounded_rectangle((94,106,162,114),radius=3,fill=gold)
+        for x,y in ((87,64),(128,53),(169,64)):d.ellipse((x-4,y-4,x+4,y+4),fill=accent)
+    else:
+        d.line((128,120,128,57),fill=gold,width=3)
+        for y in (68,83,98):
+            d.ellipse((107,y-10,124,y+3),fill=gold)
+            d.ellipse((132,y-10,149,y+3),fill=gold)
+            d.line((115,y+2,128,y+12),fill=gold,width=2)
+            d.line((141,y+2,128,y+12),fill=gold,width=2)
+    d.text((128,196),name,font=font(66,True),anchor='mm',fill='#fff0ca')
+    d.line((52,248,204,248),fill=accent,width=2)
+    d.text((128,277),'飞扬 · 跋扈' if landlord else '共苦',font=font(22,True),anchor='mm',fill=gold)
+    d.text((128,328),'斗地主',font=font(20,True),anchor='mm',fill=accent)
+    return im
+
+
 def artwork():
     faces={}
     for key,card in CARDS.items():
@@ -110,6 +142,9 @@ def artwork():
                 sprite=ImageOps.contain(sprite,(40,40),LANCZOS)
                 im.alpha_composite(sprite,((128-sprite.width)//2,12+i*45))
             faces[f'health/{maximum}_{hp}']=save_texture(f'health/{maximum}_{hp}',im)
+    # Append: existing glyph indices must stay stable, including health cards.
+    for role in ('landlord','farmer'):
+        faces['roles/'+role]=save_texture('roles/'+role,landlord_face(role))
     return faces
 
 
@@ -475,6 +510,9 @@ def build():
         # updating hero glyphs also rebuilds the other font mappings, not art.
         manifest=json.loads((ROOT/'glyph_manifest.json').read_text(encoding='utf8'))
         faces={name:Image.open(ASSETS/f'textures/item/sanguosha/{name}.png').convert('RGBA') for name in manifest['inspection']['models'] if not name.startswith('public/')}
+        for role in ('landlord','farmer'):
+            name='roles/'+role
+            if name not in faces:faces[name]=save_texture(name,landlord_face(role))
         pip_images={p.stem:Image.open(p).convert('RGBA') for p in (ASSETS/'textures/item/sanguosha/pips').glob('*.png')}
         fonts(faces,pip_images)
         print('Rebuilt shared Sanguosha window fonts from existing textures.');return

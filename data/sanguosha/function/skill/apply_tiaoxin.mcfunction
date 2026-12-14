@@ -10,5 +10,6 @@ data modify storage sanguosha:runtime frame.amount set value 1
 function sanguosha:queue/context with storage sanguosha:runtime frame
 data modify storage sanguosha:runtime prompt set from storage sanguosha:runtime frame
 data modify storage sanguosha:runtime prompt.actor set from storage sanguosha:runtime frame.actor
-data modify storage sanguosha:runtime prompt merge value {"prompt_kind":"collateral_slash","prompt_text":{"text":"挑衅：对姜维使用杀，否则由姜维弃置你的一张手牌或装备。","color":"yellow"},"accept":"sanguosha:engine/noop","reject":"sanguosha:ext/tiaoxin_declined"}
+# 原中文：["挑衅：对姜维使用杀，否则由姜维弃置你的一张手牌或装备。"]
+data modify storage sanguosha:runtime prompt merge value {"prompt_kind":"collateral_slash","prompt_text":{"translate":"fimel_card.game.24.sanguosha.skill.apply_tiaoxin.text_001","fallback":"挑衅：对姜维使用杀，否则由姜维弃置你的一张手牌或装备。","color":"yellow"},"accept":"sanguosha:engine/noop","reject":"sanguosha:ext/tiaoxin_declined"}
 function sanguosha:prompt/open

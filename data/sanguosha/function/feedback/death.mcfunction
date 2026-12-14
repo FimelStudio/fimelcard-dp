@@ -1,4 +1,5 @@
-tellraw @a[tag=sgs.audience] [{text:"[三国杀] ",color:"gold"},{nbt:"data.sgs.name",entity:"@e[type=minecraft:marker,tag=sgs.target,limit=1]",interpret:true},{text:" 阵亡。",color:"red"}]
+# 原中文：["[三国杀] "," 阵亡。"]
+tellraw @a[tag=sgs.audience] [{"translate":"fimel_card.game.24.sanguosha.feedback.death.text_001","fallback":"[三国杀] ",color:"gold"},{nbt:"data.sgs.name",entity:"@e[type=minecraft:marker,tag=sgs.target,limit=1]",interpret:true},{"translate":"fimel_card.game.24.sanguosha.feedback.death.text_002","fallback":" 阵亡。",color:"red"}]
 scoreboard players operation #effect_seat sgs_ctx = @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_seat
 execute as @a[tag=sgs.audience] if score @s sgs_seat = #effect_seat sgs_ctx at @s run function sanguosha:feedback/dead_player
 execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 1 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.caocao master @s ~ ~ ~ 0.65

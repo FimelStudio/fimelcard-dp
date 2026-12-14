@@ -148,6 +148,19 @@ public class SanguoshaPlayTest extends TestFunctionLoader {
         eq("name_refresh_has_no_close_packet_"+passed,player.observedConnection.clearedDialogs,cleared);
         eq("name_refresh_is_sent_in_same_callback_"+passed,player.shown,shown+1);
     }
+    void cardColour(ObservedPlayer player,int code,int colour,String label) {
+        java.util.List<Style> slices=new java.util.ArrayList<>();
+        for(var body:player.lastDialog.common().body())if(body instanceof PlainMessage message)
+            message.contents().visit((style,text)->{
+                if(!text.isEmpty() && style.getClickEvent() instanceof ClickEvent.RunCommand click
+                    && click.command().startsWith("trigger sgs_ui set ")
+                    && Integer.parseInt(click.command().substring("trigger sgs_ui set ".length()))%10000==code)
+                    slices.add(style);
+                return Optional.empty();
+            },Style.EMPTY);
+        eq(label+"_eight_slices",slices.size(),8);
+        for(int i=0;i<slices.size();i++)eq(label+"_slice_"+i,slices.get(i).getColor().getValue(),colour);
+    }
     void chooseSetting(String label) {
         command(one.createCommandSourceStack(),dialogCommand(one,label));
         cmd("function sanguosha:system/tick");
@@ -179,13 +192,13 @@ public class SanguoshaPlayTest extends TestFunctionLoader {
                 fragments[0]++;
                 for(int code:text.codePoints().toArray()) {
                     int base=font.endsWith("/dialog")?0xE400:font.endsWith("/hero_dialog")?0xEC00:0xA000;
-                    int count=font.endsWith("/dialog")?43:font.endsWith("/hero_dialog")?45:115;
+                    int count=font.endsWith("/dialog")?43:font.endsWith("/hero_dialog")?45:117;
                     int slices=font.endsWith("/inspect")?16:8;
                     if(code>=base&&code<base+count*slices&&(code-base)%slices==0)models.add(font+":"+(code-base)/slices);
                 }
                 return Optional.<Boolean>empty();
             },Style.EMPTY);
-        eq("gallery_has_all_115_unique_faces",models.size(),115);
+        eq("gallery_has_all_117_unique_faces",models.size(),117);
         eq("gallery_all_1136_strips_have_readonly_hovers",fragments[0],1136);
         Component merged=Component.empty();
         for(var body:player.lastDialog.common().body())if(body instanceof PlainMessage message)((net.minecraft.network.chat.MutableComponent)merged).append(message.contents());
@@ -456,8 +469,13 @@ public class SanguoshaPlayTest extends TestFunctionLoader {
         cmd("scoreboard players set "+C+" sgs_wait 1");cmd("scoreboard players set "+C+" sgs_need 1");
         as(P1,"sanguosha:ui/open");
         continuousClick(one,P1,101,"skill_add_first_cost");
+        cardColour(one,101,0xffff55,"first_cost_yellow");
+        cardColour(one,102,0xffffff,"other_cost_white");
         continuousClick(one,P1,102,"skill_add_second_cost");
+        cardColour(one,101,0xffff55,"multi_cost_first_stays_yellow");
+        cardColour(one,102,0xffff55,"multi_cost_second_yellow");
         continuousClick(one,P1,101,"skill_remove_first_cost");
+        cardColour(one,101,0xffffff,"removed_cost_white");
         check("continuous_cost_selection_keeps_only_second_card","data entity "+C+" data.sgs.prompt{selected:[{id:2,zone:\"hand\"}]}");
         continuousClick(one,P1,14,"invalid_skill_confirm_keeps_selection_open");
         clickName(one,P1,"SGS_Test_Two",false);

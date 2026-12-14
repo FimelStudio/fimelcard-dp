@@ -9,5 +9,6 @@ execute as @e[type=minecraft:marker,tag=sgs.board] if score @s sgs_order = #bid_
 function sanguosha:queue/context with storage sanguosha:runtime frame
 data modify storage sanguosha:runtime prompt set from storage sanguosha:runtime frame
 data modify storage sanguosha:runtime prompt.actor set from storage sanguosha:runtime frame.actor
-data modify storage sanguosha:runtime prompt merge value {"prompt_kind":"ddz_bid","prompt_text":{"text":"斗地主叫分：查看自己的备选武将后选择；只能叫比当前最高分更高的分数。最高3分。","color":"yellow"},"accept":"sanguosha:ddz/bid_accept","reject":"sanguosha:ddz/bid_pass"}
+# 原中文：["斗地主叫分：查看自己的备选武将后选择；只能叫比当前最高分更高的分数。最高3分。"]
+data modify storage sanguosha:runtime prompt merge value {"prompt_kind":"ddz_bid","prompt_text":{"translate":"fimel_card.game.24.sanguosha.ddz.bid_next.text_001","fallback":"斗地主叫分：查看自己的备选武将后选择；只能叫比当前最高分更高的分数。最高3分。","color":"yellow"},"accept":"sanguosha:ddz/bid_accept","reject":"sanguosha:ddz/bid_pass"}
 function sanguosha:prompt/open

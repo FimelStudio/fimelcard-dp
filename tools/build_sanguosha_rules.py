@@ -24,7 +24,7 @@ SECTIONS={
 
 INTRO='''# 三国杀：新手说明书
 
-本说明书对应本包的 **45名经典武将＋标准含EX与军争160张**。武将技能以本文和图鉴为准，使用早期普通版本，不混用界、谋或神武将。新增20位武将使用《三国杀 OL》配音。当前仅提供中文。先了解[入座与按键](00-新手入门与界面图例.md)，再按下文进行第一局。
+本说明书对应本包的 **45名经典武将＋标准含EX与军争160张**。武将技能以本文和图鉴为准，使用早期普通版本，不混用界、谋或神武将。新增20位武将使用《三国杀 OL》配音。游戏内文本支持简体中文与 English (US)，跟随各玩家客户端语言；牌面纹理与原配音保留。先了解[入座与按键](00-新手入门与界面图例.md)，再按下文进行第一局。
 
 ## 1. 游戏目标与人数
 
@@ -213,7 +213,7 @@ END='''
 def build():
     path=PACK/'tools/game_rules.json'
     records=json.loads(path.read_text(encoding='utf8'))
-    records['sanguosha']={'id':24,'name':'三国杀','localization_deferred':True,'sections':SECTIONS}
+    records['sanguosha']={'id':24,'name':'三国杀','localization_deferred':False,'sections':SECTIONS}
     path.write_text(json.dumps(records,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
     from build_game_rules import make_dialog
     dialog=make_dialog('sanguosha');dialog['after_action']='close'

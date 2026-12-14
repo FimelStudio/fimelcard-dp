@@ -3,5 +3,7 @@ execute if score @s ct_paused matches 1 run return 0
 execute if entity @s[type=minecraft:item,tag=ct.paused_return] run return 0
 execute on origin if score @s ct_paused matches 1 run return 0
 # table-pause: end
-function sanguosha:ui/button {"label":{"text":"红队／暖色方","color":"yellow"},"code":801}
-function sanguosha:ui/button {"label":{"text":"蓝队／冷色方","color":"yellow"},"code":802}
+# 原中文：["红队／暖色方"]
+function sanguosha:ui/button {"label":{"translate":"fimel_card.game.24.sanguosha.ui.prompt_draft_side.text_001","fallback":"红队／暖色方","color":"yellow"},"code":801}
+# 原中文：["蓝队／冷色方"]
+function sanguosha:ui/button {"label":{"translate":"fimel_card.game.24.sanguosha.ui.prompt_draft_side.text_002","fallback":"蓝队／冷色方","color":"yellow"},"code":802}

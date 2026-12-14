@@ -15,6 +15,7 @@ function sanguosha:rules/distance
 function sanguosha:rules/range
 execute if score #distance sgs_ctx > #range sgs_ctx run scoreboard players set #legal sgs_ctx 0
 execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 11 unless data entity @e[type=minecraft:marker,tag=sgs.target,limit=1] data.sgs.hand[0] run scoreboard players set #legal sgs_ctx 0
-execute unless score #legal sgs_ctx matches 1 run return run function sanguosha:feedback/notice {"text":{"text":"第二目标必须是持刀者攻击范围内可被杀的另一名角色。","color":"red"}}
+# 原中文：["第二目标必须是持刀者攻击范围内可被杀的另一名角色。"]
+execute unless score #legal sgs_ctx matches 1 run return run function sanguosha:feedback/notice {"text":{"translate":"fimel_card.game.24.sanguosha.ui.collateral_target.text_001","fallback":"第二目标必须是持刀者攻击范围内可被杀的另一名角色。","color":"red"}}
 $data modify entity @e[type=minecraft:marker,tag=sgs.current,limit=1] data.sgs.prompt.offered_card set value $(seat)
 function sanguosha:prompt/accept

@@ -10,4 +10,5 @@ title @s actionbar {text:""}
 function sanguosha:player/clear_state
 function cardtable:seat/remove_player
 execute as @e[type=minecraft:marker,tag=sgs.current,limit=1] at @s run function cardtable:session/check_table
-function sanguosha:feedback/notice {"text":{"text":"已退出本局三国杀，可以加入其他牌桌。","color":"yellow"}}
+# 原中文：["已退出本局三国杀，可以加入其他牌桌。"]
+function sanguosha:feedback/notice {"text":{"translate":"fimel_card.game.24.sanguosha.spectator.exit.text_001","fallback":"已退出本局三国杀，可以加入其他牌桌。","color":"yellow"}}

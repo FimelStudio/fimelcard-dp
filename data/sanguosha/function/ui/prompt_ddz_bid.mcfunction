@@ -14,8 +14,13 @@ data modify entity @e[type=minecraft:marker,tag=sgs.actor,limit=1] data.sgs.allo
 data modify storage sanguosha:ui dialog.body append value {type:"minecraft:plain_message",width:470,contents:{text:""}}
 data modify storage sanguosha:ui dialog.body[-1].contents set from storage sanguosha:ui grid
 execute store result score #bid_high sgs_ctx run data get entity @e[type=minecraft:marker,tag=sgs.current,limit=1] data.sgs.ddz.bid
-execute if score #bid_high sgs_ctx matches ..0 run function sanguosha:ui/button {"label":{"text":"叫1分","color":"yellow"},"code":801}
-execute if score #bid_high sgs_ctx matches ..1 run function sanguosha:ui/button {"label":{"text":"叫2分","color":"yellow"},"code":802}
-execute if score #bid_high sgs_ctx matches ..2 run function sanguosha:ui/button {"label":{"text":"叫3分","color":"yellow"},"code":803}
-function sanguosha:ui/button {"label":{"text":"不叫","color":"white"},"code":800}
-execute if score @e[type=minecraft:marker,tag=sgs.current,limit=1] sgs_heromode matches 1 run function sanguosha:ui/text {"text":{"text":"当前为自选：叫分后可从全部未选武将中选择，上方仅为参考备选。","color":"white"}}
+# 原中文：["叫1分"]
+execute if score #bid_high sgs_ctx matches ..0 run function sanguosha:ui/button {"label":{"translate":"fimel_card.game.24.sanguosha.ui.prompt_ddz_bid.text_001","fallback":"叫1分","color":"yellow"},"code":801}
+# 原中文：["叫2分"]
+execute if score #bid_high sgs_ctx matches ..1 run function sanguosha:ui/button {"label":{"translate":"fimel_card.game.24.sanguosha.ui.prompt_ddz_bid.text_002","fallback":"叫2分","color":"yellow"},"code":802}
+# 原中文：["叫3分"]
+execute if score #bid_high sgs_ctx matches ..2 run function sanguosha:ui/button {"label":{"translate":"fimel_card.game.24.sanguosha.ui.prompt_ddz_bid.text_003","fallback":"叫3分","color":"yellow"},"code":803}
+# 原中文：["不叫"]
+function sanguosha:ui/button {"label":{"translate":"fimel_card.game.24.sanguosha.ui.prompt_ddz_bid.text_004","fallback":"不叫","color":"white"},"code":800}
+# 原中文：["当前为自选：叫分后可从全部未选武将中选择，上方仅为参考备选。"]
+execute if score @e[type=minecraft:marker,tag=sgs.current,limit=1] sgs_heromode matches 1 run function sanguosha:ui/text {"text":{"translate":"fimel_card.game.24.sanguosha.ui.prompt_ddz_bid.text_005","fallback":"当前为自选：叫分后可从全部未选武将中选择，上方仅为参考备选。","color":"white"}}

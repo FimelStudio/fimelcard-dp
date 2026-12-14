@@ -63,6 +63,10 @@ def sections():
         ('renegade','内奸','先消灭除主公以外所有人，再击杀主公，成为唯一存活者。'),
         ('unknown','未公开身份','身份尚未公开，其他玩家阵亡后或对局结束才会亮出。'),
     ):roles.append(auxiliary('roles/'+key,name,description))
+    for key,name,description in (
+        ('landlord','地主','斗地主中独自击败两名农民获胜，体力及上限＋1并先行动。飞扬：判定阶段开始时，可弃两张手牌并弃置自己一张判定牌。跋扈：准备阶段摸1张牌，出杀次数上限＋1。不启用主公技。'),
+        ('farmer','农民','斗地主中与另一名农民合作击败地主获胜。共苦：队友阵亡后，可回复1点体力或摸两张牌，满体力时只能摸牌。不启用主公技。'),
+    ):roles.append(auxiliary('roles/'+key,name,description))
     groups.append(('身份牌',roles));teams=[]
     for key,name in (('red','红队'),('blue','蓝队')):
         for suffix,label,description in (
@@ -78,7 +82,7 @@ def sections():
     groups.append(('体力牌',health))
     groups.append(('牌背',[auxiliary('back','三国杀 · 牌背','隐藏尚未公开的牌面，不透露对方手牌。')]))
     models=[e['model'] for _,entries in groups for e in entries]
-    assert len(models)==len(set(models))==70+len(HEROES)
+    assert len(models)==len(set(models))==72+len(HEROES)
     assert set(models)=={key for key in inspection['models'] if not key.startswith('public/')}
     assert sum(len([c for c in physical if c['key']==card['key']]) for card in CARDS.values())==160
     return groups

@@ -5,5 +5,6 @@ execute as @e[type=minecraft:marker,tag=sgs.board] if score @s sgs_team = #draft
 data modify storage sanguosha:runtime frame.choices set from entity @e[type=minecraft:marker,tag=sgs.current,limit=1] data.sgs.draft.available
 data modify storage sanguosha:runtime prompt set from storage sanguosha:runtime frame
 data modify storage sanguosha:runtime prompt.actor set from storage sanguosha:runtime frame.actor
-data modify storage sanguosha:runtime prompt merge value {"prompt_kind":"draft_pick","prompt_text":{"text":"主帅选择一名武将加入本队备选池。已选武将公开，两队各得到8名候选武将。","color":"yellow"},"accept":"sanguosha:team/draft_pick","reject":"sanguosha:team/draft_pick_first"}
+# 原中文：["主帅选择一名武将加入本队备选池。已选武将公开，两队各得到8名候选武将。"]
+data modify storage sanguosha:runtime prompt merge value {"prompt_kind":"draft_pick","prompt_text":{"translate":"fimel_card.game.24.sanguosha.team.draft_offer.text_001","fallback":"主帅选择一名武将加入本队备选池。已选武将公开，两队各得到8名候选武将。","color":"yellow"},"accept":"sanguosha:team/draft_pick","reject":"sanguosha:team/draft_pick_first"}
 function sanguosha:prompt/open

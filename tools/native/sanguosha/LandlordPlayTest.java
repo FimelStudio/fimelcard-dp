@@ -39,6 +39,12 @@ public final class LandlordPlayTest extends SanguoshaPlayTest {
             chooseSetting("斗地主（3人）");eq("setting_enables_three_player_mode",cmd("scoreboard players get "+C+" sgs_mode"),2);
             cmd("tag "+P1+" add ct.start_actor");as(C,"cardtable:game/start");
             check("three_players_start_public_session","score "+C+" ct_state matches 1");
+            check("localized_catalog_hero_name_component","data storage sanguosha:catalog heroes[0].name.translate");
+            check("localized_catalog_card_label_component","data storage sanguosha:catalog cards[0].label.translate");
+            cmd("data modify storage cardtable:i18n value set value \"曹操\"");cmd("function sanguosha:i18n/coerce");
+            check("legacy_hero_name_becomes_translation","data storage cardtable:i18n component.translate");
+            cmd("data modify storage cardtable:i18n value set value {text:\"玩家自己的名字\"}");cmd("function sanguosha:i18n/coerce");
+            check("player_authored_name_is_preserved","data storage cardtable:i18n component{text:\"玩家自己的名字\"}");
             int landlord=0;
             for(int bid:List.of(1,0,3)) {
                 int seat=cmd("scoreboard players get "+C+" sgs_need");as(playerSelector(seat),"sanguosha:ui/open");
@@ -75,7 +81,18 @@ public final class LandlordPlayTest extends SanguoshaPlayTest {
             eq("feiyang_stage_keeps_cursor",lord.observedConnection.clearedDialogs,clear);
             clickCurrent(lord,playerSelector(landlord),500);
             check("judge_selection_keeps_cost_unpaid","data entity "+part(landlord)+" data.sgs.hand[{id:1}]");
+            // A stale normal-play selection must not colour a skill cost.
+            cmd("scoreboard players set "+playerSelector(landlord)+" sgs_selected 3");
+            as(playerSelector(landlord),"sanguosha:ui/open");
+            cardColour(lord,103,0xffffff,"stale_single_selection_ignored");
             continuousClick(lord,playerSelector(landlord),101,"feiyang_first_cost");continuousClick(lord,playerSelector(landlord),102,"feiyang_second_cost");
+            cardColour(lord,101,0xffff55,"first_material_yellow");
+            cardColour(lord,102,0xffff55,"second_material_yellow");
+            cardColour(lord,103,0xffffff,"unselected_material_white");
+            continuousClick(lord,playerSelector(landlord),101,"remove_material");
+            cardColour(lord,101,0xffffff,"deselected_material_white");
+            cardColour(lord,102,0xffff55,"remaining_material_yellow");
+            continuousClick(lord,playerSelector(landlord),101,"reselect_material");
             clickCurrent(lord,playerSelector(landlord),14);
             eq("feiyang_discards_exactly_two_hand_cards",cmd("data get entity "+part(landlord)+" data.sgs.hand"),1);
             eq("feiyang_discards_one_judge_only",cmd("data get entity "+part(landlord)+" data.sgs.judges"),1);

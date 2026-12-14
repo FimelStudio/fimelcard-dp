@@ -20,7 +20,7 @@ def build(apply=False, prune=False):
         records = [record for record in records if record['key'] in i18n.USED_KEYS or record.get('kind') == 'sound']
     i18n.polish_english(records)
     i18n.SOURCE.write_text(json.dumps(records, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    missing = [record['key'] for record in records if not record['en_us']]
+    missing = [record['key'] for record in records if not record['en_us'] and not (record['namespace']=='sanguosha' and record.get('kind')=='layout' and record.get('allow_empty_en'))]
     if apply and missing:
         raise ValueError(f'{len(missing)} English translations are missing; complete the catalog before publishing.')
     if apply:

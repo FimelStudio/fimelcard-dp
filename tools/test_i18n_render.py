@@ -15,6 +15,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--minecraft-root', type=Path, default=Path.home()/'AppData/Roaming/.minecraft')
     parser.add_argument('--version', default='26.2-Fabric 0.19.3')
+    parser.add_argument('--java',type=Path,default=Path.home()/'AppData/Roaming/.minecraft/runtime/java-runtime-epsilon/bin/java.exe')
     args = parser.parse_args()
     metadata = args.minecraft_root/'versions'/args.version/(args.version+'.json')
     data = json.loads(metadata.read_text(encoding='utf-8-sig'))
@@ -49,7 +50,7 @@ def main():
     directory.mkdir(parents=True, exist_ok=True)
     path = directory/'render-fixture.json'
     path.write_text(json.dumps(fixture, ensure_ascii=False), encoding='utf8')
-    java = args.minecraft_root/'runtime/java-runtime-epsilon/bin/java.exe'
+    java = args.java
     result = subprocess.run([str(java), '-Dfile.encoding=UTF-8', '-cp', ';'.join(map(str, classpath)),
         str(i18n.PACK/'tools/I18nRenderProbe.java'), 'render-fixture.json'],
         cwd=directory, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,

@@ -7,4 +7,5 @@ function sanguosha:ui/hand
 function sanguosha:response/available
 data modify storage sanguosha:ui response_equipment set from storage sanguosha:response equipment
 function sanguosha:ui/response_equipment
-function sanguosha:ui/button {"label":{"text":"放弃","color":"yellow"},"code":13}
+# 原中文：["放弃"]
+function sanguosha:ui/button {"label":{"translate":"fimel_card.game.24.sanguosha.ui.prompt_guidao.text_001","fallback":"放弃","color":"yellow"},"code":13}

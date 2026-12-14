@@ -14,7 +14,8 @@ scoreboard players operation #ui_base sgs_ctx = @s sgs_nonce
 scoreboard players operation #ui_base sgs_ctx *= #ui_factor sgs_ctx
 scoreboard players set @s sgs_ui 0
 scoreboard players enable @s sgs_ui
-data modify storage sanguosha:ui dialog set value {title:{text:"三国杀 · 手牌与行动",color:"gold"},body:[],actions:[]}
+# 原中文：["三国杀 · 手牌与行动"]
+data modify storage sanguosha:ui dialog set value {title:{"translate":"fimel_card.game.24.sanguosha.ui.nonce.text_001","fallback":"三国杀 · 手牌与行动",color:"gold"},body:[],actions:[]}
 data modify storage sanguosha:ui grid set value {text:"",extra:[]}
 data modify entity @e[type=minecraft:marker,tag=sgs.actor,limit=1] data.sgs.options set value []
 data modify entity @e[type=minecraft:marker,tag=sgs.actor,limit=1] data.sgs.allowed set value []

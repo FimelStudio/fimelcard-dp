@@ -6,6 +6,7 @@ data modify storage sanguosha:runtime frame set value {"fn":"sanguosha:engine/no
 execute as @e[type=minecraft:marker,tag=sgs.board] if score @s sgs_team = #unit_team sgs_ctx if score @s sgs_leader matches 1 store result storage sanguosha:runtime frame.actor int 1 run scoreboard players get @s sgs_seat
 data modify storage sanguosha:runtime prompt set from storage sanguosha:runtime frame
 data modify storage sanguosha:runtime prompt.actor set from storage sanguosha:runtime frame.actor
-data modify storage sanguosha:runtime prompt merge value {"prompt_kind":"team_unit","prompt_text":{"text":"主帅指定本方未行动角色：选主帅执行一个回合；选先锋则先执行该先锋、再执行另一名未行动先锋。","color":"yellow"},"accept":"sanguosha:engine/noop","reject":"sanguosha:engine/noop"}
+# 原中文：["主帅指定本方未行动角色：选主帅执行一个回合；选先锋则先执行该先锋、再执行另一名未行动先锋。"]
+data modify storage sanguosha:runtime prompt merge value {"prompt_kind":"team_unit","prompt_text":{"translate":"fimel_card.game.24.sanguosha.team.offer_unit.text_001","fallback":"主帅指定本方未行动角色：选主帅执行一个回合；选先锋则先执行该先锋、再执行另一名未行动先锋。","color":"yellow"},"accept":"sanguosha:engine/noop","reject":"sanguosha:engine/noop"}
 function sanguosha:prompt/open
 function sanguosha:system/bump

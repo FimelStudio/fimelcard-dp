@@ -77,25 +77,28 @@ def inspection_layout():
     panels=rows_checked=0
     for path in (PACK/'data/sanguosha/function/inspect/images').rglob('*.mcfunction'):
         command=next(line for line in expand(path,path.read_text(encoding='utf8')).splitlines() if 'dialog.body append value ' in line)
-        body=json.loads(command.split('dialog.body append value ',1)[1]);row_widths=[0]
+        body=json.loads(command.split('dialog.body append value ',1)[1])
         def components(component,font='minecraft:default'):
-            component={**component,'font':component.get('font',font)}
+            component={**component,'font':component.get('font',font),'text':language.get(component.get('translate'),component.get('fallback',component.get('text','')))}
             yield component
             for child in component.get('extra',[]):yield from components(child,component['font'])
-        for component in components(body['contents']):
-            for char in component['text']:
-                if char=='\n':row_widths.append(0);continue
-                assert not component.get('bold',False),path
-                widths=font_advances(component.get('font','minecraft:default'))
-                width=widths.get(char)
-                if width is None and ord(char)<=0xffff:width=widths.get('__unifont_bmp')
-                assert width is not None,f'Unknown inspection glyph: {path} {char!r}'
-                row_widths[-1]+=width
-        # The client's PlainMessageHandler centers each line separately. Equal
-        # advances keep every image strip at the same x, even on empty rows.
-        assert set(row_widths)=={INSPECT_CONTENT_WIDTH},f'Inspection strips drift when lines are centered: {path}: {row_widths}'
-        assert max(row_widths)<=body['width']-2*DIALOG_TEXT_PADDING,f'Client widget padding wraps image strips: {path}'
-        assert len(row_widths)>=16,path
+        for locale in ('zh_cn','en_us'):
+            language=read(ASSETS/f'card/lang/{locale}.json')
+            row_widths=[0]
+            for component in components(body['contents']):
+                for char in component['text']:
+                    if char=='\n':row_widths.append(0);continue
+                    assert not component.get('bold',False),path
+                    widths=font_advances(component.get('font','minecraft:default'))
+                    width=widths.get(char)
+                    if width is None and ord(char)<=0xffff:width=widths.get('__unifont_bmp')
+                    assert width is not None,f'Unknown inspection glyph: {path} {char!r}'
+                    row_widths[-1]+=width
+            # The client's PlainMessageHandler centers each line separately. Equal
+            # advances keep every image strip at the same x, even on empty rows.
+            assert set(row_widths)=={INSPECT_CONTENT_WIDTH},f'Inspection strips drift when lines are centered: {path}: {row_widths}'
+            assert max(row_widths)<=body['width']-2*DIALOG_TEXT_PADDING,f'Client widget padding wraps image strips: {path}'
+            assert len(row_widths)>=16,path
         panels+=1;rows_checked+=len(row_widths)
     assert panels>=len(deck())+len(HEROES)
     return panels,rows_checked

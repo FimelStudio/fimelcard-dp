@@ -1,4 +1,4 @@
-"""幂等注册三国杀24；保留原有文本组件与翻译键，三国杀本身只提供中文。"""
+"""幂等注册三国杀24；保留原有文本组件与翻译键，三国杀文本跟随客户端语言。"""
 import json,re
 import i18n
 from sanguosha_codegen import PACK,js

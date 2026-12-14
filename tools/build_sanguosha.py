@@ -11,6 +11,7 @@ def build():
     put('load',[BEGIN,'execute if data storage cardtable:uninstall active run return 0',END,'function sanguosha:system/load'])
     put('tick',[BEGIN,'execute if data storage cardtable:uninstall active run return 0','execute unless score #version ct_ctx matches 1.. run return 0',END,'function sanguosha:system/tick'])
     importlib.import_module('build_sanguosha_rules').build()
+    importlib.import_module('build_sanguosha_i18n').build()
     print('Sanguosha runtime and rules generated; public hooks are maintained by register_sanguosha.py.')
 
 

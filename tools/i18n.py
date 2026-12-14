@@ -130,6 +130,8 @@ def component_fields(namespace):
         fields.add('name')
     if namespace == 'weiqi':
         fields.add('estimate_note')
+    if namespace == 'sanguosha':
+        fields.update(('name','description','public_label'))
     return fields
 
 
@@ -145,7 +147,7 @@ INPUT_PATTERNS = (
 def input_mentions(value):
     """Identify controls, excluding the Queen rank and fixed debug shortcuts."""
     ranks = [(m.start(), m.end()) for m in re.finditer(
-        r'(?:黑桃|红桃|红心|梅花|方块)Q|(?:10|[AJQK])(?:[、，, /]+(?:10|[AJQK]))+', value)]
+        r'(?:黑桃|红桃|红心|梅花|方块|[♠♥♣♦])Q|(?:10|[AJQK])(?:[、，, /]+(?:10|[AJQK]))+', value)]
     found = []
     for binding, pattern in INPUT_PATTERNS:
         for match in re.finditer(pattern, value, flags=re.I if binding not in ('key.drop','key.swapOffhand') else 0):
@@ -207,6 +209,10 @@ def template(original, namespace=None):
 
 def language_template(record, locale):
     """Argument indices belong to the Chinese source, even after reordering."""
+    if record.get('namespace')=='sanguosha' and record.get('kind')=='layout':return record[locale]
+    # Hand-authored semantic control keys already use Minecraft's indexed
+    # placeholders. Their runtime components provide the arguments directly.
+    if not MACRO.search(record['zh_cn']) and re.search(r'%\d+\$s',record['zh_cn']):return record[locale]
     positions = {}
     for index, match in enumerate(MACRO.finditer(record['zh_cn']), 1):
         positions.setdefault(match[0], index)
@@ -225,6 +231,7 @@ def polish_english(records):
     rules = json.loads((SOURCE.parent / 'rules_english.json').read_text(encoding='utf-8'))
     reviewed_rules = {}
     for record in records:
+        if record['namespace']=='sanguosha':continue  # Reviewed classic rules and fixed-width bilingual rows.
         if record['context'] != RULE_CONTEXTS.get(record['namespace'],'rules/show'):
             continue
         reviewed = rules.get(record['namespace'],{}).get(record['key'].rsplit('.',1)[-1])
@@ -432,6 +439,8 @@ def localize_line(namespace, context, line):
             catalog()
             original = _by_key.get(value)
             if original:
+                if original['namespace']=='sanguosha' and original.get('kind')=='layout':
+                    continue  # Bilingual lore rows already have stable per-card-type keys.
                 canonical = entry(namespace, original['zh_cn'], 'items', 'text')
                 if canonical['key'] != value:
                     replacements.append((match.start(), match.end(), js(canonical['key'])))
@@ -542,6 +551,7 @@ def refresh_bindings(namespace, context, line):
         own = [item for item in strings if item[1] is obj]
         key = next((unquote(m[0]) for m,_,k,_ in own if k=='translate'),None)
         record = _by_key.get(key)
+        if record and record['namespace']=='sanguosha' and record.get('kind')=='layout':continue
         if not record or record['context']=='i18n/component':
             if key and MACRO.fullmatch(key) and MACRO.fullmatch(key)[1] in component_fields(namespace):
                 # Upgrade an old scalar macro consumer to accept the component.
@@ -572,6 +582,8 @@ def refresh_bindings(namespace, context, line):
 def localize_text_leaf(namespace, context, line):
     """Literal .text writes need a component merge, not a translated scalar."""
     match = re.match(r'(?P<prefix>\$?(?:execute .*? run )?)data modify (?P<target>storage (?:fimel_title:io .+|ito:hud answer\.extra\[1\]))\.text set value (?P<value>"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\')$', line)
+    if not match and namespace=='sanguosha':
+        match=re.match(r'(?P<prefix>\$?(?:execute .*? run )?)data modify (?P<target>storage sanguosha:\S+ .+)\.text set value (?P<value>"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\')$',line)
     if not match:
         return None
     value = unquote(match['value'])
@@ -640,6 +652,15 @@ def bridge_scalars(namespace, context, line):
 
 
 def normalize_copies(namespace, context, line):
+    if namespace=='sanguosha':
+        match=re.match(r'(?P<prefix>\$?(?:execute .*? run )?)data modify (?P<target>(?:storage|entity) .+)\.text set from (?P<source>.+)$',line)
+        if match:
+            prefix=match['prefix'];target=match['target']
+            source,owner,path=target.split(' ',2)
+            return (f'{prefix}data modify storage cardtable:i18n value set from {match["source"]}\n'
+                    f'{prefix}function sanguosha:i18n/coerce\n'
+                    f'{prefix}function cardtable:i18n/clear_content '+js({'source':source,'target':owner,'path':path})+'\n'
+                    f'{prefix}data modify {target} merge from storage cardtable:i18n component')
     # Guandan's earlier pass copied a component as a whole; bring that form
     # through the same style-preserving coercion as the original text-leaf copy.
     if namespace == 'guandan' and context == 'game/public_wild_label':
@@ -719,6 +740,8 @@ def normalize_macro_call(line):
                 args[field] = int(field in fields)
             else:
                 args.setdefault(field,0)
+        if args['fn'].startswith('sanguosha:'):
+            args.update({field:int(field in (fields or set())) for field in ('description','public_label')})
         return line[:existing.start()] + 'function cardtable:i18n/call ' + js(args)
     match = re.search(r'\bfunction ([a-z0-9_]+:[a-z0-9_/]+) with (storage|entity) (\S+)(?: (\S+))?\s*$', line)
     if not match or match[1].startswith('cardtable:i18n/'):
@@ -730,6 +753,8 @@ def normalize_macro_call(line):
     arguments = {'fn': match[1], 'source': match[2], 'target': match[3], 'path': path,
                  'prefix': path + '.' if path else ''}
     arguments.update({field: int(field in fields) for field in DISPLAY_FIELDS})
+    if match[1].startswith('sanguosha:'):
+        arguments.update({field:int(field in fields) for field in ('description','public_label')})
     return line[:match.start()] + 'function cardtable:i18n/call ' + js(arguments)
 
 
@@ -820,6 +845,7 @@ def localize_output(path, text):
     if namespace not in GAMES and namespace != 'cardtable':
         return text
     context = '/'.join(parts[2:])[:-len('.mcfunction')]
+    if namespace=='sanguosha' and context.startswith('i18n/'):return text  # Legacy display-value matching is protocol data.
     output = []
     logical = []
     pending = ''
