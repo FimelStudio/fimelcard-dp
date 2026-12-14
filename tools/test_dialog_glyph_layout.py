@@ -52,7 +52,7 @@ def fixture():
             'love_letter':body_width('love_letter/function/ui/show')}
     def add(name,body,lines,row_width,bitmap_x,**extra):
         cases.append({'name':name,**body,'lines':lines,'row_width':row_width,'bitmap_x':bitmap_x,**extra})
-    languages={locale:json.loads((RP/f'assets/card/lang/{locale}.json').read_text(encoding='utf8')) for locale in ('zh_cn','en_us')}
+    languages={locale:json.loads((RP/f'assets/card/lang/{locale}.json').read_text(encoding='utf8')) for locale in ('zh_cn','en_us','ja_jp')}
     def resolve(value,language):
         if isinstance(value,list):return [resolve(v,language) for v in value]
         if not isinstance(value,dict):return value

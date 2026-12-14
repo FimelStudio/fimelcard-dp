@@ -194,10 +194,14 @@ def required(text):
     return result
 
 
-def localized(context,chinese,english,**style):
+def localized(context,chinese,english,japanese=None,**style):
     import i18n
     record=i18n.entry('sanguosha',chinese,context,'layout')
     record['en_us']=english;record['allow_empty_en']=not bool(english);i18n._dirty=True
+    if japanese is None:
+        from japanese_localization import required
+        japanese=required(chinese)
+    record['ja_jp']=japanese
     fallback,args=chinese,[]  # Card ranks (e.g. heart Q) are not control bindings.
     result={'translate':record['key'],'fallback':fallback,**style}
     if args:result['with']=args
@@ -213,36 +217,40 @@ def paragraph_rows(text,english=False,width=36):
 
 
 def panel(model,description,color,manifest,skills=()):
-    """Keep each row exactly 434px in both locales, including skill links."""
+    """Keep each row exactly 434px in every locale, including skill links."""
     from sanguosha_codegen import INSPECT_PADDING_BASE as PAD
+    from japanese_localization import required as ja,paragraph_rows as ja_rows
     zh_paragraphs=description.split('\n');en_paragraphs=required(description).split('\n')
-    assert len(zh_paragraphs)==len(en_paragraphs),(model,'paragraph count')
-    groups=[(None,paragraph_rows(z),paragraph_rows(e,True)) for z,e in zip(zh_paragraphs,en_paragraphs)]
+    ja_paragraphs=ja(description).split('\n')
+    assert len(zh_paragraphs)==len(en_paragraphs)==len(ja_paragraphs),(model,'paragraph count')
+    groups=[(None,paragraph_rows(z),paragraph_rows(e,True),ja_rows(j)) for z,e,j in zip(zh_paragraphs,en_paragraphs,ja_paragraphs)]
     for skill in skills:
         chinese='【'+skill['name']+'】 '+skill['description']
         english='['+SKILL_EN[skill['key']][0]+'] '+SKILL_EN[skill['key']][1]
-        groups.append((skill, ['']+paragraph_rows(chinese), ['']+paragraph_rows(english,True)))
+        japanese='【'+ja(skill['name'])+'】 '+ja(skill['description'])
+        groups.append((skill, ['']+paragraph_rows(chinese), ['']+paragraph_rows(english,True), ['']+ja_rows(japanese)))
     extra=[];clicks={};row=0
-    for section,(skill,zh,en) in enumerate(groups):
+    for section,(skill,zh,en,jp) in enumerate(groups):
+        assert len(jp)<=max(len(zh),len(en)),(model,section,'Shorten Japanese to fit existing rows')
         for index in range(max(len(zh),len(en))):
             # Reserve the 16 image strips across the whole panel, rather than
             # stretching every skill section to the image height.
-            if skill and index>=max(len(zh),len(en)):break
             if row:extra.append({'text':'\n'})
             extra.append({'text':manifest['fragments'][model][row] if row<16 else manifest['blank'],
                           'font':'card:sanguosha/inspect','color':'white','shadow_color':0})
-            z=zh[index] if index<len(zh) else '';e=en[index] if index<len(en) else ''
+            z=zh[index] if index<len(zh) else '';e=en[index] if index<len(en) else '';j=jp[index] if index<len(jp) else ''
             context='layout/'+model+'/'+str(section)+'/'+str(index)
             if skill:
                 zl='【'+skill['name']+'】' if index==1 else ''
                 el='['+SKILL_EN[skill['key']][0]+']' if index==1 else ''
-                component=localized(context+'/label',zl,el,font='card:sanguosha/inspect_text',color='light_purple',bold=False)
+                jl='【'+ja(skill['name'])+'】' if index==1 else ''
+                component=localized(context+'/label',zl,el,jl,font='card:sanguosha/inspect_text',color='light_purple',bold=False)
                 component['extra']=[localized(context+'/body',z[len(zl):]+chr(PAD+36-len(z)),
-                    e[len(el):]+chr(PAD+36-len(e)),color='white')]
-                if z or e:clicks.setdefault(skill['key'],[]).append(len(extra))
+                    e[len(el):]+chr(PAD+36-len(e)),j[len(jl):]+chr(PAD+36-len(j)),color='white')]
+                if z or e or j:clicks.setdefault(skill['key'],[]).append(len(extra))
                 extra.append(component)
             else:
-                extra.append(localized(context,z+chr(PAD+36-len(z)),e+chr(PAD+36-len(e)),
+                extra.append(localized(context,z+chr(PAD+36-len(z)),e+chr(PAD+36-len(e)),j+chr(PAD+36-len(j)),
                                        font='card:sanguosha/inspect_text',color=color,bold=False))
             row+=1
     while row<16:
@@ -253,6 +261,9 @@ def panel(model,description,color,manifest,skills=()):
 
 
 def card_lore(card):
+    from japanese_localization import required as ja,paragraph_rows as ja_rows
     zh=wrap(card['description'],26);en=wrap(CARD_EN[card['key']][1],52,break_long_words=False)
-    return [localized('lore/'+card['key']+'/'+str(i),zh[i] if i<len(zh) else '',en[i] if i<len(en) else '',color='gray',italic=False)
+    jp=ja_rows(ja(card['description']),width=26)
+    assert len(jp)<=max(len(zh),len(en)),(card['key'],'Shorten Japanese to fit existing lore')
+    return [localized('lore/'+card['key']+'/'+str(i),zh[i] if i<len(zh) else '',en[i] if i<len(en) else '',jp[i] if i<len(jp) else '',color='gray',italic=False)
             for i in range(max(len(zh),len(en)))]

@@ -7,6 +7,53 @@ import i18n
 
 
 class LocalizationTests(unittest.TestCase):
+    def test_japanese_names_and_protected_products(self):
+        import japanese_localization as ja
+        for source,expected in [('诸葛亮','諸葛亮'),('赵云','趙雲'),('观星','観星'),('龙胆','龍胆')]:
+            self.assertEqual(ja.required(source),expected)
+        for name in ('Fimel Card','Fimel Studio','Minecraft','Fast Card','UNO','BetterTitle'):
+            self.assertEqual(ja.required(name,'cardtable'),name)
+        self.assertEqual(ja.required('璀璨宝石','splendor'),'宝石の煌き')
+        self.assertEqual(ja.required('情书','love_letter'),'ラブレター')
+
+    def test_japanese_preserves_source_arguments(self):
+        for record in json.loads(i18n.SOURCE.read_text(encoding='utf8')):
+            chinese=i18n.language_template(record,'zh_cn')
+            japanese=i18n.language_template(record,'ja_jp')
+            args=lambda value:sorted(re.findall(r'(?<!%)%(\d+)\$s',value))
+            self.assertEqual(args(chinese),args(japanese),record['key'])
+            self.assertNotRegex(japanese,r'ZX(?:A|J|NL|CODE)\d*ZX',record['key'])
+            if chinese and record.get('kind')!='layout':self.assertTrue(japanese,record['key'])
+            for name in ('Fimel Card','Fimel Studio','Minecraft','Fast Card','UNO','BetterTitle'):
+                if name in chinese:self.assertIn(name,japanese,record['key'])
+
+    def test_japanese_missing_translation_fails_explicitly(self):
+        import japanese_localization as ja
+        with self.assertRaises(ValueError):
+            ja.template({'key':'unreviewed','namespace':'cardtable','zh_cn':'尚未登记的全新测试句子不会被默默翻译','en_us':'This must not be used as a fallback.'})
+
+    def test_japanese_wrap_respects_punctuation_and_row_width(self):
+        import japanese_localization as ja
+        source='カードを選んで「決定」を押してください。次の手番に進みます。'
+        rows=ja.paragraph_rows(source,width=12)
+        self.assertEqual(''.join(rows),source)
+        self.assertTrue(all(len(row)<=12 for row in rows))
+        self.assertTrue(all(not row.startswith(('、','。','」','）')) for row in rows))
+
+    def test_semantic_control_components_keep_explicit_bindings(self):
+        path=i18n.PACK/'data/skull/function/hand/menu.mcfunction'
+        source=path.read_text(encoding='utf8')
+        result=i18n.localize_output(path,source)
+        self.assertEqual(result,source)
+        self.assertIn('"with":[{"keybind":"key.drop"}]',result)
+        self.assertNotIn('%%1$s',result)
+        self.assertEqual(i18n.read_text(path,encoding='utf8'),source)
+
+    def test_generic_english_polish_preserves_sanguosha_rows(self):
+        record={'namespace':'sanguosha','context':'layout/test','kind':'layout','zh_cn':'手牌','en_us':'hand cards\uef1a'}
+        i18n.polish_english([record])
+        self.assertEqual(record['en_us'],'hand cards\uef1a')
+
     def test_empty_font_list_writes_are_guarded(self):
         source = 'data modify storage fimel_title:io neg_text_buffer[-1].extra[0].extra[].font set value "card:doudizhu/hand_neg"'
         result = i18n.guard_font_writes(source)
@@ -292,7 +339,7 @@ class LocalizationTests(unittest.TestCase):
                 english=english.replace('歪浪Ylong','Ylong').replace('水晶Cesmos','Cesmos').replace('橙子炒面包','chengzi_bucheng')
             self.assertNotRegex(english,r'[\u3400-\u9fff]',record['key'])
             self.assertEqual(sorted(i18n.MACRO.findall(record['zh_cn'])),sorted(i18n.MACRO.findall(record['en_us'])),record['key'])
-        for locale in ('zh_cn','en_us'):
+        for locale in ('zh_cn','en_us','ja_jp'):
             path=i18n.RP/f'assets/card/lang/{locale}.json'
             data=json.loads(path.read_text(encoding='utf-8'))
             self.assertEqual([key for key in data if key.startswith('fimel_card.')],keys)

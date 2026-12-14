@@ -14,7 +14,7 @@ class I18nRenderProbe {
         net.minecraft.server.Bootstrap.bootStrap();
         JsonObject fixture = JsonParser.parseString(Files.readString(Path.of(args[0]))).getAsJsonObject();
         int checked = 0;
-        for (String locale : List.of("zh_cn", "en_us")) {
+        for (String locale : List.of("zh_cn", "en_us", "ja_jp")) {
             Map<String, String> words = new HashMap<>();
             fixture.getAsJsonObject(locale).entrySet().forEach(e -> words.put(e.getKey(), e.getValue().getAsString()));
             Language.inject(new Language() {
@@ -25,8 +25,8 @@ class I18nRenderProbe {
             });
             for (boolean rebound : List.of(false, true)) {
                 KeybindResolver.setKeyResolver(key -> () -> Component.literal(rebound ? "Custom binding" : switch(key) {
-                    case "key.use" -> locale.equals("zh_cn") ? "鼠标右键" : "Right Button";
-                    case "key.attack" -> locale.equals("zh_cn") ? "鼠标左键" : "Left Button";
+                    case "key.use" -> locale.equals("zh_cn") ? "鼠标右键" : locale.equals("ja_jp") ? "\u53f3\u30dc\u30bf\u30f3" : "Right Button";
+                    case "key.attack" -> locale.equals("zh_cn") ? "鼠标左键" : locale.equals("ja_jp") ? "\u5de6\u30dc\u30bf\u30f3" : "Left Button";
                     default -> key;
                 }));
                 for (JsonElement input : fixture.getAsJsonArray("components")) {
@@ -42,6 +42,7 @@ class I18nRenderProbe {
                         }
                         Component component = decoded.getOrThrow();
                         String text = component.getString();
+                        if (java.util.regex.Pattern.compile("(?<!%)%\\d+\\$s").matcher(text).find()) throw new AssertionError(locale + " unresolved format argument: " + record.get("key") + " => " + text);
                         if (text.contains("fimel_card.")) throw new AssertionError(locale + " literal key: " + record.get("key") + " => " + text);
                         component.visit((style, part) -> {
                             if (!style.getFont().toString().contains(font)) throw new AssertionError("Font inheritance: " + style + " / " + part);

@@ -209,6 +209,9 @@ def template(original, namespace=None):
 
 def language_template(record, locale):
     """Argument indices belong to the Chinese source, even after reordering."""
+    if locale=='ja_jp':
+        from japanese_localization import template as japanese_template
+        return japanese_template(record)
     if record.get('namespace')=='sanguosha' and record.get('kind')=='layout':return record[locale]
     # Hand-authored semantic control keys already use Minecraft's indexed
     # placeholders. Their runtime components provide the arguments directly.
@@ -222,6 +225,11 @@ def language_template(record, locale):
         return f'%{positions[match[0]]}$s'
     value = MACRO.sub(replace, record[locale].replace('%', '%%'))
     return replace_inputs(value, binding_positions(record['zh_cn']), locale == 'en_us')
+
+
+def semantic_arguments(record):
+    """Indexed source text supplies its argument components at the call site."""
+    return not MACRO.search(record['zh_cn']) and bool(re.search(r'(?<!%)%\d+\$s',record['zh_cn']))
 
 
 def polish_english(records):
@@ -251,6 +259,7 @@ def polish_english(records):
     for record in records:
         original = record['zh_cn']
         namespace = record['namespace']
+        if namespace=='sanguosha':continue  # Its own generator owns exact wording and padded row widths.
         english = record['en_us']
         values = {**overrides['common'], **overrides.get(namespace, {})}
         if original in values:
@@ -439,6 +448,7 @@ def localize_line(namespace, context, line):
             catalog()
             original = _by_key.get(value)
             if original:
+                if semantic_arguments(original):continue  # Keep explicitly supplied arguments and control keys.
                 if original['namespace']=='sanguosha' and original.get('kind')=='layout':
                     continue  # Bilingual lore rows already have stable per-card-type keys.
                 canonical = entry(namespace, original['zh_cn'], 'items', 'text')
@@ -551,6 +561,7 @@ def refresh_bindings(namespace, context, line):
         own = [item for item in strings if item[1] is obj]
         key = next((unquote(m[0]) for m,_,k,_ in own if k=='translate'),None)
         record = _by_key.get(key)
+        if record and semantic_arguments(record):continue
         if record and record['namespace']=='sanguosha' and record.get('kind')=='layout':continue
         if not record or record['context']=='i18n/component':
             if key and MACRO.fullmatch(key) and MACRO.fullmatch(key)[1] in component_fields(namespace):
@@ -923,11 +934,14 @@ def source_line(namespace,line):
     objects,strings=spans(line)
     catalog()
     replacements=[]
+    semantic_spans=[]
     for obj in sorted(objects,key=lambda item:item.end-item.start,reverse=True):
         if not obj.end or not obj.translated or any(a<=obj.start and obj.end<=b for a,b,_ in replacements):continue
         own=[item for item in strings if item[1] is obj]
         key=next((unquote(m[0]) for m,_,k,_ in own if k=='translate'),None)
         record=_by_key.get(key)
+        if record and semantic_arguments(record):
+            semantic_spans.append((obj.start,obj.end));continue
         if not record and (not key or not MACRO.fullmatch(key)):continue
         original=record['zh_cn'] if record else key
         fallback=next((unquote(m[0]) for m,_,k,_ in own if k=='fallback'),None)
@@ -955,6 +969,7 @@ def source_line(namespace,line):
         replacement=js(original) if scalar else '{text:'+js(original)+(','+','.join(rest) if rest else '')+'}'
         replacements.append((obj.start,obj.end,replacement))
     for match,_,key,_ in strings:
+        if any(a<=match.start() and match.end()<=b for a,b in semantic_spans):continue
         if any(a<=match.start() and match.end()<=b for a,b,_ in replacements):continue
         value=unquote(match[0])
         if value in _by_key:

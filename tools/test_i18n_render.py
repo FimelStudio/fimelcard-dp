@@ -1,4 +1,4 @@
-"""Expand both locales through the installed Minecraft translation renderer.
+"""Expand all three locales through the installed Minecraft translation renderer.
 
 No game window or save is opened. Checks the actual component codec, format
 arguments, keybind resolution and BetterTitle font inheritance, including
@@ -28,6 +28,10 @@ def main():
     components = []
     for record in i18n.catalog():
         fallback, arguments = i18n.template(record['zh_cn'], record['namespace'])
+        if i18n.semantic_arguments(record):
+            import re
+            fallback=record['zh_cn']
+            arguments=[{'keybind':'key.drop'} for _ in range(max(map(int,re.findall(r'(?<!%)%(\d+)\$s',fallback))))]
         component = {'translate':record['key'], 'fallback':fallback}
         if arguments: component['with'] = arguments
         # Substitute dynamic arguments, leaving the real translation and
@@ -44,7 +48,7 @@ def main():
     components.append({'key':'old_font_only_node', 'component':{'font':'minecraft:default_neg'}, 'invalid':True})
     components.append({'key':'empty_hand', 'component':{'text':''}})
     fixture = {'components':components}
-    for locale in ('zh_cn', 'en_us'):
+    for locale in ('zh_cn', 'en_us', 'ja_jp'):
         fixture[locale] = json.loads((i18n.RP/f'assets/card/lang/{locale}.json').read_text(encoding='utf8'))
     directory = i18n.PACK/'logs/translation-audit'
     directory.mkdir(parents=True, exist_ok=True)

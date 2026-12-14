@@ -70,9 +70,9 @@ def build(apply=True):
         text=text.replace('function cardtable:i18n/coerce_field ','function sanguosha:i18n/coerce_field ')
         text=text.replace('function cardtable:i18n/coerce\n','function sanguosha:i18n/coerce\n')
         put('i18n/'+name,text)
-    for locale in ('zh_cn','en_us'):
+    for locale in ('zh_cn','en_us','ja_jp'):
         path=RP/f'assets/card/lang/{locale}.json'
-        data=json.loads(path.read_text(encoding='utf8'))
+        data=json.loads(path.read_text(encoding='utf8')) if path.exists() else {}
         for key in list(data):
             if key.startswith('fimel_card.game.24.sanguosha.'):del data[key]
         for record in records:

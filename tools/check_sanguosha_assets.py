@@ -82,7 +82,7 @@ def inspection_layout():
             component={**component,'font':component.get('font',font),'text':language.get(component.get('translate'),component.get('fallback',component.get('text','')))}
             yield component
             for child in component.get('extra',[]):yield from components(child,component['font'])
-        for locale in ('zh_cn','en_us'):
+        for locale in ('zh_cn','en_us','ja_jp'):
             language=read(ASSETS/f'card/lang/{locale}.json')
             row_widths=[0]
             for component in components(body['contents']):

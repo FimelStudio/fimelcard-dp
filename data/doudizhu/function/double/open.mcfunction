@@ -1,5 +1,6 @@
 execute unless score @e[tag=dd.current,limit=1] dd_state matches 5 run return 0
-execute if score @s dd_dchosen matches 1 run return run tellraw @s [{text:"已选择 ×",color:"gold"},{score:{name:"@s",objective:"dd_factor"}},{text:"，等待加倍阶段结束。"}]
+# 原中文：["已选择 ×","，等待加倍阶段结束。"]
+execute if score @s dd_dchosen matches 1 run return run tellraw @s [{"translate":"fimel_card.game.10.doudizhu.double.open.text_001","fallback":"已选择 ×",color:"gold"},{score:{name:"@s",objective:"dd_factor"}},{"translate":"fimel_card.game.10.doudizhu.double.open.text_002","fallback":"，等待加倍阶段结束。"}]
 scoreboard players set @s dd_double_pick 0
 scoreboard players enable @s dd_double_pick
 function doudizhu:hud/view_context

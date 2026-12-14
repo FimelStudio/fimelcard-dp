@@ -43,7 +43,7 @@ def nodes(source):
 
 
 def audit():
-    languages={locale:json.loads((i18n.RP/f'assets/card/lang/{locale}.json').read_text(encoding='utf8')) for locale in ('zh_cn','en_us')}
+    languages={locale:json.loads((i18n.RP/f'assets/card/lang/{locale}.json').read_text(encoding='utf8')) for locale in ('zh_cn','en_us','ja_jp')}
     issues=[];checked=0
     paths=sorted(path for path in (i18n.PACK/'data').rglob('*') if path.suffix in ('.mcfunction','.json'))
     for path in paths:
