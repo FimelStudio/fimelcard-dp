@@ -14,5 +14,6 @@ scoreboard players operation #double_factor dd_ctx %= #double_ten dd_ctx
 execute unless score #double_factor dd_ctx matches 1 unless score #double_factor dd_ctx matches 2 unless score #double_factor dd_ctx matches 4 run return 0
 scoreboard players operation @s dd_factor = #double_factor dd_ctx
 scoreboard players set @s dd_dchosen 1
-tellraw @s [{text:"已锁定本局个人加倍系数 ×",color:"green"},{score:{name:"@s",objective:"dd_factor"}}]
+# 原中文：["已锁定本局个人加倍系数 ×"]
+tellraw @s [{"translate":"fimel_card.game.10.doudizhu.double.submit.text_001","fallback":"已锁定本局个人加倍系数 ×",color:"green"},{score:{name:"@s",objective:"dd_factor"}}]
 dialog clear @s

@@ -1,1 +1,2 @@
-function sanguosha:inspect/image {"model":"public/061","description":{"text":"闪(♦5)\n\n响应杀时打出，抵消一次杀；不能在自己的出牌阶段单独使用。","color":"white"}}
+# 原中文：["闪(♦5)\n\n响应杀时打出，抵消一次杀；不能在自己的出牌阶段单独使用。"]
+function sanguosha:inspect/image {"model":"public/061","description":{"translate":"fimel_card.game.24.sanguosha.inspect.physical_61.text_001","fallback":"闪(♦5)\n\n响应杀时打出，抵消一次杀；不能在自己的出牌阶段单独使用。","color":"white"}}

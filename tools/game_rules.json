@@ -1798,7 +1798,7 @@
   "sanguosha": {
     "id": 24,
     "name": "三国杀",
-    "localization_deferred": true,
+    "localization_deferred": false,
     "sections": {
       "人数与目标": [
         {

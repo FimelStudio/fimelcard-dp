@@ -3,6 +3,7 @@ from pathlib import Path
 import argparse
 import json
 import i18n
+from compact_game_functions import MARKER as COMPACT_MARKER
 
 
 def build(apply=False, prune=False):
@@ -10,6 +11,13 @@ def build(apply=False, prune=False):
     for path in sorted((i18n.PACK / 'data').rglob('*.mcfunction')):
         before = path.read_text(encoding='utf-8-sig')
         import re
+        # Sanguosha owns semantic fixed-width layout keys and has its own
+        # final localization pass. Compacted output has already been localized;
+        # its quoted macro operands are protocol data, not new text fields.
+        relative=path.relative_to(i18n.PACK/'data')
+        if relative.parts[0]=='sanguosha' or '_compact' in relative.parts or before.startswith(COMPACT_MARKER+'\n'):
+            i18n.USED_KEYS.update(re.findall(r'fimel_card\.[a-z0-9_.]+',before))
+            continue
         after = i18n.localize_output(path, before)
         i18n.USED_KEYS.update(re.findall(r'fimel_card\.[a-z0-9_.]+', after))
         if after != before:
@@ -20,9 +28,12 @@ def build(apply=False, prune=False):
         records = [record for record in records if record['key'] in i18n.USED_KEYS or record.get('kind') == 'sound']
     i18n.polish_english(records)
     i18n.SOURCE.write_text(json.dumps(records, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    missing = [record['key'] for record in records if not record['en_us']]
+    missing = [record['key'] for record in records if not record['en_us'] and not (record['namespace']=='sanguosha' and record.get('kind')=='layout' and record.get('allow_empty_en'))]
     if apply and missing:
         raise ValueError(f'{len(missing)} English translations are missing; complete the catalog before publishing.')
+    if apply:
+        # Fail before writing any runtime output if Japanese is incomplete.
+        for record in records:i18n.language_template(record,'ja_jp')
     if apply:
         for path, after in changed:
             path.write_bytes(after.encode('utf-8'))
@@ -81,7 +92,7 @@ $data modify $(source) $(target) $(path) set from storage cardtable:i18n compone
             if before != after:
                 path.write_bytes(after.encode('utf-8'))
         aliases = json.loads((i18n.SOURCE.parent / 'sound_aliases.json').read_text(encoding='utf-8'))
-        for locale in ('zh_cn', 'en_us'):
+        for locale in ('zh_cn', 'en_us', 'ja_jp'):
             path = i18n.RP / f'assets/card/lang/{locale}.json'
             existing = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
             output = {key: value for key, value in existing.items() if not key.startswith('fimel_card.') and key not in aliases}
@@ -94,7 +105,7 @@ $data modify $(source) $(target) $(path) set from storage cardtable:i18n compone
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--apply', action='store_true', help='Write localized functions and both language files.')
+    parser.add_argument('--apply', action='store_true', help='Write localized functions and all three language files.')
     parser.add_argument('--prune', action='store_true', help='Remove catalog entries unused by the current generator output.')
     options = parser.parse_args()
     build(options.apply, options.prune)

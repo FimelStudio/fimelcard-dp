@@ -16,7 +16,8 @@ data modify entity @e[type=minecraft:marker,tag=sgs.actor,limit=1] data.sgs.used
 data remove entity @e[type=minecraft:marker,tag=sgs.actor,limit=1] data.sgs.ext.tianyi
 data remove entity @e[type=minecraft:marker,tag=sgs.actor,limit=1] data.sgs.ext.shuangxiong
 data remove entity @e[type=minecraft:marker,tag=sgs.actor,limit=1] data.sgs.ext.skip_judge
-tellraw @a[tag=sgs.audience] [{"text":"[三国杀] ","color":"gold"},{"nbt":"data.sgs.name","entity":"@e[type=minecraft:marker,tag=sgs.actor,limit=1]","interpret":true},{"text":"的回合开始。","color":"yellow"}]
+# 原中文：["[三国杀] ","的回合开始。"]
+tellraw @a[tag=sgs.audience] [{"translate":"fimel_card.game.24.sanguosha.turn.begin.text_001","fallback":"[三国杀] ","color":"gold"},{"nbt":"data.sgs.name","entity":"@e[type=minecraft:marker,tag=sgs.actor,limit=1]","interpret":true},{"translate":"fimel_card.game.24.sanguosha.turn.begin.text_002","fallback":"的回合开始。","color":"yellow"}]
 $function sanguosha:queue/push {"event":{"fn":"sanguosha:turn/after_prepare","actor":$(actor)}}
 function sanguosha:hooks/prepare with storage sanguosha:runtime frame
 function sanguosha:system/bump

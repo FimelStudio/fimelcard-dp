@@ -3,8 +3,8 @@ execute store result storage decrypto:title password.d1 int 1 run scoreboard pla
 execute store result storage decrypto:title password.d2 int 1 run scoreboard players get @s dc_w2
 execute store result storage decrypto:title password.d3 int 1 run scoreboard players get @s dc_w3
 # 原中文：["本轮密码："]
-data modify storage decrypto:title password.label set value "fimel_card.game.06.decrypto.title.append_white_password.text_001"
-function decrypto:title/password_text with storage decrypto:title password
+data modify storage decrypto:title password.label set value {"translate":"fimel_card.game.06.decrypto.title.append_white_password.text_001","fallback":"本轮密码："}
+function cardtable:i18n/call {"fn":"decrypto:title/password_text","source":"storage","target":"decrypto:title","path":"password","prefix":"password.","label":1,"line_count":0,"count_text":0,"name":0,"estimate_note":0}
 data modify storage fimel_title:io font set value "minecraft:default_mod"
 data modify storage fimel_title:io neg_font set value "minecraft:default_neg"
 data modify storage fimel_title:io x set value 24.0d

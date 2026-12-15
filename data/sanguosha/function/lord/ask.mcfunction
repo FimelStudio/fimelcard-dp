@@ -7,5 +7,6 @@ data remove storage sanguosha:runtime prompt.diagram_used
 data remove storage sanguosha:runtime prompt.lord_used
 data modify storage sanguosha:runtime prompt.accept set value "sanguosha:lord/helped"
 data modify storage sanguosha:runtime prompt.reject set value "sanguosha:lord/advance"
-data modify storage sanguosha:runtime prompt.prompt_text set value {text:"主公请求帮助：打出对应的杀或闪，也可放弃。",color:"gold"}
+# 原中文：["主公请求帮助：打出对应的杀或闪，也可放弃。"]
+data modify storage sanguosha:runtime prompt.prompt_text set value {"translate":"fimel_card.game.24.sanguosha.lord.ask.text_001","fallback":"主公请求帮助：打出对应的杀或闪，也可放弃。",color:"gold"}
 function sanguosha:prompt/open

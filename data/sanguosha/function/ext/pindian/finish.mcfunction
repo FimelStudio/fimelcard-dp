@@ -9,7 +9,8 @@ execute if score #pd_a sgs_ctx > #pd_b sgs_ctx run data modify storage sanguosha
 function sanguosha:feedback/chat_card with storage sanguosha:runtime frame.stake_a
 data modify storage sanguosha:runtime pd_a_text set from storage sanguosha:runtime chat_card
 function sanguosha:feedback/chat_card with storage sanguosha:runtime frame.stake_b
-tellraw @a[tag=sgs.audience] [{text:"[三国杀] 拼点：",color:"gold"},{nbt:"data.sgs.name",entity:"@e[type=minecraft:marker,tag=sgs.actor,limit=1]",interpret:true},{text:" ",color:"white"},{nbt:"pd_a_text",storage:"sanguosha:runtime",interpret:true},{text:" 对 ",color:"white"},{nbt:"data.sgs.name",entity:"@e[type=minecraft:marker,tag=sgs.target,limit=1]",interpret:true},{text:" ",color:"white"},{nbt:"chat_card",storage:"sanguosha:runtime",interpret:true}]
+# 原中文：["[三国杀] 拼点："," 对 "]
+tellraw @a[tag=sgs.audience] [{"translate":"fimel_card.game.24.sanguosha.ext.pindian.finish.text_001","fallback":"[三国杀] 拼点：",color:"gold"},{nbt:"data.sgs.name",entity:"@e[type=minecraft:marker,tag=sgs.actor,limit=1]",interpret:true},{text:" ",color:"white"},{nbt:"pd_a_text",storage:"sanguosha:runtime",interpret:true},{"translate":"fimel_card.game.24.sanguosha.ext.pindian.finish.text_002","fallback":" 对 ",color:"white"},{nbt:"data.sgs.name",entity:"@e[type=minecraft:marker,tag=sgs.target,limit=1]",interpret:true},{text:" ",color:"white"},{nbt:"chat_card",storage:"sanguosha:runtime",interpret:true}]
 function sanguosha:ext/pindian/abandon
 execute if data storage sanguosha:runtime frame{skill:"tianyi"} run function sanguosha:ext/pindian/tianyi
 execute if data storage sanguosha:runtime frame{skill:"quhu"} run function sanguosha:ext/pindian/quhu

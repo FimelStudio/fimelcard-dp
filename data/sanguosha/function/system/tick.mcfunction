@@ -15,5 +15,4 @@ execute in minecraft:the_end as @e[type=minecraft:item,nbt={Item:{components:{"m
 execute in minecraft:overworld as @e[type=minecraft:interaction,tag=sgs.hit] if data entity @s interaction at @s run function sanguosha:visual/click
 execute in minecraft:the_nether as @e[type=minecraft:interaction,tag=sgs.hit] if data entity @s interaction at @s run function sanguosha:visual/click
 execute in minecraft:the_end as @e[type=minecraft:interaction,tag=sgs.hit] if data entity @s interaction at @s run function sanguosha:visual/click
-
 execute as @a[scores={sgs_gallery=1..}] run function sanguosha:gallery/receive

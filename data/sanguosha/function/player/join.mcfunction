@@ -18,7 +18,8 @@ scoreboard players set @s sgs_selected 0
 scoreboard players set @s sgs_musicttl 0
 function sanguosha:name/capture
 tag @e[tag=sgs.new] remove sgs.new
-summon minecraft:marker ~ ~ ~ {Tags:["sgs.part","sgs.new"],data:{sgs:{hand:[],equipment:{},judges:[],used:[],hero:{},name:{text:"玩家"},profile:{}}}}
+# 原中文：["玩家"]
+summon minecraft:marker ~ ~ ~ {Tags:["sgs.part","sgs.new"],data:{sgs:{hand:[],equipment:{},judges:[],used:[],hero:{},name:{"translate":"fimel_card.game.24.sanguosha.player.join.text_001","fallback":"玩家"},profile:{}}}}
 scoreboard players operation @e[type=minecraft:marker,tag=sgs.new,limit=1] ct_id = @s ct_id
 scoreboard players operation @e[type=minecraft:marker,tag=sgs.new,limit=1] sgs_table = @s sgs_table
 scoreboard players operation @e[type=minecraft:marker,tag=sgs.new,limit=1] sgs_seat = @s sgs_seat

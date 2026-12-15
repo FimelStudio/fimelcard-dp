@@ -81,7 +81,5 @@ function sanguosha:skill/specifications
 execute in minecraft:overworld as @e[type=minecraft:marker,tag=sgs.controller] at @s run function sanguosha:system/restore
 execute in minecraft:the_nether as @e[type=minecraft:marker,tag=sgs.controller] at @s run function sanguosha:system/restore
 execute in minecraft:the_end as @e[type=minecraft:marker,tag=sgs.controller] at @s run function sanguosha:system/restore
-
 function sanguosha:fx/load
-
 function sanguosha:gallery/load

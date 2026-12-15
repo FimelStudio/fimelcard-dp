@@ -2,5 +2,6 @@ data modify storage sanguosha:runtime frame set value {"fn":"sanguosha:engine/no
 execute as @e[type=minecraft:marker,tag=sgs.board] if score @s sgs_team matches 2 if score @s sgs_leader matches 1 store result storage sanguosha:runtime frame.actor int 1 run scoreboard players get @s sgs_seat
 data modify storage sanguosha:runtime prompt set from storage sanguosha:runtime frame
 data modify storage sanguosha:runtime prompt.actor set from storage sanguosha:runtime frame.actor
-data modify storage sanguosha:runtime prompt merge value {"prompt_kind":"team_start","prompt_text":{"text":"蓝方主帅选择先手方。先手方的第一个行动单元必须是主帅，此时尚未发起始手牌。","color":"yellow"},"accept":"sanguosha:team/start_chosen","reject":"sanguosha:team/start_chosen"}
+# 原中文：["蓝方主帅选择先手方。先手方的第一个行动单元必须是主帅，此时尚未发起始手牌。"]
+data modify storage sanguosha:runtime prompt merge value {"prompt_kind":"team_start","prompt_text":{"translate":"fimel_card.game.24.sanguosha.team.ask_start.text_001","fallback":"蓝方主帅选择先手方。先手方的第一个行动单元必须是主帅，此时尚未发起始手牌。","color":"yellow"},"accept":"sanguosha:team/start_chosen","reject":"sanguosha:team/start_chosen"}
 function sanguosha:prompt/open

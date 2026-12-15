@@ -1,4 +1,5 @@
-$data modify storage sanguosha:settings option set value {text:" [$(label)] ",color:"aqua"}
+# 原中文：[" [$(label)] "]
+$data modify storage sanguosha:settings option set value {"translate":"fimel_card.game.24.sanguosha.settings.choice.text_001","fallback":" [%1$s] ","with":[$(label)],color:"aqua"}
 scoreboard players operation #setting_code sgs_ctx = #setting_base sgs_ctx
 $scoreboard players add #setting_code sgs_ctx $(code)
 execute store result storage sanguosha:settings command int 1 run scoreboard players get #setting_code sgs_ctx

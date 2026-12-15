@@ -1,6 +1,6 @@
 # Fimel Card 使用许可 | License
 
-[简体中文](#简体中文) | [English](#english)
+[简体中文](#简体中文) | [English](#English)
 
 ## 简体中文
 

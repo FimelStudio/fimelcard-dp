@@ -127,7 +127,18 @@
     "本局未记录，下局生效": "Available from the next deal",
     "本桌流局": "Redeal",
     "观战 ": "Spectating ",
-    "场上 ": "At the table "
+    "场上 ": "At the table ",
+    "加倍阶段：10秒内选择不加倍×1、加倍×2或超级加倍×4；未选择视为不加倍。每名农民仅影响自己与地主之间的一份。": "Doubling: choose x1, x2 or Super Double x4 within 10 seconds. No choice means x1. Each Farmer affects only their own share against the Landlord.",
+    " 本局个人加倍系数 ×": " Personal multiplier this round: x",
+    "已选择 ×": "Selected x",
+    "，等待加倍阶段结束。": "; waiting for doubling to end.",
+    "斗地主 · 出牌前加倍": "Dou Dizhu - Pre-play Doubling",
+    "剩余$(seconds)秒，超时不加倍，提交后锁定。农民只加倍自己与地主的一份，地主加倍影响两份。赢副制仍按胜局记1分。": "$(seconds) seconds left. Default x1; choices lock on submission. A Farmer doubles only their share against the Landlord; the Landlord affects both shares. Win-count scoring still awards 1 point per win.",
+    "不加倍 ×1": "No Double x1",
+    "加倍 ×2": "Double x2",
+    "超级加倍 ×4": "Super Double x4",
+    "稍后选择（Q重开）": "Choose Later (Q to Reopen)",
+    "已锁定本局个人加倍系数 ×": "Personal multiplier locked: x"
   },
   "hanabi": {
     "提示：": "Clues: ",
@@ -345,7 +356,9 @@
     "骷髅牌 · 第$(seat)套": "Skull · Set $(seat)",
     "叫 $(number) 张花": "Bid $(number) Flowers",
     "：$(count) 张\n": ": $(count) discs\n",
-    "本轮出牌数量\n": "Discs played this round\n"
+    "本轮出牌数量\n": "Discs played this round\n",
+    " · %1$s翻此人的堆顶": " - %1$s to Reveal Their Top Card",
+    "叫几张花（%1$s打开）": "Bid Count (%1$s to Open)"
   },
   "liars_holdem": {
     "德州扑克牌型大小": "Texas Hold'em Hand Rankings",
@@ -432,5 +445,11 @@
     "停一手": "Pass",
     "认输": "Resign",
     "数子": "Score the Board"
+  },
+  "cardtable": {
+    "三国杀": "Sanguosha",
+    "[牌桌] 已选择：三国杀": "[Table] Selected: Sanguosha",
+    "出牌前加倍（10秒）：": "Pre-play Doubling (10s): ",
+    "出牌前加倍：仅标准3人模式可选": "Pre-play doubling: standard 3-player mode only"
   }
 }

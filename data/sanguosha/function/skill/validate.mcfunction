@@ -8,5 +8,6 @@ function sanguosha:skill/check_card_loop
 data modify storage sanguosha:runtime check_targets set from storage sanguosha:runtime frame.targets
 data modify storage sanguosha:runtime seen_targets set value []
 function sanguosha:skill/check_target_loop
-execute unless score #selection_ok sgs_ctx matches 1 as @a[tag=sgs.operator,limit=1] run function sanguosha:feedback/notice {"text":{"text":"所选牌数、牌区或目标不符合技能要求；没有扣牌。请核对说明后重新选择。","color":"red"}}
+# 原中文：["所选牌数、牌区或目标不符合技能要求；没有扣牌。请核对说明后重新选择。"]
+execute unless score #selection_ok sgs_ctx matches 1 as @a[tag=sgs.operator,limit=1] run function sanguosha:feedback/notice {"text":{"translate":"fimel_card.game.24.sanguosha.skill.validate.text_001","fallback":"所选牌数、牌区或目标不符合技能要求；没有扣牌。请核对说明后重新选择。","color":"red"}}
 function sanguosha:ext/check_selection with storage sanguosha:runtime frame

@@ -52,14 +52,27 @@ def fixture():
             'love_letter':body_width('love_letter/function/ui/show')}
     def add(name,body,lines,row_width,bitmap_x,**extra):
         cases.append({'name':name,**body,'lines':lines,'row_width':row_width,'bitmap_x':bitmap_x,**extra})
-    for path in sorted((PACK/'data/sanguosha/function/inspect/images').rglob('*.mcfunction')):
+    languages={locale:json.loads((RP/f'assets/card/lang/{locale}.json').read_text(encoding='utf8')) for locale in ('zh_cn','en_us','ja_jp')}
+    def resolve(value,language):
+        if isinstance(value,list):return [resolve(v,language) for v in value]
+        if not isinstance(value,dict):return value
+        value={k:resolve(v,language) for k,v in value.items()}
+        if 'translate' in value:
+            value['text']=language.get(value.pop('translate'),value.get('fallback',''))
+            value.pop('fallback',None);value.pop('with',None)
+        return value
+    panels=list((PACK/'data/sanguosha/function/inspect/images').rglob('*.mcfunction'))
+    panels+=list((PACK/'data/sanguosha/function/ddz').glob('panel_*.mcfunction'))
+    for path in sorted(panels):
         from compact_game_functions import expand
         command=next(line for line in expand(path).splitlines() if 'dialog.body append value ' in line)
-        body=json.loads(command.split('dialog.body append value ',1)[1]);body.pop('type')
-        text=''.join(component['text'] for component in body['contents']['extra'])
-        rows=text.count('\n')+1
-        image=[0,0] if path.parent.name=='public' else [0]
-        add('inspect/'+path.stem+'/'+path.parent.name,body,rows,434,image,bitmap_x_rows=[image if n<16 else [] for n in range(rows)])
+        original=json.loads(command.split('dialog.body append value ',1)[1]);original.pop('type')
+        for locale,language in languages.items():
+            body=resolve(original,language)
+            text=''.join(component.get('text','') for component in body['contents']['extra'])
+            rows=text.count('\n')+1
+            image=[0,0] if path.parent.name=='public' else [0]
+            add('inspect/'+locale+'/'+path.stem+'/'+path.parent.name,body,rows,434,image,bitmap_x_rows=[image if n<16 else [] for n in range(rows)])
     fonts['card:sanguosha/inspect_text']=metrics('card:sanguosha/inspect_text')
     manifest=json.loads((RP/'.source/sanguosha/glyph_manifest.json').read_text(encoding='utf8'))
     def grid(name,font,parts,count,step,layered=False,selected=None):

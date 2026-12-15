@@ -16,5 +16,6 @@ execute unless entity @s[tag=ct.player] run return 0
 execute unless score @s ct_id = @e[type=minecraft:marker,tag=sgs.current,limit=1] ct_id run return 0
 execute unless score @s ct_session = @e[type=minecraft:marker,tag=sgs.current,limit=1] ct_session run return 0
 execute unless score @e[type=minecraft:marker,tag=sgs.current,limit=1] ct_state matches 1 run return 0
-execute if score @e[type=minecraft:marker,tag=sgs.current,limit=1] ct_paused matches 1 run return run function sanguosha:feedback/notice {"text":{"text":"本桌因玩家离线而暂停，请等待重新加入。","color":"red"}}
+# 原中文：["本桌因玩家离线而暂停，请等待重新加入。"]
+execute if score @e[type=minecraft:marker,tag=sgs.current,limit=1] ct_paused matches 1 run return run function sanguosha:feedback/notice {"text":{"translate":"fimel_card.game.24.sanguosha.input.context.text_001","fallback":"本桌因玩家离线而暂停，请等待重新加入。","color":"red"}}
 scoreboard players set #input_ok sgs_ctx 1

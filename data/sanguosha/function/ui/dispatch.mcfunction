@@ -22,5 +22,4 @@ execute if score #code sgs_ctx matches 15 if score @s sgs_seat = @e[type=minecra
 execute if score #code sgs_ctx matches 16 if score @s sgs_seat = @e[type=minecraft:marker,tag=sgs.current,limit=1] sgs_need run return run function sanguosha:response/lord_help
 execute if score #code sgs_ctx matches 17 run return run function sanguosha:ui/cancel_selection
 execute if score #code sgs_ctx matches 19 run return run function sanguosha:ui/open
-
 execute if score #code sgs_ctx matches 18 run return run function sanguosha:targeting/begin_heads

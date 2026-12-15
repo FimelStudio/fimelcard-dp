@@ -117,7 +117,7 @@ def build():
     for card in deck():
         fragments=[]
         for strip in range(8):
-            text={'text':dialog_manifest['fragments'][f'{card["id"]:03}'][strip],'font':'card:sanguosha/dialog','shadow_color':0,
+            text={'text':dialog_manifest['fragments'][f'{card["id"]:03}'][strip],'font':'card:sanguosha/dialog','color':'white','shadow_color':0,
                   'click_event':{'action':'run_command','command':''},
                   'hover_event':{'action':'show_text','value':description_component(card['label']+'\n'+card['description'],'yellow')}}
             fragments.append(f'$execute if predicate {{condition:"minecraft:value_check",value:$(slice),range:{strip}}} run data modify storage sanguosha:ui fragment set value '+js(text))
@@ -128,7 +128,8 @@ def build():
             'execute store result storage sanguosha:ui cell.command int 1 run scoreboard players get #ui_code sgs_ctx',
             *fragments,
             'function sanguosha:ui/fragment_command with storage sanguosha:ui cell',
-            f'execute if score @s sgs_selected matches {card["id"]} run data modify storage sanguosha:ui fragment.color set value "yellow"',
+            f'execute if score {C} sgs_wait matches 0 if score @s sgs_selected matches {card["id"]} run data modify storage sanguosha:ui fragment.color set value "yellow"',
+            f'execute if score {C} sgs_wait matches 1 if score @s sgs_seat = {C} sgs_need if data entity {C} data.sgs.prompt.selected[{{id:{card["id"]},zone:"hand"}}] run data modify storage sanguosha:ui fragment.color set value "yellow"',
             'data modify storage sanguosha:ui grid.extra append from storage sanguosha:ui fragment',
         ])
     put('ui/fragment_command','$data modify storage sanguosha:ui fragment.click_event.command set value "trigger sgs_ui set $(command)"')
@@ -289,6 +290,7 @@ def build():
     put('ui/equipment_label',[
         '$scoreboard players set #equip_code sgs_ctx $(id)','scoreboard players add #equip_code sgs_ctx 1300',
         '$data modify storage sanguosha:ui equipped_button set value {label:{text:"装备：$(label)",color:"aqua"},code:0}',
+        f'$execute if score {C} sgs_wait matches 1 if score @s sgs_seat = {C} sgs_need if data entity {C} data.sgs.prompt.selected[{{id:$(id)}}] run data modify storage sanguosha:ui equipped_button.label.color set value "yellow"',
         'execute store result storage sanguosha:ui equipped_button.code int 1 run scoreboard players get #equip_code sgs_ctx',
         'function sanguosha:ui/button with storage sanguosha:ui equipped_button',
     ])

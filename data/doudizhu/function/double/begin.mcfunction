@@ -14,7 +14,8 @@ scoreboard players set @s dd_state 5
 scoreboard players set @s dd_dtime 200
 scoreboard players set @s dd_turn_clock 0
 scoreboard players set @s dd_autopass -1
-tellraw @a[tag=dd.audience] {text:"加倍阶段：10秒内选择不加倍×1、加倍×2或超级加倍×4；未选择视为不加倍。每名农民仅影响自己与地主之间的一份。",color:"gold"}
+# 原中文：["加倍阶段：10秒内选择不加倍×1、加倍×2或超级加倍×4；未选择视为不加倍。每名农民仅影响自己与地主之间的一份。"]
+tellraw @a[tag=dd.audience] {"translate":"fimel_card.game.10.doudizhu.double.begin.text_001","fallback":"加倍阶段：10秒内选择不加倍×1、加倍×2或超级加倍×4；未选择视为不加倍。每名农民仅影响自己与地主之间的一份。",color:"gold"}
 execute as @e[tag=dd.actors,tag=dd.bot] run function doudizhu:double/bot
 tag @s add dd.current
 # The first stage tick opens dialogs after the bidding callback has cleared its old window.

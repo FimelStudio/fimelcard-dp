@@ -3,8 +3,8 @@ from pathlib import Path
 import json, re, gzip, hashlib
 ROOT=Path(__file__).resolve().parents[1]
 RP=ROOT.resolve().parents[3]/'resourcepacks'
-RANGES=[(0x20,0x024f),(0x2000,0x2bff),(0x2e80,0x303f),(0x31c0,0x31ef),(0x3400,0x9fff),(0xf900,0xfaff),(0xfe00,0xfe6f),(0xff00,0xffef)]
-def build():
+RANGES=[(0x20,0x024f),(0x2000,0x2bff),(0x2e80,0x30ff),(0x31c0,0x31ff),(0x3400,0x9fff),(0xf900,0xfaff),(0xfe00,0xfe6f),(0xff00,0xffef)]
+def build(names=('fimelcard-rp','Fimel桌游馆')):
     used=set('\n\r\t')
     for p in ROOT.joinpath('data').rglob('*'):
         if p.suffix not in ('.json','.mcfunction'):continue
@@ -12,7 +12,7 @@ def build():
         used.update(s)
         used.update(chr(int(x,16)) for x in re.findall(r'\\u([0-9a-fA-F]{4})',s))
     # Explicit custom glyphs and displacement characters must retain their widths.
-    for root in [RP/'fimelcard-rp',RP/'Fimel桌游馆']:
+    for root in [RP/name for name in names]:
         if not (root/'pack.mcmeta').is_file():continue
         for p in root.glob('assets/*/lang/*.json'):
             translations=json.loads(p.read_text(encoding='utf-8-sig'))
@@ -25,7 +25,7 @@ def build():
                 for row in provider.get('chars',[]):used.update(row)
                 used.update(provider.get('advances',{}))
     reports=[]
-    for name in ('fimelcard-rp','Fimel桌游馆'):
+    for name in names:
         p=RP/name/'assets/minecraft/font/include/unifont_neg.json'
         if not (RP/name/'pack.mcmeta').is_file():continue
         backup=ROOT/'tools/font_backups'/f'{name}_unifont_neg.json.gz'

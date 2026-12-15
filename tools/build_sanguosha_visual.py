@@ -37,43 +37,9 @@ def inspection_images():
             entries[f'health/{maximum}_{hp}']=(f'体力 {hp}／{maximum}\n\n降到0或以下时进入濒死，依次询问救援；无人救回才会阵亡。弃牌阶段的手牌上限通常为当前体力。','green')
     entries['back']=('三国杀 · 牌背','gold')
     for model,(description,color) in entries.items():
-        lines=[]
-        for paragraph in description.split('\n'):
-            if paragraph:
-                lines.extend(paragraph[start:start+INSPECT_TEXT_COLUMNS] for start in range(0,len(paragraph),INSPECT_TEXT_COLUMNS))
-            else:lines.append('')
+        from sanguosha_localization import panel
         hero=next((h for h in HEROES if model=='heroes/'+h['key']),None)
-        skill_lines={}
-        if hero:
-            for skill in hero['skills']:
-                lines.append('')
-                label='【'+skill['name']+'】'
-                paragraph=label+' '+skill['description']
-                for start in range(0,len(paragraph),INSPECT_TEXT_COLUMNS):
-                    skill_lines[len(lines)]=(skill,start,len(label))
-                    lines.append(paragraph[start:start+INSPECT_TEXT_COLUMNS])
-        extra=[];clicks={}
-        for strip in range(max(16,len(lines))):
-            if strip:extra.append({'text':'\n'})
-            if strip<16:
-                extra.append({'text':manifest['fragments'][model][strip],'font':'card:sanguosha/inspect','color':'white','shadow_color':0})
-            else:extra.append({'text':manifest['blank'],'font':'card:sanguosha/inspect'})
-            # PlainMessageHandler centers every line independently. Keep the
-            # entire row at a constant width, including rows without text, so
-            # all sixteen image strips have exactly the same left edge.
-            line=lines[strip] if strip<len(lines) else ''
-            if strip in skill_lines:
-                skill,start,label_length=skill_lines[strip]
-                length=max(0,label_length-start)
-                component={'text':line[:length],'font':'card:sanguosha/inspect_text','color':'light_purple','bold':False,
-                           'extra':[{'text':line[length:],'color':'gray'}]}
-                clicks.setdefault(skill['key'],[]).append(len(extra))
-                extra.append(component)
-                extra.append({'text':chr(INSPECT_PADDING_BASE+INSPECT_TEXT_COLUMNS-len(line)),
-                              'font':'card:sanguosha/inspect_text','bold':False})
-            else:
-                extra.append(description_component(line+chr(INSPECT_PADDING_BASE+INSPECT_TEXT_COLUMNS-len(line)),
-                              color,font='card:sanguosha/inspect_text',bold=False))
+        extra,clicks=panel(model,description,color,manifest,hero['skills'] if hero else ())
         put('inspect/images/'+model,'data modify storage sanguosha:ui dialog.body append value '+js({'type':'minecraft:plain_message','width':INSPECT_PANEL_WIDTH,'contents':{'text':'','extra':extra}}))
         if hero:
             own=[]

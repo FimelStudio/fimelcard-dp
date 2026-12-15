@@ -36,6 +36,19 @@ def main():
     for name,digest in baseline['overflow_files'].items():
         assert hashlib.sha256((RP/name).read_bytes()).hexdigest()==digest,name
         checks+=1
+    for role in ('landlord','farmer'):
+        name='roles/'+role
+        image=root/f'textures/item/sanguosha/{name}.png'
+        face=Image.open(image).convert('RGBA')
+        assert face.size==(256,368),role
+        assert reconstruct('card:sanguosha/inspect',manifest['inspection']['fragments'][name],256,368,110).tobytes()==face.tobytes(),role
+        for prefix in ('','inspect/'):
+            item=json.loads((root/f'items/sanguosha/{prefix}{name}.json').read_text(encoding='utf8'))
+            assert item['model']['model']=='card:item/sanguosha/'+prefix+name
+            model=json.loads((root/f'models/item/sanguosha/{prefix}{name}.json').read_text(encoding='utf8'))
+            assert model['textures']['front']=='card:item/sanguosha/'+name
+            assert model['textures']['back']=='card:item/sanguosha/roles/unknown'
+        checks+=3
     print(json.dumps(dict(retained_images=retained,shared_image_checks=checks,heroes=len(HEROES),errors=0)))
 
 

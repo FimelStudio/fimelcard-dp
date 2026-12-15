@@ -3,4 +3,5 @@ execute if score @s ct_paused matches 1 run return 0
 execute if entity @s[type=minecraft:item,tag=ct.paused_return] run return 0
 execute on origin if score @s ct_paused matches 1 run return 0
 # table-pause: end
-$data modify storage sanguosha:ui dialog.body append value {"type":"minecraft:plain_message","width":470,"contents":{"text":"▶ 【龙胆】","color":"light_purple","extra":[{"text":" 可把手牌中的杀当闪，或把闪当杀使用或打出。","color":"gray"}],"click_event":{"action":"run_command","command":"trigger sgs_ui set $(command)"},"hover_event":{"action":"show_text","value":{"text":"点击发动；时机和费用在提交时复验。","color":"yellow"}}}}
+# 原中文：["▶ 【龙胆】"," 可把手牌中的杀当闪，或把闪当杀使用或打出。","点击发动；时机和费用在提交时复验。"]
+$data modify storage sanguosha:ui dialog.body append value {"type":"minecraft:plain_message","width":470,"contents":{"translate":"fimel_card.game.24.sanguosha.ui.skill_component_longdan.text_001","fallback":"▶ 【龙胆】","color":"light_purple","extra":[{"translate":"fimel_card.game.24.sanguosha.ui.skill_component_longdan.text_002","fallback":" 可把手牌中的杀当闪，或把闪当杀使用或打出。","color":"gray"}],"click_event":{"action":"run_command","command":"trigger sgs_ui set $(command)"},"hover_event":{"action":"show_text","value":{"translate":"fimel_card.game.24.sanguosha.ui.skill_component_longdan.text_003","fallback":"点击发动；时机和费用在提交时复验。","color":"yellow"}}}}

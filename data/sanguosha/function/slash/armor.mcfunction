@@ -8,5 +8,6 @@ execute if score @e[type=minecraft:marker,tag=sgs.source,limit=1] sgs_hero match
 data modify storage sanguosha:runtime frame.responded set value 0
 data modify storage sanguosha:runtime prompt set from storage sanguosha:runtime frame
 data modify storage sanguosha:runtime prompt.actor set from storage sanguosha:runtime frame.target
-data modify storage sanguosha:runtime prompt merge value {"prompt_kind":"jink","prompt_text":{"text":"打出闪抵消这张杀；也可使用合法技能、八卦阵或选择不响应。","color":"yellow"},"accept":"sanguosha:slash/avoided","reject":"sanguosha:slash/hit"}
+# 原中文：["打出闪抵消这张杀；也可使用合法技能、八卦阵或选择不响应。"]
+data modify storage sanguosha:runtime prompt merge value {"prompt_kind":"jink","prompt_text":{"translate":"fimel_card.game.24.sanguosha.slash.armor.text_001","fallback":"打出闪抵消这张杀；也可使用合法技能、八卦阵或选择不响应。","color":"yellow"},"accept":"sanguosha:slash/avoided","reject":"sanguosha:slash/hit"}
 function sanguosha:prompt/open
