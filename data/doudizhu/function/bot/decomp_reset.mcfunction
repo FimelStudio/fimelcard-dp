@@ -1,6 +1,7 @@
 scoreboard players set #p_groups dd_ctx 0
 scoreboard players set #p_triples dd_ctx 0
 scoreboard players set #p_wings dd_ctx 0
+scoreboard players set #p_exposed dd_ctx 0
 scoreboard players set #p_low dd_ctx 0
 scoreboard players operation #p3 dd_ctx = #have3 dd_ctx
 scoreboard players operation #p3 dd_ctx -= #r3 dd_ctx

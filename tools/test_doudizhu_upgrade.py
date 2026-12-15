@@ -15,6 +15,43 @@ def actor(seat):return f'@e[tag=dd.actor,scores={{dd_id=101,dd_seat={seat}}},lim
 
 
 class Suite(Base):
+    def bullshit_results(self):
+        table='@e[tag=bw.test,limit=1]'
+        smart='@e[tag=bw.smart,limit=1]'
+        honest='@e[tag=bw.honest,limit=1]'
+        for final in (False,True):
+            score=lambda target,obj,value,name:self.score(target,obj,value,f"bw_{int(final)}_{name}")
+            c=['kill @e[tag=gt.fixture]',
+               'summon minecraft:marker 8 64 8 {Tags:["gt.fixture","bw.test","bw.controller"]}',
+               f'scoreboard players set {table} bw_id 303',
+               f'scoreboard players set {table} bw_state 2',
+               f'scoreboard players set {table} bw_round {3 if final else 1}',
+               f'scoreboard players set {table} ct_joined 3',
+               f'scoreboard players set {table} ct_paused 0',
+               'scoreboard players set #bw_next gt 0','scoreboard players set #bw_finish gt 0']
+            for role,tag in [(1,'bw.smart'),(2,'bw.honest'),(3,'bw.bluffer')]:
+                tags=['gt.fixture','bw.player','gt.new',tag]+(['bw.guess'] if role==2 else [])
+                c += [f'summon minecraft:marker 8 65 8 {{Tags:{json.dumps(tags)}}}',
+                      'scoreboard players set @e[tag=gt.new,limit=1] bw_id 303',
+                      f'scoreboard players set @e[tag=gt.new,limit=1] bw_role {role}',
+                      'scoreboard players set @e[tag=gt.new,limit=1] bw_score 0',
+                      'tag @e[tag=gt.new] remove gt.new']
+            c += [f'execute as {table} run function bullshit:round/resolve']
+            c += score(table,'bw_state',4,'result_wait')+score(table,'bw_timer',140,'seven_seconds')
+            c += score(smart,'bw_score',1,'smart_point')+score(honest,'bw_score',1,'honest_point')
+            c += [f'execute as {table} run function bullshit:round/resolve']
+            c += score(smart,'bw_score',1,'resolve_only_once')
+            c += [f'execute as {table} run function bullshit:round/settle_tick']*139
+            c += score(table,'bw_timer',1,'wait_139')+score('#bw_next','gt',0,'no_early_next')+score('#bw_finish','gt',0,'no_early_finish')
+            c += [f'scoreboard players set {table} ct_paused 1',f'execute as {table} run function bullshit:round/settle_tick']
+            c += score(table,'bw_timer',1,'pause_results')
+            c += [f'scoreboard players set {table} ct_paused 0',f'execute as {table} run function bullshit:game/resume']
+            c += score(table,'bw_timer',1,'reload_preserves_wait')
+            c += [f'execute as {table} run function bullshit:round/settle_tick',f'execute as {table} run function bullshit:round/next']
+            c += score('#bw_next','gt',0 if final else 1,'next_once')+score('#bw_finish','gt',1 if final else 0,'finish_once')
+            c += score(table,'bw_state',3 if final else 1,'result_transition')
+            self.case('bullshit_final' if final else 'bullshit_next',c)
+
     def fixture(self):
         c=['kill @e[tag=gt.fixture]',
            'summon minecraft:marker 8 64 8 {Tags:["gt.fixture","dd.current","dd.controller"]}',
@@ -146,17 +183,55 @@ class Suite(Base):
             '$scoreboard players set @s dd_rank $(rank)','$scoreboard players set @s dd_owner $(owner)',
             'scoreboard players set @s dd_id 101','scoreboard players set @s dd_selected 0',
             'execute if score @s dd_owner matches 1 run tag @s add dd.hand'])
-        for label,hand in [('triplet',[3,6,6,6,9,9]),('mixed_pairs',[3,5,8,8,10,10,13,13]),('king_pair',[3,5,13,13]),('worst',[r for r in range(3,9) for _ in range(3)]+[16,17])]:
+        for label,hand in [('triplet',[3,6,6,6,9,9]),('mixed_pairs',[3,5,8,8,10,10,13,13]),('king_pair',[3,5,13,13]),('worst',[r for r in range(3,9) for _ in range(3)]+[16,17]),
+                           ('cover_ten',[3,3,3,4,4,4,5,5,5,6,6,6,8,8,10,15,17]),
+                           ('cover_queen',[3,3,4,4,5,5,6,6,7,8,9,10,12,13,14,15,16]),
+                           ('runout_up',[5,5,8,8,11,11]),('runout_down',[5,5,8,8,11,11]),
+                           ('runout_wings',[5,5,6,6,6,3,7,7,4,8,8]),
+                           ('reply_pair_break',[3,4,5,6,7,8,9,10,11,12,13,14,14,15,15,16,17]),
+                           ('reply_straight_break',[3,3,5,5,6,6,7,8,9,10,11]),
+                           ('reply_bomb_single',[15,15,15,15,3,5,7]),
+                           ('reply_bomb_pair',[10,10,10,10,7,7,8,8,9,9,11,11,12,12,13,13]),
+                           ('reply_budget',list(range(3,18))+[3,4,5,6,7])]:
             c=self.fixture()+[f'scoreboard players set {TABLE} dd_type 0',f'scoreboard players set {TABLE} dd_high 0',
                 f'scoreboard players set {TABLE} dd_len 0',f'scoreboard players set {TABLE} dd_last 1',
                 'scoreboard players set #bot_probe dd_ctx 0']
+            if label.startswith('cover_'):
+                c += [f'scoreboard players set {TABLE} dd_type 1',f'scoreboard players set {TABLE} dd_high 4',
+                      f'scoreboard players set {TABLE} dd_len 1',f'scoreboard players set {TABLE} dd_last 3',
+                      f'scoreboard players set {TABLE} dd_lord 2',
+                      'execute positioned 8 64 8 summon minecraft:marker run function guandan_test:ai_card {rank:4,owner:-1}']
+            if label.startswith('runout_'):
+                c += [f'scoreboard players set {TABLE} dd_type 2',f'scoreboard players set {TABLE} dd_high 4',
+                      f'scoreboard players set {TABLE} dd_len 2',f'scoreboard players set {TABLE} dd_last {2 if label=="runout_down" else 3}',
+                      f'scoreboard players set {TABLE} dd_lord {3 if label=="runout_down" else 2}']
+            if label.startswith('reply_'):
+                c += [f'scoreboard players set {TABLE} dd_type {2 if label=="reply_bomb_pair" else 1}',
+                      f'scoreboard players set {TABLE} dd_len {2 if label=="reply_bomb_pair" else 1}',
+                      f'scoreboard players set {TABLE} dd_high {14 if label=="reply_bomb_single" else 8 if label=="reply_bomb_pair" else 6}',
+                      f'scoreboard players set {TABLE} dd_last 2',f'scoreboard players set {actor(2)} dd_ai_chain 3']
             for rank in hand:c += [f'execute positioned 8 64 8 summon minecraft:marker run function guandan_test:ai_card {{rank:{rank},owner:1}}']
             for owner in (2,3):
-                for _ in range(17):c += [f'execute positioned 8 64 8 summon minecraft:marker run function guandan_test:ai_card {{rank:0,owner:{owner}}}']
+                count=(20 if owner==2 else 16) if label.startswith('cover_') else 17
+                if label.startswith('runout_'):count=1 if owner==(3 if label=='runout_down' else 2) else 8
+                if label.startswith('reply_'):count=(1 if label=='reply_bomb_single' else 2 if label=='reply_budget' else 3 if label=='reply_bomb_pair' else 6) if owner==2 else 8
+                for _ in range(count):c += [f'execute positioned 8 64 8 summon minecraft:marker run function guandan_test:ai_card {{rank:0,owner:{owner}}}']
             c += [f'execute as {actor(1)} run function doudizhu:bot/search',f'execute as {actor(1)} run function doudizhu:rules/classify']
             c+=self.check('score #type dd_ctx matches 1..14',f'native_ai_legal_{label}')
             c+=self.check('score #n dd_ctx matches 1..20',f'native_ai_nonempty_{label}')
             if label=='triplet':c+=self.score('#type','dd_ctx',4,'native_ai_wing_choice')
+            if label.startswith('reply_'):
+                c+=self.score('#type','dd_ctx',2 if label=='reply_bomb_pair' else 1,'native_split_type_'+label)
+                if label!='reply_budget':
+                    high={'reply_pair_break':14,'reply_straight_break':11,'reply_bomb_single':15,'reply_bomb_pair':10}[label]
+                    c+=self.score('#high','dd_ctx',high,'native_split_rank_'+label)
+            if label.startswith('runout_'):
+                c+=self.score('#type','dd_ctx',2,'native_take_partner_'+label)
+                c+=self.score('#high','dd_ctx',5,'native_take_pair_'+label)
+                c+=self.check('score #bot_best_cost dd_ctx matches -50000..-49000','native_safe_chain_'+label)
+            if label.startswith('cover_'):
+                c+=self.score('#type','dd_ctx',1,'native_single_'+label)
+                c+=self.score('#high','dd_ctx',10 if label=='cover_ten' else 12,'native_moderate_'+label)
             if label in ('mixed_pairs','king_pair'):
                 c+=self.score('#type','dd_ctx',1,'native_single_first_'+label)
                 c+=self.score('#high','dd_ctx',3,'native_clear_low_'+label)
@@ -166,10 +241,24 @@ class Suite(Base):
             f'execute as {actor(1)} run function doudizhu:double/show with storage doudizhu:double']
         c+=self.score('#double_ui_compiled','dd_ctx',1,'dialog_macro')
         self.case('ui',c)
+        c=self.fixture()+[f'scoreboard players set {TABLE} dd_type 0',f'scoreboard players set {TABLE} dd_last 2',
+            'scoreboard players set #type dd_ctx 1',f'scoreboard players set {actor(2)} dd_ai_shape 1',
+            f'scoreboard players set {actor(2)} dd_ai_chain 0']
+        for i in range(1,6):
+            c += [f'execute as {actor(2)} run function doudizhu:bot/observe_play']
+            c += self.score(actor(2),'dd_ai_chain',min(i,4),'native_public_streak_'+str(i))
+        c += ['scoreboard players set #type dd_ctx 2',f'execute as {actor(2)} run function doudizhu:bot/observe_play']
+        c += self.score(actor(2),'dd_ai_chain',1,'native_streak_type_reset')
+        c += [f'scoreboard players set {TABLE} dd_last 3',f'scoreboard players set {actor(2)} dd_ai_chain 3',
+              f'execute as {actor(2)} run function doudizhu:bot/observe_play']
+        c += self.score(actor(2),'dd_ai_chain',1,'native_streak_interrupted')
+        self.case('ai_public_streak',c)
+        self.bullshit_results()
         objectives=set()
-        for p in (PACK/'data/doudizhu/function').rglob('*.mcfunction'):
-            objectives.update(re.findall(r'scoreboard objectives add (\w+)',p.read_text(encoding='utf-8')))
-        objectives.update('ct_id ct_paused ct_ctx ct_state ct_game ct_capacity ct_ch_epoch ct_setting'.split())
+        for namespace in ('doudizhu','bullshit'):
+            for p in (PACK/f'data/{namespace}/function').rglob('*.mcfunction'):
+                objectives.update(re.findall(r'scoreboard objectives add (\w+)',p.read_text(encoding='utf-8')))
+        objectives.update('ct_id ct_paused ct_ctx ct_state ct_game ct_capacity ct_ch_epoch ct_setting ct_joined'.split())
         bootstrap=['forceload add 0 0 47 15','scoreboard objectives add gt dummy']
         bootstrap += [f'scoreboard objectives add {o} dummy' for o in sorted(objectives)]
         bootstrap+=['scoreboard players set #version ct_ctx 1','scoreboard players set #version dd_ctx 4',
@@ -180,6 +269,17 @@ class Suite(Base):
 
 
 def prepare(target):
+    shutil.copytree(PACK/'data/bullshit',target/'data/bullshit')
+    bwroot=target/'data/bullshit/function'
+    for name in ('round/resolve','player/mark_audience','game/resume'):
+        p=bwroot/(name+'.mcfunction')
+        source=p.read_text(encoding='utf-8').replace('@a[','@e[')
+        for verb in ('tellraw','clear','dialog clear'):
+            source=source.replace(verb+' @e[',verb+' @a[')
+        p.write_text(source,encoding='utf-8')
+    # Observe only the destination; resolve, scoring, pause and timers stay real.
+    (bwroot/'round/begin.mcfunction').write_text('scoreboard players set @s bw_state 1\nscoreboard players add #bw_next gt 1\n',encoding='utf-8')
+    (bwroot/'game/finish.mcfunction').write_text('scoreboard players set @s bw_state 3\nscoreboard players add #bw_finish gt 1\n',encoding='utf-8')
     shutil.copytree(PACK/'data/doudizhu',target/'data/doudizhu')
     for sub in ('dialog','settings'):
         shutil.copytree(PACK/f'data/cardtable/function/{sub}',target/f'data/cardtable/function/{sub}')

@@ -10,6 +10,28 @@ def put(name, lines):
 
 
 def build():
+    # Public uninterrupted lead streak, retained on reload and reset on each deal.
+    for name,anchor,line in [
+        ('load','scoreboard objectives add dd_ai_pass dummy','scoreboard objectives add dd_ai_chain dummy'),
+        ('system/install','scoreboard objectives add dd_ai_pass dummy','scoreboard objectives add dd_ai_chain dummy'),
+        ('deal/start','execute as @e[tag=dd.actors] run scoreboard players set @s dd_ai_pass 0','execute as @e[tag=dd.actors] run scoreboard players set @s dd_ai_chain 0'),
+        ('player/clear_state','scoreboard players reset @s dd_action','scoreboard players reset @s dd_ai_chain')]:
+        p=ROOT/'data/doudizhu/function'/(name+'.mcfunction');s=p.read_text(encoding='utf-8')
+        if line not in s:s=s.replace(anchor,anchor+'\n'+line)
+        p.write_text(s,encoding='utf-8')
+    p=ROOT/'data/cardtable/function/uninstall/finish.mcfunction';s=p.read_text(encoding='utf-8')
+    if 'scoreboard objectives remove dd_ai_chain' not in s:s=s.replace('scoreboard objectives remove dd_ai_pass','scoreboard objectives remove dd_ai_pass\nscoreboard objectives remove dd_ai_chain')
+    p.write_text(s,encoding='utf-8')
+    put('observe_play',[
+        '# Same-format leads after both opponents pass are public tempo evidence.',
+        'scoreboard players set #observe_chain dd_ctx 0',
+        'execute if score #type dd_ctx = @s dd_ai_shape if score @e[tag=dd.current,limit=1] dd_type matches 0 if score @s dd_seat = @e[tag=dd.current,limit=1] dd_last run scoreboard players set #observe_chain dd_ctx 1',
+        'execute unless score #observe_chain dd_ctx matches 1 run scoreboard players set @s dd_ai_chain 0',
+        'scoreboard players add @s dd_ai_chain 1',
+        'execute if score @s dd_ai_chain matches 5.. run scoreboard players set @s dd_ai_chain 4',
+        'scoreboard players operation @s dd_ai_shape = #type dd_ctx',
+        '# Later plays invalidate earlier soft pass-strength evidence.',
+        'scoreboard players set @s dd_ai_pass 0'])
     # Own hand only. Shared by play and auction, without changing selections.
     counts = []
     for r in range(3, 18):
@@ -43,6 +65,8 @@ def build():
         'execute unless score #bot_seat dd_ctx = #bot_lord dd_ctx unless score @s dd_seat = #bot_lord dd_ctx run scoreboard players operation #bot_mate_count dd_ctx = #bot_count dd_ctx',
         'execute unless score #bot_seat dd_ctx = #bot_lord dd_ctx unless score @s dd_seat = #bot_lord dd_ctx run scoreboard players operation #bot_mate_shape dd_ctx = @s dd_ai_shape',
         'execute if score @s dd_seat = #bot_lord dd_ctx run scoreboard players operation #bot_lord_pass dd_ctx = @s dd_ai_pass',
+        'execute if score @s dd_seat = @e[tag=dd.current,limit=1] dd_last run scoreboard players operation #bot_last_count dd_ctx = #bot_count dd_ctx',
+        'execute if score @s dd_seat = @e[tag=dd.current,limit=1] dd_last run scoreboard players operation #bot_last_chain dd_ctx = @s dd_ai_chain',
     ])
     put('tactics_context', [
         'scoreboard players set #bot_next dd_ctx 99',
@@ -51,6 +75,8 @@ def build():
         'scoreboard players set #bot_mate_count dd_ctx 99',
         'scoreboard players set #bot_mate_shape dd_ctx 0',
         'scoreboard players set #bot_lord_pass dd_ctx 0',
+        'scoreboard players set #bot_last_count dd_ctx 99',
+        'scoreboard players set #bot_last_chain dd_ctx 0',
         'execute as @e[tag=dd.actor] if score @s dd_id = #bot_table dd_ctx unless score @s dd_seat = #bot_seat dd_ctx run function doudizhu:bot/seat_context',
         'execute if score #bot_next dd_ctx matches 99 run scoreboard players operation #bot_next dd_ctx = #bot_wrap dd_ctx',
         'scoreboard players set #bot_feed_single dd_ctx 0',
@@ -129,14 +155,18 @@ def build():
         'execute unless score #type dd_ctx = #bot_type dd_ctx run return 0',
         'scoreboard players operation #cover_threshold dd_ctx = #high dd_ctx',
         'function doudizhu:bot/cover_risk',
-        '# Benefit: reduction in potential replies, penalizing replies still above us.',
+        '# Benefit is the reduction in public reply possibilities. Remaining',
+        '# replies are already priced by plan_pressure, not subtracted again here.',
         'scoreboard players operation #cover_score dd_ctx = #cover_before dd_ctx',
         'scoreboard players operation #cover_score dd_ctx -= #cover_risk dd_ctx',
-        'scoreboard players operation #cover_score dd_ctx -= #cover_risk dd_ctx',
+        '# Imminent matching-size finish needs reliable blocking, not just pressure.',
+        'execute if score #bot_enemy_min dd_ctx = #bot_len dd_ctx run scoreboard players operation #cover_score dd_ctx -= #cover_risk dd_ctx',
         'scoreboard players set #cover_weight dd_ctx 2',
         'execute if score #type dd_ctx matches 2 run scoreboard players set #cover_weight dd_ctx 8',
         'scoreboard players operation #cover_score dd_ctx *= #cover_weight dd_ctx',
         'execute if score #cover_risk dd_ctx matches 0 run scoreboard players add #cover_score dd_ctx 20',
+        'scoreboard players set #cover_limit dd_ctx 36',
+        'scoreboard players operation #cover_score dd_ctx < #cover_limit dd_ctx',
         '# Compare residual structure to passing; charge actual pair/triple/bomb splits.',
         'scoreboard players operation #cover_score dd_ctx += #cover_shape dd_ctx',
         'scoreboard players operation #cover_score dd_ctx -= #shape_groups dd_ctx',
@@ -149,7 +179,7 @@ def build():
         'execute if score #high dd_ctx matches 16.. run scoreboard players remove #cover_score dd_ctx 30',
     ]
     for r in range(3, 16):
-        for count, cost in [(2, 18), (3, 28), (4, 160)]:
+        for count, cost in [(2, 18), (3, 28), (4, 48)]:
             cover += [f'execute if score #r{r} dd_ctx matches 1.. if score #r{r} dd_ctx < #have{r} dd_ctx if score #have{r} dd_ctx matches {count} run scoreboard players remove #cover_score dd_ctx {cost}']
     cover += [
         'execute if score #have16 dd_ctx matches 1 if score #have17 dd_ctx matches 1 unless score #r16 dd_ctx = #r17 dd_ctx run scoreboard players remove #cover_score dd_ctx 180',

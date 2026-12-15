@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 const cache=new Map();
 const read=n=>{if(!cache.has(n))cache.set(n,fs.readFileSync('data/doudizhu/function/'+n+'.mcfunction','utf8').split(/\r?\n/).filter(l=>l&&!l.startsWith('#')));return cache.get(n);};
 const range=(v,r)=>v!==undefined&&(r.includes('..')?v>=Number(r.split('..')[0]||-Infinity)&&v<=Number(r.split('..')[1]||Infinity):v===Number(r));
-function simulate(hand,{type=0,len=0,high=0,lord=1,last=1,enemy=8,probe=false,selected=[],mate=8,seats=[1,2,3],discards=[],history={},bid=0,bidmode=0,auction=false,hiddenRank=3,observe=null,play=false,trace=false}={}){
+function simulate(hand,{type=0,len=0,high=0,lord=1,last=1,enemy=8,probe=false,selected=[],mate=8,seats=[1,2,3],discards=[],history={},bid=0,bidmode=0,auction=false,hiddenRank=3,observe=null,observeType=null,play=false,trace=false}={}){
  const make=(tags,s)=>({tags:new Set(tags),s});
  const bot=make(['dd.actor','dd.bot'],{dd_id:1,dd_seat:seats[0]});
  const table=make(['dd.current'],{dd_type:type,dd_len:len,dd_high:high,dd_lord:lord,dd_last:last,dd_bid:bid,dd_bidmode:bidmode});
@@ -55,18 +55,18 @@ function simulate(hand,{type=0,len=0,high=0,lord=1,last=1,enemy=8,probe=false,se
   throw Error(l);
  }
  for(const i of selected)cards[i].s.dd_selected=1;
- if(observe){fake['#type:dd_ctx']=type;call('bot/observe_'+observe,bot);}
+ if(observe){fake['#type:dd_ctx']=observeType??type;call('bot/observe_'+observe,bot);}
  call(play?'bot/play':auction?'bot/bid':probe?'dialog/can_play':'bot/search',bot);
  const chosen=cards.filter(c=>c.s.dd_selected===1).map(c=>c.s.dd_rank);
  if(!auction&&!probe&&fake['#bot_found:dd_ctx']===1){call('rules/classify',bot);const t=fake['#type:dd_ctx'],n=fake['#n:dd_ctx'],h=fake['#high:dd_ctx'];assert.ok(t>0);assert.ok(type===0||(t===type&&n===len&&h>high)||(t===13&&type<13)||(t===14&&type<14));}else if(!auction&&!probe)assert.equal(chosen.length,0);
- return {plans:trace?plans:undefined,verifiedConstructions,turnAction:fake.turnAction,chosen,commands,canPlay:fake['#can_play:dd_ctx'],probe:fake['#bot_probe:dd_ctx'],cost:fake['#bot_best_cost:dd_ctx'],action:fake['#action:dd_ctx'],strength:fake['#bid_strength:dd_ctx'],unseen:fake['#unseen_single:dd_ctx'],pair:fake['#unseen_pair:dd_ctx'],observedPass:bot.s.dd_ai_pass,observedShape:bot.s.dd_ai_shape};
+ return {plans:trace?plans:undefined,verifiedConstructions,turnAction:fake.turnAction,chosen,commands,canPlay:fake['#can_play:dd_ctx'],probe:fake['#bot_probe:dd_ctx'],cost:fake['#bot_best_cost:dd_ctx'],action:fake['#action:dd_ctx'],strength:fake['#bid_strength:dd_ctx'],unseen:fake['#unseen_single:dd_ctx'],pair:fake['#unseen_pair:dd_ctx'],observedPass:bot.s.dd_ai_pass,observedShape:bot.s.dd_ai_shape,observedChain:bot.s.dd_ai_chain};
 }
 assert.deepEqual(simulate([3,4,5,6,7]).chosen,[3,4,5,6,7]);
 assert.deepEqual(simulate([3,3,4,4,5,5]).chosen,[3,3,4,4,5,5]);
 assert.deepEqual(simulate([3,3,3,4,4,4,8,9]).chosen,[3,3,3,4,4,4,8,9]);
 assert.deepEqual(simulate([3,3,3,3,6,9],{type:1,len:1,high:5}).chosen,[6]);
 assert.deepEqual(simulate([6,9,14],{type:1,len:1,high:5,enemy:1}).chosen,[14]);
-assert.deepEqual(simulate([6,9,14],{type:1,len:1,high:5,lord:2,last:3}).chosen,[14]);
+assert.deepEqual(simulate([6,9,14],{type:1,len:1,high:5,lord:2,last:3}).chosen,[9]);
 assert.deepEqual(simulate([14],{type:1,len:1,high:5,lord:2,last:3}).chosen,[14]);
 assert.deepEqual(simulate([3,3,3,3,5],{type:2,len:2,high:14}).chosen,[3,3,3,3]);
 assert.deepEqual(simulate([16,17],{type:13,len:4,high:15}).chosen,[16,17]);
@@ -110,7 +110,7 @@ assert.deepEqual(simulate(bombHand,{type:1,len:1,high:6,enemy:8}).chosen,[7]);
 // 唯一可压单张来自完整炸弹或王炸时，平时不拆，紧急时仍拦截。
 const splitBomb=[15,15,15,15,3,5,7];
 assert.deepEqual(simulate(splitBomb,{type:1,len:1,high:14,enemy:8}).chosen,[]);
-assert.deepEqual(simulate(splitBomb,{type:1,len:1,high:14,enemy:1}).chosen,[15,15,15,15]);
+assert.deepEqual(simulate(splitBomb,{type:1,len:1,high:14,enemy:1}).chosen,[15]);
 assert.deepEqual(simulate([3,5,7,9,11,16,17],{type:1,len:1,high:15,enemy:8}).chosen,[]);
 assert.deepEqual(simulate([3,3,3,3],{type:2,len:2,high:15,enemy:8}).chosen,[3,3,3,3]);
 console.log('PASS: 非紧急保炸/保王、保留普通应牌、报单报双拦截、残局出炸、领出与玩家合法性不受影响。');
@@ -161,7 +161,7 @@ const flexiblePairPlans=simulate([8,9,10,11,12,13,13,14,14],{type:2,len:2,high:1
 assert.ok(flexiblePairPlans.plans.some(p=>JSON.stringify(p.cards)==='[13,13]'));
 assert.ok(flexiblePairPlans.plans.some(p=>JSON.stringify(p.cards)==='[14,14]'));
 // A threatened landlord can justify covering a low teammate card; otherwise yield.
-assert.deepEqual(simulate(topHand,{lord:2,last:3,type:1,len:1,high:8,enemy:3}).chosen,[14]);
+assert.deepEqual(simulate(topHand,{lord:2,last:3,type:1,len:1,high:8,enemy:3}).chosen,[12]);
 assert.deepEqual(simulate(topHand,{lord:2,last:3,type:1,len:1,high:8,enemy:3,mate:1}).chosen,[]);
 // Higher cards exhausted: retain initiative and leave a legal one-move finish.
 const noBombs=[...gone,...Array.from({length:11},(_,i)=>i+3)];
@@ -176,7 +176,7 @@ assert.equal(simulate([3],{type:1,len:1,high:14,lord:2,last:3,observe:'pass'}).o
 const invalidated=simulate([3],{type:2,len:2,high:10,observe:'play',history:{1:{dd_ai_pass:14}}});
 assert.equal(invalidated.observedPass,0);assert.equal(invalidated.observedShape,2);
 assert.equal(simulate([3]).unseen,17,'其他桌的公开弃牌也不能进入本桌记忆');
-for(const objective of ['dd_ai_shape','dd_ai_pass']){
+for(const objective of ['dd_ai_shape','dd_ai_pass','dd_ai_chain']){
  assert.ok(read('load').some(l=>l===`scoreboard objectives add ${objective} dummy`));
  assert.ok(read('deal/start').some(l=>l.includes(`set @s ${objective} 0`)));
  assert.ok(fs.readFileSync('data/cardtable/function/uninstall/finish.mcfunction','utf8').includes(`scoreboard objectives remove ${objective}`));
@@ -197,25 +197,25 @@ assert.equal(simulate(opening,{type:2,len:2,high:10,play:true}).turnAction,'acti
 assert.equal(simulate([3,3,4],{type:1,len:1,high:14,play:true}).turnAction,'action/pass');
 console.log('PASS: opening single/pair replies, 500 random legal-and-available replies and bot/play submission; no shape-score-induced passing.');
 
-// Upstream must also cover teammate lows before the landlord becomes short.
-assert.deepEqual(simulate(topHand,{lord:2,last:3,type:1,len:1,high:8,enemy:17,discards:gone}).chosen,[14]);
-assert.deepEqual(simulate([9,9,12,12,14,14,3,5],{lord:2,last:3,type:2,len:2,high:8,enemy:17,discards:gone}).chosen,[14,14]);
+// Cover only when the control gain and continuation justify the resource cost.
+assert.deepEqual(simulate(topHand,{lord:2,last:3,type:1,len:1,high:8,enemy:17,discards:gone}).chosen,[12]);
+assert.deepEqual(simulate([9,9,12,12,14,14,3,5],{lord:2,last:3,type:2,len:2,high:8,enemy:17,discards:gone}).chosen,[]);
 
-assert.deepEqual(simulate([3,5,9],{lord:2,last:3,type:1,len:1,high:4,enemy:17}).chosen,[],'不用小9无意义地盖队友');
-assert.deepEqual(simulate([3,3,3,3,6,9],{lord:2,last:3,type:1,len:1,high:4,enemy:17}).chosen,[],'平时不为盖队友浪费炸弹');
+assert.deepEqual(simulate([3,5,9],{lord:2,last:3,type:1,len:1,high:4,enemy:17}).chosen,[9],'中等单牌也能提高地主接牌门槛，不要求完全封死');
+assert.deepEqual(simulate([3,3,3,3,6,9],{lord:2,last:3,type:1,len:1,high:4,enemy:17}).chosen,[9],'可用独立9施压并保留完整炸弹');
 assert.deepEqual(simulate([3,3,3,3,4,4],{lord:2,last:3,type:1,len:1,high:5,enemy:1}).chosen,[3,3,3,3],'地主报单时可以炸弹拦截');
 assert.deepEqual(simulate(topHand,{lord:2,last:3,type:1,len:1,high:12,enemy:17}).chosen,[],'让队友已出的大牌');
 assert.deepEqual(simulate(topHand,{lord:3,last:2,type:1,len:1,high:8,enemy:17}).chosen,[],'地主下家让队友控制');
 assert.deepEqual(simulate(topHand,{lord:2,last:3,type:1,len:1,high:8,enemy:17,mate:2}).chosen,[],'保护队友报双');
-assert.deepEqual(simulate(topHand,{seats:[8,2,5],lord:2,last:5,type:1,len:1,high:8,enemy:17,discards:gone}).chosen,[14],'座号回绕时仍能辨认地主上家');
+assert.deepEqual(simulate(topHand,{seats:[8,2,5],lord:2,last:5,type:1,len:1,high:8,enemy:17,discards:gone}).chosen,[12],'座号回绕时仍能辨认地主上家');
 assert.equal(simulate([3,5,9],{lord:2,last:3,type:1,len:1,high:4,enemy:17,probe:true}).canPlay,1,'玩家合法性不继承顶牌门槛');
 assert.equal(simulate(topHand,{lord:2,last:3,type:1,len:1,high:8,enemy:17,play:true,discards:gone}).turnAction,'action/play');
 console.log('PASS: upstream covers teammate low singles/pairs in opening; protects teammate finish/high cards, avoids weak overcalls and nonurgent bombs, permits emergency bombs, respects seating and player legality.');
 
-// Same public threat and same A, but different own-hand structure changes the decision.
+// Middle-card pressure and expensive structural/control consumption differ.
 const coverOpts={lord:2,last:3,type:1,len:1,high:8,enemy:17};
-assert.deepEqual(simulate(topHand,{...coverOpts,discards:gone}).chosen,[14],'已知高牌耗尽后用独立A顶住');
-assert.deepEqual(simulate(topHand,coverOpts).chosen,[],'未知高牌很多时可保留A而让队友继续控制');
+assert.deepEqual(simulate(topHand,{...coverOpts,discards:gone}).chosen,[12],'选择Q施压，保留真正的控制牌A');
+assert.deepEqual(simulate(topHand,coverOpts).chosen,[12],'未知高牌多不等于不能用Q适度顶牌');
 assert.deepEqual(simulate([3,5,7,9,14,14],coverOpts).chosen,[],'平时不拆对A去顶');
 assert.deepEqual(simulate([3,5,7,14,14,14],coverOpts).chosen,[],'平时不拆三A去顶');
 assert.deepEqual(simulate([3,10,11,12,13,14],coverOpts).chosen,[],'平时保留10到A的完整顺子');
@@ -301,4 +301,76 @@ const expensivePlan=simulate([3,4,5,6,7,8,9,9,9,9],{type:3,len:3,high:8,enemy:17
 assert.ok(expensivePlan.plans.some(p=>JSON.stringify(p.cards)==='[9,9,9]'&&p.turns===1&&p.replies===0),'高拆牌代价的三张应牌仍参与确定两手收尾规划');
 assert.ok(expensivePlan.chosen.length===3||expensivePlan.chosen.length===4,'三张和炸弹都可确定两手收尾，均为有效选择');
 assert.deepEqual(simulate(topHand,{lord:2,last:3,type:1,len:1,high:8,enemy:1,mate:1}).chosen,[14],'地主下一手可能直接出完时，不能只因队友报单便机械让牌');
+
+const openingCover={lord:2,last:3,type:1,len:1,high:4,enemy:17};
+const continuationHand=[3,3,3,5,5,13,15];
+assert.deepEqual(simulate(continuationHand,openingCover).chosen,[13],'接管后能连贯处理整手牌，使用K顶住并保留2');
+assert.equal(simulate(continuationHand,{...openingCover,play:true}).turnAction,'action/play');
+assert.deepEqual(simulate(continuationHand,{...openingCover,seats:[8,2,5],last:5}).chosen,[13],'稀疏座次仍会合理顶牌');
+assert.deepEqual(simulate([3,3,3,5,5,15],{lord:2,enemy:17}).chosen,[3,3,3,5,5],'对方放过后用完整三带对推进计划');
+assert.deepEqual(simulate([3,4,5,6,7,12,13,15],openingCover).chosen,[12],'保留顺子、K和2，用独立Q适度顶牌');
+assert.deepEqual(simulate([3,4,5,6,7,12,15],{lord:2,enemy:17}).chosen,[3,4,5,6,7],'拿回牌权后走完整顺子');
+assert.deepEqual(simulate([3,5,7,15],{...openingCover,high:8}).chosen,[],'只有2可顶且后续都是弱单时，不为接管空耗控制牌');
+console.log('PASS: purposeful upstream K cover preserves 2 and leads a complete triple/straight; fragile continuation can pass while urgent blocks remain available.');
+
+const openingTen=[3,3,3,4,4,4,5,5,5,6,6,6,8,8,10,15,17];
+const openingQueen=[3,3,4,4,5,5,6,6,7,8,9,10,12,13,14,15,16];
+assert.deepEqual(simulate(openingTen,{...openingCover,enemy:20}).chosen,[10],'17张开局用独立10顶队友小单，保留飞机、对子、2和王');
+assert.deepEqual(simulate(openingQueen,{...openingCover,enemy:20}).chosen,[12],'17张开局用Q施压，不需要直接顶2');
+assert.deepEqual(simulate([3,3,3,5,5,10],openingCover).chosen,[10],'顶10后仍有三带对计划，不因存在更高暗牌就拒绝');
+assert.deepEqual(simulate([3,3,3,5,5,12],openingCover).chosen,[12],'顶Q后仍有三带对计划');
+assert.deepEqual(simulate([3,3,3,5,5,10,12,15],openingCover).chosen,[10],'10已经有效施压时不自动升级Q或2');
+assert.deepEqual(simulate(openingTen,{...openingCover,mate:1}).chosen,[],'队友报单时仍优先保留其牌权');
+assert.deepEqual(simulate(openingTen,{...openingCover,lord:3,last:2}).chosen,[],'地主下家保持让队友的区别');
+assert.deepEqual(simulate(openingTen,{...openingCover,history:{2:{dd_ai_pass:4}}}).chosen,[],'地主已放过当前小单时降低无谓顶牌');
+console.log('PASS: 17-card early pressure uses independent 10/Q, preserves control and combinations, respects partner finish and landlord pass evidence.');
+
+// Cooperation includes taking a partner's lead to execute a safe multi-turn win.
+for(const lord of [2,3]){
+ const teamPair={lord,last:lord===2?3:2,type:2,len:2,high:4,enemy:lord===2?1:8,mate:lord===3?1:8};
+ assert.deepEqual(simulate([5,5],teamPair).chosen,[5,5],'可直接出完时接队友对子');
+ for(const initial of [[5,5,8,8,11,11],[3,5,5,8,8,11,11],[5,5,6,6,6,3,7,7,4,8,8],[5,5,3,17,8,8]]){
+  let hand=[...initial],options=teamPair,steps=0;
+  while(hand.length){
+   const result=simulate(hand,{...options,play:true});
+   assert.equal(result.turnAction,'action/play','安全收尾每一步必须实际提交');
+   assert.ok(result.chosen.length>0,'地主报单时接管多手计划');
+   if(result.chosen.length<hand.length&&result.chosen.length===1){
+    const unseen=Array.from({length:15},(_,i)=>i+3).filter(r=>r>result.chosen[0]&&!hand.includes(r));
+    assert.equal(unseen.length,0,'中途不能暴露可被地主压过的单张');
+   }
+   for(const rank of result.chosen)hand.splice(hand.indexOf(rank),1);
+   options={...teamPair,type:0,len:0,high:0,last:1};
+   assert.ok(++steps<=initial.length,'收尾计划必须终止');
+  }
+ }
+ const vulnerable=simulate([3,4,5,5,8,8,11,11],{...teamPair,trace:true});
+ assert.ok(vulnerable.plans.every(p=>p.score>-49000),'两张无法附带的弱单不能被误判为安全连出');
+ const largerEnemy=simulate([5,5,8,8,11,11],{...teamPair,enemy:lord===2?2:8,mate:lord===3?2:8,trace:true});
+ assert.ok(largerEnemy.plans.every(p=>p.score>-49000),'地主剩两张时不能假定所有对子安全');
+}
+console.log('PASS: partner pair takeover executes safe multi-turn wins in both farmer seats, including triple wings and final singles; unsafe singles and larger opponents are not certified.');
+
+const tempoHand=[3,4,5,6,7,8,9,10,11,12,13,14,14,15,15,16,17];
+const tempoReply={lord:1,last:2,type:1,len:1,high:6,enemy:6};
+assert.deepEqual(simulate(tempoHand,tempoReply).chosen,[],'开局可以暂时保留组合');
+assert.deepEqual(simulate(tempoHand,{...tempoReply,history:{2:{dd_ai_chain:3}}}).chosen,[14],'对方连续领出小单时拆对A接管，不继续静态保牌');
+assert.deepEqual(simulate(tempoHand,{...tempoReply,enemy:3}).chosen,[14],'对方还剩3张就开始考虑拆牌拦截');
+const edgeHand=[3,3,5,5,6,6,7,8,9,10,11];
+const edgeReply=simulate(edgeHand,{...tempoReply,history:{2:{dd_ai_chain:3}},trace:true});
+assert.deepEqual(edgeReply.chosen,[11],'选择顺子末端，避免拆掉更关键的中间牌');
+assert.ok(edgeReply.plans.some(p=>p.cards.length===1&&p.cards[0]===11&&p.turns===4),'最佳余牌方案不能在初筛被挤掉');
+const connectedBomb=[10,10,10,10,7,7,8,8,9,9,11,11,12,12,13,13];
+assert.deepEqual(simulate(connectedBomb,{lord:1,last:2,type:2,len:2,high:8,enemy:3}).chosen,[10,10],'拆炸弹出对子，留下完整长连对，比直接整炸更连贯');
+assert.deepEqual(simulate(splitBomb,{type:1,len:1,high:14,enemy:1,play:true}).chosen,[15],'拆炸弹的一张2足够拦截，保留三张带牌');
+assert.equal(simulate(splitBomb,{type:1,len:1,high:14,enemy:1,play:true}).turnAction,'action/play');
+const streakOpts={type:0,last:1,observe:'play',observeType:1,history:{1:{dd_ai_shape:1,dd_ai_chain:2}}};
+assert.equal(simulate([3],streakOpts).observedChain,3,'双方放过后再次领出同牌型，公开连出计数增加');
+assert.equal(simulate([3],{...streakOpts,observeType:2}).observedChain,1,'切换牌型重置连出证据');
+assert.equal(simulate([3],{...streakOpts,last:2}).observedChain,1,'其他玩家接管后重置连出证据');
+assert.equal(simulate([3],{...streakOpts,type:1}).observedChain,1,'普通跟牌不算无人拦截的连续领出');
+assert.equal(simulate([3],{...streakOpts,history:{1:{dd_ai_shape:1,dd_ai_chain:40}}}).observedChain,4,'连出影响有上限');
+const fullReply=simulate([...Array.from({length:15},(_,i)=>i+3),3,4,5,6,7],{...tempoReply,enemy:2,history:{2:{dd_ai_chain:3}}});
+assert.ok(fullReply.chosen.length>0);assert.ok(fullReply.commands<60000,'20张跟单拆分评估必须有界');
+console.log('PASS: rising enemy tempo triggers pair/straight splits; bomb singles/pairs compete with whole bombs, public streaks reset correctly and full-hand reply work is bounded.');
 console.log('PASS: former bomb/split/friend early-return gates cannot hide provable finishes or immediate defensive replies.');

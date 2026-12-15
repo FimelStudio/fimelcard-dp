@@ -8,3 +8,5 @@ execute unless score #bot_seat dd_ctx = #bot_lord dd_ctx unless score @s dd_seat
 execute unless score #bot_seat dd_ctx = #bot_lord dd_ctx unless score @s dd_seat = #bot_lord dd_ctx run scoreboard players operation #bot_mate_count dd_ctx = #bot_count dd_ctx
 execute unless score #bot_seat dd_ctx = #bot_lord dd_ctx unless score @s dd_seat = #bot_lord dd_ctx run scoreboard players operation #bot_mate_shape dd_ctx = @s dd_ai_shape
 execute if score @s dd_seat = #bot_lord dd_ctx run scoreboard players operation #bot_lord_pass dd_ctx = @s dd_ai_pass
+execute if score @s dd_seat = @e[tag=dd.current,limit=1] dd_last run scoreboard players operation #bot_last_count dd_ctx = #bot_count dd_ctx
+execute if score @s dd_seat = @e[tag=dd.current,limit=1] dd_last run scoreboard players operation #bot_last_chain dd_ctx = @s dd_ai_chain

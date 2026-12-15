@@ -60669,5 +60669,21 @@
     "kind": "text",
     "zh_cn": "胡闹运动会",
     "en_us": "Magical Athlete"
+  },
+  {
+    "key": "fimel_card.game.05.bullshit.round.resolve.accusation",
+    "namespace": "bullshit",
+    "context": "round/resolve",
+    "zh_cn": "大聪明 %1$s 指认了 %2$s。",
+    "en_us": "Mastermind %1$s accused %2$s.",
+    "kind": "text"
+  },
+  {
+    "key": "fimel_card.game.05.bullshit.round.resolve.wait",
+    "namespace": "bullshit",
+    "context": "round/resolve",
+    "zh_cn": "本轮结算已公布，7秒后继续。",
+    "en_us": "Round results are shown. Continuing in 7 seconds.",
+    "kind": "text"
   }
 ]

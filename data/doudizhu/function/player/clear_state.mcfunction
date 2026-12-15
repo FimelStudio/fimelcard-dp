@@ -16,6 +16,7 @@ scoreboard players reset @s dd_prediction
 scoreboard players reset @s dd_points
 scoreboard players reset @s dd_total
 scoreboard players reset @s dd_action
+scoreboard players reset @s dd_ai_chain
 scoreboard players reset @s dd_drop
 
 scoreboard players reset @s dd_drop_dye

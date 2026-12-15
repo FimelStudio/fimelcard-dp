@@ -38,6 +38,7 @@ scoreboard objectives add dd_auto_seat dummy
 scoreboard objectives add dd_audio dummy
 scoreboard objectives add dd_ai_shape dummy
 scoreboard objectives add dd_ai_pass dummy
+scoreboard objectives add dd_ai_chain dummy
 scoreboard objectives add dd_double dummy
 scoreboard objectives add dd_factor dummy
 scoreboard objectives add dd_dchosen dummy

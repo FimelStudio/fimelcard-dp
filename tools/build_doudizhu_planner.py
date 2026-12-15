@@ -103,13 +103,24 @@ def build():
           '$scoreboard players operation #plan_score dd_ctx -= #plan_shape$(slot) dd_ctx',
           'function doudizhu:bot/plan_pressure',
           'scoreboard players set #decomp_best dd_ctx 2147483647',
+          'scoreboard players set #runout_turns dd_ctx 20',
           'scoreboard players set #decomp_turns dd_ctx 20']
     for variant in (1,2,3):
         cand += [f'function doudizhu:bot/decomp_variant{variant}']
     cand += ['scoreboard players operation #plan_score dd_ctx += #decomp_best dd_ctx',
+             # Price control expenditure against the winning remainder decomposition.
+             'scoreboard players set #continuation_spent dd_ctx 0',
+             *[line for r in range(3,18) for line in [f'scoreboard players operation #continuation_gain dd_ctx = #r{r} dd_ctx',f'scoreboard players operation #continuation_gain dd_ctx *= #hold{r} dd_ctx','scoreboard players operation #continuation_spent dd_ctx += #continuation_gain dd_ctx']],
+             'execute if score #bot_type dd_ctx matches 1.. if score #continuation_spent dd_ctx matches 8.. if score #decomp_turns dd_ctx matches 3.. run scoreboard players operation #plan_score dd_ctx += #decomp_low dd_ctx',
+             'execute if score #bot_type dd_ctx matches 1.. if score #continuation_spent dd_ctx matches 8.. if score #decomp_turns dd_ctx matches 3.. if score #plan_replies dd_ctx matches 1.. run scoreboard players add #plan_score dd_ctx 12',
+
              'scoreboard players set #plan_weight dd_ctx 1',
              'scoreboard players operation #plan_replies dd_ctx *= #plan_weight dd_ctx',
              'execute if score #decomp_turns dd_ctx matches 1.. run scoreboard players operation #plan_score dd_ctx += #plan_replies dd_ctx',
+             '# A one-card opponent cannot interrupt any multi-card group. Attach',
+             '# contestable singles to triples, leaving at most one for the final play.',
+             'execute if score #plan_replies dd_ctx matches 0 if score #bot_enemy_max dd_ctx matches 1 if score #runout_turns dd_ctx matches ..19 run scoreboard players set #plan_score dd_ctx -50000',
+             'execute if score #plan_replies dd_ctx matches 0 if score #bot_enemy_max dd_ctx matches 1 if score #runout_turns dd_ctx matches ..19 run scoreboard players operation #plan_score dd_ctx += #runout_turns dd_ctx',
              'execute if score #plan_replies dd_ctx matches 0 if score #decomp_turns dd_ctx matches 1 run scoreboard players set #plan_score dd_ctx -50000',
              'execute if score #plan_replies dd_ctx matches 1.. if score #bot_enemy_min dd_ctx matches 1 if score #type dd_ctx matches 1 unless score #bot_feed_single dd_ctx matches 1 run scoreboard players add #plan_score dd_ctx 192',
              'execute if score #plan_replies dd_ctx matches 1.. if score #bot_enemy_min dd_ctx matches 2 if score #type dd_ctx matches 2 run scoreboard players add #plan_score dd_ctx 192',
@@ -121,6 +132,7 @@ def build():
     reset=['scoreboard players set #p_groups dd_ctx 0',
            'scoreboard players set #p_triples dd_ctx 0',
            'scoreboard players set #p_wings dd_ctx 0',
+           'scoreboard players set #p_exposed dd_ctx 0',
            'scoreboard players set #p_low dd_ctx 0']
     for r in range(3,18):
         reset += [f'scoreboard players operation #p{r} dd_ctx = #have{r} dd_ctx',
@@ -152,14 +164,19 @@ def build():
     tail=[]
     for r in range(3,18):
         tail += [f'execute if score #p{r} dd_ctx matches 1..2 run scoreboard players add #p_groups dd_ctx 1',
-                 f'execute if score #p{r} dd_ctx matches 1..2 run scoreboard players add #p_wings dd_ctx 1']
+                 f'execute if score #p{r} dd_ctx matches 1..2 run scoreboard players add #p_wings dd_ctx 1',
+                 f'scoreboard players set #p_rank dd_ctx {r}',
+                 f'execute if score #p{r} dd_ctx matches 1 if score #p_rank dd_ctx < #unseen_single dd_ctx run scoreboard players add #p_exposed dd_ctx 1']
         if r<=11:
             tail += [f'execute if score #p{r} dd_ctx matches 1 run scoreboard players add #p_low dd_ctx 1']
-    tail += ['scoreboard players operation #p_low dd_ctx -= #p_triples dd_ctx',
+    tail += ['scoreboard players operation #p_exposed dd_ctx -= #p_triples dd_ctx',
+             'scoreboard players operation #p_low dd_ctx -= #p_triples dd_ctx',
              'scoreboard players set #p_zero dd_ctx 0',
              'scoreboard players operation #p_low dd_ctx > #p_zero dd_ctx',
              'scoreboard players operation #p_triples dd_ctx < #p_wings dd_ctx',
              'scoreboard players operation #p_groups dd_ctx -= #p_triples dd_ctx',
+             '# Keep a safe decomposition even when a different variant scores lower.',
+             'execute if score #bot_enemy_max dd_ctx matches 1 if score #p_exposed dd_ctx matches ..1 run scoreboard players operation #runout_turns dd_ctx < #p_groups dd_ctx',
              'scoreboard players operation #p_score dd_ctx = #p_groups dd_ctx',
              'scoreboard players set #p_weight dd_ctx 32',
              'scoreboard players operation #p_score dd_ctx *= #p_weight dd_ctx',
@@ -168,7 +185,8 @@ def build():
              'scoreboard players operation #p_score dd_ctx += #p_low dd_ctx',
              'execute unless score #p_score dd_ctx < #decomp_best dd_ctx run return 0',
              'scoreboard players operation #decomp_best dd_ctx = #p_score dd_ctx',
-             'scoreboard players operation #decomp_turns dd_ctx = #p_groups dd_ctx']
+             'scoreboard players operation #decomp_turns dd_ctx = #p_groups dd_ctx',
+             'scoreboard players operation #decomp_low dd_ctx = #p_low dd_ctx']
     put('decomp_tail',tail)
     for i,order in enumerate([['plane','triples','single','pair'],['single','pair','plane','triples'],['pair','plane','single','triples']],1):
         put('decomp_variant'+str(i),['function doudizhu:bot/decomp_reset']+

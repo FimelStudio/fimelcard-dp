@@ -32,12 +32,26 @@ assert.ok(read('tick').indexOf('round/tick_question')<read('tick').indexOf('inpu
 console.log('PASS: 64道答案仅在对话框显示、身份及桌号检查、实际丢出者识别、阅读结束关闭/回收、重载入口。');
 
 const publicRows=[...read('question/show').matchAll(/bw_question matches (\d+) .* run tellraw @s (\[.*\])/g)];
+// UI and chat have distinct translation keys; compare their text and formatting.
+const content=s=>s?.replace(/"translate":"[^"]+",/g,'');
 const waiting=read('question/waiting_dialog');
 assert.equal((waiting.match(/run dialog show @s/g)||[]).length,64);
-for(const [,id,body] of publicRows){const line=waiting.split('\n').find(l=>l.includes('matches '+id+' run dialog'));assert.ok(line?.includes('contents:'+body));}
+for(const [,id,body] of publicRows){const line=waiting.split('\n').find(l=>l.includes('matches '+id+' run dialog'));assert.ok(content(line)?.includes('contents:'+content(body)));}
 assert.ok(!waiting.includes('answer_dialog'));
 assert.match(waiting,/bw_state=1.*bw_id = #ctx bw_ctx/);
 console.log('PASS: 64道等待窗口题目及关键词与公开题库一致，仅向当前玩家显示。');
 
-for(const [,id,body] of publicRows){const line=dialog.split('\n').find(l=>l.includes('bw_question matches '+id+' as '));assert.ok(line?.includes('contents:'+body));}
+for(const [,id,body] of publicRows){const line=dialog.split('\n').find(l=>l.includes('bw_question matches '+id+' as '));assert.ok(content(line)?.includes('contents:'+content(body)));}
 console.log('PASS: 老实人的64道私密答案窗口均包含对应词语及关键词。');
+
+const resolve=read('round/resolve');
+assert.match(resolve,/unless score @s bw_state matches 2 run return 0/);
+assert.match(resolve,/set @s bw_state 4/);
+assert.match(resolve,/set @s bw_timer 140/);
+assert.match(resolve,/accusation.*selector:"@a\[tag=bw.audience,tag=bw.smart,limit=1\]".*selector:"@a\[tag=bw.audience,tag=bw.guess,limit=1\]"/);
+assert.ok(resolve.indexOf('resolve.accusation')<resolve.indexOf('remove bw.guess'));
+assert.ok(!resolve.includes('round/begin'));
+assert.match(read('tick'),/bw_state=4.*round\/settle_tick/);
+assert.match(read('round/settle_tick'),/ct_paused matches 1 run return 0/);
+assert.match(read('round/next'),/bw_timer matches \.\.0 run return 0/);
+console.log('PASS: 指认对象在清理前向本桌公布；7秒结算阶段独立计时，暂停时冻结。');
