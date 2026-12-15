@@ -3597,7 +3597,7 @@
     "namespace": "fast_card",
     "context": "transition/round_title",
     "zh_cn": "第　　　局",
-    "en_us": "Bureau"
+    "en_us": "Round"
   },
   {
     "key": "fimel_card.game.01.fast_card.util.announce_turn.text_001",
@@ -4215,7 +4215,7 @@
     "namespace": "liars_holdem",
     "context": "gun/result_death",
     "zh_cn": " 的左轮击发，已被淘汰。",
-    "en_us": " The revolver fired has been eliminated.",
+    "en_us": "'s revolver fired; they are eliminated.",
     "space_before": true
   },
   {
@@ -4961,7 +4961,7 @@
     "namespace": "liars_holdem",
     "context": "transition/round_title_render",
     "zh_cn": " 局",
-    "en_us": " bureau",
+    "en_us": " round",
     "space_before": true
   },
   {
@@ -13090,7 +13090,7 @@
     "namespace": "bullshit",
     "context": "round/resolve",
     "zh_cn": "打中瞎掰人：大聪明+1，目标-1。",
-    "en_us": " Hitting a fool: +1 for cleverness, -1 for target.",
+    "en_us": " Correctly accused a Bluffer: Questioner +1, target -1.",
     "space_before": true
   },
   {
@@ -13098,7 +13098,7 @@
     "namespace": "bullshit",
     "context": "round/resolve",
     "zh_cn": "误伤老实人：大聪明-3，老实人-1。",
-    "en_us": " Accidental injury to an honest man: Great Cleverness -3, Honest Man -1.",
+    "en_us": " Falsely accused the Truth Teller: Questioner -3, Truth Teller -1.",
     "space_before": true
   },
   {
@@ -13389,7 +13389,7 @@
     "namespace": "decrypto",
     "context": "game/announce_keywords",
     "zh_cn": "════ 本局密码词语公开 ════",
-    "en_us": "════ The password words of this bureau are disclosed ════"
+    "en_us": "════ This Game’s Code Words Revealed ════"
   },
   {
     "key": "fimel_card.game.06.decrypto.game.announce_keywords.text_002",
@@ -15206,14 +15206,14 @@
     "namespace": "decrypto",
     "context": "sync/end_records",
     "zh_cn": "—— 密电记录·红队（本局公开）——",
-    "en_us": "——Secret message record·Red team (disclosed by this bureau)——"
+    "en_us": "—— Transmission Log · Red Team (Revealed) ——"
   },
   {
     "key": "fimel_card.game.06.decrypto.sync.end_records.text_002",
     "namespace": "decrypto",
     "context": "sync/end_records",
     "zh_cn": "—— 密电记录·蓝队（本局公开）——",
-    "en_us": "——Secret message record·Blue team (disclosed by this bureau)——"
+    "en_us": "—— Transmission Log · Blue Team (Revealed) ——"
   },
   {
     "key": "fimel_card.game.06.decrypto.sync.open_guesses.text_001",
@@ -19912,7 +19912,7 @@
     "namespace": "wenfei",
     "context": "deck/catalog",
     "zh_cn": "你理想的手机电量降到百分之几就该充电？",
-    "en_us": " At what percentage should your mobile phone’s battery power drop to your ideal level?",
+    "en_us": " At what battery percentage would you ideally recharge your phone?",
     "space_before": true,
     "space_after": true
   },
@@ -20542,7 +20542,7 @@
     "namespace": "wenfei",
     "context": "deck/catalog",
     "zh_cn": "如果一只鹅每天按时叫你吃饭，你愿意付它每月多少元工资？",
-    "en_us": " If a goose calls you to eat on time every day, how much salary are you willing to pay it per month?",
+    "en_us": " If a goose reminded you to eat on time every day, how many yuan a month would you pay it?",
     "space_before": true,
     "space_after": true
   },
@@ -24451,7 +24451,7 @@
     "namespace": "wenfei",
     "context": "deck/catalog",
     "zh_cn": "什么物品最适合在办公室里被尊称为镇店神兽？",
-    "en_us": " What item is most suitable to be honored as a store-keeper in the office?",
+    "en_us": " What object deserves to be called your office's guardian mascot?",
     "space_before": true,
     "space_after": true
   },
@@ -24460,7 +24460,7 @@
     "namespace": "wenfei",
     "context": "deck/catalog",
     "zh_cn": "什么物品最像上班时的你和下班时的你之间的开关？",
-    "en_us": " What item is most like a switch between who you are at work and who you are after get off work?",
+    "en_us": " What object best represents the switch between your work self and your off-duty self?",
     "space_before": true,
     "space_after": true
   },
@@ -27056,7 +27056,7 @@
     "namespace": "skull",
     "context": "challenge/flip",
     "zh_cn": "花牌进度：",
-    "en_us": "Flower card progress: ",
+    "en_us": "Flowers revealed: ",
     "space_after": true
   },
   {
@@ -27243,7 +27243,7 @@
     "context": "items",
     "kind": "text",
     "zh_cn": "花牌 · 万寿菊",
-    "en_us": "Flower card·Marigold"
+    "en_us": "Flower · Marigold"
   },
   {
     "key": "fimel_card.game.09.skull.items.text_002",
@@ -27570,7 +27570,7 @@
     "namespace": "skull",
     "context": "ui/bid_info",
     "zh_cn": "当前叫号：$(current)；桌上共$(total)张。点击数字叫号，必须高于当前叫号、不小于自己扣牌数；开始竞标后不能加牌。",
-    "en_us": "The current number is: $(current); there are a total of $(total) on the table. Click on the number to call the number, which must be higher than the current number and not less than the number of cards you have deducted; you cannot add cards after starting the bidding."
+    "en_us": "Current bid: $(current); $(total) discs on the table. Choose a higher bid, at least as many as your own face-down discs. No more discs may be placed once bidding starts."
   },
   {
     "key": "fimel_card.game.09.skull.ui.bids.label_001",
@@ -27591,7 +27591,7 @@
     "namespace": "skull",
     "context": "ui/build",
     "zh_cn": "花牌＝各自套装的花卉，骷髅＝糖骷髅。扣牌请关闭界面，选中要出的牌按Q。叫号、翻牌和弃牌点击按钮；紫色染料按Q可重开。",
-    "en_us": "Flower cards = flowers from their respective sets, skulls = sugar skulls. To place discs face down, please close the interface, select the card to be played and press Q. Click the button to call, flop and discard; press Q for purple dye to reopen."
+    "en_us": "Flowers use each player's floral design; Skulls use the sugar-skull design. Close this screen and press Q with a card to place it face down. Use the buttons to bid, reveal or discard; press Q with purple dye to reopen this screen."
   },
   {
     "key": "fimel_card.game.09.skull.ui.build.text_003",
@@ -27620,21 +27620,21 @@
     "namespace": "skull",
     "context": "ui/discard",
     "zh_cn": "弃掉花牌 1",
-    "en_us": "Discard flower card 1"
+    "en_us": "Discard Flower 1"
   },
   {
     "key": "fimel_card.game.09.skull.ui.discard.label_002",
     "namespace": "skull",
     "context": "ui/discard",
     "zh_cn": "弃掉花牌 2",
-    "en_us": "Discard flower card 2"
+    "en_us": "Discard Flower 2"
   },
   {
     "key": "fimel_card.game.09.skull.ui.discard.label_003",
     "namespace": "skull",
     "context": "ui/discard",
     "zh_cn": "弃掉花牌 3",
-    "en_us": "Discard flower card 3"
+    "en_us": "Discard Flower 3"
   },
   {
     "key": "fimel_card.game.09.skull.ui.discard.label_004",
@@ -27683,7 +27683,7 @@
     "namespace": "skull",
     "context": "ui/refresh",
     "zh_cn": "[骷髅牌] 轮到你：选中手牌按Q继续扣牌；或按Q丢出紫色染料，打开叫号对话框。无手牌时必须叫号。",
-    "en_us": "[Skull] It's your turn: Select the card in your hand and press Q to continue place discs face down; or press Q to drop the purple dye and open the calling dialog. The number must be called when there are no cards in hand."
+    "en_us": "[Skull] Your turn: press Q with a hand disc to place it face down, or press Q with purple dye to bid. You must bid if you have no discs left in hand."
   },
   {
     "key": "fimel_card.game.09.skull.ui.target_label.text_001",
@@ -27711,14 +27711,14 @@
     "namespace": "doudizhu",
     "context": "action/pass",
     "zh_cn": "你是本轮领出者，必须出牌。",
-    "en_us": "You are the leader of this round and must play cards."
+    "en_us": "You lead this trick and must play."
   },
   {
     "key": "fimel_card.game.10.doudizhu.action.pass.text_002",
     "namespace": "doudizhu",
     "context": "action/pass",
     "zh_cn": "：不出。",
-    "en_us": ": No.",
+    "en_us": ": Passed.",
     "space_before": true
   },
   {
@@ -27733,14 +27733,14 @@
     "namespace": "doudizhu",
     "context": "action/play",
     "zh_cn": "所选牌不能压过上一手。",
-    "en_us": "The selected card cannot beat the previous hand."
+    "en_us": "The selected cards do not beat the previous play."
   },
   {
     "key": "fimel_card.game.10.doudizhu.action.play.text_003",
     "namespace": "doudizhu",
     "context": "action/play",
     "zh_cn": " 出牌：",
-    "en_us": " Play cards: ",
+    "en_us": " played: ",
     "space_before": true,
     "space_after": true
   },
@@ -27766,7 +27766,7 @@
     "namespace": "doudizhu",
     "context": "action/play",
     "zh_cn": " 张牌！",
-    "en_us": " Play a card!",
+    "en_us": " cards left!",
     "space_before": true
   },
   {
@@ -27790,14 +27790,14 @@
     "namespace": "doudizhu",
     "context": "autopass/check",
     "zh_cn": "[斗地主] 没有能压过上一手的牌，5秒后自动不出；也可提前选择不出。",
-    "en_us": "[Dou Dizhu] If there is no card that can beat the previous hand, it will automatically not be played after 5 seconds; you can also choose not to play in advance."
+    "en_us": "[Dou Dizhu] No legal response. You will automatically pass in 5 seconds, or you can pass now."
   },
   {
     "key": "fimel_card.game.10.doudizhu.autopass.check.text_002",
     "namespace": "doudizhu",
     "context": "autopass/check",
     "zh_cn": "[斗地主] 没有能压过上一手的牌，按正常操作时限等待，也可选择不出。",
-    "en_us": "[Dou Dizhu] If there is no card that can beat the previous hand, you can wait according to the normal operation time limit, or you can choose not to play."
+    "en_us": "[Dou Dizhu] No legal response. You may wait for the normal turn timer or pass now."
   },
   {
     "key": "fimel_card.game.10.doudizhu.bid.finish.text_001",
@@ -27812,7 +27812,7 @@
     "namespace": "doudizhu",
     "context": "bid/finish",
     "zh_cn": "。底牌已加入地主手牌。",
-    "en_us": ". The hole card has been added to the landlord's hand.",
+    "en_us": ". The kitty has been added to the Landlord’s hand.",
     "space_before": true
   },
   {
@@ -27820,7 +27820,7 @@
     "namespace": "doudizhu",
     "context": "bid/finish",
     "zh_cn": "底牌：",
-    "en_us": "Bottom cards: ",
+    "en_us": "Kitty: ",
     "space_after": true
   },
   {
@@ -27828,14 +27828,14 @@
     "namespace": "doudizhu",
     "context": "bid/rob_second_start",
     "zh_cn": "第二轮抢地主开始：从最早叫地主的人开始，跳过第一轮不叫的人。选择抢立即定地主；最后一人自动成为地主。",
-    "en_us": "The second round of grabbing landlord begins: starting from the first person to call landlord, skipping those who did not call landlord in the first round. Choose to grab the landlord immediately; the last person will automatically become the landlord."
+    "en_us": "The second robbing round starts with the first caller. Players who passed in the first round are skipped. The first player to rob becomes Landlord immediately; the last eligible player becomes Landlord automatically."
   },
   {
     "key": "fimel_card.game.10.doudizhu.bid.rob_submit.text_001",
     "namespace": "doudizhu",
     "context": "bid/rob_submit",
     "zh_cn": " 叫地主。",
-    "en_us": " Called landlord.",
+    "en_us": " called Landlord.",
     "space_before": true
   },
   {
@@ -27843,7 +27843,7 @@
     "namespace": "doudizhu",
     "context": "bid/rob_submit",
     "zh_cn": " 抢地主，当前倍数 ×",
-    "en_us": " Grab landlord, current multiple ×",
+    "en_us": " raises the Landlord bid. Current multiplier: ×",
     "space_before": true,
     "space_after": true
   },
@@ -27852,7 +27852,7 @@
     "namespace": "doudizhu",
     "context": "bid/rob_submit",
     "zh_cn": " 不叫。",
-    "en_us": " No barking.",
+    "en_us": " passed on the bid.",
     "space_before": true
   },
   {
@@ -27860,7 +27860,7 @@
     "namespace": "doudizhu",
     "context": "bid/speed_submit",
     "zh_cn": " 最先叫地主！本局起始倍数 ×",
-    "en_us": " Call the landlord first! Starting multiple of this round ×",
+    "en_us": " claimed Landlord first! Starting multiplier: x ",
     "space_before": true,
     "space_after": true
   },
@@ -27869,7 +27869,7 @@
     "namespace": "doudizhu",
     "context": "bid/speed_timeout",
     "zh_cn": "手速制：15秒内无人叫地主，重新发牌，本局不计分。",
-    "en_us": "Hand speed system: no one calls landlord within 15 seconds, the cards will be dealt again, and no points will be scored in this game."
+    "en_us": "Fastest Bid: nobody claimed Landlord within 15 seconds. Redealing; this hand does not count."
   },
   {
     "key": "fimel_card.game.10.doudizhu.bid.submit.text_001",
@@ -27885,7 +27885,7 @@
     "namespace": "doudizhu",
     "context": "bid/submit",
     "zh_cn": "（0表示不叫）",
-    "en_us": "(0 means no call)",
+    "en_us": "(0 means pass)",
     "space_before": true
   },
   {
@@ -27908,7 +27908,7 @@
     "namespace": "doudizhu",
     "context": "deal/start",
     "zh_cn": " 局：发牌中，每人17张，留3张底牌。",
-    "en_us": ": When the cards are dealt, each player has 17 cards, leaving 3 hole cards.",
+    "en_us": "— Dealing 17 cards per player, with 3 cards in the kitty.",
     "space_before": true
   },
   {
@@ -27916,7 +27916,7 @@
     "namespace": "doudizhu",
     "context": "deal/start",
     "zh_cn": " 本局叫分轮空。",
-    "en_us": " This game is called a bye.",
+    "en_us": " sits out bidding for this deal.",
     "space_before": true
   },
   {
@@ -27924,7 +27924,7 @@
     "namespace": "doudizhu",
     "context": "dialog/bid_buttons",
     "zh_cn": "不叫",
-    "en_us": "Don't bark"
+    "en_us": "Pass"
   },
   {
     "key": "fimel_card.game.10.doudizhu.dialog.bid_buttons.text_002",
@@ -27952,7 +27952,7 @@
     "namespace": "doudizhu",
     "context": "dialog/open",
     "zh_cn": "正在发牌，请稍候。",
-    "en_us": "Dealing cards, please wait."
+    "en_us": "Dealing cards. Please wait."
   },
   {
     "key": "fimel_card.game.10.doudizhu.dialog.open.text_002",
@@ -27973,7 +27973,7 @@
     "namespace": "doudizhu",
     "context": "dialog/open",
     "zh_cn": "还没有出牌，或等待重新领出。",
-    "en_us": "The cards have not been played yet, or are waiting to be drawn out again."
+    "en_us": "No play yet, or waiting for a new lead."
   },
   {
     "key": "fimel_card.game.10.doudizhu.dialog.play_buttons.text_001",
@@ -28008,14 +28008,14 @@
     "namespace": "doudizhu",
     "context": "dialog/play_buttons",
     "zh_cn": "要不起：手牌中没有能压过上一手的组合，本回合等待5秒后自动不出，也可立即选择“不出”。",
-    "en_us": "Unfortunately: there is no combination in the hand that can beat the previous hand. You will automatically not play this round after waiting for 5 seconds. You can also choose \"Don't play\" immediately."
+    "en_us": "No legal response: you have no combination that beats the current play. Auto-pass in 5 seconds, or select Pass now."
   },
   {
     "key": "fimel_card.game.10.doudizhu.dialog.play_buttons.text_006",
     "namespace": "doudizhu",
     "context": "dialog/play_buttons",
     "zh_cn": "要不起：手牌中没有能压过上一手的组合，按正常操作时限等待，也可选择“不出”。",
-    "en_us": "Unfortunately: there is no combination in the hand that can beat the previous hand, so wait according to the normal operation time limit, or you can choose \"not to play\"."
+    "en_us": "No legal response: you have no combination that beats the current play. Wait for the normal turn timer or select Pass."
   },
   {
     "key": "fimel_card.game.10.doudizhu.dialog.rob_buttons.text_001",
@@ -28036,14 +28036,14 @@
     "namespace": "doudizhu",
     "context": "dialog/rob_buttons",
     "zh_cn": "叫地主",
-    "en_us": "called landlord"
+    "en_us": "Bid for Landlord"
   },
   {
     "key": "fimel_card.game.10.doudizhu.dialog.rob_buttons.text_004",
     "namespace": "doudizhu",
     "context": "dialog/rob_buttons",
     "zh_cn": "抢地主 ×2",
-    "en_us": "Rob the landlord ×2"
+    "en_us": "Raise Landlord Bid ×2"
   },
   {
     "key": "fimel_card.game.10.doudizhu.dialog.rob_buttons.text_005",
@@ -28051,7 +28051,7 @@
     "context": "dialog/rob_buttons",
     "kind": "text",
     "zh_cn": "不叫",
-    "en_us": "Don't bark"
+    "en_us": "Pass"
   },
   {
     "key": "fimel_card.game.10.doudizhu.dialog.show.text_001",
@@ -28065,7 +28065,7 @@
     "namespace": "doudizhu",
     "context": "dialog/show",
     "zh_cn": "上一手：",
-    "en_us": "Previous hand: "
+    "en_us": "Previous play: "
   },
   {
     "key": "fimel_card.game.10.doudizhu.dialog.show.text_003",
@@ -28094,7 +28094,7 @@
     "context": "dialog/speed_buttons",
     "kind": "text",
     "zh_cn": "叫地主",
-    "en_us": "called landlord"
+    "en_us": "Bid for Landlord"
   },
   {
     "key": "fimel_card.game.10.doudizhu.double.begin.text_001",
@@ -28194,7 +28194,7 @@
     "namespace": "doudizhu",
     "context": "duplicate/announce_blue",
     "zh_cn": "蓝队本副得 ",
-    "en_us": "Blue team gets this copy ",
+    "en_us": "Blue team scores this deal: ",
     "space_after": true
   },
   {
@@ -28210,7 +28210,7 @@
     "namespace": "doudizhu",
     "context": "duplicate/announce_score",
     "zh_cn": "[双桌结算] 甲桌 ",
-    "en_us": "[Double table settlement] Table A ",
+    "en_us": "[Two-table Results] Table A ",
     "space_after": true
   },
   {
@@ -28227,7 +28227,7 @@
     "namespace": "doudizhu",
     "context": "duplicate/announce_score",
     "zh_cn": "红队本副得 ",
-    "en_us": "The red team gets a copy ",
+    "en_us": "Red team scores this deal: ",
     "space_after": true
   },
   {
@@ -28235,7 +28235,7 @@
     "namespace": "doudizhu",
     "context": "duplicate/announce_score",
     "zh_cn": "本副平局。",
-    "en_us": "This copy is a draw."
+    "en_us": "This deal is a draw."
   },
   {
     "key": "fimel_card.game.10.doudizhu.duplicate.announce_score.text_005",
@@ -28386,21 +28386,21 @@
     "namespace": "doudizhu",
     "context": "duplicate/format_side",
     "zh_cn": "流局 0",
-    "en_us": "Flow 0"
+    "en_us": "Voided deal: 0"
   },
   {
     "key": "fimel_card.game.10.doudizhu.duplicate.score_pair.text_001",
     "namespace": "doudizhu",
     "context": "duplicate/score_pair",
     "zh_cn": "比赛进入加副，两桌将同时发下一副。",
-    "en_us": "When the game enters an extra pair, the next pair will be issued to both tables at the same time."
+    "en_us": "The match goes to a tiebreak. Both tables will deal the next hand together."
   },
   {
     "key": "fimel_card.game.10.doudizhu.duplicate.score_pair.text_002",
     "namespace": "doudizhu",
     "context": "duplicate/score_pair",
     "zh_cn": "5秒后两桌同时发下一副。",
-    "en_us": "After 5 seconds, the next pair will be dealt to both tables at the same time."
+    "en_us": "Both tables will deal the next hand in 5 seconds."
   },
   {
     "key": "fimel_card.game.10.doudizhu.duplicate.score_pair.text_003",
@@ -28438,7 +28438,7 @@
     "namespace": "doudizhu",
     "context": "game/finish",
     "zh_cn": "════ 第 ",
-    "en_us": "════ Round  ",
+    "en_us": "════ Deal ",
     "space_after": true
   },
   {
@@ -28446,7 +28446,7 @@
     "namespace": "doudizhu",
     "context": "game/finish",
     "zh_cn": " 局结算 ════",
-    "en_us": " Bureau settlement ════",
+    "en_us": " Results ════",
     "space_before": true
   },
   {
@@ -28461,7 +28461,7 @@
     "namespace": "doudizhu",
     "context": "game/finish",
     "zh_cn": "农民共同获胜！",
-    "en_us": "farmers win together!"
+    "en_us": "The Farmers win together!"
   },
   {
     "key": "fimel_card.game.10.doudizhu.game.finish.text_005",
@@ -28536,7 +28536,7 @@
     "namespace": "doudizhu",
     "context": "game/score_win",
     "zh_cn": " 本副得分 ",
-    "en_us": " score of copy ",
+    "en_us": " Score this deal: ",
     "space_before": true,
     "space_after": true
   },
@@ -28582,14 +28582,14 @@
     "namespace": "doudizhu",
     "context": "game/washout",
     "zh_cn": "[斗地主] 本桌流局，等待双桌结算。",
-    "en_us": "[Dou Dizhu] This table has lost the game and is waiting for the settlement of the two tables."
+    "en_us": "[Dou Dizhu] This table’s deal was voided. Waiting for both tables’ results."
   },
   {
     "key": "fimel_card.game.10.doudizhu.game.washout.text_002",
     "namespace": "doudizhu",
     "context": "game/washout",
     "zh_cn": "[斗地主] 本副流局。",
-    "en_us": "[Dou Dizhu] This deputy flow game."
+    "en_us": "[Dou Dizhu] This deal was voided."
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.append.text_001",
@@ -28981,378 +28981,378 @@
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "大王 ",
-    "en_us": "King "
+    "en_us": "Big Joker"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_002",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "小王 ",
-    "en_us": "Xiao Wang "
+    "en_us": "Small Joker"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_003",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "黑桃2 ",
-    "en_us": "2 of spades "
+    "en_us": "2 of Spades"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_004",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "方块2 ",
-    "en_us": "Square 2 "
+    "en_us": "2 of Diamonds"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_005",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "梅花2 ",
-    "en_us": "Club 2 "
+    "en_us": "2 of Clubs"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_006",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "红桃2 ",
-    "en_us": "2 hearts "
+    "en_us": "2 of Hearts"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_007",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "黑桃A ",
-    "en_us": "Ace of spades "
+    "en_us": "Ace of Spades"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_008",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "方块A ",
-    "en_us": "Diamond A "
+    "en_us": "Ace of Diamonds"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_009",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "梅花A ",
-    "en_us": "Ace of clubs "
+    "en_us": "Ace of Clubs"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_010",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "红桃A ",
-    "en_us": "Ace of Hearts "
+    "en_us": "Ace of Hearts"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_011",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "黑桃K ",
-    "en_us": "King of Spades "
+    "en_us": "King of Spades"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_012",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "方块K ",
-    "en_us": "Diamond K "
+    "en_us": "King of Diamonds"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_013",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "梅花K ",
-    "en_us": "Club King "
+    "en_us": "King of Clubs"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_014",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "红桃K ",
-    "en_us": "King of Hearts "
+    "en_us": "King of Hearts"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_015",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "黑桃Q ",
-    "en_us": "Queen of spades "
+    "en_us": "Q of Spades"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_016",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "方块Q ",
-    "en_us": "Queen of Diamonds "
+    "en_us": "Q of Diamonds"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_017",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "梅花Q ",
-    "en_us": "Queen of Clubs "
+    "en_us": "Q of Clubs"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_018",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "红桃Q ",
-    "en_us": "Queen of Hearts "
+    "en_us": "Q of Hearts"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_019",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "黑桃J ",
-    "en_us": "Jack of spades "
+    "en_us": "Jack of Spades"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_020",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "方块J ",
-    "en_us": "Jack of Diamonds "
+    "en_us": "Jack of Diamonds"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_021",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "梅花J ",
-    "en_us": "Club J "
+    "en_us": "Jack of Clubs"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_022",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "红桃J ",
-    "en_us": "Jack of Hearts "
+    "en_us": "Jack of Hearts"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_023",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "黑桃10 ",
-    "en_us": "10 of spades "
+    "en_us": "10 of Spades"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_024",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "方块10 ",
-    "en_us": "Diamond 10 "
+    "en_us": "10 of Diamonds"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_025",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "梅花10 ",
-    "en_us": "Club 10 "
+    "en_us": "10 of Clubs"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_026",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "红桃10 ",
-    "en_us": "10 of hearts "
+    "en_us": "10 of Hearts"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_027",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "黑桃9 ",
-    "en_us": "9 of spades "
+    "en_us": "9 of Spades"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_028",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "方块9 ",
-    "en_us": "Diamond 9 "
+    "en_us": "9 of Diamonds"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_029",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "梅花9 ",
-    "en_us": "Club 9 "
+    "en_us": "9 of Clubs"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_030",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "红桃9 ",
-    "en_us": "9 of hearts "
+    "en_us": "9 of Hearts"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_031",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "黑桃8 ",
-    "en_us": "8 of spades "
+    "en_us": "8 of Spades"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_032",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "方块8 ",
-    "en_us": "Diamond 8 "
+    "en_us": "8 of Diamonds"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_033",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "梅花8 ",
-    "en_us": "Club 8 "
+    "en_us": "8 of Clubs"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_034",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "红桃8 ",
-    "en_us": "8 hearts "
+    "en_us": "8 of Hearts"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_035",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "黑桃7 ",
-    "en_us": "7 of spades "
+    "en_us": "7 of Spades"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_036",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "方块7 ",
-    "en_us": "Diamond 7 "
+    "en_us": "7 of Diamonds"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_037",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "梅花7 ",
-    "en_us": "Club 7 "
+    "en_us": "7 of Clubs"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_038",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "红桃7 ",
-    "en_us": "7 of hearts "
+    "en_us": "7 of Hearts"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_039",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "黑桃6 ",
-    "en_us": "6 of spades "
+    "en_us": "6 of Spades"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_040",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "方块6 ",
-    "en_us": "Diamond 6 "
+    "en_us": "6 of Diamonds"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_041",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "梅花6 ",
-    "en_us": "6 of clubs "
+    "en_us": "6 of Clubs"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_042",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "红桃6 ",
-    "en_us": "6 hearts "
+    "en_us": "6 of Hearts"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_043",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "黑桃5 ",
-    "en_us": "5 of spades "
+    "en_us": "5 of Spades"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_044",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "方块5 ",
-    "en_us": "Diamond 5 "
+    "en_us": "5 of Diamonds"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_045",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "梅花5 ",
-    "en_us": "5 clubs "
+    "en_us": "5 of Clubs"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_046",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "红桃5 ",
-    "en_us": "5 hearts "
+    "en_us": "5 of Hearts"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_047",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "黑桃4 ",
-    "en_us": "4 of spades "
+    "en_us": "4 of Spades"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_048",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "方块4 ",
-    "en_us": "Diamond 4 "
+    "en_us": "4 of Diamonds"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_049",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "梅花4 ",
-    "en_us": "Club 4 "
+    "en_us": "4 of Clubs"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_050",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "红桃4 ",
-    "en_us": "4 hearts "
+    "en_us": "4 of Hearts"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_051",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "黑桃3 ",
-    "en_us": "spades 3 "
+    "en_us": "3 of Spades"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_052",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "方块3 ",
-    "en_us": "Square 3 "
+    "en_us": "3 of Diamonds"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_053",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "梅花3 ",
-    "en_us": "Club 3 "
+    "en_us": "3 of Clubs"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hand.build_play.text_054",
     "namespace": "doudizhu",
     "context": "hand/build_play",
     "zh_cn": "红桃3 ",
-    "en_us": "3 hearts "
+    "en_us": "3 of Hearts"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hud.bottom.text_001",
@@ -29373,7 +29373,7 @@
     "namespace": "doudizhu",
     "context": "hud/bottom",
     "zh_cn": "本桌流局",
-    "en_us": "Redeal"
+    "en_us": "Deal voided"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hud.bottom.text_004",
@@ -29381,7 +29381,7 @@
     "context": "hud/bottom",
     "kind": "text",
     "zh_cn": "底牌：",
-    "en_us": "Bottom cards: "
+    "en_us": "Kitty: "
   },
   {
     "key": "fimel_card.game.10.doudizhu.hud.build.label_001",
@@ -29389,7 +29389,7 @@
     "context": "hud/build",
     "kind": "label",
     "zh_cn": "上家 ",
-    "en_us": "Previous "
+    "en_us": "Previous Player"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hud.build.label_002",
@@ -29405,7 +29405,7 @@
     "context": "hud/build",
     "kind": "label",
     "zh_cn": "观战 ",
-    "en_us": "Spectating "
+    "en_us": "Spectating"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hud.build.label_004",
@@ -29413,7 +29413,7 @@
     "context": "hud/build",
     "kind": "label",
     "zh_cn": "下家 ",
-    "en_us": "Next "
+    "en_us": "Next Player"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hud.counter.label_001",
@@ -29465,28 +29465,28 @@
     "namespace": "doudizhu",
     "context": "hud/row",
     "zh_cn": "测试人机",
-    "en_us": "Bot"
+    "en_us": "Test Bot"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hud.row_text.text_001",
     "namespace": "doudizhu",
     "context": "hud/row_text",
     "zh_cn": "[橙队] ",
-    "en_us": "[Orange Team] "
+    "en_us": "[Orange Team]"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hud.row_text.text_002",
     "namespace": "doudizhu",
     "context": "hud/row_text",
     "zh_cn": "[青队] ",
-    "en_us": "[Cyan Team] "
+    "en_us": "[Cyan Team]"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hud.row_text.text_003",
     "namespace": "doudizhu",
     "context": "hud/row_text",
     "zh_cn": "[轮空] ",
-    "en_us": "[Bye] "
+    "en_us": "[Bye]"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hud.row_text.text_004",
@@ -29507,7 +29507,7 @@
     "namespace": "doudizhu",
     "context": "hud/row_text",
     "zh_cn": "[地主] ",
-    "en_us": "[Landlord] "
+    "en_us": "[Landlord]"
   },
   {
     "key": "fimel_card.game.10.doudizhu.hud.row_text.text_007",
@@ -29746,7 +29746,7 @@
     "namespace": "doudizhu",
     "context": "round/announce",
     "zh_cn": "手速制开始！前2秒叫地主×4，超过2秒至5秒×2，超过5秒至15秒×1；超时无人叫则重发。按Q打开面板，人机将在3秒后参与。",
-    "en_us": "Hand-making begins! Call landlord × 4 in the first 2 seconds, × 2 after 2 seconds to 5 seconds, × 1 after 5 seconds to 15 seconds; if no one calls after timeout, it will be resent. Press Q to open the panel, the human machine will participate in 3 seconds."
+    "en_us": "Fastest Bid starts! Claim Landlord within 2 seconds for x4, after 2 and up to 5 seconds for x2, or after 5 and up to 15 seconds for x1. Redeal if nobody claims it. Press Q to open the menu. Bots join after 3 seconds."
   },
   {
     "key": "fimel_card.game.10.doudizhu.rules.show.text_001",
@@ -29885,7 +29885,7 @@
     "namespace": "doudizhu",
     "context": "rules/show",
     "zh_cn": "合法牌型：",
-    "en_us": " Legal card types: ",
+    "en_us": " Valid Combinations: ",
     "space_before": true,
     "space_after": true
   },
@@ -30238,7 +30238,7 @@
     "namespace": "cardtable",
     "context": "settings/render_10",
     "zh_cn": "要不起时5秒自动过牌：",
-    "en_us": "Automatic check in 5 seconds when you can’t afford it: "
+    "en_us": "Auto-pass after 5 seconds if unable to beat: "
   },
   {
     "key": "fimel_card.game.10.doudizhu.table.settings.render_10.text_017",
@@ -30389,7 +30389,7 @@
     "namespace": "doudizhu",
     "context": "team/score_win",
     "zh_cn": "橙队本副得 ",
-    "en_us": "Orange team gets this copy ",
+    "en_us": "Orange team scores this deal: ",
     "space_after": true
   },
   {
@@ -30397,7 +30397,7 @@
     "namespace": "doudizhu",
     "context": "team/score_win",
     "zh_cn": "青队本副得 ",
-    "en_us": "The green team gets the copy ",
+    "en_us": "Cyan team scores this deal: ",
     "space_after": true
   },
   {
@@ -30488,7 +30488,7 @@
     "namespace": "uno",
     "context": "action/draw",
     "zh_cn": "[UNO] 摸到的牌不能出，回合结束。",
-    "en_us": "[UNO] The drawn card cannot be played and the round ends."
+    "en_us": "[UNO] The drawn card cannot be played. Your turn ends."
   },
   {
     "key": "fimel_card.game.11.uno.action.draw.text_005",
@@ -30683,7 +30683,7 @@
     "namespace": "uno",
     "context": "hud/status",
     "zh_cn": "抓 UNO／补喊窗口",
-    "en_us": "Catch UNO/supplementary call window"
+    "en_us": "UNO call / missed-call challenge"
   },
   {
     "key": "fimel_card.game.11.uno.hud.status.text_005",
@@ -31232,7 +31232,7 @@
     "namespace": "uno",
     "context": "round/offer_uno",
     "zh_cn": "[UNO] 有人只剩一张牌却没喊 UNO！请在响应框抓 UNO；本人可以补喊。",
-    "en_us": "[UNO] Someone only had one card left but didn't shout UNO! Please grab UNO in the response box; I can make up the call."
+    "en_us": "[UNO] A player is down to one card without calling UNO! Others may challenge the missed call; that player may still call UNO first."
   },
   {
     "key": "fimel_card.game.11.uno.round.penalty_two.text_001",
@@ -31554,7 +31554,7 @@
     "namespace": "uno",
     "context": "settings/root",
     "zh_cn": "  $(rounds) 局  ",
-    "en_us": "  $(rounds) Bureau  "
+    "en_us": "$(rounds) rounds"
   },
   {
     "key": "fimel_card.game.11.uno.settings.root.text_004",
@@ -32192,7 +32192,7 @@
     "namespace": "uno",
     "context": "ui/controls",
     "zh_cn": "接受：摸4并跳过",
-    "en_us": "Accept: Touch 4 and skip"
+    "en_us": "Accept: Draw 4 and Skip Turn"
   },
   {
     "key": "fimel_card.game.11.uno.ui.controls.label_004",
@@ -32319,7 +32319,7 @@
     "namespace": "uno",
     "context": "ui/status",
     "zh_cn": "抓UNO阶段：漏喊者可补喊，其他玩家可抓UNO。",
-    "en_us": "UNO catching stage: The player who misses the call can make up the call, and other players can catch UNO."
+    "en_us": "UNO response: the player may call UNO late; others may challenge the missed call."
   },
   {
     "key": "fimel_card.game.11.uno.ui.status.text_007",
@@ -32832,14 +32832,14 @@
     "namespace": "uno",
     "context": "ui/turn_controls",
     "zh_cn": "摸一张",
-    "en_us": "Touch one"
+    "en_us": "Draw One"
   },
   {
     "key": "fimel_card.game.11.uno.ui.turn_controls.label_004",
     "namespace": "uno",
     "context": "ui/turn_controls",
     "zh_cn": "摸后不出",
-    "en_us": "Can't come out after touching it"
+    "en_us": "Keep Drawn Card"
   },
   {
     "key": "fimel_card.game.11.uno.visual.status_append.text_001",
@@ -32914,28 +32914,28 @@
     "namespace": "chess",
     "context": "clock/update",
     "zh_cn": "白",
-    "en_us": "white"
+    "en_us": "White"
   },
   {
     "key": "fimel_card.game.12.chess.clock.update.value_002",
     "namespace": "chess",
     "context": "clock/update",
     "zh_cn": "黑",
-    "en_us": "black"
+    "en_us": "Black"
   },
   {
     "key": "fimel_card.game.12.chess.clock.update.value_003",
     "namespace": "chess",
     "context": "clock/update",
     "zh_cn": "白方行棋",
-    "en_us": "White moves"
+    "en_us": "White to move"
   },
   {
     "key": "fimel_card.game.12.chess.clock.update.value_004",
     "namespace": "chess",
     "context": "clock/update",
     "zh_cn": "黑方行棋",
-    "en_us": "Black moves"
+    "en_us": "Black to move"
   },
   {
     "key": "fimel_card.game.12.chess.clock.update.value_005",
@@ -32949,70 +32949,70 @@
     "namespace": "chess",
     "context": "clock/update",
     "zh_cn": "选择升变棋子",
-    "en_us": "Select promotion piece"
+    "en_us": "Choose Promotion Piece"
   },
   {
     "key": "fimel_card.game.12.chess.clock.update.value_007",
     "namespace": "chess",
     "context": "clock/update",
     "zh_cn": "白·简单人机",
-    "en_us": "White·Simple Human Machine"
+    "en_us": "White · Easy Computer"
   },
   {
     "key": "fimel_card.game.12.chess.clock.update.value_008",
     "namespace": "chess",
     "context": "clock/update",
     "zh_cn": "黑·简单人机",
-    "en_us": "Black·Simple Human Machine"
+    "en_us": "Black · Easy Computer"
   },
   {
     "key": "fimel_card.game.12.chess.clock.update.value_009",
     "namespace": "chess",
     "context": "clock/update",
     "zh_cn": "简单人机思考中",
-    "en_us": "Simple human-machine thinking"
+    "en_us": "Easy computer thinking…"
   },
   {
     "key": "fimel_card.game.12.chess.clock.update.value_010",
     "namespace": "chess",
     "context": "clock/update",
     "zh_cn": "白·普通人机",
-    "en_us": "Bai·ordinary machine"
+    "en_us": "White · Normal Computer"
   },
   {
     "key": "fimel_card.game.12.chess.clock.update.value_011",
     "namespace": "chess",
     "context": "clock/update",
     "zh_cn": "黑·普通人机",
-    "en_us": "Black·ordinary machine"
+    "en_us": "Black · Normal Computer"
   },
   {
     "key": "fimel_card.game.12.chess.clock.update.value_012",
     "namespace": "chess",
     "context": "clock/update",
     "zh_cn": "普通人机思考中",
-    "en_us": "Ordinary machine thinking"
+    "en_us": "Normal computer thinking…"
   },
   {
     "key": "fimel_card.game.12.chess.clock.update.value_013",
     "namespace": "chess",
     "context": "clock/update",
     "zh_cn": "白·困难人机",
-    "en_us": "White·Difficult Man-Machine"
+    "en_us": "White · Hard Computer"
   },
   {
     "key": "fimel_card.game.12.chess.clock.update.value_014",
     "namespace": "chess",
     "context": "clock/update",
     "zh_cn": "黑·困难人机",
-    "en_us": "Black·Difficult Man-Machine"
+    "en_us": "Black · Hard Computer"
   },
   {
     "key": "fimel_card.game.12.chess.clock.update.value_015",
     "namespace": "chess",
     "context": "clock/update",
     "zh_cn": "困难人机思考中",
-    "en_us": "Difficult man-machine thinking"
+    "en_us": "Hard computer thinking…"
   },
   {
     "key": "fimel_card.game.12.chess.game.abort.text_001",
@@ -33026,7 +33026,7 @@
     "namespace": "chess",
     "context": "game/animation_done",
     "zh_cn": "[国际象棋] 将军！轮到的一方必须解除将军。",
-    "en_us": "[Chess] check! The side whose turn it is must uncheck."
+    "en_us": "[Chess] Check! You must get out of check."
   },
   {
     "key": "fimel_card.game.12.chess.game.announce_move.value_001",
@@ -33047,7 +33047,7 @@
     "namespace": "chess",
     "context": "game/announce_move",
     "zh_cn": "（吃子）",
-    "en_us": "(eat the child)"
+    "en_us": "(capture)"
   },
   {
     "key": "fimel_card.game.12.chess.game.announce_move.value_004",
@@ -33068,7 +33068,7 @@
     "namespace": "chess",
     "context": "game/announce_move",
     "zh_cn": "（升变为马）",
-    "en_us": "(promotion means knight)"
+    "en_us": "(promoted to knight)"
   },
   {
     "key": "fimel_card.game.12.chess.game.announce_move.value_007",
@@ -33082,7 +33082,7 @@
     "namespace": "chess",
     "context": "game/announce_move",
     "zh_cn": "（升变为象）",
-    "en_us": "(promotion is an image)"
+    "en_us": "(promoted to bishop)"
   },
   {
     "key": "fimel_card.game.12.chess.game.announce_move.value_009",
@@ -33096,7 +33096,7 @@
     "namespace": "chess",
     "context": "game/announce_move",
     "zh_cn": "（升变为车）",
-    "en_us": "(promotion is a rook)"
+    "en_us": "(promoted to rook)"
   },
   {
     "key": "fimel_card.game.12.chess.game.announce_move.value_011",
@@ -33110,7 +33110,7 @@
     "namespace": "chess",
     "context": "game/announce_move",
     "zh_cn": "（升变为后）",
-    "en_us": "(promotion is the last one)"
+    "en_us": "(promoted to queen)"
   },
   {
     "key": "fimel_card.game.12.chess.game.announce_move.value_013",
@@ -33124,21 +33124,21 @@
     "namespace": "chess",
     "context": "game/announce_sides",
     "zh_cn": "简单人机",
-    "en_us": "Simple man-machine"
+    "en_us": "Easy Computer"
   },
   {
     "key": "fimel_card.game.12.chess.game.announce_sides.text_002",
     "namespace": "chess",
     "context": "game/announce_sides",
     "zh_cn": "普通人机",
-    "en_us": "Ordinary machine"
+    "en_us": "Normal Computer"
   },
   {
     "key": "fimel_card.game.12.chess.game.announce_sides.text_003",
     "namespace": "chess",
     "context": "game/announce_sides",
     "zh_cn": "困难人机",
-    "en_us": "Difficult man-machine"
+    "en_us": "Hard Computer"
   },
   {
     "key": "fimel_card.game.12.chess.game.announce_sides_text.text_001",
@@ -33174,35 +33174,35 @@
     "namespace": "chess",
     "context": "game/bot_draw",
     "zh_cn": "[国际象棋] 人机同意和棋。",
-    "en_us": "[Chess] Human and machine agree on draw."
+    "en_us": "[Chess] The computer accepted the draw."
   },
   {
     "key": "fimel_card.game.12.chess.game.bot_undo.text_001",
     "namespace": "chess",
     "context": "game/bot_undo",
     "zh_cn": "[国际象棋] 你还没有可撤回的走子。",
-    "en_us": "[Chess] You have no undoable moves yet."
+    "en_us": "[Chess] You have no moves to take back yet."
   },
   {
     "key": "fimel_card.game.12.chess.game.claim_draw.text_001",
     "namespace": "chess",
     "context": "game/claim_draw",
     "zh_cn": "[国际象棋] 当前局面尚未满足三次重复或五十回合认领条件。",
-    "en_us": "[Chess] The current situation has not yet met the requirements for three repetitions or fifty rounds of claiming."
+    "en_us": "[Chess] This position does not yet qualify for a threefold-repetition or 50-move draw claim."
   },
   {
     "key": "fimel_card.game.12.chess.game.decline_draw.text_001",
     "namespace": "chess",
     "context": "game/decline_draw",
     "zh_cn": "[国际象棋] 和棋提议已被拒绝。",
-    "en_us": "[Chess] draw The offer has been rejected."
+    "en_us": "[Chess] Your draw offer was declined."
   },
   {
     "key": "fimel_card.game.12.chess.game.decline_undo.text_001",
     "namespace": "chess",
     "context": "game/decline_undo",
     "zh_cn": "[国际象棋] 悔棋申请已被拒绝。",
-    "en_us": "[Chess] Chess application has been rejected."
+    "en_us": "[Chess] Your takeback request was declined."
   },
   {
     "key": "fimel_card.game.12.chess.game.end_vote.text_001",
@@ -33237,7 +33237,7 @@
     "namespace": "chess",
     "context": "game/finish",
     "zh_cn": "对局结束",
-    "en_us": "The game is over"
+    "en_us": "Game Over"
   },
   {
     "key": "fimel_card.game.12.chess.game.finish.value_005",
@@ -33251,42 +33251,42 @@
     "namespace": "chess",
     "context": "game/finish",
     "zh_cn": "无合法走法且未被将军",
-    "en_us": "No legal move and not checked"
+    "en_us": "Stalemate"
   },
   {
     "key": "fimel_card.game.12.chess.game.finish.value_007",
     "namespace": "chess",
     "context": "game/finish",
     "zh_cn": "常见子力不足",
-    "en_us": "Common lack of child strength"
+    "en_us": "Insufficient material"
   },
   {
     "key": "fimel_card.game.12.chess.game.finish.value_008",
     "namespace": "chess",
     "context": "game/finish",
     "zh_cn": "五次重复局面",
-    "en_us": "Repeat the situation five times"
+    "en_us": "Fivefold repetition"
   },
   {
     "key": "fimel_card.game.12.chess.game.finish.value_009",
     "namespace": "chess",
     "context": "game/finish",
     "zh_cn": "七十五回合未动兵或吃子",
-    "en_us": "No troops or pieces were taken in the seventy-fifth round"
+    "en_us": "75 moves without a pawn move or capture"
   },
   {
     "key": "fimel_card.game.12.chess.game.finish.value_010",
     "namespace": "chess",
     "context": "game/finish",
     "zh_cn": "超时",
-    "en_us": "timeout"
+    "en_us": "Time expired"
   },
   {
     "key": "fimel_card.game.12.chess.game.finish.value_011",
     "namespace": "chess",
     "context": "game/finish",
     "zh_cn": "认输",
-    "en_us": "admit defeat"
+    "en_us": "Resign"
   },
   {
     "key": "fimel_card.game.12.chess.game.finish.value_012",
@@ -33300,21 +33300,21 @@
     "namespace": "chess",
     "context": "game/finish",
     "zh_cn": "认领三次重复局面",
-    "en_us": "Claim three repeated positions"
+    "en_us": "Draw claimed by threefold repetition"
   },
   {
     "key": "fimel_card.game.12.chess.game.finish.value_014",
     "namespace": "chess",
     "context": "game/finish",
     "zh_cn": "认领五十回合未动兵或吃子",
-    "en_us": "Claim fifty rounds without moving troops or taking pieces"
+    "en_us": "Claim a draw under the 50-move rule"
   },
   {
     "key": "fimel_card.game.12.chess.game.finish.value_015",
     "namespace": "chess",
     "context": "game/finish",
     "zh_cn": "棋盘数据不完整或异常",
-    "en_us": "Chessboard data is incomplete or abnormal"
+    "en_us": "Incomplete or invalid board data"
   },
   {
     "key": "fimel_card.game.12.chess.game.illegal.text_001",
@@ -33328,42 +33328,42 @@
     "namespace": "chess",
     "context": "game/offer_draw",
     "zh_cn": "[国际象棋] 一方提出和棋，可按 Q 在对局面板中接受或拒绝。",
-    "en_us": "[Chess] One side proposes a draw, which can be accepted or rejected by pressing Q in the game panel."
+    "en_us": "[Chess] A draw was offered. Press Q to accept or decline in the match menu."
   },
   {
     "key": "fimel_card.game.12.chess.game.offer_undo.text_001",
     "namespace": "chess",
     "context": "game/offer_undo",
     "zh_cn": "[国际象棋] 目前没有可撤回的走子。",
-    "en_us": "[Chess] There are currently no undoable moves."
+    "en_us": "[Chess] There are no moves to take back."
   },
   {
     "key": "fimel_card.game.12.chess.game.offer_undo.text_002",
     "namespace": "chess",
     "context": "game/offer_undo",
     "zh_cn": "[国际象棋] 对手申请悔棋，手持对局菜单按 Q 回应。",
-    "en_us": "[Chess] The opponent requests to regret the move, hold the game menu and press Q to respond."
+    "en_us": "[Chess] Your opponent requests a takeback. Hold Match Menu and press Q to respond."
   },
   {
     "key": "fimel_card.game.12.chess.game.restore_undo.text_001",
     "namespace": "chess",
     "context": "game/restore_undo",
     "zh_cn": "[国际象棋] 对手同意悔棋，已撤回最后一步，并恢复该步之前的局面与时钟。",
-    "en_us": "[Chess] The opponent agrees to regret his move, has withdrawn the last move, and restored the position and clock before that move."
+    "en_us": "[Chess] Your opponent accepted the takeback. The last move was undone, restoring the position and clocks."
   },
   {
     "key": "fimel_card.game.12.chess.game.restore_undo.text_002",
     "namespace": "chess",
     "context": "game/restore_undo",
     "zh_cn": "[国际象棋] 人机同意悔棋，已恢复到你上次走子之前的局面与时钟。",
-    "en_us": "[Chess] The human and the machine agree to regret the move and have returned to the situation and clock before your last move."
+    "en_us": "[Chess] Takeback accepted. The position and clocks have been restored to before your previous move."
   },
   {
     "key": "fimel_card.game.12.chess.game.result_text.text_001",
     "namespace": "chess",
     "context": "game/result_text",
     "zh_cn": "人机",
-    "en_us": "man-machine"
+    "en_us": "Computer"
   },
   {
     "key": "fimel_card.game.12.chess.game.result_text.text_002",
@@ -33438,49 +33438,49 @@
     "namespace": "chess",
     "context": "game/select",
     "zh_cn": "已选择：兵",
-    "en_us": "Selected: Soldier"
+    "en_us": "Selected: Pawn"
   },
   {
     "key": "fimel_card.game.12.chess.game.select.text_002",
     "namespace": "chess",
     "context": "game/select",
     "zh_cn": "已选择：马",
-    "en_us": "Selected: knight"
+    "en_us": "Selected: Knight"
   },
   {
     "key": "fimel_card.game.12.chess.game.select.text_003",
     "namespace": "chess",
     "context": "game/select",
     "zh_cn": "已选择：象",
-    "en_us": "Selected: bishop"
+    "en_us": "Selected: Bishop"
   },
   {
     "key": "fimel_card.game.12.chess.game.select.text_004",
     "namespace": "chess",
     "context": "game/select",
     "zh_cn": "已选择：车",
-    "en_us": "Selected: rook"
+    "en_us": "Selected: Rook"
   },
   {
     "key": "fimel_card.game.12.chess.game.select.text_005",
     "namespace": "chess",
     "context": "game/select",
     "zh_cn": "已选择：后",
-    "en_us": "Selected: After"
+    "en_us": "Selected: Queen"
   },
   {
     "key": "fimel_card.game.12.chess.game.select.text_006",
     "namespace": "chess",
     "context": "game/select",
     "zh_cn": "已选择：王",
-    "en_us": "Selected: Wang"
+    "en_us": "Selected: King"
   },
   {
     "key": "fimel_card.game.12.chess.game.start.text_001",
     "namespace": "chess",
     "context": "game/start",
     "zh_cn": "[国际象棋] 国际象棋支持一至两名玩家，单人自动匹配人机。",
-    "en_us": "[Chess] Chess supports one or two players, and the single player automatically matches the human and the machine."
+    "en_us": "[Chess] For 1–2 players. Solo play automatically adds a computer opponent."
   },
   {
     "key": "fimel_card.game.12.chess.game.start.text_002",
@@ -33593,7 +33593,7 @@
     "namespace": "chess",
     "context": "rules/show",
     "zh_cn": "胜负与和棋：",
-    "en_us": " Winning and losing with draw: ",
+    "en_us": " Winning and Drawing: ",
     "space_before": true,
     "space_after": true
   },
@@ -33618,7 +33618,7 @@
     "namespace": "chess",
     "context": "rules/show",
     "zh_cn": "普通走法：",
-    "en_us": " Ordinary moves: ",
+    "en_us": " Piece Movement: ",
     "space_before": true,
     "space_after": true
   },
@@ -33636,7 +33636,7 @@
     "namespace": "chess",
     "context": "rules/show",
     "zh_cn": "王车易位：",
-    "en_us": " casting: ",
+    "en_us": " Castling: ",
     "space_before": true,
     "space_after": true
   },
@@ -33654,7 +33654,7 @@
     "namespace": "chess",
     "context": "rules/show",
     "zh_cn": "吃过路兵与升变：",
-    "en_us": " en passant and promotion: ",
+    "en_us": " En passant and promotion: ",
     "space_before": true,
     "space_after": true
   },
@@ -33819,7 +33819,7 @@
     "namespace": "chess",
     "context": "settings/root",
     "zh_cn": "按座位自行选边",
-    "en_us": "Choose your own side by seat"
+    "en_us": "Choose Sides by Seat"
   },
   {
     "key": "fimel_card.game.12.chess.settings.root.label_013",
@@ -33882,21 +33882,21 @@
     "namespace": "chess",
     "context": "settings/root",
     "zh_cn": "简单",
-    "en_us": "simple"
+    "en_us": "Easy"
   },
   {
     "key": "fimel_card.game.12.chess.settings.root.label_022",
     "namespace": "chess",
     "context": "settings/root",
     "zh_cn": "普通",
-    "en_us": "Ordinary"
+    "en_us": "Normal"
   },
   {
     "key": "fimel_card.game.12.chess.settings.root.label_023",
     "namespace": "chess",
     "context": "settings/root",
     "zh_cn": "困难",
-    "en_us": "difficult"
+    "en_us": "Hard"
   },
   {
     "key": "fimel_card.game.12.chess.settings.root.label_024",
@@ -33917,14 +33917,14 @@
     "namespace": "chess",
     "context": "settings/root",
     "zh_cn": "棋盘配色\n",
-    "en_us": "Checkerboard color matching\n"
+    "en_us": "Board Colors\n"
   },
   {
     "key": "fimel_card.game.12.chess.settings.root.text_002",
     "namespace": "chess",
     "context": "settings/root",
     "zh_cn": "棋子配色\n",
-    "en_us": "Chess piece color matching\n"
+    "en_us": "Piece Colors\n"
   },
   {
     "key": "fimel_card.game.12.chess.settings.root.text_003",
@@ -33938,28 +33938,28 @@
     "namespace": "chess",
     "context": "settings/root",
     "zh_cn": "黑白方分配\n",
-    "en_us": "Allocation of black and white squares\n"
+    "en_us": "Side Assignment\n"
   },
   {
     "key": "fimel_card.game.12.chess.settings.root.text_005",
     "namespace": "chess",
     "context": "settings/root",
     "zh_cn": "每人计时\n",
-    "en_us": "Time per person\n"
+    "en_us": "Time per Player\n"
   },
   {
     "key": "fimel_card.game.12.chess.settings.root.text_006",
     "namespace": "chess",
     "context": "settings/root",
     "zh_cn": "单人人机难度\n",
-    "en_us": "Single player difficulty\n"
+    "en_us": "Computer Difficulty\n"
   },
   {
     "key": "fimel_card.game.12.chess.settings.root.text_007",
     "namespace": "chess",
     "context": "settings/root",
     "zh_cn": "可走格提示\n",
-    "en_us": "Tips for moveable grids\n"
+    "en_us": "Legal Move Hints\n"
   },
   {
     "key": "fimel_card.game.12.chess.settings.root_show.text_001",
@@ -34019,7 +34019,7 @@
     "context": "sound/end",
     "kind": "sound",
     "zh_cn": "棋局结束",
-    "en_us": "Game ends"
+    "en_us": "Game Over"
   },
   {
     "key": "fimel_card.game.12.chess.sound.illegal",
@@ -34035,7 +34035,7 @@
     "context": "sound/move",
     "kind": "sound",
     "zh_cn": "棋子落下",
-    "en_us": "Piece moves"
+    "en_us": "Piece moved"
   },
   {
     "key": "fimel_card.game.12.chess.sound.start",
@@ -34043,7 +34043,7 @@
     "context": "sound/start",
     "kind": "sound",
     "zh_cn": "棋局开始",
-    "en_us": "Game starts"
+    "en_us": "Game started"
   },
   {
     "key": "fimel_card.game.12.chess.ui.actions_show.text_001",
@@ -34079,21 +34079,21 @@
     "namespace": "chess",
     "context": "ui/draw_buttons",
     "zh_cn": "提出和棋",
-    "en_us": "propose draw"
+    "en_us": "Offer Draw"
   },
   {
     "key": "fimel_card.game.12.chess.ui.draw_buttons.label_002",
     "namespace": "chess",
     "context": "ui/draw_buttons",
     "zh_cn": "同意和棋",
-    "en_us": "Agree draw"
+    "en_us": "Accept Draw"
   },
   {
     "key": "fimel_card.game.12.chess.ui.draw_buttons.label_003",
     "namespace": "chess",
     "context": "ui/draw_buttons",
     "zh_cn": "拒绝和棋",
-    "en_us": "reject draw"
+    "en_us": "Decline Draw"
   },
   {
     "key": "fimel_card.game.12.chess.ui.draw_buttons.label_004",
@@ -34107,7 +34107,7 @@
     "namespace": "chess",
     "context": "ui/draw_buttons",
     "zh_cn": "和棋申请已发出，等待对手回应。",
-    "en_us": "The draw request has been sent, waiting for the opponent's response."
+    "en_us": "Draw offered. Waiting for your opponent."
   },
   {
     "key": "fimel_card.game.12.chess.ui.draw_buttons.value_002",
@@ -34130,28 +34130,28 @@
     "namespace": "chess",
     "context": "ui/open",
     "zh_cn": "悔棋",
-    "en_us": "regret chess"
+    "en_us": "Request Takeback"
   },
   {
     "key": "fimel_card.game.12.chess.ui.open.label_002",
     "namespace": "chess",
     "context": "ui/open",
     "zh_cn": "同意悔棋",
-    "en_us": "Agree to regret the move"
+    "en_us": "Accept Takeback"
   },
   {
     "key": "fimel_card.game.12.chess.ui.open.label_003",
     "namespace": "chess",
     "context": "ui/open",
     "zh_cn": "拒绝悔棋",
-    "en_us": "refuse to regret"
+    "en_us": "Decline Takeback"
   },
   {
     "key": "fimel_card.game.12.chess.ui.open.label_004",
     "namespace": "chess",
     "context": "ui/open",
     "zh_cn": "接受和棋",
-    "en_us": "accept draw"
+    "en_us": "Accept Draw"
   },
   {
     "key": "fimel_card.game.12.chess.ui.open.label_005",
@@ -34167,7 +34167,7 @@
     "context": "ui/open",
     "kind": "label",
     "zh_cn": "拒绝和棋",
-    "en_us": "reject draw"
+    "en_us": "Decline Draw"
   },
   {
     "key": "fimel_card.game.12.chess.ui.open.label_007",
@@ -34175,7 +34175,7 @@
     "context": "ui/open",
     "kind": "label",
     "zh_cn": "认输",
-    "en_us": "admit defeat"
+    "en_us": "Resign"
   },
   {
     "key": "fimel_card.game.12.chess.ui.open.label_008",
@@ -34190,28 +34190,28 @@
     "namespace": "chess",
     "context": "ui/open",
     "zh_cn": "等待对手行棋。",
-    "en_us": "Wait for your opponent to make a move."
+    "en_us": "Waiting for your opponent to move."
   },
   {
     "key": "fimel_card.game.12.chess.ui.open.value_002",
     "namespace": "chess",
     "context": "ui/open",
     "zh_cn": "等待电脑行棋。",
-    "en_us": "Wait for the computer to play chess."
+    "en_us": "Waiting for the computer to move."
   },
   {
     "key": "fimel_card.game.12.chess.ui.open.value_003",
     "namespace": "chess",
     "context": "ui/open",
     "zh_cn": "轮到你行棋。",
-    "en_us": "It's your turn to play chess."
+    "en_us": "Your turn to move."
   },
   {
     "key": "fimel_card.game.12.chess.ui.open.value_004",
     "namespace": "chess",
     "context": "ui/open",
     "zh_cn": "棋子移动动画中，请稍候。",
-    "en_us": "The chess piece moving animation is in progress, please wait."
+    "en_us": "Move animation in progress. Please wait."
   },
   {
     "key": "fimel_card.game.12.chess.ui.open.value_005",
@@ -34225,63 +34225,63 @@
     "namespace": "chess",
     "context": "ui/open",
     "zh_cn": "本局正在结算。",
-    "en_us": "The Bureau is settling accounts."
+    "en_us": "Finalizing the result."
   },
   {
     "key": "fimel_card.game.12.chess.ui.open.value_007",
     "namespace": "chess",
     "context": "ui/open",
     "zh_cn": "已申请悔棋，等待回应。",
-    "en_us": "Application has been made to regret the game, waiting for response."
+    "en_us": "Takeback requested. Waiting for a response."
   },
   {
     "key": "fimel_card.game.12.chess.ui.open.value_008",
     "namespace": "chess",
     "context": "ui/open",
     "zh_cn": "对手申请悔棋。",
-    "en_us": "The opponent applies to regret the move."
+    "en_us": "Your opponent requests a takeback."
   },
   {
     "key": "fimel_card.game.12.chess.ui.open.value_009",
     "namespace": "chess",
     "context": "ui/open",
     "zh_cn": "已提出和棋，等待回应。",
-    "en_us": "draw has been raised, waiting for response."
+    "en_us": "Draw offered. Waiting for a response."
   },
   {
     "key": "fimel_card.game.12.chess.ui.open.value_010",
     "namespace": "chess",
     "context": "ui/open",
     "zh_cn": "对手提出和棋。",
-    "en_us": "The opponent proposes a draw."
+    "en_us": "Your opponent offers a draw."
   },
   {
     "key": "fimel_card.game.12.chess.ui.promotion.label_001",
     "namespace": "chess",
     "context": "ui/promotion",
     "zh_cn": "升变为后",
-    "en_us": "promotion to the back"
+    "en_us": "Promote to Queen"
   },
   {
     "key": "fimel_card.game.12.chess.ui.promotion.label_002",
     "namespace": "chess",
     "context": "ui/promotion",
     "zh_cn": "升变为车",
-    "en_us": "promotion for rook"
+    "en_us": "Promote to Rook"
   },
   {
     "key": "fimel_card.game.12.chess.ui.promotion.label_003",
     "namespace": "chess",
     "context": "ui/promotion",
     "zh_cn": "升变为象",
-    "en_us": "promotion as image"
+    "en_us": "Promote to Bishop"
   },
   {
     "key": "fimel_card.game.12.chess.ui.promotion.label_004",
     "namespace": "chess",
     "context": "ui/promotion",
     "zh_cn": "升变为马",
-    "en_us": "promotion for knight"
+    "en_us": "Promote to Knight"
   },
   {
     "key": "fimel_card.game.12.chess.ui.promotion.label_005",
@@ -34289,7 +34289,7 @@
     "context": "ui/promotion",
     "kind": "label",
     "zh_cn": "认输",
-    "en_us": "admit defeat"
+    "en_us": "Resign"
   },
   {
     "key": "fimel_card.game.12.chess.ui.promotion_show.text_001",
@@ -34317,21 +34317,21 @@
     "namespace": "chess",
     "context": "ui/resign",
     "zh_cn": "确认认输",
-    "en_us": "confirm defeat"
+    "en_us": "Confirm Resignation"
   },
   {
     "key": "fimel_card.game.12.chess.ui.resign.value_001",
     "namespace": "chess",
     "context": "ui/resign",
     "zh_cn": "确认认输？",
-    "en_us": "Confirm to admit defeat?"
+    "en_us": "Resign?"
   },
   {
     "key": "fimel_card.game.12.chess.ui.undo_buttons.label_001",
     "namespace": "chess",
     "context": "ui/undo_buttons",
     "zh_cn": "申请悔棋",
-    "en_us": "Apply for regret"
+    "en_us": "Request Takeback"
   },
   {
     "key": "fimel_card.game.12.chess.ui.undo_buttons.label_002",
@@ -34339,7 +34339,7 @@
     "context": "ui/undo_buttons",
     "kind": "label",
     "zh_cn": "同意悔棋",
-    "en_us": "Agree to regret the move"
+    "en_us": "Accept Takeback"
   },
   {
     "key": "fimel_card.game.12.chess.ui.undo_buttons.label_003",
@@ -34347,14 +34347,14 @@
     "context": "ui/undo_buttons",
     "kind": "label",
     "zh_cn": "拒绝悔棋",
-    "en_us": "refuse to regret"
+    "en_us": "Decline Takeback"
   },
   {
     "key": "fimel_card.game.12.chess.ui.undo_buttons.value_001",
     "namespace": "chess",
     "context": "ui/undo_buttons",
     "zh_cn": "悔棋申请已发出，等待对手回应。",
-    "en_us": "The application to regret the game has been sent and is waiting for the opponent's response."
+    "en_us": "Takeback request sent. Waiting for your opponent."
   },
   {
     "key": "fimel_card.game.12.chess.ui.undo_buttons.value_002",
@@ -34362,7 +34362,7 @@
     "context": "ui/undo_buttons",
     "kind": "value",
     "zh_cn": "悔棋",
-    "en_us": "regret chess"
+    "en_us": "Request Takeback"
   },
   {
     "key": "fimel_card.game.13.xiangqi.admin.abort.text_001",
@@ -34429,21 +34429,21 @@
     "namespace": "xiangqi",
     "context": "clock/update",
     "zh_cn": "黑",
-    "en_us": "black"
+    "en_us": "Black"
   },
   {
     "key": "fimel_card.game.13.xiangqi.clock.update.value_003",
     "namespace": "xiangqi",
     "context": "clock/update",
     "zh_cn": "红方行棋",
-    "en_us": "red square move"
+    "en_us": "Red to move"
   },
   {
     "key": "fimel_card.game.13.xiangqi.clock.update.value_004",
     "namespace": "xiangqi",
     "context": "clock/update",
     "zh_cn": "黑方行棋",
-    "en_us": "Black moves"
+    "en_us": "Black to move"
   },
   {
     "key": "fimel_card.game.13.xiangqi.clock.update.value_005",
@@ -34457,63 +34457,63 @@
     "namespace": "xiangqi",
     "context": "clock/update",
     "zh_cn": "红·简单人机",
-    "en_us": "Red·Simple Human Machine"
+    "en_us": "Red · Easy Computer"
   },
   {
     "key": "fimel_card.game.13.xiangqi.clock.update.value_007",
     "namespace": "xiangqi",
     "context": "clock/update",
     "zh_cn": "黑·简单人机",
-    "en_us": "Black·Simple Human Machine"
+    "en_us": "Black · Easy Computer"
   },
   {
     "key": "fimel_card.game.13.xiangqi.clock.update.value_008",
     "namespace": "xiangqi",
     "context": "clock/update",
     "zh_cn": "简单人机思考中",
-    "en_us": "Simple human-machine thinking"
+    "en_us": "Easy computer thinking…"
   },
   {
     "key": "fimel_card.game.13.xiangqi.clock.update.value_009",
     "namespace": "xiangqi",
     "context": "clock/update",
     "zh_cn": "红·普通人机",
-    "en_us": "Red·ordinary machine"
+    "en_us": "Red · Normal Computer"
   },
   {
     "key": "fimel_card.game.13.xiangqi.clock.update.value_010",
     "namespace": "xiangqi",
     "context": "clock/update",
     "zh_cn": "黑·普通人机",
-    "en_us": "Black·ordinary machine"
+    "en_us": "Black · Normal Computer"
   },
   {
     "key": "fimel_card.game.13.xiangqi.clock.update.value_011",
     "namespace": "xiangqi",
     "context": "clock/update",
     "zh_cn": "普通人机思考中",
-    "en_us": "Ordinary machine thinking"
+    "en_us": "Normal computer thinking…"
   },
   {
     "key": "fimel_card.game.13.xiangqi.clock.update.value_012",
     "namespace": "xiangqi",
     "context": "clock/update",
     "zh_cn": "红·困难人机",
-    "en_us": "Red·Difficult Man-Machine"
+    "en_us": "Red · Hard Computer"
   },
   {
     "key": "fimel_card.game.13.xiangqi.clock.update.value_013",
     "namespace": "xiangqi",
     "context": "clock/update",
     "zh_cn": "黑·困难人机",
-    "en_us": "Black·Difficult Man-Machine"
+    "en_us": "Black · Hard Computer"
   },
   {
     "key": "fimel_card.game.13.xiangqi.clock.update.value_014",
     "namespace": "xiangqi",
     "context": "clock/update",
     "zh_cn": "困难人机思考中",
-    "en_us": "Difficult man-machine thinking"
+    "en_us": "Hard computer thinking…"
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.abort.text_001",
@@ -34527,14 +34527,14 @@
     "namespace": "xiangqi",
     "context": "game/animation_done",
     "zh_cn": "[中国象棋] 将军！轮到的一方必须解除将军。",
-    "en_us": "[Xiangqi] check! The side whose turn it is must uncheck."
+    "en_us": "[Xiangqi] Check! You must get out of check."
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.announce_move.value_001",
     "namespace": "xiangqi",
     "context": "game/announce_move",
     "zh_cn": "红方",
-    "en_us": "red square"
+    "en_us": "Red"
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.announce_move.value_002",
@@ -34548,21 +34548,21 @@
     "namespace": "xiangqi",
     "context": "game/announce_move",
     "zh_cn": "（吃子）",
-    "en_us": "(eat the child)"
+    "en_us": "(capture)"
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.announce_move.value_004",
     "namespace": "xiangqi",
     "context": "game/announce_move",
     "zh_cn": "（吃暗子）",
-    "en_us": "(eat dark pieces)"
+    "en_us": "(capture a covered piece)"
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.announce_move.value_005",
     "namespace": "xiangqi",
     "context": "game/announce_move",
     "zh_cn": "兵／卒",
-    "en_us": "Soldier/Pawn"
+    "en_us": "Soldier"
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.announce_move.value_006",
@@ -34576,7 +34576,7 @@
     "namespace": "xiangqi",
     "context": "game/announce_move",
     "zh_cn": "相／象",
-    "en_us": "phase/image"
+    "en_us": "Elephant"
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.announce_move.value_008",
@@ -34597,42 +34597,42 @@
     "namespace": "xiangqi",
     "context": "game/announce_move",
     "zh_cn": "帅／将",
-    "en_us": "handsome/general"
+    "en_us": "General"
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.announce_move.value_011",
     "namespace": "xiangqi",
     "context": "game/announce_move",
     "zh_cn": "仕／士",
-    "en_us": "official/shi"
+    "en_us": "Advisor"
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.announce_sides.text_001",
     "namespace": "xiangqi",
     "context": "game/announce_sides",
     "zh_cn": "简单人机",
-    "en_us": "Simple man-machine"
+    "en_us": "Easy Computer"
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.announce_sides.text_002",
     "namespace": "xiangqi",
     "context": "game/announce_sides",
     "zh_cn": "普通人机",
-    "en_us": "Ordinary machine"
+    "en_us": "Normal Computer"
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.announce_sides.text_003",
     "namespace": "xiangqi",
     "context": "game/announce_sides",
     "zh_cn": "困难人机",
-    "en_us": "Difficult man-machine"
+    "en_us": "Hard Computer"
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.announce_sides_text.text_001",
     "namespace": "xiangqi",
     "context": "game/announce_sides_text",
     "zh_cn": "[中国象棋] 红方：",
-    "en_us": "[Xiangqi] Red square: "
+    "en_us": "[Xiangqi] Red: "
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.announce_sides_text.text_002",
@@ -34661,28 +34661,28 @@
     "namespace": "xiangqi",
     "context": "game/bot_draw",
     "zh_cn": "[中国象棋] 人机同意和棋。",
-    "en_us": "[Xiangqi] Man and machine agree to draw."
+    "en_us": "[Xiangqi] The computer accepted the draw."
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.bot_undo.text_001",
     "namespace": "xiangqi",
     "context": "game/bot_undo",
     "zh_cn": "[中国象棋] 你还没有可撤回的走子。",
-    "en_us": "[Xiangqi] You have no reversible moves yet."
+    "en_us": "[Xiangqi] You have no moves to take back yet."
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.decline_draw.text_001",
     "namespace": "xiangqi",
     "context": "game/decline_draw",
     "zh_cn": "[中国象棋] 和棋提议已被拒绝。",
-    "en_us": "[Xiangqi] The draw offer has been rejected."
+    "en_us": "[Xiangqi] Your draw offer was declined."
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.decline_undo.text_001",
     "namespace": "xiangqi",
     "context": "game/decline_undo",
     "zh_cn": "[中国象棋] 悔棋申请已被拒绝。",
-    "en_us": "[Xiangqi] The application for regret has been rejected."
+    "en_us": "[Xiangqi] Your takeback request was declined."
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.end_vote.text_001",
@@ -34703,7 +34703,7 @@
     "namespace": "xiangqi",
     "context": "game/finish",
     "zh_cn": "红方获胜",
-    "en_us": "Red side wins"
+    "en_us": "Red wins"
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.finish.value_003",
@@ -34717,7 +34717,7 @@
     "namespace": "xiangqi",
     "context": "game/finish",
     "zh_cn": "对局结束",
-    "en_us": "The game is over"
+    "en_us": "Game Over"
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.finish.value_005",
@@ -34731,7 +34731,7 @@
     "namespace": "xiangqi",
     "context": "game/finish",
     "zh_cn": "困毙（无合法着法）",
-    "en_us": "stalemate (no legal move)"
+    "en_us": "Stalemate (no legal moves)"
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.finish.value_007",
@@ -34745,28 +34745,28 @@
     "namespace": "xiangqi",
     "context": "game/finish",
     "zh_cn": "重复局面或单方长将",
-    "en_us": "Duplicate situations or one side’s superiority"
+    "en_us": "Repetition or perpetual check"
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.finish.value_009",
     "namespace": "xiangqi",
     "context": "game/finish",
     "zh_cn": "连续120着（双方合计）未吃子",
-    "en_us": "120 moves in a row (total of both sides) without capturing a piece"
+    "en_us": "120 plies without a capture"
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.finish.value_010",
     "namespace": "xiangqi",
     "context": "game/finish",
     "zh_cn": "超时",
-    "en_us": "timeout"
+    "en_us": "Time expired"
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.finish.value_011",
     "namespace": "xiangqi",
     "context": "game/finish",
     "zh_cn": "认输",
-    "en_us": "admit defeat"
+    "en_us": "Resign"
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.finish.value_012",
@@ -34780,7 +34780,7 @@
     "namespace": "xiangqi",
     "context": "game/finish",
     "zh_cn": "棋盘数据不完整或异常",
-    "en_us": "Chessboard data is incomplete or abnormal"
+    "en_us": "Incomplete or invalid board data"
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.illegal.text_001",
@@ -34794,42 +34794,42 @@
     "namespace": "xiangqi",
     "context": "game/offer_draw",
     "zh_cn": "[中国象棋] 一方提出和棋，可按 Q 在对局面板中接受或拒绝。",
-    "en_us": "[Xiangqi] If one side proposes a draw, you can press Q to accept or reject it in the game panel."
+    "en_us": "[Xiangqi] A draw was offered. Press Q to accept or decline in the match menu."
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.offer_undo.text_001",
     "namespace": "xiangqi",
     "context": "game/offer_undo",
     "zh_cn": "[中国象棋] 目前没有可撤回的走子。",
-    "en_us": "[Xiangqi] There are currently no undoable moves."
+    "en_us": "[Xiangqi] There are no moves to take back."
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.offer_undo.text_002",
     "namespace": "xiangqi",
     "context": "game/offer_undo",
     "zh_cn": "[中国象棋] 对手申请悔棋，手持对局菜单按 Q 回应。",
-    "en_us": "[Xiangqi] The opponent requests to regret the move, hold the game menu and press Q to respond."
+    "en_us": "[Xiangqi] Your opponent requests a takeback. Hold Match Menu and press Q to respond."
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.restore_undo.text_001",
     "namespace": "xiangqi",
     "context": "game/restore_undo",
     "zh_cn": "[中国象棋] 对手同意悔棋，已撤回最后一步，并恢复该步之前的局面与时钟。",
-    "en_us": "[Xiangqi] The opponent agrees to regret the move, has withdrawn the last move, and restored the position and clock before the move."
+    "en_us": "[Xiangqi] Your opponent accepted the takeback. The last move was undone, restoring the position and clocks."
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.restore_undo.text_002",
     "namespace": "xiangqi",
     "context": "game/restore_undo",
     "zh_cn": "[中国象棋] 人机同意悔棋，已恢复到你上次走子之前的局面与时钟。",
-    "en_us": "[Xiangqi] The human and the machine agree to regret the move and have returned to the situation and clock before your last move."
+    "en_us": "[Xiangqi] Takeback accepted. The position and clocks have been restored to before your previous move."
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.result_text.text_001",
     "namespace": "xiangqi",
     "context": "game/result_text",
     "zh_cn": "人机",
-    "en_us": "man-machine"
+    "en_us": "Computer"
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.result_text.text_002",
@@ -34853,7 +34853,7 @@
     "context": "game/result_text",
     "kind": "text",
     "zh_cn": "红方获胜",
-    "en_us": "Red side wins"
+    "en_us": "Red wins"
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.result_text.text_005",
@@ -34904,7 +34904,7 @@
     "namespace": "xiangqi",
     "context": "game/select",
     "zh_cn": "已选择：兵／卒",
-    "en_us": "Selected: Soldier/Pawn"
+    "en_us": "Selected: Soldier"
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.select.text_002",
@@ -34918,14 +34918,14 @@
     "namespace": "xiangqi",
     "context": "game/select",
     "zh_cn": "已选择：相／象",
-    "en_us": "Selected: phase/image"
+    "en_us": "Selected: Elephant"
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.select.text_004",
     "namespace": "xiangqi",
     "context": "game/select",
     "zh_cn": "已选择：车",
-    "en_us": "Selected: car"
+    "en_us": "Selected: Chariot"
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.select.text_005",
@@ -34939,70 +34939,70 @@
     "namespace": "xiangqi",
     "context": "game/select",
     "zh_cn": "已选择：帅／将",
-    "en_us": "Selected: handsome/general"
+    "en_us": "Selected: General"
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.select.text_007",
     "namespace": "xiangqi",
     "context": "game/select",
     "zh_cn": "已选择：仕／士",
-    "en_us": "Selected: Official/Shi"
+    "en_us": "Selected: Advisor"
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.select.text_008",
     "namespace": "xiangqi",
     "context": "game/select",
     "zh_cn": "暗子（按兵／卒走）",
-    "en_us": "Hidden child (press troops/pawns to move)"
+    "en_us": "Covered piece (moves as soldier)"
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.select.text_009",
     "namespace": "xiangqi",
     "context": "game/select",
     "zh_cn": "暗子（按马走）",
-    "en_us": "Dark child (move according to the horse)"
+    "en_us": "Covered piece (moves as horse)"
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.select.text_010",
     "namespace": "xiangqi",
     "context": "game/select",
     "zh_cn": "暗子（按相／象走）",
-    "en_us": "Shadow (according to phase/elephant movement)"
+    "en_us": "Covered piece (moves as elephant)"
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.select.text_011",
     "namespace": "xiangqi",
     "context": "game/select",
     "zh_cn": "暗子（按车走）",
-    "en_us": "Anzi (walk according to the car)"
+    "en_us": "Covered piece (moves as chariot)"
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.select.text_012",
     "namespace": "xiangqi",
     "context": "game/select",
     "zh_cn": "暗子（按炮走）",
-    "en_us": "Anzi (press the gun and leave)"
+    "en_us": "Covered piece (moves as cannon)"
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.select.text_013",
     "namespace": "xiangqi",
     "context": "game/select",
     "zh_cn": "暗子（按帅／将走）",
-    "en_us": "Anzi (according to commander/will leave)"
+    "en_us": "Covered piece (moves as general)"
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.select.text_014",
     "namespace": "xiangqi",
     "context": "game/select",
     "zh_cn": "暗子（按仕／士走）",
-    "en_us": "Anzi (according to official position/shipao)"
+    "en_us": "Covered piece (moves as advisor)"
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.start.text_001",
     "namespace": "xiangqi",
     "context": "game/start",
     "zh_cn": "[中国象棋] 中国象棋支持一至两名玩家，单人自动匹配人机。",
-    "en_us": "[Xiangqi] Xiangqi supports one or two players, and single players can automatically match humans and machines."
+    "en_us": "[Xiangqi] For 1–2 players. Solo play automatically adds a computer opponent."
   },
   {
     "key": "fimel_card.game.13.xiangqi.game.start.text_002",
@@ -35115,7 +35115,7 @@
     "namespace": "xiangqi",
     "context": "rules/show",
     "zh_cn": "结束与和棋：",
-    "en_us": " Ending with a draw: ",
+    "en_us": " Winning and Drawing: ",
     "space_before": true,
     "space_after": true
   },
@@ -35140,7 +35140,7 @@
     "namespace": "xiangqi",
     "context": "rules/show",
     "zh_cn": "各子走法：",
-    "en_us": " Each move: ",
+    "en_us": " Piece Movement: ",
     "space_before": true,
     "space_after": true
   },
@@ -35158,7 +35158,7 @@
     "namespace": "xiangqi",
     "context": "rules/show",
     "zh_cn": "揭棋：",
-    "en_us": " Revealing chess: ",
+    "en_us": " Covered Xiangqi: ",
     "space_before": true,
     "space_after": true
   },
@@ -35260,21 +35260,21 @@
     "namespace": "xiangqi",
     "context": "settings/root",
     "zh_cn": "南北向 · 红方南侧",
-    "en_us": "North-south direction · South side of red side"
+    "en_us": "North–South · Red on South"
   },
   {
     "key": "fimel_card.game.13.xiangqi.settings.root.label_004",
     "namespace": "xiangqi",
     "context": "settings/root",
     "zh_cn": "东西向 · 红方西侧",
-    "en_us": "East-west direction · West side of the red side"
+    "en_us": "East–West · Red on West"
   },
   {
     "key": "fimel_card.game.13.xiangqi.settings.root.label_005",
     "namespace": "xiangqi",
     "context": "settings/root",
     "zh_cn": "按座位自行选边",
-    "en_us": "Choose your own side by seat"
+    "en_us": "Choose Sides by Seat"
   },
   {
     "key": "fimel_card.game.13.xiangqi.settings.root.label_006",
@@ -35337,21 +35337,21 @@
     "namespace": "xiangqi",
     "context": "settings/root",
     "zh_cn": "简单",
-    "en_us": "simple"
+    "en_us": "Easy"
   },
   {
     "key": "fimel_card.game.13.xiangqi.settings.root.label_015",
     "namespace": "xiangqi",
     "context": "settings/root",
     "zh_cn": "普通",
-    "en_us": "Ordinary"
+    "en_us": "Normal"
   },
   {
     "key": "fimel_card.game.13.xiangqi.settings.root.label_016",
     "namespace": "xiangqi",
     "context": "settings/root",
     "zh_cn": "困难",
-    "en_us": "difficult"
+    "en_us": "Hard"
   },
   {
     "key": "fimel_card.game.13.xiangqi.settings.root.label_017",
@@ -35372,28 +35372,28 @@
     "namespace": "xiangqi",
     "context": "settings/root",
     "zh_cn": "标准象棋",
-    "en_us": "Standard chess"
+    "en_us": "Standard Xiangqi"
   },
   {
     "key": "fimel_card.game.13.xiangqi.settings.root.label_020",
     "namespace": "xiangqi",
     "context": "settings/root",
     "zh_cn": "揭棋",
-    "en_us": "Reveal chess"
+    "en_us": "Covered Xiangqi"
   },
   {
     "key": "fimel_card.game.13.xiangqi.settings.root.text_001",
     "namespace": "xiangqi",
     "context": "settings/root",
     "zh_cn": "棋盘配色\n",
-    "en_us": "Checkerboard color matching\n"
+    "en_us": "Board Colors\n"
   },
   {
     "key": "fimel_card.game.13.xiangqi.settings.root.text_002",
     "namespace": "xiangqi",
     "context": "settings/root",
     "zh_cn": "棋子配色\n",
-    "en_us": "Chess piece color matching\n"
+    "en_us": "Piece Colors\n"
   },
   {
     "key": "fimel_card.game.13.xiangqi.settings.root.text_003",
@@ -35407,28 +35407,28 @@
     "namespace": "xiangqi",
     "context": "settings/root",
     "zh_cn": "红黑方分配\n",
-    "en_us": "Red and black square distribution\n"
+    "en_us": "Side Assignment\n"
   },
   {
     "key": "fimel_card.game.13.xiangqi.settings.root.text_005",
     "namespace": "xiangqi",
     "context": "settings/root",
     "zh_cn": "每人计时\n",
-    "en_us": "Time per person\n"
+    "en_us": "Time per Player\n"
   },
   {
     "key": "fimel_card.game.13.xiangqi.settings.root.text_006",
     "namespace": "xiangqi",
     "context": "settings/root",
     "zh_cn": "单人人机难度\n",
-    "en_us": "Single player difficulty\n"
+    "en_us": "Computer Difficulty\n"
   },
   {
     "key": "fimel_card.game.13.xiangqi.settings.root.text_007",
     "namespace": "xiangqi",
     "context": "settings/root",
     "zh_cn": "可走格提示\n",
-    "en_us": "Tips for moveable grids\n"
+    "en_us": "Legal Move Hints\n"
   },
   {
     "key": "fimel_card.game.13.xiangqi.settings.root.text_008",
@@ -35487,7 +35487,7 @@
     "context": "sound/end",
     "kind": "sound",
     "zh_cn": "象棋结束",
-    "en_us": "Xiangqi ends"
+    "en_us": "Xiangqi game ended"
   },
   {
     "key": "fimel_card.game.13.xiangqi.sound.illegal",
@@ -35511,7 +35511,7 @@
     "context": "sound/start",
     "kind": "sound",
     "zh_cn": "象棋开局",
-    "en_us": "Xiangqi starts"
+    "en_us": "Xiangqi game started"
   },
   {
     "key": "fimel_card.game.13.xiangqi.ui.actions_show.text_001",
@@ -35547,28 +35547,28 @@
     "namespace": "xiangqi",
     "context": "ui/draw_buttons",
     "zh_cn": "提出和棋",
-    "en_us": "Offer a draw"
+    "en_us": "Offer Draw"
   },
   {
     "key": "fimel_card.game.13.xiangqi.ui.draw_buttons.label_002",
     "namespace": "xiangqi",
     "context": "ui/draw_buttons",
     "zh_cn": "同意和棋",
-    "en_us": "Agree to draw"
+    "en_us": "Accept Draw"
   },
   {
     "key": "fimel_card.game.13.xiangqi.ui.draw_buttons.label_003",
     "namespace": "xiangqi",
     "context": "ui/draw_buttons",
     "zh_cn": "拒绝和棋",
-    "en_us": "refuse to draw"
+    "en_us": "Decline Draw"
   },
   {
     "key": "fimel_card.game.13.xiangqi.ui.draw_buttons.value_001",
     "namespace": "xiangqi",
     "context": "ui/draw_buttons",
     "zh_cn": "和棋申请已发出，等待对手回应。",
-    "en_us": "The tie request has been sent and is waiting for the opponent's response."
+    "en_us": "Draw offered. Waiting for your opponent."
   },
   {
     "key": "fimel_card.game.13.xiangqi.ui.draw_buttons.value_002",
@@ -35591,28 +35591,28 @@
     "namespace": "xiangqi",
     "context": "ui/open",
     "zh_cn": "悔棋",
-    "en_us": "regret chess"
+    "en_us": "Request Takeback"
   },
   {
     "key": "fimel_card.game.13.xiangqi.ui.open.label_002",
     "namespace": "xiangqi",
     "context": "ui/open",
     "zh_cn": "同意悔棋",
-    "en_us": "Agree to regret the move"
+    "en_us": "Accept Takeback"
   },
   {
     "key": "fimel_card.game.13.xiangqi.ui.open.label_003",
     "namespace": "xiangqi",
     "context": "ui/open",
     "zh_cn": "拒绝悔棋",
-    "en_us": "refuse to regret"
+    "en_us": "Decline Takeback"
   },
   {
     "key": "fimel_card.game.13.xiangqi.ui.open.label_004",
     "namespace": "xiangqi",
     "context": "ui/open",
     "zh_cn": "接受和棋",
-    "en_us": "accept draw"
+    "en_us": "Accept Draw"
   },
   {
     "key": "fimel_card.game.13.xiangqi.ui.open.label_005",
@@ -35628,7 +35628,7 @@
     "context": "ui/open",
     "kind": "label",
     "zh_cn": "拒绝和棋",
-    "en_us": "refuse to draw"
+    "en_us": "Decline Draw"
   },
   {
     "key": "fimel_card.game.13.xiangqi.ui.open.label_007",
@@ -35636,91 +35636,91 @@
     "context": "ui/open",
     "kind": "label",
     "zh_cn": "认输",
-    "en_us": "admit defeat"
+    "en_us": "Resign"
   },
   {
     "key": "fimel_card.game.13.xiangqi.ui.open.value_001",
     "namespace": "xiangqi",
     "context": "ui/open",
     "zh_cn": "等待对手行棋。",
-    "en_us": "Wait for your opponent to make a move."
+    "en_us": "Waiting for your opponent to move."
   },
   {
     "key": "fimel_card.game.13.xiangqi.ui.open.value_002",
     "namespace": "xiangqi",
     "context": "ui/open",
     "zh_cn": "等待电脑行棋。",
-    "en_us": "Wait for the computer to play chess."
+    "en_us": "Waiting for the computer to move."
   },
   {
     "key": "fimel_card.game.13.xiangqi.ui.open.value_003",
     "namespace": "xiangqi",
     "context": "ui/open",
     "zh_cn": "轮到你行棋。",
-    "en_us": "It's your turn to play chess."
+    "en_us": "Your turn to move."
   },
   {
     "key": "fimel_card.game.13.xiangqi.ui.open.value_004",
     "namespace": "xiangqi",
     "context": "ui/open",
     "zh_cn": "棋子移动动画中，请稍候。",
-    "en_us": "The chess piece moving animation is in progress, please wait."
+    "en_us": "Move animation in progress. Please wait."
   },
   {
     "key": "fimel_card.game.13.xiangqi.ui.open.value_005",
     "namespace": "xiangqi",
     "context": "ui/open",
     "zh_cn": "本局正在结算。",
-    "en_us": "The Bureau is settling accounts."
+    "en_us": "Finalizing the result."
   },
   {
     "key": "fimel_card.game.13.xiangqi.ui.open.value_006",
     "namespace": "xiangqi",
     "context": "ui/open",
     "zh_cn": "已申请悔棋，等待回应。",
-    "en_us": "Application has been made to regret the game, waiting for response."
+    "en_us": "Takeback requested. Waiting for a response."
   },
   {
     "key": "fimel_card.game.13.xiangqi.ui.open.value_007",
     "namespace": "xiangqi",
     "context": "ui/open",
     "zh_cn": "对手申请悔棋。",
-    "en_us": "The opponent applies to regret the move."
+    "en_us": "Your opponent requests a takeback."
   },
   {
     "key": "fimel_card.game.13.xiangqi.ui.open.value_008",
     "namespace": "xiangqi",
     "context": "ui/open",
     "zh_cn": "已提出和棋，等待回应。",
-    "en_us": "A draw has been proposed and a response is awaited."
+    "en_us": "Draw offered. Waiting for a response."
   },
   {
     "key": "fimel_card.game.13.xiangqi.ui.open.value_009",
     "namespace": "xiangqi",
     "context": "ui/open",
     "zh_cn": "对手提出和棋。",
-    "en_us": "The opponent proposes a draw."
+    "en_us": "Your opponent offers a draw."
   },
   {
     "key": "fimel_card.game.13.xiangqi.ui.resign.label_001",
     "namespace": "xiangqi",
     "context": "ui/resign",
     "zh_cn": "确认认输",
-    "en_us": "confirm defeat"
+    "en_us": "Confirm Resignation"
   },
   {
     "key": "fimel_card.game.13.xiangqi.ui.resign.value_001",
     "namespace": "xiangqi",
     "context": "ui/resign",
     "zh_cn": "确认认输？",
-    "en_us": "Confirm to admit defeat?"
+    "en_us": "Resign?"
   },
   {
     "key": "fimel_card.game.13.xiangqi.ui.undo_buttons.label_001",
     "namespace": "xiangqi",
     "context": "ui/undo_buttons",
     "zh_cn": "申请悔棋",
-    "en_us": "Apply for regret"
+    "en_us": "Request Takeback"
   },
   {
     "key": "fimel_card.game.13.xiangqi.ui.undo_buttons.label_002",
@@ -35728,7 +35728,7 @@
     "context": "ui/undo_buttons",
     "kind": "label",
     "zh_cn": "同意悔棋",
-    "en_us": "Agree to regret the move"
+    "en_us": "Accept Takeback"
   },
   {
     "key": "fimel_card.game.13.xiangqi.ui.undo_buttons.label_003",
@@ -35736,14 +35736,14 @@
     "context": "ui/undo_buttons",
     "kind": "label",
     "zh_cn": "拒绝悔棋",
-    "en_us": "refuse to regret"
+    "en_us": "Decline Takeback"
   },
   {
     "key": "fimel_card.game.13.xiangqi.ui.undo_buttons.value_001",
     "namespace": "xiangqi",
     "context": "ui/undo_buttons",
     "zh_cn": "悔棋申请已发出，等待对手回应。",
-    "en_us": "The application to regret the game has been sent and is waiting for the opponent's response."
+    "en_us": "Takeback request sent. Waiting for your opponent."
   },
   {
     "key": "fimel_card.game.13.xiangqi.ui.undo_buttons.value_002",
@@ -35751,7 +35751,7 @@
     "context": "ui/undo_buttons",
     "kind": "value",
     "zh_cn": "悔棋",
-    "en_us": "regret chess"
+    "en_us": "Request Takeback"
   },
   {
     "key": "fimel_card.game.14.gomoku.admin.abort.text_001",
@@ -35811,98 +35811,98 @@
     "namespace": "gomoku",
     "context": "clock/update",
     "zh_cn": "黑",
-    "en_us": "black"
+    "en_us": "Black"
   },
   {
     "key": "fimel_card.game.14.gomoku.clock.update.value_002",
     "namespace": "gomoku",
     "context": "clock/update",
     "zh_cn": "白",
-    "en_us": "white"
+    "en_us": "White"
   },
   {
     "key": "fimel_card.game.14.gomoku.clock.update.value_003",
     "namespace": "gomoku",
     "context": "clock/update",
     "zh_cn": "黑方落子",
-    "en_us": "Black's move"
+    "en_us": "Black to move"
   },
   {
     "key": "fimel_card.game.14.gomoku.clock.update.value_004",
     "namespace": "gomoku",
     "context": "clock/update",
     "zh_cn": "白方落子",
-    "en_us": "White's move"
+    "en_us": "White to move"
   },
   {
     "key": "fimel_card.game.14.gomoku.clock.update.value_005",
     "namespace": "gomoku",
     "context": "clock/update",
     "zh_cn": "落子中",
-    "en_us": "fall in"
+    "en_us": "Playing"
   },
   {
     "key": "fimel_card.game.14.gomoku.clock.update.value_006",
     "namespace": "gomoku",
     "context": "clock/update",
     "zh_cn": "黑·简单人机",
-    "en_us": "Black·Simple Human Machine"
+    "en_us": "Black · Easy Computer"
   },
   {
     "key": "fimel_card.game.14.gomoku.clock.update.value_007",
     "namespace": "gomoku",
     "context": "clock/update",
     "zh_cn": "白·简单人机",
-    "en_us": "White·Simple Human Machine"
+    "en_us": "White · Easy Computer"
   },
   {
     "key": "fimel_card.game.14.gomoku.clock.update.value_008",
     "namespace": "gomoku",
     "context": "clock/update",
     "zh_cn": "简单人机思考中",
-    "en_us": "Simple human-machine thinking"
+    "en_us": "Easy computer thinking…"
   },
   {
     "key": "fimel_card.game.14.gomoku.clock.update.value_009",
     "namespace": "gomoku",
     "context": "clock/update",
     "zh_cn": "黑·普通人机",
-    "en_us": "Black·ordinary machine"
+    "en_us": "Black · Normal Computer"
   },
   {
     "key": "fimel_card.game.14.gomoku.clock.update.value_010",
     "namespace": "gomoku",
     "context": "clock/update",
     "zh_cn": "白·普通人机",
-    "en_us": "Bai·ordinary machine"
+    "en_us": "White · Normal Computer"
   },
   {
     "key": "fimel_card.game.14.gomoku.clock.update.value_011",
     "namespace": "gomoku",
     "context": "clock/update",
     "zh_cn": "普通人机思考中",
-    "en_us": "Ordinary machine thinking"
+    "en_us": "Normal computer thinking…"
   },
   {
     "key": "fimel_card.game.14.gomoku.clock.update.value_012",
     "namespace": "gomoku",
     "context": "clock/update",
     "zh_cn": "黑·困难人机",
-    "en_us": "Black·Difficult Man-Machine"
+    "en_us": "Black · Hard Computer"
   },
   {
     "key": "fimel_card.game.14.gomoku.clock.update.value_013",
     "namespace": "gomoku",
     "context": "clock/update",
     "zh_cn": "白·困难人机",
-    "en_us": "White·Difficult Man-Machine"
+    "en_us": "White · Hard Computer"
   },
   {
     "key": "fimel_card.game.14.gomoku.clock.update.value_014",
     "namespace": "gomoku",
     "context": "clock/update",
     "zh_cn": "困难人机思考中",
-    "en_us": "Difficult man-machine thinking"
+    "en_us": "Hard computer thinking…"
   },
   {
     "key": "fimel_card.game.14.gomoku.game.abort.text_001",
@@ -35930,21 +35930,21 @@
     "namespace": "gomoku",
     "context": "game/announce_sides",
     "zh_cn": "简单人机",
-    "en_us": "Simple man-machine"
+    "en_us": "Easy Computer"
   },
   {
     "key": "fimel_card.game.14.gomoku.game.announce_sides.text_002",
     "namespace": "gomoku",
     "context": "game/announce_sides",
     "zh_cn": "普通人机",
-    "en_us": "Ordinary machine"
+    "en_us": "Normal Computer"
   },
   {
     "key": "fimel_card.game.14.gomoku.game.announce_sides.text_003",
     "namespace": "gomoku",
     "context": "game/announce_sides",
     "zh_cn": "困难人机",
-    "en_us": "Difficult man-machine"
+    "en_us": "Hard Computer"
   },
   {
     "key": "fimel_card.game.14.gomoku.game.announce_sides_text.text_001",
@@ -35973,7 +35973,7 @@
     "namespace": "gomoku",
     "context": "game/announce_text",
     "zh_cn": "$(side) 落子 $(coord)",
-    "en_us": "$(side) $(coord)",
+    "en_us": "$(side) plays at $(coord)",
     "space_before": true
   },
   {
@@ -35981,28 +35981,28 @@
     "namespace": "gomoku",
     "context": "game/bot_draw",
     "zh_cn": "[五子棋] 人机同意和棋。",
-    "en_us": "[Gomoku] Man and machine agree to draw."
+    "en_us": "[Gomoku] The computer accepted the draw."
   },
   {
     "key": "fimel_card.game.14.gomoku.game.bot_undo.text_001",
     "namespace": "gomoku",
     "context": "game/bot_undo",
     "zh_cn": "[五子棋] 你还没有可撤回的落子。",
-    "en_us": "[Gomoku] You have no undoable moves yet."
+    "en_us": "[Gomoku] You have no moves to take back yet."
   },
   {
     "key": "fimel_card.game.14.gomoku.game.decline_draw.text_001",
     "namespace": "gomoku",
     "context": "game/decline_draw",
     "zh_cn": "[五子棋] 和棋提议已被拒绝。",
-    "en_us": "[Gomoku] The draw offer has been rejected."
+    "en_us": "[Gomoku] Your draw offer was declined."
   },
   {
     "key": "fimel_card.game.14.gomoku.game.decline_undo.text_001",
     "namespace": "gomoku",
     "context": "game/decline_undo",
     "zh_cn": "[五子棋] 悔棋申请已被拒绝。",
-    "en_us": "[Gomoku] Repentance application has been rejected."
+    "en_us": "[Gomoku] Your takeback request was declined."
   },
   {
     "key": "fimel_card.game.14.gomoku.game.end_vote.text_001",
@@ -36016,7 +36016,7 @@
     "namespace": "gomoku",
     "context": "game/finish",
     "zh_cn": "和棋",
-    "en_us": "draw"
+    "en_us": "Draw"
   },
   {
     "key": "fimel_card.game.14.gomoku.game.finish.value_002",
@@ -36037,7 +36037,7 @@
     "namespace": "gomoku",
     "context": "game/finish",
     "zh_cn": "对局结束",
-    "en_us": "The game is over"
+    "en_us": "Game Over"
   },
   {
     "key": "fimel_card.game.14.gomoku.game.finish.value_005",
@@ -36051,21 +36051,21 @@
     "namespace": "gomoku",
     "context": "game/finish",
     "zh_cn": "棋盘已满",
-    "en_us": "The board is full"
+    "en_us": "Board full"
   },
   {
     "key": "fimel_card.game.14.gomoku.game.finish.value_007",
     "namespace": "gomoku",
     "context": "game/finish",
     "zh_cn": "超时",
-    "en_us": "timeout"
+    "en_us": "Time expired"
   },
   {
     "key": "fimel_card.game.14.gomoku.game.finish.value_008",
     "namespace": "gomoku",
     "context": "game/finish",
     "zh_cn": "认输",
-    "en_us": "admit defeat"
+    "en_us": "Resign"
   },
   {
     "key": "fimel_card.game.14.gomoku.game.finish.value_009",
@@ -36079,49 +36079,49 @@
     "namespace": "gomoku",
     "context": "game/finish",
     "zh_cn": "棋盘数据不完整或异常",
-    "en_us": "board data is incomplete or abnormal"
+    "en_us": "Incomplete or invalid board data"
   },
   {
     "key": "fimel_card.game.14.gomoku.game.offer_draw.text_001",
     "namespace": "gomoku",
     "context": "game/offer_draw",
     "zh_cn": "[五子棋] 一方提出和棋，可按 Q 在对局面板中接受或拒绝。",
-    "en_us": "[Gomoku] One side proposes a draw, which can be accepted or rejected by pressing Q in the game panel."
+    "en_us": "[Gomoku] A draw was offered. Press Q to accept or decline in the match menu."
   },
   {
     "key": "fimel_card.game.14.gomoku.game.offer_undo.text_001",
     "namespace": "gomoku",
     "context": "game/offer_undo",
     "zh_cn": "[五子棋] 目前没有可撤回的落子。",
-    "en_us": "[Gomoku] There are currently no undoable moves."
+    "en_us": "[Gomoku] There are no moves to take back."
   },
   {
     "key": "fimel_card.game.14.gomoku.game.offer_undo.text_002",
     "namespace": "gomoku",
     "context": "game/offer_undo",
     "zh_cn": "[五子棋] 对手申请悔棋，手持对局菜单按 Q 回应。",
-    "en_us": "[Gomoku] The opponent requests to regret the move, hold the game menu and press Q to respond."
+    "en_us": "[Gomoku] Your opponent requests a takeback. Hold Match Menu and press Q to respond."
   },
   {
     "key": "fimel_card.game.14.gomoku.game.restore_undo.text_001",
     "namespace": "gomoku",
     "context": "game/restore_undo",
     "zh_cn": "[五子棋] 对手同意悔棋，已撤回最后一步，并恢复该步之前的局面与时钟。",
-    "en_us": "[Gomoku] The opponent agrees to regret the move, has withdrawn the last move, and restored the position and clock before the move."
+    "en_us": "[Gomoku] Your opponent accepted the takeback. The last move was undone, restoring the board and clocks."
   },
   {
     "key": "fimel_card.game.14.gomoku.game.restore_undo.text_002",
     "namespace": "gomoku",
     "context": "game/restore_undo",
     "zh_cn": "[五子棋] 人机同意悔棋，已恢复到你上次落子之前的局面与时钟。",
-    "en_us": "[Gomoku] The human and the machine agree to regret the move and have returned to the situation and clock before your last move."
+    "en_us": "[Gomoku] Takeback accepted. The board and clocks have been restored to before your previous move."
   },
   {
     "key": "fimel_card.game.14.gomoku.game.result_text.text_001",
     "namespace": "gomoku",
     "context": "game/result_text",
     "zh_cn": "人机",
-    "en_us": "man-machine"
+    "en_us": "Computer"
   },
   {
     "key": "fimel_card.game.14.gomoku.game.result_text.text_002",
@@ -36161,7 +36161,7 @@
     "context": "game/result_text",
     "kind": "text",
     "zh_cn": "和棋",
-    "en_us": "draw"
+    "en_us": "Draw"
   },
   {
     "key": "fimel_card.game.14.gomoku.game.seat_hint.text_001",
@@ -36196,7 +36196,7 @@
     "namespace": "gomoku",
     "context": "game/start",
     "zh_cn": "[五子棋] 五子棋支持一至两名玩家，单人自动匹配人机。",
-    "en_us": "[Gomoku] Gomoku supports one or two players, and single players automatically match humans and machines."
+    "en_us": "[Gomoku] For 1–2 players. Solo play automatically adds a computer opponent."
   },
   {
     "key": "fimel_card.game.14.gomoku.game.start.text_002",
@@ -36436,14 +36436,14 @@
     "namespace": "gomoku",
     "context": "settings/root",
     "zh_cn": "黑方南侧",
-    "en_us": "South side of Black"
+    "en_us": "Black on the South Side"
   },
   {
     "key": "fimel_card.game.14.gomoku.settings.root.label_004",
     "namespace": "gomoku",
     "context": "settings/root",
     "zh_cn": "黑方西侧",
-    "en_us": "Black's west side"
+    "en_us": "Black on the West Side"
   },
   {
     "key": "fimel_card.game.14.gomoku.settings.root.label_005",
@@ -36457,7 +36457,7 @@
     "namespace": "gomoku",
     "context": "settings/root",
     "zh_cn": "按座位自行选边",
-    "en_us": "Choose your own side by seat"
+    "en_us": "Choose Sides by Seat"
   },
   {
     "key": "fimel_card.game.14.gomoku.settings.root.label_007",
@@ -36513,21 +36513,21 @@
     "namespace": "gomoku",
     "context": "settings/root",
     "zh_cn": "简单",
-    "en_us": "simple"
+    "en_us": "Easy"
   },
   {
     "key": "fimel_card.game.14.gomoku.settings.root.label_015",
     "namespace": "gomoku",
     "context": "settings/root",
     "zh_cn": "普通",
-    "en_us": "Ordinary"
+    "en_us": "Normal"
   },
   {
     "key": "fimel_card.game.14.gomoku.settings.root.label_016",
     "namespace": "gomoku",
     "context": "settings/root",
     "zh_cn": "困难",
-    "en_us": "difficult"
+    "en_us": "Hard"
   },
   {
     "key": "fimel_card.game.14.gomoku.settings.root.label_017",
@@ -36569,21 +36569,21 @@
     "namespace": "gomoku",
     "context": "settings/root",
     "zh_cn": "同点两次确认",
-    "en_us": "Confirm the same point twice"
+    "en_us": "Confirm by Clicking Twice"
   },
   {
     "key": "fimel_card.game.14.gomoku.settings.root.text_001",
     "namespace": "gomoku",
     "context": "settings/root",
     "zh_cn": "棋盘大小\n",
-    "en_us": "board size\n"
+    "en_us": "Board Size\n"
   },
   {
     "key": "fimel_card.game.14.gomoku.settings.root.text_002",
     "namespace": "gomoku",
     "context": "settings/root",
     "zh_cn": "棋盘配色\n",
-    "en_us": "Checkerboard color matching\n"
+    "en_us": "Board Colors\n"
   },
   {
     "key": "fimel_card.game.14.gomoku.settings.root.text_003",
@@ -36597,42 +36597,42 @@
     "namespace": "gomoku",
     "context": "settings/root",
     "zh_cn": "黑白方分配\n",
-    "en_us": "Allocation of black and white squares\n"
+    "en_us": "Side Assignment\n"
   },
   {
     "key": "fimel_card.game.14.gomoku.settings.root.text_005",
     "namespace": "gomoku",
     "context": "settings/root",
     "zh_cn": "每人计时\n",
-    "en_us": "Time per person\n"
+    "en_us": "Time per Player\n"
   },
   {
     "key": "fimel_card.game.14.gomoku.settings.root.text_006",
     "namespace": "gomoku",
     "context": "settings/root",
     "zh_cn": "单人人机难度\n",
-    "en_us": "Single player difficulty\n"
+    "en_us": "Computer Difficulty\n"
   },
   {
     "key": "fimel_card.game.14.gomoku.settings.root.text_007",
     "namespace": "gomoku",
     "context": "settings/root",
     "zh_cn": "最后一手标记\n",
-    "en_us": "last mark\n"
+    "en_us": "Last Move Marker\n"
   },
   {
     "key": "fimel_card.game.14.gomoku.settings.root.text_008",
     "namespace": "gomoku",
     "context": "settings/root",
     "zh_cn": "棋盘坐标\n",
-    "en_us": "Checkerboard coordinates\n"
+    "en_us": "Board Coordinates\n"
   },
   {
     "key": "fimel_card.game.14.gomoku.settings.root.text_009",
     "namespace": "gomoku",
     "context": "settings/root",
     "zh_cn": "右键落子确认\n",
-    "en_us": "right-click move confirmation\n"
+    "en_us": "Right-click Confirmation\n"
   },
   {
     "key": "fimel_card.game.14.gomoku.settings.root_show.text_001",
@@ -36668,7 +36668,7 @@
     "context": "sound/end",
     "kind": "sound",
     "zh_cn": "对局结束",
-    "en_us": "gomoku end"
+    "en_us": "Game Over"
   },
   {
     "key": "fimel_card.game.14.gomoku.sound.illegal",
@@ -36676,7 +36676,7 @@
     "context": "sound/illegal",
     "kind": "sound",
     "zh_cn": "落点不可用",
-    "en_us": "gomoku illegal"
+    "en_us": "Invalid move"
   },
   {
     "key": "fimel_card.game.14.gomoku.sound.move",
@@ -36684,7 +36684,7 @@
     "context": "sound/move",
     "kind": "sound",
     "zh_cn": "落子",
-    "en_us": "gomoku move"
+    "en_us": "Play"
   },
   {
     "key": "fimel_card.game.14.gomoku.sound.start",
@@ -36700,7 +36700,7 @@
     "context": "sound/undo",
     "kind": "sound",
     "zh_cn": "收回棋子",
-    "en_us": "gomoku undo"
+    "en_us": "Move taken back"
   },
   {
     "key": "fimel_card.game.14.gomoku.ui.actions_show.text_001",
@@ -36750,7 +36750,7 @@
     "namespace": "gomoku",
     "context": "ui/coordinates_show",
     "zh_cn": "行",
-    "en_us": "OK"
+    "en_us": "Row"
   },
   {
     "key": "fimel_card.game.14.gomoku.ui.coordinates_show.text_004",
@@ -36764,7 +36764,7 @@
     "namespace": "gomoku",
     "context": "ui/coordinates_show",
     "zh_cn": "落子",
-    "en_us": "move"
+    "en_us": "Play"
   },
   {
     "key": "fimel_card.game.14.gomoku.ui.coordinates_show.text_006",
@@ -36778,28 +36778,28 @@
     "namespace": "gomoku",
     "context": "ui/draw_buttons",
     "zh_cn": "提出和棋",
-    "en_us": "Offer a draw"
+    "en_us": "Offer Draw"
   },
   {
     "key": "fimel_card.game.14.gomoku.ui.draw_buttons.label_002",
     "namespace": "gomoku",
     "context": "ui/draw_buttons",
     "zh_cn": "同意和棋",
-    "en_us": "Agree to draw"
+    "en_us": "Accept Draw"
   },
   {
     "key": "fimel_card.game.14.gomoku.ui.draw_buttons.label_003",
     "namespace": "gomoku",
     "context": "ui/draw_buttons",
     "zh_cn": "拒绝和棋",
-    "en_us": "refuse to draw"
+    "en_us": "Decline Draw"
   },
   {
     "key": "fimel_card.game.14.gomoku.ui.draw_buttons.value_001",
     "namespace": "gomoku",
     "context": "ui/draw_buttons",
     "zh_cn": "和棋申请已发出，等待对手回应。",
-    "en_us": "The tie request has been sent and is waiting for the opponent's response."
+    "en_us": "Draw offered. Waiting for your opponent."
   },
   {
     "key": "fimel_card.game.14.gomoku.ui.draw_buttons.value_002",
@@ -36807,7 +36807,7 @@
     "context": "ui/draw_buttons",
     "kind": "value",
     "zh_cn": "和棋",
-    "en_us": "draw"
+    "en_us": "Draw"
   },
   {
     "key": "fimel_card.game.14.gomoku.ui.notice_show.text_001",
@@ -36822,35 +36822,35 @@
     "namespace": "gomoku",
     "context": "ui/open",
     "zh_cn": "悔棋",
-    "en_us": "regret chess"
+    "en_us": "Request Takeback"
   },
   {
     "key": "fimel_card.game.14.gomoku.ui.open.label_002",
     "namespace": "gomoku",
     "context": "ui/open",
     "zh_cn": "同意悔棋",
-    "en_us": "Agree to regret the move"
+    "en_us": "Accept Takeback"
   },
   {
     "key": "fimel_card.game.14.gomoku.ui.open.label_003",
     "namespace": "gomoku",
     "context": "ui/open",
     "zh_cn": "拒绝悔棋",
-    "en_us": "refuse to regret"
+    "en_us": "Decline Takeback"
   },
   {
     "key": "fimel_card.game.14.gomoku.ui.open.label_004",
     "namespace": "gomoku",
     "context": "ui/open",
     "zh_cn": "接受和棋",
-    "en_us": "accept draw"
+    "en_us": "Accept Draw"
   },
   {
     "key": "fimel_card.game.14.gomoku.ui.open.label_005",
     "namespace": "gomoku",
     "context": "ui/open",
     "zh_cn": "坐标落子",
-    "en_us": "coordinate position"
+    "en_us": "Play by Coordinates"
   },
   {
     "key": "fimel_card.game.14.gomoku.ui.open.label_006",
@@ -36858,7 +36858,7 @@
     "context": "ui/open",
     "kind": "label",
     "zh_cn": "和棋",
-    "en_us": "draw"
+    "en_us": "Draw"
   },
   {
     "key": "fimel_card.game.14.gomoku.ui.open.label_007",
@@ -36866,7 +36866,7 @@
     "context": "ui/open",
     "kind": "label",
     "zh_cn": "拒绝和棋",
-    "en_us": "refuse to draw"
+    "en_us": "Decline Draw"
   },
   {
     "key": "fimel_card.game.14.gomoku.ui.open.label_008",
@@ -36874,91 +36874,91 @@
     "context": "ui/open",
     "kind": "label",
     "zh_cn": "认输",
-    "en_us": "admit defeat"
+    "en_us": "Resign"
   },
   {
     "key": "fimel_card.game.14.gomoku.ui.open.value_001",
     "namespace": "gomoku",
     "context": "ui/open",
     "zh_cn": "等待对手行棋。",
-    "en_us": "Wait for your opponent to make a move."
+    "en_us": "Waiting for your opponent to move."
   },
   {
     "key": "fimel_card.game.14.gomoku.ui.open.value_002",
     "namespace": "gomoku",
     "context": "ui/open",
     "zh_cn": "等待电脑行棋。",
-    "en_us": "Wait for the computer to play chess."
+    "en_us": "Waiting for the computer to move."
   },
   {
     "key": "fimel_card.game.14.gomoku.ui.open.value_003",
     "namespace": "gomoku",
     "context": "ui/open",
     "zh_cn": "轮到你行棋。",
-    "en_us": "It's your turn to play chess."
+    "en_us": "Your turn to move."
   },
   {
     "key": "fimel_card.game.14.gomoku.ui.open.value_004",
     "namespace": "gomoku",
     "context": "ui/open",
     "zh_cn": "棋子移动动画中，请稍候。",
-    "en_us": "The stone moving animation is in progress, please wait."
+    "en_us": "Move animation in progress. Please wait."
   },
   {
     "key": "fimel_card.game.14.gomoku.ui.open.value_005",
     "namespace": "gomoku",
     "context": "ui/open",
     "zh_cn": "本局正在结算。",
-    "en_us": "The Bureau is settling accounts."
+    "en_us": "Finalizing the result."
   },
   {
     "key": "fimel_card.game.14.gomoku.ui.open.value_006",
     "namespace": "gomoku",
     "context": "ui/open",
     "zh_cn": "已申请悔棋，等待回应。",
-    "en_us": "Application has been made to regret the game, waiting for response."
+    "en_us": "Takeback requested. Waiting for a response."
   },
   {
     "key": "fimel_card.game.14.gomoku.ui.open.value_007",
     "namespace": "gomoku",
     "context": "ui/open",
     "zh_cn": "对手申请悔棋。",
-    "en_us": "The opponent applies to regret the move."
+    "en_us": "Your opponent requests a takeback."
   },
   {
     "key": "fimel_card.game.14.gomoku.ui.open.value_008",
     "namespace": "gomoku",
     "context": "ui/open",
     "zh_cn": "已提出和棋，等待回应。",
-    "en_us": "A draw has been proposed and a response is awaited."
+    "en_us": "Draw offered. Waiting for a response."
   },
   {
     "key": "fimel_card.game.14.gomoku.ui.open.value_009",
     "namespace": "gomoku",
     "context": "ui/open",
     "zh_cn": "对手提出和棋。",
-    "en_us": "The opponent proposes a draw."
+    "en_us": "Your opponent offers a draw."
   },
   {
     "key": "fimel_card.game.14.gomoku.ui.resign.label_001",
     "namespace": "gomoku",
     "context": "ui/resign",
     "zh_cn": "确认认输",
-    "en_us": "confirm defeat"
+    "en_us": "Confirm Resignation"
   },
   {
     "key": "fimel_card.game.14.gomoku.ui.resign.value_001",
     "namespace": "gomoku",
     "context": "ui/resign",
     "zh_cn": "确认认输？",
-    "en_us": "Confirm to admit defeat?"
+    "en_us": "Resign?"
   },
   {
     "key": "fimel_card.game.14.gomoku.ui.undo_buttons.label_001",
     "namespace": "gomoku",
     "context": "ui/undo_buttons",
     "zh_cn": "申请悔棋",
-    "en_us": "Apply for regret"
+    "en_us": "Request Takeback"
   },
   {
     "key": "fimel_card.game.14.gomoku.ui.undo_buttons.label_002",
@@ -36966,7 +36966,7 @@
     "context": "ui/undo_buttons",
     "kind": "label",
     "zh_cn": "同意悔棋",
-    "en_us": "Agree to regret the move"
+    "en_us": "Accept Takeback"
   },
   {
     "key": "fimel_card.game.14.gomoku.ui.undo_buttons.label_003",
@@ -36974,14 +36974,14 @@
     "context": "ui/undo_buttons",
     "kind": "label",
     "zh_cn": "拒绝悔棋",
-    "en_us": "refuse to regret"
+    "en_us": "Decline Takeback"
   },
   {
     "key": "fimel_card.game.14.gomoku.ui.undo_buttons.value_001",
     "namespace": "gomoku",
     "context": "ui/undo_buttons",
     "zh_cn": "悔棋申请已发出，等待对手回应。",
-    "en_us": "The application to regret the game has been sent and is waiting for the opponent's response."
+    "en_us": "Takeback request sent. Waiting for your opponent."
   },
   {
     "key": "fimel_card.game.14.gomoku.ui.undo_buttons.value_002",
@@ -36989,7 +36989,7 @@
     "context": "ui/undo_buttons",
     "kind": "value",
     "zh_cn": "悔棋",
-    "en_us": "regret chess"
+    "en_us": "Request Takeback"
   },
   {
     "key": "fimel_card.game.15.aeroplane_chess.admin.abort.text_001",
@@ -41259,14 +41259,14 @@
     "namespace": "guandan",
     "context": "autopass/check",
     "zh_cn": "[掼蛋] 没有能压过上一手的牌，5秒后自动不出。",
-    "en_us": "[Guandan] If there is no card that can beat the previous hand, it will not be played after 5 seconds."
+    "en_us": "[Guandan] No legal response. You will automatically pass in 5 seconds."
   },
   {
     "key": "fimel_card.game.18.guandan.autopass.check.text_002",
     "namespace": "guandan",
     "context": "autopass/check",
     "zh_cn": "[掼蛋] 没有能压过上一手的牌，按正常操作时限等待，也可选择不出。",
-    "en_us": "[Guandan] If there is no card that can beat the previous hand, you can wait according to the normal operation time limit, or you can choose not to play."
+    "en_us": "[Guandan] No legal response. You may wait for the normal turn timer or pass now."
   },
   {
     "key": "fimel_card.game.18.guandan.bot.add.text_001",
@@ -42015,105 +42015,105 @@
     "namespace": "guandan",
     "context": "cards/same_2_10",
     "zh_cn": "对子 10",
-    "en_us": "Pair 10"
+    "en_us": "Pair of 10s"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.same_2_11.label_001",
     "namespace": "guandan",
     "context": "cards/same_2_11",
     "zh_cn": "对子 J",
-    "en_us": "Pair Jack"
+    "en_us": "Pair of Js"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.same_2_12.label_001",
     "namespace": "guandan",
     "context": "cards/same_2_12",
     "zh_cn": "对子 Q",
-    "en_us": "Pair Q"
+    "en_us": "Pair of Qs"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.same_2_13.label_001",
     "namespace": "guandan",
     "context": "cards/same_2_13",
     "zh_cn": "对子 K",
-    "en_us": "Pair K"
+    "en_us": "Pair of Ks"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.same_2_14.label_001",
     "namespace": "guandan",
     "context": "cards/same_2_14",
     "zh_cn": "对子 A",
-    "en_us": "Pair Ace"
+    "en_us": "Pair of As"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.same_2_15.label_001",
     "namespace": "guandan",
     "context": "cards/same_2_15",
     "zh_cn": "对子 小王",
-    "en_us": "Pair Xiao Wang"
+    "en_us": "Pair of Small Jokers"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.same_2_16.label_001",
     "namespace": "guandan",
     "context": "cards/same_2_16",
     "zh_cn": "对子 大王",
-    "en_us": "King of Pairs"
+    "en_us": "Pair of Big Jokers"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.same_2_2.label_001",
     "namespace": "guandan",
     "context": "cards/same_2_2",
     "zh_cn": "对子 2",
-    "en_us": "Pair 2"
+    "en_us": "Pair of 2s"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.same_2_3.label_001",
     "namespace": "guandan",
     "context": "cards/same_2_3",
     "zh_cn": "对子 3",
-    "en_us": "Pair 3"
+    "en_us": "Pair of 3s"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.same_2_4.label_001",
     "namespace": "guandan",
     "context": "cards/same_2_4",
     "zh_cn": "对子 4",
-    "en_us": "Pair 4"
+    "en_us": "Pair of 4s"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.same_2_5.label_001",
     "namespace": "guandan",
     "context": "cards/same_2_5",
     "zh_cn": "对子 5",
-    "en_us": "Pair 5"
+    "en_us": "Pair of 5s"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.same_2_6.label_001",
     "namespace": "guandan",
     "context": "cards/same_2_6",
     "zh_cn": "对子 6",
-    "en_us": "Pair 6"
+    "en_us": "Pair of 6s"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.same_2_7.label_001",
     "namespace": "guandan",
     "context": "cards/same_2_7",
     "zh_cn": "对子 7",
-    "en_us": "Pair 7"
+    "en_us": "Pair of 7s"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.same_2_8.label_001",
     "namespace": "guandan",
     "context": "cards/same_2_8",
     "zh_cn": "对子 8",
-    "en_us": "Pair 8"
+    "en_us": "Pair of 8s"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.same_2_9.label_001",
     "namespace": "guandan",
     "context": "cards/same_2_9",
     "zh_cn": "对子 9",
-    "en_us": "Pair 9"
+    "en_us": "Pair of 9s"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.same_3_10.label_001",
@@ -42211,175 +42211,175 @@
     "namespace": "guandan",
     "context": "cards/seq_append_5_1",
     "zh_cn": "三连对 AA2233",
-    "en_us": "three consecutive pairs AA2233"
+    "en_us": "Three Consecutive Pairs AA2233"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_append_5_10.label_001",
     "namespace": "guandan",
     "context": "cards/seq_append_5_10",
     "zh_cn": "三连对 1010JJQQ",
-    "en_us": "three consecutive pairs 1010JJQQ"
+    "en_us": "Three Consecutive Pairs 1010JJQQ"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_append_5_11.label_001",
     "namespace": "guandan",
     "context": "cards/seq_append_5_11",
     "zh_cn": "三连对 JJQQKK",
-    "en_us": "three consecutive pairs JJQQKK"
+    "en_us": "Three Consecutive Pairs JJQQKK"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_append_5_12.label_001",
     "namespace": "guandan",
     "context": "cards/seq_append_5_12",
     "zh_cn": "三连对 QQKKAA",
-    "en_us": "three consecutive pairs QQKKAA"
+    "en_us": "Three Consecutive Pairs QQKKAA"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_append_5_2.label_001",
     "namespace": "guandan",
     "context": "cards/seq_append_5_2",
     "zh_cn": "三连对 223344",
-    "en_us": "three consecutive pairs 223344"
+    "en_us": "Three Consecutive Pairs 223344"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_append_5_3.label_001",
     "namespace": "guandan",
     "context": "cards/seq_append_5_3",
     "zh_cn": "三连对 334455",
-    "en_us": "three consecutive pairs 334455"
+    "en_us": "Three Consecutive Pairs 334455"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_append_5_4.label_001",
     "namespace": "guandan",
     "context": "cards/seq_append_5_4",
     "zh_cn": "三连对 445566",
-    "en_us": "three consecutive pairs 445566"
+    "en_us": "Three Consecutive Pairs 445566"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_append_5_5.label_001",
     "namespace": "guandan",
     "context": "cards/seq_append_5_5",
     "zh_cn": "三连对 556677",
-    "en_us": "three consecutive pairs 556677"
+    "en_us": "Three Consecutive Pairs 556677"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_append_5_6.label_001",
     "namespace": "guandan",
     "context": "cards/seq_append_5_6",
     "zh_cn": "三连对 667788",
-    "en_us": "three consecutive pairs 667788"
+    "en_us": "Three Consecutive Pairs 667788"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_append_5_7.label_001",
     "namespace": "guandan",
     "context": "cards/seq_append_5_7",
     "zh_cn": "三连对 778899",
-    "en_us": "three consecutive pairs 778899"
+    "en_us": "Three Consecutive Pairs 778899"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_append_5_8.label_001",
     "namespace": "guandan",
     "context": "cards/seq_append_5_8",
     "zh_cn": "三连对 88991010",
-    "en_us": "three consecutive pairs 88991010"
+    "en_us": "Three Consecutive Pairs 88991010"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_append_5_9.label_001",
     "namespace": "guandan",
     "context": "cards/seq_append_5_9",
     "zh_cn": "三连对 991010JJ",
-    "en_us": "three consecutive pairs 991010JJ"
+    "en_us": "Three Consecutive Pairs 991010JJ"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_append_6_1.label_001",
     "namespace": "guandan",
     "context": "cards/seq_append_6_1",
     "zh_cn": "钢板 AAA222",
-    "en_us": "two consecutive triples AAA222"
+    "en_us": "Two Consecutive Triples AAA222"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_append_6_10.label_001",
     "namespace": "guandan",
     "context": "cards/seq_append_6_10",
     "zh_cn": "钢板 101010JJJ",
-    "en_us": "two consecutive triples 101010JJJ"
+    "en_us": "Two Consecutive Triples 101010JJJ"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_append_6_11.label_001",
     "namespace": "guandan",
     "context": "cards/seq_append_6_11",
     "zh_cn": "钢板 JJJQQQ",
-    "en_us": "two consecutive triples JJJQQQ"
+    "en_us": "Two Consecutive Triples JJJQQQ"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_append_6_12.label_001",
     "namespace": "guandan",
     "context": "cards/seq_append_6_12",
     "zh_cn": "钢板 QQQKKK",
-    "en_us": "two consecutive triples QQQKKK"
+    "en_us": "Two Consecutive Triples QQQKKK"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_append_6_13.label_001",
     "namespace": "guandan",
     "context": "cards/seq_append_6_13",
     "zh_cn": "钢板 KKKAAA",
-    "en_us": "two consecutive triples KKKAAA"
+    "en_us": "Two Consecutive Triples KKKAAA"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_append_6_2.label_001",
     "namespace": "guandan",
     "context": "cards/seq_append_6_2",
     "zh_cn": "钢板 222333",
-    "en_us": "two consecutive triples 222333"
+    "en_us": "Two Consecutive Triples 222333"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_append_6_3.label_001",
     "namespace": "guandan",
     "context": "cards/seq_append_6_3",
     "zh_cn": "钢板 333444",
-    "en_us": "two consecutive triples 333444"
+    "en_us": "Two Consecutive Triples 333444"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_append_6_4.label_001",
     "namespace": "guandan",
     "context": "cards/seq_append_6_4",
     "zh_cn": "钢板 444555",
-    "en_us": "two consecutive triples 444555"
+    "en_us": "Two Consecutive Triples 444555"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_append_6_5.label_001",
     "namespace": "guandan",
     "context": "cards/seq_append_6_5",
     "zh_cn": "钢板 555666",
-    "en_us": "two consecutive triples 555666"
+    "en_us": "Two Consecutive Triples 555666"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_append_6_6.label_001",
     "namespace": "guandan",
     "context": "cards/seq_append_6_6",
     "zh_cn": "钢板 666777",
-    "en_us": "two consecutive triples 666777"
+    "en_us": "Two Consecutive Triples 666777"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_append_6_7.label_001",
     "namespace": "guandan",
     "context": "cards/seq_append_6_7",
     "zh_cn": "钢板 777888",
-    "en_us": "two consecutive triples 777888"
+    "en_us": "Two Consecutive Triples 777888"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_append_6_8.label_001",
     "namespace": "guandan",
     "context": "cards/seq_append_6_8",
     "zh_cn": "钢板 888999",
-    "en_us": "two consecutive triples 888999"
+    "en_us": "Two Consecutive Triples 888999"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_append_6_9.label_001",
     "namespace": "guandan",
     "context": "cards/seq_append_6_9",
     "zh_cn": "钢板 999101010",
-    "en_us": "two consecutive triples 999101010"
+    "en_us": "Two Consecutive Triples 999101010"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_append_7_1.label_001",
@@ -42456,399 +42456,399 @@
     "namespace": "guandan",
     "context": "cards/seq_flush_10_0",
     "zh_cn": "同花顺 10JQKA（梅花）",
-    "en_us": "straight flush 10JQKA (plum blossom)"
+    "en_us": "Straight Flush 10JQKA (Clubs)"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_flush_10_1.label_001",
     "namespace": "guandan",
     "context": "cards/seq_flush_10_1",
     "zh_cn": "同花顺 10JQKA（方块）",
-    "en_us": "straight flush 10JQKA (square)"
+    "en_us": "Straight Flush 10JQKA (Diamonds)"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_flush_10_2.label_001",
     "namespace": "guandan",
     "context": "cards/seq_flush_10_2",
     "zh_cn": "同花顺 10JQKA（红桃）",
-    "en_us": "straight flush 10JQKA (heart)"
+    "en_us": "Straight Flush 10JQKA (Hearts)"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_flush_10_3.label_001",
     "namespace": "guandan",
     "context": "cards/seq_flush_10_3",
     "zh_cn": "同花顺 10JQKA（黑桃）",
-    "en_us": "straight flush 10JQKA (Spade)"
+    "en_us": "Straight Flush 10JQKA (Spades)"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_flush_1_0.label_001",
     "namespace": "guandan",
     "context": "cards/seq_flush_1_0",
     "zh_cn": "同花顺 A2345（梅花）",
-    "en_us": "straight flush A2345 (plum blossom)"
+    "en_us": "Straight Flush A2345 (Clubs)"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_flush_1_1.label_001",
     "namespace": "guandan",
     "context": "cards/seq_flush_1_1",
     "zh_cn": "同花顺 A2345（方块）",
-    "en_us": "straight flush A2345 (square)"
+    "en_us": "Straight Flush A2345 (Diamonds)"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_flush_1_2.label_001",
     "namespace": "guandan",
     "context": "cards/seq_flush_1_2",
     "zh_cn": "同花顺 A2345（红桃）",
-    "en_us": "straight flush A2345 (heart)"
+    "en_us": "Straight Flush A2345 (Hearts)"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_flush_1_3.label_001",
     "namespace": "guandan",
     "context": "cards/seq_flush_1_3",
     "zh_cn": "同花顺 A2345（黑桃）",
-    "en_us": "straight flush A2345 (Spade)"
+    "en_us": "Straight Flush A2345 (Spades)"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_flush_2_0.label_001",
     "namespace": "guandan",
     "context": "cards/seq_flush_2_0",
     "zh_cn": "同花顺 23456（梅花）",
-    "en_us": "straight flush 23456 (plum blossom)"
+    "en_us": "Straight Flush 23456 (Clubs)"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_flush_2_1.label_001",
     "namespace": "guandan",
     "context": "cards/seq_flush_2_1",
     "zh_cn": "同花顺 23456（方块）",
-    "en_us": "straight flush 23456 (square)"
+    "en_us": "Straight Flush 23456 (Diamonds)"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_flush_2_2.label_001",
     "namespace": "guandan",
     "context": "cards/seq_flush_2_2",
     "zh_cn": "同花顺 23456（红桃）",
-    "en_us": "straight flush 23456 (heart)"
+    "en_us": "Straight Flush 23456 (Hearts)"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_flush_2_3.label_001",
     "namespace": "guandan",
     "context": "cards/seq_flush_2_3",
     "zh_cn": "同花顺 23456（黑桃）",
-    "en_us": "straight flush 23456 (Spade)"
+    "en_us": "Straight Flush 23456 (Spades)"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_flush_3_0.label_001",
     "namespace": "guandan",
     "context": "cards/seq_flush_3_0",
     "zh_cn": "同花顺 34567（梅花）",
-    "en_us": "straight flush 34567 (plum blossom)"
+    "en_us": "Straight Flush 34567 (Clubs)"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_flush_3_1.label_001",
     "namespace": "guandan",
     "context": "cards/seq_flush_3_1",
     "zh_cn": "同花顺 34567（方块）",
-    "en_us": "straight flush 34567 (square)"
+    "en_us": "Straight Flush 34567 (Diamonds)"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_flush_3_2.label_001",
     "namespace": "guandan",
     "context": "cards/seq_flush_3_2",
     "zh_cn": "同花顺 34567（红桃）",
-    "en_us": "straight flush 34567 (heart)"
+    "en_us": "Straight Flush 34567 (Hearts)"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_flush_3_3.label_001",
     "namespace": "guandan",
     "context": "cards/seq_flush_3_3",
     "zh_cn": "同花顺 34567（黑桃）",
-    "en_us": "straight flush 34567 (Spade)"
+    "en_us": "Straight Flush 34567 (Spades)"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_flush_4_0.label_001",
     "namespace": "guandan",
     "context": "cards/seq_flush_4_0",
     "zh_cn": "同花顺 45678（梅花）",
-    "en_us": "straight flush 45678 (plum blossom)"
+    "en_us": "Straight Flush 45678 (Clubs)"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_flush_4_1.label_001",
     "namespace": "guandan",
     "context": "cards/seq_flush_4_1",
     "zh_cn": "同花顺 45678（方块）",
-    "en_us": "straight flush 45678 (square)"
+    "en_us": "Straight Flush 45678 (Diamonds)"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_flush_4_2.label_001",
     "namespace": "guandan",
     "context": "cards/seq_flush_4_2",
     "zh_cn": "同花顺 45678（红桃）",
-    "en_us": "straight flush 45678 (heart)"
+    "en_us": "Straight Flush 45678 (Hearts)"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_flush_4_3.label_001",
     "namespace": "guandan",
     "context": "cards/seq_flush_4_3",
     "zh_cn": "同花顺 45678（黑桃）",
-    "en_us": "straight flush 45678 (Spade)"
+    "en_us": "Straight Flush 45678 (Spades)"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_flush_5_0.label_001",
     "namespace": "guandan",
     "context": "cards/seq_flush_5_0",
     "zh_cn": "同花顺 56789（梅花）",
-    "en_us": "straight flush 56789 (plum blossom)"
+    "en_us": "Straight Flush 56789 (Clubs)"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_flush_5_1.label_001",
     "namespace": "guandan",
     "context": "cards/seq_flush_5_1",
     "zh_cn": "同花顺 56789（方块）",
-    "en_us": "straight flush 56789 (square)"
+    "en_us": "Straight Flush 56789 (Diamonds)"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_flush_5_2.label_001",
     "namespace": "guandan",
     "context": "cards/seq_flush_5_2",
     "zh_cn": "同花顺 56789（红桃）",
-    "en_us": "straight flush 56789 (heart)"
+    "en_us": "Straight Flush 56789 (Hearts)"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_flush_5_3.label_001",
     "namespace": "guandan",
     "context": "cards/seq_flush_5_3",
     "zh_cn": "同花顺 56789（黑桃）",
-    "en_us": "straight flush 56789 (Spade)"
+    "en_us": "Straight Flush 56789 (Spades)"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_flush_6_0.label_001",
     "namespace": "guandan",
     "context": "cards/seq_flush_6_0",
     "zh_cn": "同花顺 678910（梅花）",
-    "en_us": "straight flush 678910 (plum blossom)"
+    "en_us": "Straight Flush 678910 (Clubs)"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_flush_6_1.label_001",
     "namespace": "guandan",
     "context": "cards/seq_flush_6_1",
     "zh_cn": "同花顺 678910（方块）",
-    "en_us": "straight flush 678910 (square)"
+    "en_us": "Straight Flush 678910 (Diamonds)"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_flush_6_2.label_001",
     "namespace": "guandan",
     "context": "cards/seq_flush_6_2",
     "zh_cn": "同花顺 678910（红桃）",
-    "en_us": "straight flush 678910 (heart)"
+    "en_us": "Straight Flush 678910 (Hearts)"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_flush_6_3.label_001",
     "namespace": "guandan",
     "context": "cards/seq_flush_6_3",
     "zh_cn": "同花顺 678910（黑桃）",
-    "en_us": "straight flush 678910 (Spade)"
+    "en_us": "Straight Flush 678910 (Spades)"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_flush_7_0.label_001",
     "namespace": "guandan",
     "context": "cards/seq_flush_7_0",
     "zh_cn": "同花顺 78910J（梅花）",
-    "en_us": "straight flush 78910J (plum blossom)"
+    "en_us": "Straight Flush 78910J (Clubs)"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_flush_7_1.label_001",
     "namespace": "guandan",
     "context": "cards/seq_flush_7_1",
     "zh_cn": "同花顺 78910J（方块）",
-    "en_us": "straight flush 78910J (square)"
+    "en_us": "Straight Flush 78910J (Diamonds)"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_flush_7_2.label_001",
     "namespace": "guandan",
     "context": "cards/seq_flush_7_2",
     "zh_cn": "同花顺 78910J（红桃）",
-    "en_us": "straight flush 78910J (heart)"
+    "en_us": "Straight Flush 78910J (Hearts)"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_flush_7_3.label_001",
     "namespace": "guandan",
     "context": "cards/seq_flush_7_3",
     "zh_cn": "同花顺 78910J（黑桃）",
-    "en_us": "straight flush 78910J (Spade)"
+    "en_us": "Straight Flush 78910J (Spades)"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_flush_8_0.label_001",
     "namespace": "guandan",
     "context": "cards/seq_flush_8_0",
     "zh_cn": "同花顺 8910JQ（梅花）",
-    "en_us": "straight flush 8910JQ (plum blossom)"
+    "en_us": "Straight Flush 8910JQ (Clubs)"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_flush_8_1.label_001",
     "namespace": "guandan",
     "context": "cards/seq_flush_8_1",
     "zh_cn": "同花顺 8910JQ（方块）",
-    "en_us": "straight flush 8910JQ (square)"
+    "en_us": "Straight Flush 8910JQ (Diamonds)"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_flush_8_2.label_001",
     "namespace": "guandan",
     "context": "cards/seq_flush_8_2",
     "zh_cn": "同花顺 8910JQ（红桃）",
-    "en_us": "straight flush 8910JQ (heart)"
+    "en_us": "Straight Flush 8910JQ (Hearts)"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_flush_8_3.label_001",
     "namespace": "guandan",
     "context": "cards/seq_flush_8_3",
     "zh_cn": "同花顺 8910JQ（黑桃）",
-    "en_us": "straight flush 8910JQ (Spade)"
+    "en_us": "Straight Flush 8910JQ (Spades)"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_flush_9_0.label_001",
     "namespace": "guandan",
     "context": "cards/seq_flush_9_0",
     "zh_cn": "同花顺 910JQK（梅花）",
-    "en_us": "straight flush 910JQK (plum blossom)"
+    "en_us": "Straight Flush 910JQK (Clubs)"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_flush_9_1.label_001",
     "namespace": "guandan",
     "context": "cards/seq_flush_9_1",
     "zh_cn": "同花顺 910JQK（方块）",
-    "en_us": "straight flush 910JQK (square)"
+    "en_us": "Straight Flush 910JQK (Diamonds)"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_flush_9_2.label_001",
     "namespace": "guandan",
     "context": "cards/seq_flush_9_2",
     "zh_cn": "同花顺 910JQK（红桃）",
-    "en_us": "straight flush 910JQK (heart)"
+    "en_us": "Straight Flush 910JQK (Hearts)"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.seq_flush_9_3.label_001",
     "namespace": "guandan",
     "context": "cards/seq_flush_9_3",
     "zh_cn": "同花顺 910JQK（黑桃）",
-    "en_us": "straight flush 910JQK (Spade)"
+    "en_us": "Straight Flush 910JQK (Spades)"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.single_10.label_001",
     "namespace": "guandan",
     "context": "cards/single_10",
     "zh_cn": "单张 10",
-    "en_us": "Leaflets 10"
+    "en_us": "Single 10"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.single_11.label_001",
     "namespace": "guandan",
     "context": "cards/single_11",
     "zh_cn": "单张 J",
-    "en_us": "Leaflet J"
+    "en_us": "Single Jack"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.single_12.label_001",
     "namespace": "guandan",
     "context": "cards/single_12",
     "zh_cn": "单张 Q",
-    "en_us": "Leaflet Q"
+    "en_us": "Single Q"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.single_13.label_001",
     "namespace": "guandan",
     "context": "cards/single_13",
     "zh_cn": "单张 K",
-    "en_us": "Leaflet K"
+    "en_us": "Single King"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.single_14.label_001",
     "namespace": "guandan",
     "context": "cards/single_14",
     "zh_cn": "单张 A",
-    "en_us": "Leaflet A"
+    "en_us": "Single Ace"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.single_15.label_001",
     "namespace": "guandan",
     "context": "cards/single_15",
     "zh_cn": "单张 小王",
-    "en_us": "Leaflet Xiao Wang"
+    "en_us": "Single Small Joker"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.single_16.label_001",
     "namespace": "guandan",
     "context": "cards/single_16",
     "zh_cn": "单张 大王",
-    "en_us": "Leaflet King"
+    "en_us": "Single Big Joker"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.single_2.label_001",
     "namespace": "guandan",
     "context": "cards/single_2",
     "zh_cn": "单张 2",
-    "en_us": "Leaflet 2"
+    "en_us": "Single 2"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.single_3.label_001",
     "namespace": "guandan",
     "context": "cards/single_3",
     "zh_cn": "单张 3",
-    "en_us": "Leaflet 3"
+    "en_us": "Single 3"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.single_4.label_001",
     "namespace": "guandan",
     "context": "cards/single_4",
     "zh_cn": "单张 4",
-    "en_us": "Leaflet 4"
+    "en_us": "Single 4"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.single_5.label_001",
     "namespace": "guandan",
     "context": "cards/single_5",
     "zh_cn": "单张 5",
-    "en_us": "Leaflet 5"
+    "en_us": "Single 5"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.single_6.label_001",
     "namespace": "guandan",
     "context": "cards/single_6",
     "zh_cn": "单张 6",
-    "en_us": "Leaflet 6"
+    "en_us": "Single 6"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.single_7.label_001",
     "namespace": "guandan",
     "context": "cards/single_7",
     "zh_cn": "单张 7",
-    "en_us": "Leaflet 7"
+    "en_us": "Single 7"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.single_8.label_001",
     "namespace": "guandan",
     "context": "cards/single_8",
     "zh_cn": "单张 8",
-    "en_us": "leaflet 8"
+    "en_us": "Single 8"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.single_9.label_001",
     "namespace": "guandan",
     "context": "cards/single_9",
     "zh_cn": "单张 9",
-    "en_us": "Leaflet 9"
+    "en_us": "Single 9"
   },
   {
     "key": "fimel_card.game.18.guandan.cards.single_wild.label_001",
     "namespace": "guandan",
     "context": "cards/single_wild",
     "zh_cn": "单张 级牌",
-    "en_us": "Single level card"
+    "en_us": "Single Rank Card"
   },
   {
     "key": "fimel_card.game.18.guandan.game.abort.text_001",
     "namespace": "guandan",
     "context": "game/abort",
     "zh_cn": "[掼蛋] 本场已中止。",
-    "en_us": "[Guandan] This session has been suspended."
+    "en_us": "[Guandan] This match was aborted."
   },
   {
     "key": "fimel_card.game.18.guandan.game.announce_part.text_001",
@@ -42863,7 +42863,7 @@
     "namespace": "guandan",
     "context": "game/announce_part",
     "zh_cn": " 出牌：",
-    "en_us": " Play cards: ",
+    "en_us": " played: ",
     "space_before": true,
     "space_after": true
   },
@@ -42872,7 +42872,7 @@
     "namespace": "guandan",
     "context": "game/announce_part",
     "zh_cn": "，余 ",
-    "en_us": ", more than ",
+    "en_us": ", remaining: ",
     "space_before": true,
     "space_after": true
   },
@@ -42881,7 +42881,7 @@
     "namespace": "guandan",
     "context": "game/announce_part",
     "zh_cn": " 张。",
-    "en_us": " Zhang.",
+    "en_us": " cards.",
     "space_before": true
   },
   {
@@ -42903,21 +42903,21 @@
     "namespace": "guandan",
     "context": "game/bad_slots",
     "zh_cn": "[掼蛋] 请先腾空快捷栏第1格。",
-    "en_us": "[Guandan] Please clear the 1st slot of the hotbar first."
+    "en_us": "[Guandan] Please empty hotbar slot 1 first."
   },
   {
     "key": "fimel_card.game.18.guandan.game.borrow_wind.text_001",
     "namespace": "guandan",
     "context": "game/borrow_wind",
     "zh_cn": "[掼蛋] 对家接风，重新领出。",
-    "en_us": "[Guandan] The opponent picks up the wind and leads it out again."
+    "en_us": "[Guandan] The finished player’s teammate takes the lead."
   },
   {
     "key": "fimel_card.game.18.guandan.game.commit_part.text_001",
     "namespace": "guandan",
     "context": "game/commit_part",
     "zh_cn": " 出完手牌，取得第",
-    "en_us": " After playing the hand of cards, get the first ",
+    "en_us": " has finished in place ",
     "space_before": true,
     "space_after": true
   },
@@ -42926,7 +42926,7 @@
     "namespace": "guandan",
     "context": "game/commit_part",
     "zh_cn": "名。",
-    "en_us": " name.",
+    "en_us": ".",
     "space_before": true
   },
   {
@@ -42943,7 +42943,7 @@
     "namespace": "guandan",
     "context": "game/pass",
     "zh_cn": " 不出。",
-    "en_us": " Not out.",
+    "en_us": " passed.",
     "space_before": true
   },
   {
@@ -42960,7 +42960,7 @@
     "namespace": "guandan",
     "context": "game/player_left",
     "zh_cn": "[掼蛋] 有参与者离开牌桌，本场中止。",
-    "en_us": "[Guandan] A participant leaves the table and the game is suspended."
+    "en_us": "[Guandan] A player left the table. The match was aborted."
   },
   {
     "key": "fimel_card.game.18.guandan.game.public_wild_label.label_001",
@@ -42990,7 +42990,7 @@
     "context": "hud/empty_hand",
     "kind": "text",
     "zh_cn": "正在发牌…",
-    "en_us": "Dealing cards..."
+    "en_us": "Dealing cards…"
   },
   {
     "key": "fimel_card.game.18.guandan.hud.level_text.text_001",
@@ -43005,7 +43005,7 @@
     "context": "hud/public",
     "kind": "label",
     "zh_cn": "上家 ",
-    "en_us": "Previous "
+    "en_us": "Previous Player"
   },
   {
     "key": "fimel_card.game.18.guandan.hud.public.label_002",
@@ -43029,7 +43029,7 @@
     "context": "hud/public",
     "kind": "label",
     "zh_cn": "下家 ",
-    "en_us": "Next "
+    "en_us": "Next Player"
   },
   {
     "key": "fimel_card.game.18.guandan.hud.public_count.text_001",
@@ -43153,7 +43153,7 @@
     "namespace": "guandan",
     "context": "round/begin",
     "zh_cn": "[掼蛋] 第",
-    "en_us": "[Guandan] Round ",
+    "en_us": "[Guandan] Deal ",
     "space_after": true
   },
   {
@@ -43161,7 +43161,7 @@
     "namespace": "guandan",
     "context": "round/begin",
     "zh_cn": "副开始，打 ",
-    "en_us": " Deputy starts, fights ",
+    "en_us": " begins. Current rank: ",
     "space_before": true,
     "space_after": true
   },
@@ -43170,7 +43170,7 @@
     "namespace": "guandan",
     "context": "round/begin",
     "zh_cn": " 级。",
-    "en_us": " level.",
+    "en_us": ".",
     "space_before": true
   },
   {
@@ -43185,7 +43185,7 @@
     "namespace": "guandan",
     "context": "round/match_over",
     "zh_cn": "[掼蛋] 本场胜者：第",
-    "en_us": "[Guandan] Winner of this game: No.",
+    "en_us": "[Guandan] Match winner: Team ",
     "space_after": true
   },
   {
@@ -43193,7 +43193,7 @@
     "namespace": "guandan",
     "context": "round/match_over",
     "zh_cn": "队！",
-    "en_us": " Team!",
+    "en_us": "!",
     "space_before": true
   },
   {
@@ -43224,7 +43224,7 @@
     "namespace": "guandan",
     "context": "round/over",
     "zh_cn": "[掼蛋] 本副结束，第",
-    "en_us": "[Guandan] End of this copy, Chapter ",
+    "en_us": "[Guandan] Deal over. Team ",
     "space_after": true
   },
   {
@@ -43232,7 +43232,7 @@
     "namespace": "guandan",
     "context": "round/over",
     "zh_cn": "队升 ",
-    "en_us": " team promotion ",
+    "en_us": " advances by ",
     "space_before": true,
     "space_after": true
   },
@@ -43241,7 +43241,7 @@
     "namespace": "guandan",
     "context": "round/over",
     "zh_cn": " 级；双方级数 ",
-    "en_us": " level; both sides level ",
+    "en_us": " ranks. Team ranks: ",
     "space_before": true,
     "space_after": true
   },
@@ -43306,7 +43306,7 @@
     "namespace": "guandan",
     "context": "rules/player",
     "zh_cn": "压制与接风：",
-    "en_us": " Suppress and catch the wind: ",
+    "en_us": " Beating Plays and Passing the Lead: ",
     "space_before": true,
     "space_after": true
   },
@@ -43367,7 +43367,7 @@
     "namespace": "guandan",
     "context": "rules/player",
     "zh_cn": "级牌与逢人配：",
-    "en_us": " Level cards and wild cards: ",
+    "en_us": " Rank Cards and Wild Cards: ",
     "space_before": true,
     "space_after": true
   },
@@ -43385,7 +43385,7 @@
     "namespace": "guandan",
     "context": "rules/player",
     "zh_cn": "合法牌型：",
-    "en_us": " Legal card types: ",
+    "en_us": " Valid Combinations: ",
     "space_before": true,
     "space_after": true
   },
@@ -43505,7 +43505,7 @@
     "context": "rules/show",
     "kind": "text",
     "zh_cn": "压制与接风：",
-    "en_us": " Suppress and catch the wind: ",
+    "en_us": " Beating Plays and Passing the Lead: ",
     "space_before": true,
     "space_after": true
   },
@@ -43573,7 +43573,7 @@
     "context": "rules/show",
     "kind": "text",
     "zh_cn": "级牌与逢人配：",
-    "en_us": " Level cards and wild cards: ",
+    "en_us": " Rank Cards and Wild Cards: ",
     "space_before": true,
     "space_after": true
   },
@@ -43593,7 +43593,7 @@
     "context": "rules/show",
     "kind": "text",
     "zh_cn": "合法牌型：",
-    "en_us": " Legal card types: ",
+    "en_us": " Valid Combinations: ",
     "space_before": true,
     "space_after": true
   },
@@ -43683,70 +43683,70 @@
     "namespace": "guandan",
     "context": "settings/root",
     "zh_cn": "完整升级赛",
-    "en_us": "Complete Promotion Tournament"
+    "en_us": "Full Rank Progression"
   },
   {
     "key": "fimel_card.game.18.guandan.settings.root.label_004",
     "namespace": "guandan",
     "context": "settings/root",
     "zh_cn": "固定副数",
-    "en_us": "Fixed number"
+    "en_us": "Fixed Number of Deals"
   },
   {
     "key": "fimel_card.game.18.guandan.settings.root.label_005",
     "namespace": "guandan",
     "context": "settings/root",
     "zh_cn": "1副",
-    "en_us": "1 pair"
+    "en_us": "1 deal"
   },
   {
     "key": "fimel_card.game.18.guandan.settings.root.label_006",
     "namespace": "guandan",
     "context": "settings/root",
     "zh_cn": "2副",
-    "en_us": "2 pairs"
+    "en_us": "2 deals"
   },
   {
     "key": "fimel_card.game.18.guandan.settings.root.label_007",
     "namespace": "guandan",
     "context": "settings/root",
     "zh_cn": "3副",
-    "en_us": "3 pairs"
+    "en_us": "3 deals"
   },
   {
     "key": "fimel_card.game.18.guandan.settings.root.label_008",
     "namespace": "guandan",
     "context": "settings/root",
     "zh_cn": "5副",
-    "en_us": "5 pairs"
+    "en_us": "5 deals"
   },
   {
     "key": "fimel_card.game.18.guandan.settings.root.label_009",
     "namespace": "guandan",
     "context": "settings/root",
     "zh_cn": "8副",
-    "en_us": "8 pairs"
+    "en_us": "8 deals"
   },
   {
     "key": "fimel_card.game.18.guandan.settings.root.label_010",
     "namespace": "guandan",
     "context": "settings/root",
     "zh_cn": "10副",
-    "en_us": "10 pairs"
+    "en_us": "10 deals"
   },
   {
     "key": "fimel_card.game.18.guandan.settings.root.label_011",
     "namespace": "guandan",
     "context": "settings/root",
     "zh_cn": "16副",
-    "en_us": "16 pairs"
+    "en_us": "16 deals"
   },
   {
     "key": "fimel_card.game.18.guandan.settings.root.label_012",
     "namespace": "guandan",
     "context": "settings/root",
     "zh_cn": "32副",
-    "en_us": "32 pairs"
+    "en_us": "32 deals"
   },
   {
     "key": "fimel_card.game.18.guandan.settings.root.label_013",
@@ -43823,7 +43823,7 @@
     "namespace": "guandan",
     "context": "settings/root",
     "zh_cn": "固定副数\n",
-    "en_us": "Fixed number\n"
+    "en_us": "Fixed Number of Deals\n"
   },
   {
     "key": "fimel_card.game.18.guandan.settings.root.text_005",
@@ -43851,7 +43851,7 @@
     "namespace": "guandan",
     "context": "settings/root",
     "zh_cn": "要不起时5秒自动过牌\n",
-    "en_us": "Automatic check in 5 seconds if you can’t afford it\n"
+    "en_us": "Auto-pass after 5 Seconds if Unable to Beat\n"
   },
   {
     "key": "fimel_card.game.18.guandan.settings.show.text_001",
@@ -43895,7 +43895,7 @@
     "context": "sound/end",
     "kind": "sound",
     "zh_cn": "掼蛋整场结束",
-    "en_us": "Guandan match ends"
+    "en_us": "Guandan match ended"
   },
   {
     "key": "fimel_card.game.18.guandan.sound.illegal",
@@ -43935,7 +43935,7 @@
     "context": "sound/start",
     "kind": "sound",
     "zh_cn": "掼蛋开局",
-    "en_us": "Guandan begins"
+    "en_us": "Guandan game started"
   },
   {
     "key": "fimel_card.game.18.guandan.sound.straight_flush",
@@ -43943,7 +43943,7 @@
     "context": "sound/straight_flush",
     "kind": "sound",
     "zh_cn": "同花顺或四王",
-    "en_us": "Straight flush or four jokers"
+    "en_us": "Straight flush or four Jokers"
   },
   {
     "key": "fimel_card.game.18.guandan.sound.tribute",
@@ -44002,7 +44002,7 @@
     "namespace": "guandan",
     "context": "ui/hand_show",
     "zh_cn": "上一手：",
-    "en_us": "Previous hand: "
+    "en_us": "Previous play: "
   },
   {
     "key": "fimel_card.game.18.guandan.ui.hand_show.text_002",
@@ -44073,14 +44073,14 @@
     "namespace": "guandan",
     "context": "ui/interpret",
     "zh_cn": "掼蛋 · 选择牌型",
-    "en_us": "Guandan · Select card type"
+    "en_us": "Guandan · Choose Combination"
   },
   {
     "key": "fimel_card.game.18.guandan.ui.last_play.text_001",
     "namespace": "guandan",
     "context": "ui/last_play",
     "zh_cn": "还没有出牌，或等待重新领出。",
-    "en_us": "The cards have not been played yet, or are waiting to be drawn out again."
+    "en_us": "No play yet, or waiting for a new lead."
   },
   {
     "key": "fimel_card.game.18.guandan.ui.level_info.text_001",
@@ -44122,14 +44122,14 @@
     "namespace": "guandan",
     "context": "ui/play_buttons",
     "zh_cn": "没有可跟的牌，5秒后自动不出。",
-    "en_us": "If there is no card to follow, it will not be played after 5 seconds."
+    "en_us": "No legal response. Auto-pass in 5 seconds."
   },
   {
     "key": "fimel_card.game.18.guandan.ui.play_buttons.text_002",
     "namespace": "guandan",
     "context": "ui/play_buttons",
     "zh_cn": "没有可跟的牌，按正常操作时限等待，也可选择不出。",
-    "en_us": "If there are no cards to follow, you can wait according to the normal operation time limit, or you can choose not to play."
+    "en_us": "No legal response. Wait for the normal turn timer or pass now."
   },
   {
     "key": "fimel_card.game.18.guandan.ui.player_append.text_001",
@@ -44165,28 +44165,28 @@
     "namespace": "guandan",
     "context": "ui/player_line",
     "zh_cn": " · 头游",
-    "en_us": " · first out"
+    "en_us": "· first out"
   },
   {
     "key": "fimel_card.game.18.guandan.ui.player_line.value_002",
     "namespace": "guandan",
     "context": "ui/player_line",
     "zh_cn": " · 二游",
-    "en_us": " · second out"
+    "en_us": "· second out"
   },
   {
     "key": "fimel_card.game.18.guandan.ui.player_line.value_003",
     "namespace": "guandan",
     "context": "ui/player_line",
     "zh_cn": " · 三游",
-    "en_us": " · third out"
+    "en_us": "· third out"
   },
   {
     "key": "fimel_card.game.18.guandan.ui.player_line.value_004",
     "namespace": "guandan",
     "context": "ui/player_line",
     "zh_cn": " · 末游",
-    "en_us": " · last out"
+    "en_us": "· last out"
   },
   {
     "key": "fimel_card.game.18.guandan.ui.show.text_001",
@@ -44207,14 +44207,14 @@
     "namespace": "guandan",
     "context": "ui/status",
     "zh_cn": "贡牌：选择除逢人配外最大的牌。",
-    "en_us": "Tribute Card: Choose the highest card except the wild card."
+    "en_us": "Tribute: choose your highest card, excluding wild cards."
   },
   {
     "key": "fimel_card.game.18.guandan.ui.status.text_003",
     "namespace": "guandan",
     "context": "ui/status",
     "zh_cn": "还牌：选择不大于10的牌；没有时还最小牌。",
-    "en_us": "Return the card: Choose a card no greater than 10; return the lowest card if there is none."
+    "en_us": "Return: choose a card ranked 10 or lower; if none, return your lowest card."
   },
   {
     "key": "fimel_card.game.18.guandan.ui.status.text_004",
@@ -44228,35 +44228,35 @@
     "namespace": "guandan",
     "context": "ui/status",
     "zh_cn": "你已出完手牌，等待本副结算。",
-    "en_us": "You have finished playing cards and are waiting for this deck to be settled."
+    "en_us": "You have finished. Waiting for this deal’s result."
   },
   {
     "key": "fimel_card.game.18.guandan.ui.status.text_006",
     "namespace": "guandan",
     "context": "ui/status",
     "zh_cn": "本副结算。",
-    "en_us": "Settlement of this copy."
+    "en_us": "Calculating this deal’s result."
   },
   {
     "key": "fimel_card.game.18.guandan.ui.status.text_007",
     "namespace": "guandan",
     "context": "ui/status",
     "zh_cn": "整场结束。",
-    "en_us": "The whole scene is over."
+    "en_us": "Match over."
   },
   {
     "key": "fimel_card.game.18.guandan.ui.tribute_buttons.label_001",
     "namespace": "guandan",
     "context": "ui/tribute_buttons",
     "zh_cn": "确定贡牌",
-    "en_us": "Determine the tribute card"
+    "en_us": "Confirm Tribute"
   },
   {
     "key": "fimel_card.game.18.guandan.ui.tribute_buttons.label_002",
     "namespace": "guandan",
     "context": "ui/tribute_buttons",
     "zh_cn": "确定还牌",
-    "en_us": "Confirm to return the card"
+    "en_us": "Confirm Return"
   },
   {
     "key": "fimel_card.game.18.guandan.ui.type.card_name_001",
@@ -45072,7 +45072,7 @@
     "namespace": "ito",
     "context": "red/open",
     "zh_cn": "选择搭档；双方互选才亮牌。可以重新选择。单飞立即亮牌且本轮0分。对方的数字不会提前公开。",
-    "en_us": "Choose a partner; show your cards only after both parties choose each other. Can be reselected. When flying solo, the cards are revealed immediately and the player gets 0 points for this round. The other party's numbers will not be disclosed in advance."
+    "en_us": "Choose a partner. Cards are revealed only when both players choose each other. You may change your choice. Going solo reveals your card immediately and scores 0 this round. Other players' numbers remain secret until revealed."
   },
   {
     "key": "fimel_card.game.19.ito.red.score_row.text_001",
@@ -48812,7 +48812,7 @@
     "namespace": "ito",
     "context": "themes/load",
     "zh_cn": "什么东西最容易在需要时找不到？（1：一张纸；100：刚刚还在手里的手机）",
-    "en_us": "What is easiest to find when you need it? (1: a piece of paper; 100: the mobile phone I had in my hand just now)"
+    "en_us": "What is hardest to find just when you need it? (1: a sheet of paper; 100: the phone you were holding a moment ago)"
   },
   {
     "key": "fimel_card.game.19.ito.themes.load.text_072",
@@ -49402,21 +49402,21 @@
     "namespace": "weiqi",
     "context": "clock/update",
     "zh_cn": "黑方落子",
-    "en_us": "Black's move"
+    "en_us": "Black to move"
   },
   {
     "key": "fimel_card.game.20.weiqi.clock.update.value_002",
     "namespace": "weiqi",
     "context": "clock/update",
     "zh_cn": "白方落子",
-    "en_us": "White's move"
+    "en_us": "White to move"
   },
   {
     "key": "fimel_card.game.20.weiqi.clock.update.value_003",
     "namespace": "weiqi",
     "context": "clock/update",
     "zh_cn": "落子中",
-    "en_us": "fall in"
+    "en_us": "Playing"
   },
   {
     "key": "fimel_card.game.20.weiqi.clock.update.value_004",
@@ -49482,7 +49482,7 @@
     "namespace": "weiqi",
     "context": "game/capture_names",
     "zh_cn": "基础人机",
-    "en_us": "Basic human-machine"
+    "en_us": "Basic Computer"
   },
   {
     "key": "fimel_card.game.20.weiqi.game.early_record.value_001",
@@ -49517,14 +49517,14 @@
     "namespace": "weiqi",
     "context": "game/finish",
     "zh_cn": "黑方获胜",
-    "en_us": "Black Wins"
+    "en_us": "Black wins"
   },
   {
     "key": "fimel_card.game.20.weiqi.game.finish.value_003",
     "namespace": "weiqi",
     "context": "game/finish",
     "zh_cn": "白方获胜",
-    "en_us": "White Wins"
+    "en_us": "White wins"
   },
   {
     "key": "fimel_card.game.20.weiqi.game.illegal.text_001",
@@ -49573,7 +49573,7 @@
     "namespace": "weiqi",
     "context": "game/reject_undo",
     "zh_cn": "[围棋] 悔棋申请已被拒绝。",
-    "en_us": "[Go] The application for regret has been rejected."
+    "en_us": "[Go] Your takeback request was declined."
   },
   {
     "key": "fimel_card.game.20.weiqi.game.request_undo.text_001",
@@ -49632,7 +49632,7 @@
     "context": "game/result_text",
     "kind": "text",
     "zh_cn": "黑方获胜",
-    "en_us": "Black Wins"
+    "en_us": "Black wins"
   },
   {
     "key": "fimel_card.game.20.weiqi.game.result_text.text_006",
@@ -49640,7 +49640,7 @@
     "context": "game/result_text",
     "kind": "text",
     "zh_cn": "白方获胜",
-    "en_us": "White Wins"
+    "en_us": "White wins"
   },
   {
     "key": "fimel_card.game.20.weiqi.game.result_text.text_007",
@@ -49655,7 +49655,7 @@
     "namespace": "weiqi",
     "context": "game/resume",
     "zh_cn": "[围棋] 已恢复对局，死子标记与确认已清除，保留当前棋形、轮次和超级劫历史。",
-    "en_us": "[Go] The game has been resumed, the dead stones mark and confirmation have been cleared, and the current chess shape, round and super calamity history are retained."
+    "en_us": "[Go] Play resumed. Dead-stone marks and confirmations were cleared; the board, turn and positional-superko history are preserved."
   },
   {
     "key": "fimel_card.game.20.weiqi.game.seat_hint.text_001",
@@ -49690,7 +49690,7 @@
     "namespace": "weiqi",
     "context": "game/start",
     "zh_cn": "[围棋] 支持一至两名玩家，单人由基础人机陪练。",
-    "en_us": "[Go] supports one or two players, and a single player is trained by a basic human-machine partner."
+    "en_us": "[Go] For 1–2 players. Solo play adds a basic computer opponent."
   },
   {
     "key": "fimel_card.game.20.weiqi.game.start.text_002",
@@ -49704,7 +49704,7 @@
     "namespace": "weiqi",
     "context": "game/start",
     "zh_cn": "[围棋] 黑方先行。右键交点落子，最后一格按 Q 打开对局菜单。双方连续停一手后确认死活并计分。",
-    "en_us": "[Go] Black goes first. Right-click on the intersection point, and press Q on the last square to open the game menu. After both sides pass consecutively, life and death will be determined and scored."
+    "en_us": "[Go] Black plays first. Right-click on an intersection to play. Hold the last-slot menu and press Q to open it. After two consecutive passes, agree on dead stones and score."
   },
   {
     "key": "fimel_card.game.20.weiqi.game.start_failed.text_001",
@@ -49718,7 +49718,7 @@
     "namespace": "weiqi",
     "context": "game/start_scoring",
     "zh_cn": "[围棋] 计分已暂停棋钟。右键棋子整组标记／取消死子，双方确认后才结算；有争议可恢复对局。面积计分不额外累加提子。",
-    "en_us": "[Go] Scoring has stopped the chess clock. Right-click to mark/cancel the entire set of dead stones. The settlement will be settled after confirmation by both parties. If there is a dispute, the game can be resumed. Area scoring does not accumulate additional captures."
+    "en_us": "[Go] The clock is paused for scoring. Right-click on a stone to toggle its entire group's dead-stone status. Both players must confirm; resume play to resolve disputes. Area scoring does not add captured stones separately."
   },
   {
     "key": "fimel_card.game.20.weiqi.input.invalid.text_001",
@@ -49785,7 +49785,7 @@
     "namespace": "weiqi",
     "context": "rules/player",
     "zh_cn": "落子与提子：",
-    "en_us": " Move and capture: ",
+    "en_us": " Playing and Capturing: ",
     "space_before": true,
     "space_after": true
   },
@@ -49828,7 +49828,7 @@
     "namespace": "weiqi",
     "context": "rules/player",
     "zh_cn": "终局与点目：",
-    "en_us": " Ending and Points: ",
+    "en_us": " Ending and Scoring: ",
     "space_before": true,
     "space_after": true
   },
@@ -49963,7 +49963,7 @@
     "context": "rules/show",
     "kind": "text",
     "zh_cn": "落子与提子：",
-    "en_us": " Move and capture: ",
+    "en_us": " Playing and Capturing: ",
     "space_before": true,
     "space_after": true
   },
@@ -50011,7 +50011,7 @@
     "context": "rules/show",
     "kind": "text",
     "zh_cn": "终局与点目：",
-    "en_us": " Ending and Points: ",
+    "en_us": " Ending and Scoring: ",
     "space_before": true,
     "space_after": true
   },
@@ -50156,21 +50156,21 @@
     "namespace": "weiqi",
     "context": "settings/root",
     "zh_cn": "黑方南侧",
-    "en_us": "South side of Black"
+    "en_us": "Black on the South Side"
   },
   {
     "key": "fimel_card.game.20.weiqi.settings.root.label_004",
     "namespace": "weiqi",
     "context": "settings/root",
     "zh_cn": "黑方西侧",
-    "en_us": "Black's west side"
+    "en_us": "Black on the West Side"
   },
   {
     "key": "fimel_card.game.20.weiqi.settings.root.label_005",
     "namespace": "weiqi",
     "context": "settings/root",
     "zh_cn": "按座位自行选边",
-    "en_us": "Choose your own side by seat"
+    "en_us": "Choose Sides by Seat"
   },
   {
     "key": "fimel_card.game.20.weiqi.settings.root.label_006",
@@ -50233,56 +50233,56 @@
     "namespace": "weiqi",
     "context": "settings/root",
     "zh_cn": "不贴目",
-    "en_us": "Not komi"
+    "en_us": "No Komi"
   },
   {
     "key": "fimel_card.game.20.weiqi.settings.root.label_015",
     "namespace": "weiqi",
     "context": "settings/root",
     "zh_cn": "5½目",
-    "en_us": "5½ mesh"
+    "en_us": "5½ points"
   },
   {
     "key": "fimel_card.game.20.weiqi.settings.root.label_016",
     "namespace": "weiqi",
     "context": "settings/root",
     "zh_cn": "6½目",
-    "en_us": "6½ mesh"
+    "en_us": "6½ points"
   },
   {
     "key": "fimel_card.game.20.weiqi.settings.root.label_017",
     "namespace": "weiqi",
     "context": "settings/root",
     "zh_cn": "7½目",
-    "en_us": "7½ mesh"
+    "en_us": "7½ points"
   },
   {
     "key": "fimel_card.game.20.weiqi.settings.root.label_018",
     "namespace": "weiqi",
     "context": "settings/root",
     "zh_cn": "8½目",
-    "en_us": "8½ mesh"
+    "en_us": "8½ points"
   },
   {
     "key": "fimel_card.game.20.weiqi.settings.root.label_019",
     "namespace": "weiqi",
     "context": "settings/root",
     "zh_cn": "简单",
-    "en_us": "simple"
+    "en_us": "Easy"
   },
   {
     "key": "fimel_card.game.20.weiqi.settings.root.label_020",
     "namespace": "weiqi",
     "context": "settings/root",
     "zh_cn": "普通",
-    "en_us": "Ordinary"
+    "en_us": "Normal"
   },
   {
     "key": "fimel_card.game.20.weiqi.settings.root.label_021",
     "namespace": "weiqi",
     "context": "settings/root",
     "zh_cn": "困难",
-    "en_us": "difficult"
+    "en_us": "Hard"
   },
   {
     "key": "fimel_card.game.20.weiqi.settings.root.label_022",
@@ -50324,7 +50324,7 @@
     "namespace": "weiqi",
     "context": "settings/root",
     "zh_cn": "同点两次确认",
-    "en_us": "Confirm the same point twice"
+    "en_us": "Confirm by Clicking Twice"
   },
   {
     "key": "fimel_card.game.20.weiqi.settings.root.label_028",
@@ -50338,14 +50338,14 @@
     "namespace": "weiqi",
     "context": "settings/root",
     "zh_cn": "棋盘大小\n",
-    "en_us": "board size\n"
+    "en_us": "Board Size\n"
   },
   {
     "key": "fimel_card.game.20.weiqi.settings.root.text_002",
     "namespace": "weiqi",
     "context": "settings/root",
     "zh_cn": "棋盘配色\n",
-    "en_us": "Checkerboard color matching\n"
+    "en_us": "Board Colors\n"
   },
   {
     "key": "fimel_card.game.20.weiqi.settings.root.text_003",
@@ -50359,56 +50359,56 @@
     "namespace": "weiqi",
     "context": "settings/root",
     "zh_cn": "黑白方分配\n",
-    "en_us": "Allocation of black and white squares\n"
+    "en_us": "Side Assignment\n"
   },
   {
     "key": "fimel_card.game.20.weiqi.settings.root.text_005",
     "namespace": "weiqi",
     "context": "settings/root",
     "zh_cn": "每人计时\n",
-    "en_us": "Time per person\n"
+    "en_us": "Time per Player\n"
   },
   {
     "key": "fimel_card.game.20.weiqi.settings.root.text_006",
     "namespace": "weiqi",
     "context": "settings/root",
     "zh_cn": "白方贴目\n",
-    "en_us": "white komi\n"
+    "en_us": "White’s Komi\n"
   },
   {
     "key": "fimel_card.game.20.weiqi.settings.root.text_007",
     "namespace": "weiqi",
     "context": "settings/root",
     "zh_cn": "单人人机难度\n",
-    "en_us": "Single player difficulty\n"
+    "en_us": "Computer Difficulty\n"
   },
   {
     "key": "fimel_card.game.20.weiqi.settings.root.text_008",
     "namespace": "weiqi",
     "context": "settings/root",
     "zh_cn": "棋盘坐标\n",
-    "en_us": "Checkerboard coordinates\n"
+    "en_us": "Board Coordinates\n"
   },
   {
     "key": "fimel_card.game.20.weiqi.settings.root.text_009",
     "namespace": "weiqi",
     "context": "settings/root",
     "zh_cn": "最后一手标记\n",
-    "en_us": "last mark\n"
+    "en_us": "Last Move Marker\n"
   },
   {
     "key": "fimel_card.game.20.weiqi.settings.root.text_010",
     "namespace": "weiqi",
     "context": "settings/root",
     "zh_cn": "右键落子确认\n",
-    "en_us": "right-click move confirmation\n"
+    "en_us": "Right-click Confirmation\n"
   },
   {
     "key": "fimel_card.game.20.weiqi.settings.root.text_011",
     "namespace": "weiqi",
     "context": "settings/root",
     "zh_cn": "查看占地\n",
-    "en_us": "Check the area\n"
+    "en_us": "Area Estimate\n"
   },
   {
     "key": "fimel_card.game.20.weiqi.settings.root_show.text_001",
@@ -50484,7 +50484,7 @@
     "context": "sound/score",
     "kind": "sound",
     "zh_cn": "查看占地",
-    "en_us": "Area counted"
+    "en_us": "Area Estimate"
   },
   {
     "key": "fimel_card.game.20.weiqi.sound.start",
@@ -50543,14 +50543,14 @@
     "namespace": "weiqi",
     "context": "ui/coordinates_13",
     "zh_cn": "行",
-    "en_us": "OK"
+    "en_us": "Row"
   },
   {
     "key": "fimel_card.game.20.weiqi.ui.coordinates_13.text_005",
     "namespace": "weiqi",
     "context": "ui/coordinates_13",
     "zh_cn": "落子",
-    "en_us": "move"
+    "en_us": "Play"
   },
   {
     "key": "fimel_card.game.20.weiqi.ui.coordinates_13.text_006",
@@ -50589,7 +50589,7 @@
     "context": "ui/coordinates_15",
     "kind": "text",
     "zh_cn": "行",
-    "en_us": "OK"
+    "en_us": "Row"
   },
   {
     "key": "fimel_card.game.20.weiqi.ui.coordinates_15.text_005",
@@ -50597,7 +50597,7 @@
     "context": "ui/coordinates_15",
     "kind": "text",
     "zh_cn": "落子",
-    "en_us": "move"
+    "en_us": "Play"
   },
   {
     "key": "fimel_card.game.20.weiqi.ui.coordinates_15.text_006",
@@ -50637,7 +50637,7 @@
     "context": "ui/coordinates_19",
     "kind": "text",
     "zh_cn": "行",
-    "en_us": "OK"
+    "en_us": "Row"
   },
   {
     "key": "fimel_card.game.20.weiqi.ui.coordinates_19.text_005",
@@ -50645,7 +50645,7 @@
     "context": "ui/coordinates_19",
     "kind": "text",
     "zh_cn": "落子",
-    "en_us": "move"
+    "en_us": "Play"
   },
   {
     "key": "fimel_card.game.20.weiqi.ui.coordinates_19.text_006",
@@ -50667,42 +50667,42 @@
     "namespace": "weiqi",
     "context": "ui/open",
     "zh_cn": "坐标落子",
-    "en_us": "coordinate position"
+    "en_us": "Play by Coordinates"
   },
   {
     "key": "fimel_card.game.20.weiqi.ui.open.label_003",
     "namespace": "weiqi",
     "context": "ui/open",
     "zh_cn": "查看占地",
-    "en_us": "Check the area"
+    "en_us": "Area Estimate"
   },
   {
     "key": "fimel_card.game.20.weiqi.ui.open.label_004",
     "namespace": "weiqi",
     "context": "ui/open",
     "zh_cn": "关闭占地",
-    "en_us": "closed land"
+    "en_us": "Hide Area Estimate"
   },
   {
     "key": "fimel_card.game.20.weiqi.ui.open.label_005",
     "namespace": "weiqi",
     "context": "ui/open",
     "zh_cn": "申请悔棋",
-    "en_us": "Apply for regret"
+    "en_us": "Request Takeback"
   },
   {
     "key": "fimel_card.game.20.weiqi.ui.open.label_006",
     "namespace": "weiqi",
     "context": "ui/open",
     "zh_cn": "同意悔棋",
-    "en_us": "Agree to regret the move"
+    "en_us": "Accept Takeback"
   },
   {
     "key": "fimel_card.game.20.weiqi.ui.open.label_007",
     "namespace": "weiqi",
     "context": "ui/open",
     "zh_cn": "拒绝悔棋",
-    "en_us": "refuse to regret"
+    "en_us": "Decline Takeback"
   },
   {
     "key": "fimel_card.game.20.weiqi.ui.open.label_008",
@@ -50716,35 +50716,35 @@
     "namespace": "weiqi",
     "context": "ui/open",
     "zh_cn": "确认点目",
-    "en_us": "Confirmation point"
+    "en_us": "Confirm Score"
   },
   {
     "key": "fimel_card.game.20.weiqi.ui.open.label_010",
     "namespace": "weiqi",
     "context": "ui/open",
     "zh_cn": "继续下棋",
-    "en_us": "continue playing chess"
+    "en_us": "Resume Play"
   },
   {
     "key": "fimel_card.game.20.weiqi.ui.open.label_011",
     "namespace": "weiqi",
     "context": "ui/open",
     "zh_cn": "逐手复盘",
-    "en_us": "Hand-by-hand review"
+    "en_us": "Review Moves"
   },
   {
     "key": "fimel_card.game.20.weiqi.ui.open.label_012",
     "namespace": "weiqi",
     "context": "ui/open",
     "zh_cn": "最初棋面",
-    "en_us": "initial chess board"
+    "en_us": "Starting Position"
   },
   {
     "key": "fimel_card.game.20.weiqi.ui.open.label_013",
     "namespace": "weiqi",
     "context": "ui/open",
     "zh_cn": "上一手",
-    "en_us": "Last hand"
+    "en_us": "Previous Move"
   },
   {
     "key": "fimel_card.game.20.weiqi.ui.open.label_014",
@@ -50758,7 +50758,7 @@
     "namespace": "weiqi",
     "context": "ui/open",
     "zh_cn": "终局棋面",
-    "en_us": "final chess board"
+    "en_us": "Final Position"
   },
   {
     "key": "fimel_card.game.20.weiqi.ui.open.label_016",
@@ -50779,7 +50779,7 @@
     "namespace": "weiqi",
     "context": "ui/open",
     "zh_cn": "退出复盘",
-    "en_us": "Exit review"
+    "en_us": "Exit Review"
   },
   {
     "key": "fimel_card.game.20.weiqi.ui.open.label_019",
@@ -50793,28 +50793,28 @@
     "namespace": "weiqi",
     "context": "ui/open",
     "zh_cn": "等待对手行棋。",
-    "en_us": "Wait for your opponent to make a move."
+    "en_us": "Waiting for your opponent to move."
   },
   {
     "key": "fimel_card.game.20.weiqi.ui.open.value_002",
     "namespace": "weiqi",
     "context": "ui/open",
     "zh_cn": "轮到你行棋。",
-    "en_us": "It's your turn to play chess."
+    "en_us": "Your turn to move."
   },
   {
     "key": "fimel_card.game.20.weiqi.ui.open.value_003",
     "namespace": "weiqi",
     "context": "ui/open",
     "zh_cn": "落子动画中。",
-    "en_us": "The falling animation is in progress."
+    "en_us": "Move animation in progress."
   },
   {
     "key": "fimel_card.game.20.weiqi.ui.open.value_004",
     "namespace": "weiqi",
     "context": "ui/open",
     "zh_cn": "终局点目：请标记死子并确认。",
-    "en_us": "End point: Please mark dead stones and confirm."
+    "en_us": "Scoring: mark dead stones, then confirm."
   },
   {
     "key": "fimel_card.game.20.weiqi.ui.open.value_005",
@@ -50828,28 +50828,28 @@
     "namespace": "weiqi",
     "context": "ui/open",
     "zh_cn": "终局保留：可开始逐手复盘。",
-    "en_us": "Final game reserved: you can start a hand-by-hand review."
+    "en_us": "Final position preserved. You can review the game move by move."
   },
   {
     "key": "fimel_card.game.20.weiqi.ui.open.value_007",
     "namespace": "weiqi",
     "context": "ui/open",
     "zh_cn": "复盘中：只读回看，不改终局记录。",
-    "en_us": "Replaying: Only read and replay, the final record will not be changed."
+    "en_us": "Reviewing the game. The recorded result is unchanged."
   },
   {
     "key": "fimel_card.game.20.weiqi.ui.open.value_008",
     "namespace": "weiqi",
     "context": "ui/open",
     "zh_cn": "已申请悔棋，等待对手回应。",
-    "en_us": "A request has been made to regret the move and is waiting for the opponent's response."
+    "en_us": "Takeback requested. Waiting for your opponent."
   },
   {
     "key": "fimel_card.game.20.weiqi.ui.open.value_009",
     "namespace": "weiqi",
     "context": "ui/open",
     "zh_cn": "对手申请悔棋。",
-    "en_us": "The opponent applies to regret the move."
+    "en_us": "Your opponent requests a takeback."
   },
   {
     "key": "fimel_card.game.20.weiqi.ui.open.value_010",
@@ -50870,21 +50870,21 @@
     "namespace": "weiqi",
     "context": "ui/resign",
     "zh_cn": "确认认输",
-    "en_us": "confirm defeat"
+    "en_us": "Confirm Resignation"
   },
   {
     "key": "fimel_card.game.20.weiqi.ui.resign.value_001",
     "namespace": "weiqi",
     "context": "ui/resign",
     "zh_cn": "确认认输？",
-    "en_us": "Confirm to admit defeat?"
+    "en_us": "Resign?"
   },
   {
     "key": "fimel_card.game.20.weiqi.ui.scoreline.text_001",
     "namespace": "weiqi",
     "context": "ui/scoreline",
     "zh_cn": "$(area_title)：黑$(barea) / 白$(warea)\n空地 黑$(bterrit) / 白$(wterrit) · 未定/公气$(neutral)\n含贴目得分：黑$(bscore_label) / 白$(wscore_label)\n复盘手数：$(review)",
-    "en_us": "$(area_title): black $(barea) / white $(warea)\nOpen space black $(bterrit) / white $(wterrit) · Undecided/public air $(neutral)\nWith komi score: black $(bscore_label) / white $(wscore_label)\nReview lot size: $(review)"
+    "en_us": "$(area_title): Black $(barea) / White $(warea)\nTerritory: Black $(bterrit) / White $(wterrit) · Unsettled/neutral $(neutral)\nScore including komi: Black $(bscore_label) / White $(wscore_label)\nReview move: $(review)"
   },
   {
     "key": "fimel_card.game.20.weiqi.ui.show.text_001",
@@ -50905,7 +50905,7 @@
     "namespace": "weiqi",
     "context": "ui/show",
     "zh_cn": "行棋：$(turn) · 第$(moves)手\n提子：黑$(bcap) / 白$(wcap)\n白方贴目：$(komi_label)目",
-    "en_us": "Move: $(turn) · Move $(moves)\n capture: black $(bcap) / white $(wcap)\nWhite komi: $(komi_label)"
+    "en_us": "To move: $(turn) · Move $(moves)\nCaptures: Black $(bcap) / White $(wcap)\nWhite’s komi: $(komi_label) points"
   },
   {
     "key": "fimel_card.game.20.weiqi.ui.show.text_004",
@@ -50951,35 +50951,35 @@
     "namespace": "weiqi",
     "context": "ui/summary",
     "zh_cn": "占地尚未查看；估算未判断死活，未定空点不计入。",
-    "en_us": "The land area has not yet been inspected; the estimate has not determined whether it is alive or dead, and undetermined empty spots will not be included."
+    "en_us": "Area estimate not shown. Estimates do not determine life and death or count unsettled empty points."
   },
   {
     "key": "fimel_card.game.20.weiqi.ui.summary.value_002",
     "namespace": "weiqi",
     "context": "ui/summary",
     "zh_cn": "暂计占地",
-    "en_us": "Temporary land area"
+    "en_us": "Estimated Area"
   },
   {
     "key": "fimel_card.game.20.weiqi.ui.summary.value_003",
     "namespace": "weiqi",
     "context": "ui/summary",
     "zh_cn": "当前显示保守占地估算，未判断死活；未定空点不计入，标记同步于本桌棋盘。",
-    "en_us": "The current display shows a conservative estimate of the land area, and no life or death judgment has been made; undetermined empty points are not included, and the marks are synchronized with the board of this table."
+    "en_us": "Showing a conservative area estimate on this table’s board. It does not determine life and death or count unsettled empty points."
   },
   {
     "key": "fimel_card.game.20.weiqi.ui.summary.value_004",
     "namespace": "weiqi",
     "context": "ui/summary",
     "zh_cn": "右键棋子，整组标记死子或恢复。双方确认后结算；有分歧可继续下棋。",
-    "en_us": "Right-click a stone, mark the entire group as dead stones or restore them. The settlement will be settled after confirmation by both parties; if there is any disagreement, you can continue playing chess."
+    "en_us": "Right-click on a stone to mark or restore its entire group. Both players must confirm to score; resume play if you disagree."
   },
   {
     "key": "fimel_card.game.20.weiqi.ui.summary.value_005",
     "namespace": "weiqi",
     "context": "ui/summary",
     "zh_cn": "终局面积",
-    "en_us": "final area"
+    "en_us": "Final Area"
   },
   {
     "key": "fimel_card.game.20.weiqi.ui.summary.value_006",
@@ -52265,7 +52265,7 @@
     "namespace": "catan",
     "context": "game/illegal",
     "zh_cn": "你不在本局的参与名单中。",
-    "en_us": "You are not on the participating list of this bureau."
+    "en_us": "You are not a player in this match."
   },
   {
     "key": "fimel_card.game.21.catan.game.illegal.value_004",
@@ -52949,7 +52949,7 @@
     "namespace": "catan",
     "context": "rules/panel",
     "zh_cn": "本人回合先掷两骰；所有玩家按数字生产，村庄 1 张、城市 2 张。强盗地块停产。掷出 7 时，超过 7 张资源者须弃掉一半（向下取整），随后当前玩家移动强盗并偷一张相邻对手的随机资源。",
-    "en_us": " On my turn, I roll two dice first; all players produce according to numbers, 1 for settlement and 2 for city. The robber plot is discontinued. When a 7 is rolled, those with more than 7 resources must discard half (rounded down), and then the current player moves the robber and steals a random resource from an adjacent opponent.",
+    "en_us": " Start your turn by rolling two dice. All players receive resources from matching numbers: one per settlement and two per city. The robber blocks production on its hex. On a 7, anyone holding more than seven resource cards discards half, rounded down; the active player then moves the robber and steals one random resource from an adjacent opponent.",
     "space_before": true
   },
   {

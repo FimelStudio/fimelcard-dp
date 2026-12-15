@@ -1,6 +1,6 @@
 # Fimel Card 26.2
 
-Minecraft Java 26.2 多人卡牌桌游数据包。作者：歪浪Ylong、水晶Cesmos、橙子炒面包。
+Minecraft Java 26.2 多人棋牌桌游数据包。作者：歪浪Ylong、水晶Cesmos、橙子炒面包。
 
 [简体中文](README.md) | [English](README.en.md) | [日本語](README.ja.md)
 

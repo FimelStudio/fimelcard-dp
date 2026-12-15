@@ -147,7 +147,7 @@ INPUT_PATTERNS = (
 def input_mentions(value):
     """Identify controls, excluding the Queen rank and fixed debug shortcuts."""
     ranks = [(m.start(), m.end()) for m in re.finditer(
-        r'(?:黑桃|红桃|红心|梅花|方块|[♠♥♣♦])Q|(?:10|[AJQK])(?:[、，, /]+(?:10|[AJQK]))+', value)]
+        r'(?:黑桃|红桃|红心|梅花|方块|[♠♥♣♦])Q|(?:单张|对子|三张|炸弹)\s+Q\b|(?:10|[AJQK])(?:[、，, /]+(?:10|[AJQK]))+', value)]
     found = []
     for binding, pattern in INPUT_PATTERNS:
         for match in re.finditer(pattern, value, flags=re.I if binding not in ('key.drop','key.swapOffhand') else 0):
