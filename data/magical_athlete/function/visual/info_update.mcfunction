@@ -1,6 +1,7 @@
 execute unless score @s ct_state matches 1 run return 0
 function magical_athlete:visual/context
-data modify storage magical_athlete:visual info set value {text:"胡闹运动会",color:"gold",extra:[]}
+# 原中文：["胡闹运动会"]
+data modify storage magical_athlete:visual info set value {"translate":"fimel_card.game.23.magical_athlete.visual.info_update.text_001","fallback":"胡闹运动会",color:"gold",extra:[]}
 function magical_athlete:visual/info_round with entity @s data.magical_athlete
 scoreboard players set #info_actor ma_ctx 0
 execute if score @s ma_state matches 1 run scoreboard players operation #info_actor ma_ctx = @s ma_turn

@@ -1,7 +1,8 @@
 # 任意参赛者离线都会破坏四人传牌顺序，因此直接结束本场并让牌桌回到大厅
 function fast_card:log {text:"检测到参赛玩家离线，结束当前Fast Card游戏"}
 scoreboard players operation #ctx_id fc_ctx = @s fc_id
-execute as @a[tag=fc.player] if score @s fc_id = #ctx_id fc_ctx run tellraw @s [{text:'[Fast Card] ',color:'gold'},{text:'有玩家离线，本场游戏已结束。',color:'red'}]
+# 原中文：["有玩家离线，本场游戏已结束。"]
+execute as @a[tag=fc.player] if score @s fc_id = #ctx_id fc_ctx run tellraw @s [{text:'[Fast Card] ',color:'gold'},{"translate":"fimel_card.game.01.fast_card.game.player_left.text_002","fallback":"有玩家离线，本场游戏已结束。",color:'red'}]
 
 function fast_card:transition/cleanup
 execute as @a[tag=fc.player] if score @s fc_id = #ctx_id fc_ctx run function fast_card:player/clear_state

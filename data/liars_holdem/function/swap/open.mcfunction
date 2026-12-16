@@ -47,7 +47,8 @@ data modify storage liars_holdem:dialog public2 set value {text:"",font:"card:ca
 data modify storage liars_holdem:dialog public3 set value {text:"",font:"card:card",color:"white",shadow_color:0}
 data modify storage liars_holdem:dialog public4 set value {text:"",font:"card:card",color:"white",shadow_color:0}
 data modify storage liars_holdem:dialog public5 set value {text:"",font:"card:card",color:"white",shadow_color:0}
-data modify storage liars_holdem:dialog public_empty set value {text:"尚无已翻开的公共牌",color:"dark_gray"}
+# 原中文：["尚无已翻开的公共牌"]
+data modify storage liars_holdem:dialog public_empty set value {"translate":"fimel_card.game.02.liars_holdem.swap.open.text_001","fallback":"尚无已翻开的公共牌",color:"dark_gray"}
 scoreboard players set #swap_public_count lh_ctx 0
 execute as @e[type=minecraft:item_display,tag=lh.community,scores={lh_slot=1,lh_flipped=1}] if score @s lh_id = #ctx_id lh_ctx run function liars_holdem:swap/load_public {key:"public1"}
 execute as @e[type=minecraft:item_display,tag=lh.community,scores={lh_slot=2,lh_flipped=1}] if score @s lh_id = #ctx_id lh_ctx run function liars_holdem:swap/load_public {key:"public2"}

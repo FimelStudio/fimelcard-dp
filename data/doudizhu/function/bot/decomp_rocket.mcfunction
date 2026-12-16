@@ -1,0 +1,3 @@
+scoreboard players add #p_groups dd_ctx 1
+scoreboard players set #p16 dd_ctx 0
+scoreboard players set #p17 dd_ctx 0

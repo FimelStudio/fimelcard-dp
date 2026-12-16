@@ -4,4 +4,5 @@ execute unless score #prediction_choice dd_ctx matches 1..8 run return 0
 scoreboard players operation @s dd_prediction = #prediction_choice dd_ctx
 function doudizhu:predict/clear
 dialog clear @s
-tellraw @s {text:"预测已提交。",color:"green"}
+# 原中文：["预测已提交。"]
+tellraw @s {"translate":"fimel_card.game.10.doudizhu.predict.submit.text_001","fallback":"预测已提交。",color:"green"}

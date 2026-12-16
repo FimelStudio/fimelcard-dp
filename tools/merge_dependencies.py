@@ -294,6 +294,10 @@ scoreboard players reset @s fbt_external
 tag @s remove fimel.bt_paused
 """)
     code = stage / "data/fimel_title/function/code"
+    new_part = code.parent / 'new_part.mcfunction'
+    empty_extra_guard = 'execute if data storage fimel_title:io text.extra unless data storage fimel_title:io text.extra[0] run data remove storage fimel_title:io text.extra'
+    if new_part.is_file() and empty_extra_guard not in read_text(new_part):
+        write_text(new_part, '# 26.2：空手牌不能输出空 extra 列表。\n' + empty_extra_guard + '\n' + read_text(new_part))
     original = read_text(code / "tick.mcfunction")
     write_text(code / "tick.mcfunction", "# 离线玩家重连时补做旧版面板迁移；新安装世界不读取外部状态。\nexecute if score #legacy fv_ctx matches 1 as @a[tag=ct.player,tag=!fimel.vendor_migrated] run function fimel_vendor:migrate_player\n# 本包退出界面后恢复外部 BetterTitle 的面板。\nexecute as @a[tag=fimel.bt_paused] unless score @s fbt_panel matches 1.. run function fimel_vendor:hud/release\n" + original)
     original = read_text(code / "player_tick.mcfunction")

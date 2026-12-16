@@ -1,5 +1,6 @@
 # 当前执行者为本桌控制器；将文本固化到面板，避免跨桌共享storage造成串内容。
-data modify storage fimel_title:io text set value [{text:'电报提示 ① ',color:'gold'}]
+# 原中文：["电报提示 ① "]
+data modify storage fimel_title:io text set value [{"translate":"fimel_card.game.06.decrypto.title.append_clues.text_001","fallback":"电报提示 ① ",color:'gold'}]
 data modify storage fimel_title:io text append from entity @s data.decrypto.active_clues.1
 data modify storage fimel_title:io text append value {text:'  ② ',color:'gold'}
 data modify storage fimel_title:io text append from entity @s data.decrypto.active_clues.2

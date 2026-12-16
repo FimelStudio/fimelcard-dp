@@ -1,4 +1,6 @@
 """生成完整卸载清单与运行护栏。新增资源后最后运行本工具；不读取玩家存档。"""
+from i18n import read_text as i18n_read_text
+from i18n import write_text as i18n_write_text, write_bytes as i18n_write_bytes
 from pathlib import Path
 import json
 import re
@@ -14,18 +16,22 @@ END='# uninstall-guard: end'
 def write(path,body):
     path.parent.mkdir(parents=True,exist_ok=True)
     if not isinstance(body,str):body='\n'.join(body)
-    path.write_bytes((body.rstrip()+'\n').encode('utf-8'))
+    i18n_write_bytes(path, (body.rstrip()+'\n').encode('utf-8'))
 
 
 def put(name,body):write(ROOT/(name+'.mcfunction'),body)
 
 
 def inventory():
-    objectives=set();storages=set();tags=set();items=set();schedules=set();sounds=set()
+    objectives=set();storages=set();tags=set();items=set();schedules=set();sounds=set();stopwatches=set()
     namespaces={p.name for p in DATA.iterdir() if p.is_dir()}-{'minecraft'}
     for p in DATA.rglob('*.mcfunction'):
         if p.is_relative_to(ROOT) or p==DATA/'cardtable/function/admin/uninstall.mcfunction':continue
-        text=p.read_text(encoding='utf-8-sig')
+        text=i18n_read_text(p, encoding='utf-8-sig')
+        if text.startswith('# fimel:shared-v1\n'):
+            if p.parent.name=='_compact':continue
+            from compact_game_functions import expand
+            text=expand(p,text)
         text='\n'.join(line for line in text.splitlines() if not line.lstrip().startswith('#'))
         objectives.update(o for o in re.findall(r'\bscoreboard objectives add\s+([^\s]+)',text) if '$(' not in o)
         storages.update(s for s in re.findall(r'\bstorage\s+([a-z0-9_.-]+:[a-z0-9_./-]+)',text) if s.split(':')[0] in namespaces)
@@ -34,8 +40,9 @@ def inventory():
         # 物品按专属 custom_data 根键识别，不按纸张、羊毛等原版物品类型清空。
         items.update(re.findall(r'minecraft:custom_data[=~]\{([a-zA-Z0-9_]+):',text))
         schedules.update(re.findall(r'\bschedule function\s+([#a-z0-9_.:/-]+)',text))
+        stopwatches.update(s for s in re.findall(r'\bstopwatch\s+(?:create|restart|query|remove)\s+([a-z0-9_.-]+:[a-z0-9_./-]+)',text) if s.split(':')[0] in namespaces)
         sounds.update(s for s in re.findall(r'\b(?:play|stop)sound\s+(?:@[^\s]+\s+\*\s+)?((?:card|[a-z_]+):[a-z0-9_./-]+)',text) if not s.startswith('minecraft:'))
-    prefixes=('ct.','fc.','lh.','hb.','ab.','bw.','dc.','cp.','wq.','sk.','dd.','un.','ch.','xq.','gm.','ac.','av.','ll.','gd.','go.','it.','ca.','sp.','ma.','fimel.')
+    prefixes=('ct.','fc.','lh.','hb.','ab.','bw.','dc.','cp.','wq.','sk.','dd.','un.','ch.','xq.','gm.','ac.','av.','ll.','gd.','go.','it.','ca.','sp.','ma.','sgs.','fimel.')
     tags={t for t in tags if t.startswith(prefixes)}-{'ct.uninstall_pending'}
     storages.discard(STATE)
     storages.add('cardtable:installation')
@@ -43,24 +50,24 @@ def inventory():
     objectives.update(('dc_sd','dc_sform'))
     manifest=PACK/'tools/uninstall_manifest.json'
     if manifest.exists():
-        previous=json.loads(manifest.read_text(encoding='utf-8'))
+        previous=json.loads(i18n_read_text(manifest, encoding='utf-8'))
         for key,values in [('objectives',objectives),('storages',storages),('tags',tags),
-                           ('item_roots',items),('schedules',schedules),('sounds',sounds)]:
+                           ('item_roots',items),('schedules',schedules),('sounds',sounds),('stopwatches',stopwatches)]:
             values.update(previous.get(key,[]))
     advancements=sorted(p.relative_to(DATA).parts[0]+':'+p.relative_to(DATA).relative_to(p.relative_to(DATA).parts[0]+'/advancement').with_suffix('').as_posix() for p in DATA.glob('*/advancement/**/*.json'))
     return {'objectives':sorted(objectives),'storages':sorted(storages),'tags':sorted(tags),
-            'item_roots':sorted(items),'schedules':sorted(schedules),'sounds':sorted(sounds),'advancements':advancements}
+            'item_roots':sorted(items),'schedules':sorted(schedules),'sounds':sorted(sounds),'stopwatches':sorted(stopwatches),'advancements':advancements}
 
 
 def guards():
     roles={}
     for kind in ('load','tick'):
-        values=json.loads((DATA/f'minecraft/tags/function/{kind}.json').read_text(encoding='utf-8'))['values']
+        values=json.loads(i18n_read_text(DATA/f'minecraft/tags/function/{kind}.json', encoding='utf-8'))['values']
         for value in values:
             name=value if isinstance(value,str) else value['id']
             roles.setdefault(name,set()).add(kind)
     for p in DATA.glob('*/advancement/**/*.json'):
-        body=json.loads(p.read_text(encoding='utf-8'))
+        body=json.loads(i18n_read_text(p, encoding='utf-8'))
         name=body.get('rewards',{}).get('function')
         if name:roles.setdefault(name,set()).add('event')
         enabled={'condition':'minecraft:value_check','value':{'type':'minecraft:score','target':{'type':'minecraft:fixed','name':'#version'},'score':'ct_ctx'},'range':{'min':1}}
@@ -73,20 +80,20 @@ def guards():
         write(p,json.dumps(body,ensure_ascii=False,indent=2))
     for name,kinds in roles.items():
         ns,leaf=name.split(':');p=DATA/ns/'function'/(leaf+'.mcfunction')
-        text=p.read_text(encoding='utf-8-sig')
+        text=i18n_read_text(p, encoding='utf-8-sig')
         text=re.sub(re.escape(BEGIN)+r'\n.*?\n'+re.escape(END)+r'\n?','',text,flags=re.S)
         lines=[BEGIN,f'execute if data storage {STATE} active run return 0']
         if kinds-{'load'}:lines+=['execute unless score #version ct_ctx matches 1.. run return 0']
         write(p,[*lines,END,text.lstrip()])
     # 卸载期间 tick advancement 可能被原版再次标为完成，安装时重新分配玩家编号。
     p=DATA/'fimel_vendor/function/load.mcfunction'
-    text=p.read_text(encoding='utf-8')
+    text=i18n_read_text(p, encoding='utf-8')
     line='advancement revoke @a only fimel_anim_text:player.count'
     if line not in text:write(p,text+'\n'+line)
     # 记录内置库强加载前的状态，仅撤销确实由本包新建的强加载。
     for name in ('fimel_anim_text:_initialize_/load','fimel_title:code/load'):
         ns,leaf=name.split(':');p=DATA/ns/'function'/(leaf+'.mcfunction')
-        lines=p.read_text(encoding='utf-8').splitlines();result=[]
+        lines=i18n_read_text(p, encoding='utf-8').splitlines();result=[]
         for line in lines:
             if line.startswith('function cardtable:uninstall/remember_chunk '):continue
             if line=='forceload add 1 1':result+=['function cardtable:uninstall/remember_chunk {x:1,z:1}']
@@ -196,6 +203,7 @@ def build():
     put('storage_remove_double','$data remove storage $(id) "$(key)"')
     put('finish',[
         'function cardtable:uninstall/cancel_schedules',
+        *[f'stopwatch remove {identifier}' for identifier in m['stopwatches']],
         'kill @e[type=minecraft:item_display,tag=ct.uninstall_resolver]',
         'function cardtable:uninstall/release_chunks',
         f'execute in minecraft:overworld if data storage {STATE} {{helper_existed:0b}} run forceload remove 0 0',

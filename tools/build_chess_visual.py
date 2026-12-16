@@ -5,6 +5,7 @@ models in resourcepack/.source/chess make rebuilding independent of NyaaWorks.
 All world positions are relative to the cardtable controller.
 """
 from __future__ import annotations
+from i18n import read_text as i18n_read_text
 from build_table_pause_guards import write_guarded
 
 import copy
@@ -73,7 +74,7 @@ def square_position(square, capacity, orient):
 
 def hit_dimensions(piece, capacity):
     """Return a narrow hitbox covering every transformed source-model corner."""
-    model = json.loads((SOURCE / "nyaaworks" / f"chess_white_{PIECES[abs(piece)]}.json").read_text(encoding="utf-8"))
+    model = json.loads(i18n_read_text(SOURCE / "nyaaworks" / f"chess_white_{PIECES[abs(piece)]}.json", encoding="utf-8"))
     points = []
     for element in model["elements"]:
         for corner in itertools.product(*zip(element["from"], element["to"])):
@@ -100,9 +101,9 @@ def export_resourcepack():
             original_name = f"chess_{side}_{piece}.json"
             preserved = SOURCE / "nyaaworks" / original_name
             if preserved.exists():
-                model_text = preserved.read_text(encoding="utf-8")
+                model_text = i18n_read_text(preserved, encoding="utf-8")
             else:
-                model_text = (UPSTREAM / original_name).read_text(encoding="utf-8")
+                model_text = i18n_read_text(UPSTREAM / original_name, encoding="utf-8")
                 text_file(preserved, model_text)
             original = json.loads(model_text)
             manifest["models"].append({"file": original_name, "sha256": hashlib.sha256(model_text.encode("utf-8")).hexdigest(), "original_textures": original.get("textures", {})})

@@ -1,1 +1,2 @@
-$tellraw @a[tag=ma.audience] [{text:"[胡闹运动会] 请 ",color:"gold"},{nbt:"data.magical_athlete.p$(owner).name",entity:"@s",interpret:true},{text:" 使用快捷栏行动选项，按Q确认。",color:"yellow"}]
+# 原中文：["[胡闹运动会] 请 "," 使用快捷栏行动选项，按Q确认。"]
+$tellraw @a[tag=ma.audience] [{"translate":"fimel_card.game.23.magical_athlete.direct.chat_pending.text_001","fallback":"[胡闹运动会] 请 ",color:"gold"},{nbt:"data.magical_athlete.p$(owner).name",entity:"@s",interpret:true},{"translate":"fimel_card.game.23.magical_athlete.direct.chat_pending.text_002","fallback":" 使用快捷栏行动选项，按%1$s确认。","with":[{"keybind":"key.drop"}],color:"yellow"}]

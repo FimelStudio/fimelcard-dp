@@ -23,6 +23,8 @@ class Suite(Base):
         for seat in (1, 3):
             lines += [f'execute positioned {8 if table==101 else 40} 64 8 summon minecraft:armor_stand run function love_letter_test:player {{table:{table},seat:{seat}}}',
                       f'tag {player(seat,table)} add {pre}.player']
+            if game==24:
+                lines += [f'execute as {player(seat,table)} at @s run function love_letter_test:sgs_member']
         return lines + [f'execute as {C if table==101 else D} at @s run function cardtable:session/start']
 
     def call(self, name, table=101):
@@ -32,6 +34,13 @@ class Suite(Base):
         return ['function cardtable:session/pre_tick']
 
     def build(self):
+        self.file('sgs_member',[
+            'summon minecraft:marker ~ ~ ~ {Tags:["ts.fixture","sgs.part","ts.new_member"],data:{sgs:{}}}',
+            'scoreboard players operation @e[tag=ts.new_member,limit=1] ct_id = @s ct_id',
+            'scoreboard players set @e[tag=ts.new_member,limit=1] sgs_alive 1',
+            'data modify entity @e[tag=ts.new_member,limit=1] data.sgs.uuid set from entity @s UUID',
+            'tag @e[tag=ts.new_member] remove ts.new_member',
+        ])
         self.file('reset', ['kill @e[tag=ts.fixture]', 'kill @e[tag=ct.part]', 'tag @e[tag=ts.player] remove ct.player'])
         self.file('table', '''
 tag @s add ts.fixture
@@ -165,9 +174,13 @@ data merge entity @s {Item:{id:"minecraft:paper",count:1},Motion:[0.1d,0.1d,0.1d
 def fixture_hook(target):
     # 只桥接在线选择器；骑乘/传送保留实际执行；其他生产逻辑完整载入。
     paths = list((target/'data/cardtable/function').rglob('*.mcfunction'))
+    paths += list((target/'data/sanguosha/function/session').glob('*.mcfunction'))
     for namespace,_ in GAMES:
         paths += list((target/f'data/{namespace}/function/player').rglob('clear*.mcfunction'))
     for p in paths:
+        # Uninstall is not exercised here. Keep its player-only advancement
+        # commands intact instead of rewriting them to armor-stand selectors.
+        if p.parent.name=='uninstall' or p.stem=='uninstall':continue
         text = p.read_text(encoding='utf-8')
         text = re.sub(r'@a\[', '@e[tag=ts.player,tag=ts.online,',text)
         text = re.sub(r'@a(?![a-z_\[])','@e[tag=ts.player,tag=ts.online]',text)

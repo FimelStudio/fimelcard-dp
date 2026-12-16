@@ -12,7 +12,7 @@ execute if score #played_color hb_ctx matches 6 run scoreboard players operation
 
 execute as @e[tag=hb.chosen,limit=1] run function hanabi:card/load_definition
 function hanabi:player/tag_audience
-function hanabi:message/play_success with storage hanabi:card def
+function cardtable:i18n/call {"fn":"hanabi:message/play_success","source":"storage","target":"hanabi:card","path":"def","prefix":"def.","label":0,"line_count":0,"count_text":0,"name":1,"estimate_note":0}
 # 使用 SK Firework 发射与本次成功接牌颜色一致的烟花；完成数字5时自动升级效果。
 execute positioned ~ ~0.35 ~ run function hanabi:firework/success
 function hanabi:log {text:"合法出牌成功，更新烟花堆并尝试补牌"}

@@ -19,7 +19,8 @@ execute if entity @s[tag=lh.turn,scores={lh_alive=1,lh_fold=0,lh_swap=1,lh_swap_
 execute if entity @s[tag=lh.turn,scores={lh_alive=1,lh_fold=0,lh_swap=1,lh_swap_pending=0}] if entity @e[tag=lh.action_controller,scores={lh_state=9},limit=1] run scoreboard players set #swap_valid lh_ctx 1
 
 execute unless score #swap_valid lh_ctx matches 1 as @e[tag=lh.dropped_owned,sort=nearest,limit=1] run function liars_holdem:action/return_card
-execute unless score #swap_valid lh_ctx matches 1 run tellraw @s [{text:'[赌命德州扑克] ',color:'red'},{text:'现在没有可用换牌机会，手牌已退回。',color:'yellow'}]
+# 原中文：["[赌命德州扑克] ","现在没有可用换牌机会，手牌已退回。"]
+execute unless score #swap_valid lh_ctx matches 1 run tellraw @s [{"translate":"fimel_card.game.02.liars_holdem.action.drop_card.text_002","fallback":"[赌命德州扑克] ",color:'red'},{"translate":"fimel_card.game.02.liars_holdem.action.drop_card.text_001","fallback":"现在没有可用换牌机会，手牌已退回。",color:'yellow'}]
 execute unless score #swap_valid lh_ctx matches 1 run tag @s remove lh.swap_actor
 execute unless score #swap_valid lh_ctx matches 1 run tag @e[tag=lh.action_controller] remove lh.action_controller
 execute unless score #swap_valid lh_ctx matches 1 run tag @e[tag=lh.dropped_owned] remove lh.dropped_owned

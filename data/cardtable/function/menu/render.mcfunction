@@ -2,7 +2,7 @@
 scoreboard players operation #ctx_id ct_ctx = @s ct_id
 execute as @e[tag=ct.menu] if score @s ct_id = #ctx_id ct_ctx run kill @s
 # 旧版本或外部修改留下的异常编号回退到首个已注册游戏，不显示“未注册游戏”。
-execute unless score @s ct_game matches 1..23 run scoreboard players set @s ct_game 1
+execute unless score @s ct_game matches 1..24 run scoreboard players set @s ct_game 1
 
 # 菜单由文字展示实体负责显示，由同位置的交互实体负责点击
 # 26.2的text_display不可在世界内被选取，文本click_event不能替代此点击层
@@ -30,15 +30,19 @@ execute if score @s ct_game matches 19 run function cardtable:menu/game_name_ito
 execute if score @s ct_game matches 21 run function cardtable:menu/game_name_catan
 execute if score @s ct_game matches 22 run function cardtable:menu/game_name_splendor
 execute if score @s ct_game matches 23 run function cardtable:menu/game_name_magical_athlete
+execute if score @s ct_game matches 24 run function cardtable:menu/game_name_sanguosha
 execute unless score @s ct_capacity matches 4 unless score @s ct_capacity matches 8 run scoreboard players set @s ct_capacity 4
 execute store result storage cardtable:menu people int 1 run scoreboard players get @s ct_joined
 execute store result storage cardtable:menu capacity int 1 run scoreboard players get @s ct_capacity
 function cardtable:menu/people with storage cardtable:menu
-summon minecraft:text_display ~ ~2.30 ~ {data:{cardtable:{new_ui:1b}},text:[{text:'◀',color:'yellow'},{text:' 切换游戏 ',color:'aqua'},{text:'▶',color:'yellow'}],billboard:'vertical',alignment:'center',line_width:200,background:0,shadow:1b,see_through:0b,view_range:24f,brightness:{block:15,sky:15}}
+# 原中文：[" 切换游戏 "]
+summon minecraft:text_display ~ ~2.30 ~ {data:{cardtable:{new_ui:1b}},text:[{text:'◀',color:'yellow'},{"translate":"fimel_card.common.cardtable.menu.render.text_001","fallback":" 切换游戏 ",color:'aqua'},{text:'▶',color:'yellow'}],billboard:'vertical',alignment:'center',line_width:200,background:0,shadow:1b,see_through:0b,view_range:24f,brightness:{block:15,sky:15}}
 summon minecraft:interaction ~ ~2.20 ~ {data:{cardtable:{new_ui:1b,switch_game:1b}},width:1.30f,height:0.20f,response:1b}
-summon minecraft:text_display ~ ~1.95 ~ {data:{cardtable:{new_ui:1b}},text:{text:'[ 游戏设置 ]',color:'light_purple',bold:true},billboard:'vertical',alignment:'center',line_width:200,background:0,shadow:1b,see_through:0b,view_range:24f,brightness:{block:15,sky:15}}
+# 原中文：["[ 游戏设置 ]"]
+summon minecraft:text_display ~ ~1.95 ~ {data:{cardtable:{new_ui:1b}},text:{"translate":"fimel_card.common.cardtable.menu.render.text_002","fallback":"[ 游戏设置 ]",color:'light_purple',bold:true},billboard:'vertical',alignment:'center',line_width:200,background:0,shadow:1b,see_through:0b,view_range:24f,brightness:{block:15,sky:15}}
 summon minecraft:interaction ~ ~1.85 ~ {data:{cardtable:{new_ui:1b,game_settings:1b}},width:1.30f,height:0.20f,response:1b}
-summon minecraft:text_display ~ ~1.60 ~ {data:{cardtable:{new_ui:1b}},text:{text:'[ 开始游戏 ]',color:'green',bold:true},billboard:'vertical',alignment:'center',line_width:200,background:0,shadow:1b,see_through:0b,view_range:24f,brightness:{block:15,sky:15}}
+# 原中文：["[ 开始游戏 ]"]
+summon minecraft:text_display ~ ~1.60 ~ {data:{cardtable:{new_ui:1b}},text:{"translate":"fimel_card.common.cardtable.menu.render.text_003","fallback":"[ 开始游戏 ]",color:'green',bold:true},billboard:'vertical',alignment:'center',line_width:200,background:0,shadow:1b,see_through:0b,view_range:24f,brightness:{block:15,sky:15}}
 summon minecraft:interaction ~ ~1.60 ~ {data:{cardtable:{new_ui:1b,start_game:1b}},width:1.30f,height:0.23f,response:1b}
 
 # 把临时data用途转换为运行期标签和记分

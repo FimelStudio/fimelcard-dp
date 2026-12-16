@@ -15,5 +15,6 @@ execute store result storage wenfei:io submit.seat int 1 run scoreboard players 
 execute as @e[tag=wq.current,limit=1] run function wenfei:input/save_answer with storage wenfei:io submit
 kill @e[tag=wq.drop,limit=1]
 scoreboard players set @s wq_done 1
-tellraw @s {text:"[问非所答] 答案已锁定，等待其他玩家。",color:"green"}
+# 原中文：["[问非所答] 答案已锁定，等待其他玩家。"]
+tellraw @s {"translate":"fimel_card.game.08.wenfei.input.accept_answer.text_001","fallback":"[问非所答] 答案已锁定，等待其他玩家。",color:"green"}
 execute as @e[tag=wq.current,limit=1] at @s run function wenfei:round/check_answers

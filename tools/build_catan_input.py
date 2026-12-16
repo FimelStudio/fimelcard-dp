@@ -1,4 +1,5 @@
 """卡坦岛单点击面：仅操作时求视线，精确区分六角地块、顶点和边。"""
+from i18n import read_text as i18n_read_text
 import math
 import json
 from catan_topology import HEXES, VERTICES, EDGES, hex_position, vertex_position
@@ -78,11 +79,11 @@ execute if score @a[tag=ca.actor,limit=1] ca_mode matches 4 run data modify enti
 function catan:visual/select
 ''')
     # 使用其他棋类相同的 13 次有界二分，绝对世界坐标不转int。
-    source=(PACK/'data/gomoku/function/input').joinpath('ray.mcfunction').read_text(encoding='utf-8').replace('gomoku:','catan:').replace('gm.','ca.').replace('gm_ctx','ca_ctx')
+    source=i18n_read_text((PACK/'data/gomoku/function/input').joinpath('ray.mcfunction'), encoding='utf-8').replace('gomoku:','catan:').replace('gm.','ca.').replace('gm_ctx','ca_ctx')
     source=source.replace('execute at @e[type=minecraft:marker,tag=ca.ray,limit=1] run function catan:input/ray_target','function catan:input/ray_target')
     put('input/ray',source)
     for name in ('ray_probe','ray_position','ray_bisect','ray_clear'):
-        put('input/'+name,(PACK/f'data/gomoku/function/input/{name}.mcfunction').read_text(encoding='utf-8').replace('gomoku:','catan:').replace('gm.','ca.').replace('gm_ctx','ca_ctx'))
+        put('input/'+name,i18n_read_text(PACK/f'data/gomoku/function/input/{name}.mcfunction', encoding='utf-8').replace('gomoku:','catan:').replace('gm.','ca.').replace('gm_ctx','ca_ctx'))
     target=['scoreboard players set #ray_low ca_ctx 0','scoreboard players set #ray_high ca_ctx 32768','scoreboard players set #ray_count ca_ctx 14','function catan:input/x_bisect','scoreboard players operation #x ca_ctx = #ray_low ca_ctx','scoreboard players remove #x ca_ctx 16384','scoreboard players set #ray_low ca_ctx 0','scoreboard players set #ray_high ca_ctx 32768','scoreboard players set #ray_count ca_ctx 14','function catan:input/z_bisect','scoreboard players operation #z ca_ctx = #ray_low ca_ctx','scoreboard players remove #z ca_ctx 16384','execute if entity @e[tag=ca.current,scores={ca_orient=1},limit=1] run function catan:input/unrotate','scoreboard players set #target ca_ctx -1','scoreboard players set #best ca_ctx 2147483647','scoreboard players operation #mode ca_ctx = @s ca_mode','execute if entity @e[tag=ca.current,scores={ct_capacity=4},limit=1] run function catan:input/pick4','execute if entity @e[tag=ca.current,scores={ct_capacity=8},limit=1] run function catan:input/pick8','execute if score #target ca_ctx matches 0.. run scoreboard players set #ray_ok ca_ctx 1']
     put('input/ray_target',target)
     put('input/unrotate',['scoreboard players operation #swap ca_ctx = #x ca_ctx','scoreboard players operation #x ca_ctx = #z ca_ctx','scoreboard players operation #z ca_ctx = #swap ca_ctx','scoreboard players operation #z ca_ctx *= #minus ca_ctx'])

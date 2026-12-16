@@ -8,7 +8,8 @@ execute as @e[tag=ac.sides] if score @s ac_color = #resigning ac_ctx run scorebo
 execute unless score #rank ac_ctx matches 0 run return 0
 execute as @e[tag=ac.sides] if score @s ac_color = #resigning ac_ctx run scoreboard players set @s ac_rank 99
 scoreboard players add @s ac_ranked 1
-tellraw @a[tag=ac.audience] {"text": "[飞行棋] 一方已认输退出本局。", "color": "yellow"}
+# 原中文：["[飞行棋] 一方已认输退出本局。"]
+tellraw @a[tag=ac.audience] {"translate":"fimel_card.game.15.aeroplane_chess.game.resign.text_001","fallback":"[飞行棋] 一方已认输退出本局。", "color": "yellow"}
 scoreboard players operation #remaining ac_ctx = @s ac_players
 scoreboard players operation #remaining ac_ctx -= @s ac_ranked
 execute if score #remaining ac_ctx matches ..1 run return run function aeroplane_chess:game/last_side

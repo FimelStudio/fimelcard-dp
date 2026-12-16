@@ -8,7 +8,8 @@ execute as @e[type=minecraft:marker,tag=un.cards,scores={un_owner=1..8}] run fun
 scoreboard players operation @s un_points = #u_points un_ctx
 scoreboard players operation #u_winner un_ctx = @s un_winner
 execute as @e[tag=un.audience] if score @s un_seat = #u_winner un_ctx run scoreboard players operation @s un_score += #u_points un_ctx
-execute as @a[tag=un.audience] if score @s un_seat = #u_winner un_ctx run tellraw @a[tag=un.audience] [{text:'[UNO] ',color:'gold'},{selector:'@s',color:'aqua'},{text:' 出完手牌，赢得本局！本局得分 '},{score:{name:'#u_points',objective:'un_ctx'},color:'yellow'},{text:'。'}]
+# 原中文：[" 出完手牌，赢得本局！本局得分 "]
+execute as @a[tag=un.audience] if score @s un_seat = #u_winner un_ctx run tellraw @a[tag=un.audience] [{text:'[UNO] ',color:'gold'},{selector:'@s',color:'aqua'},{"translate":"fimel_card.game.11.uno.round.win.text_001","fallback":" 出完手牌，赢得本局！本局得分 "},{score:{name:'#u_points',objective:'un_ctx'},color:'yellow'},{text:'。'}]
 scoreboard players set @s un_matchend 0
 execute if score @s un_mode matches 0 run scoreboard players set @s un_matchend 1
 execute if score @s un_mode matches 1 if score @s un_round >= @s un_rounds run scoreboard players set @s un_matchend 1

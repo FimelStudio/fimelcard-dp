@@ -9,5 +9,6 @@ scoreboard players operation @e[tag=dd.current,limit=1] dd_lord = @s dd_seat
 execute as @e[tag=dd.current,limit=1] run function doudizhu:player/audience
 # 地主确定后立即关闭本桌所有真人的叫地主窗口，包括获选玩家。
 dialog clear @a[tag=dd.audience]
-tellraw @a[tag=dd.audience] [{selector:"@s",color:"yellow"},{text:" 最先叫地主！本局起始倍数 ×",color:"gold"},{score:{name:"@e[tag=dd.current,limit=1]",objective:"dd_mult"},color:"yellow"}]
+# 原中文：[" 最先叫地主！本局起始倍数 ×"]
+tellraw @a[tag=dd.audience] [{selector:"@s",color:"yellow"},{"translate":"fimel_card.game.10.doudizhu.bid.speed_submit.text_001","fallback":" 最先叫地主！本局起始倍数 ×",color:"gold"},{score:{name:"@e[tag=dd.current,limit=1]",objective:"dd_mult"},color:"yellow"}]
 execute as @e[tag=dd.current,limit=1] at @s run function doudizhu:bid/finish

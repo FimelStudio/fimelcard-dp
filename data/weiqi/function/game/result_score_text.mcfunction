@@ -1,1 +1,2 @@
-$tellraw @a[tag=go.audience] {text:"[围棋] 面积计分：黑 $(bscore_label) 目，白 $(wscore_label) 目（含贴目 $(komi_label) 目）。提子不另计分。",color:"gray"}
+# 原中文：["[围棋] 面积计分：黑 $(bscore_label) 目，白 $(wscore_label) 目（含贴目 $(komi_label) 目）。提子不另计分。"]
+$tellraw @a[tag=go.audience] {"translate":"fimel_card.game.20.weiqi.game.result_score_text.text_001","fallback":"[围棋] 面积计分：黑 %1$s 目，白 %2$s 目（含贴目 %3$s 目）。提子不另计分。","with":[{"translate":"$(bscore_label)","fallback":"$(bscore_label)"},{"translate":"$(wscore_label)","fallback":"$(wscore_label)"},{"translate":"$(komi_label)","fallback":"$(komi_label)"}],color:"gray"}

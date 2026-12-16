@@ -1,1 +1,2 @@
-$function catan:hud/notice {text:{text:"$(give_name) $(ratio) 张 → $(get_name) 1张；确认兑换按Q一次。",color:"aqua"}}
+# 原中文：["$(give_name) $(ratio) 张 → $(get_name) 1张；确认兑换按Q一次。"]
+$function catan:hud/notice {text:{"translate":"fimel_card.game.21.catan.direct.bank_note.text_001","fallback":"%1$s %2$s 张 → %3$s 1张；确认兑换按%4$s一次。","with":[{"translate":"$(give_name)","fallback":"$(give_name)"},{"translate":"$(ratio)","fallback":"$(ratio)"},{"translate":"$(get_name)","fallback":"$(get_name)"},{"keybind":"key.drop"}],color:"aqua"}}

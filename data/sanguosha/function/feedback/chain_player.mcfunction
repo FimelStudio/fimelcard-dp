@@ -1,0 +1,25 @@
+particle minecraft:dust{color:[0.4,0.7,0.8],scale:0.65} ~0.450 ~0.9 ~0.000 0 0 0 0 1 force
+particle minecraft:dust{color:[0.4,0.7,0.8],scale:0.65} ~0.435 ~0.9 ~0.116 0 0 0 0 1 force
+particle minecraft:dust{color:[0.4,0.7,0.8],scale:0.65} ~0.390 ~0.9 ~0.225 0 0 0 0 1 force
+particle minecraft:dust{color:[0.4,0.7,0.8],scale:0.65} ~0.318 ~0.9 ~0.318 0 0 0 0 1 force
+particle minecraft:dust{color:[0.4,0.7,0.8],scale:0.65} ~0.225 ~0.9 ~0.390 0 0 0 0 1 force
+particle minecraft:dust{color:[0.4,0.7,0.8],scale:0.65} ~0.116 ~0.9 ~0.435 0 0 0 0 1 force
+particle minecraft:dust{color:[0.4,0.7,0.8],scale:0.65} ~0.000 ~0.9 ~0.450 0 0 0 0 1 force
+particle minecraft:dust{color:[0.4,0.7,0.8],scale:0.65} ~-0.116 ~0.9 ~0.435 0 0 0 0 1 force
+particle minecraft:dust{color:[0.4,0.7,0.8],scale:0.65} ~-0.225 ~0.9 ~0.390 0 0 0 0 1 force
+particle minecraft:dust{color:[0.4,0.7,0.8],scale:0.65} ~-0.318 ~0.9 ~0.318 0 0 0 0 1 force
+particle minecraft:dust{color:[0.4,0.7,0.8],scale:0.65} ~-0.390 ~0.9 ~0.225 0 0 0 0 1 force
+particle minecraft:dust{color:[0.4,0.7,0.8],scale:0.65} ~-0.435 ~0.9 ~0.116 0 0 0 0 1 force
+particle minecraft:dust{color:[0.4,0.7,0.8],scale:0.65} ~-0.450 ~0.9 ~0.000 0 0 0 0 1 force
+particle minecraft:dust{color:[0.4,0.7,0.8],scale:0.65} ~-0.435 ~0.9 ~-0.116 0 0 0 0 1 force
+particle minecraft:dust{color:[0.4,0.7,0.8],scale:0.65} ~-0.390 ~0.9 ~-0.225 0 0 0 0 1 force
+particle minecraft:dust{color:[0.4,0.7,0.8],scale:0.65} ~-0.318 ~0.9 ~-0.318 0 0 0 0 1 force
+particle minecraft:dust{color:[0.4,0.7,0.8],scale:0.65} ~-0.225 ~0.9 ~-0.390 0 0 0 0 1 force
+particle minecraft:dust{color:[0.4,0.7,0.8],scale:0.65} ~-0.116 ~0.9 ~-0.435 0 0 0 0 1 force
+particle minecraft:dust{color:[0.4,0.7,0.8],scale:0.65} ~-0.000 ~0.9 ~-0.450 0 0 0 0 1 force
+particle minecraft:dust{color:[0.4,0.7,0.8],scale:0.65} ~0.116 ~0.9 ~-0.435 0 0 0 0 1 force
+particle minecraft:dust{color:[0.4,0.7,0.8],scale:0.65} ~0.225 ~0.9 ~-0.390 0 0 0 0 1 force
+particle minecraft:dust{color:[0.4,0.7,0.8],scale:0.65} ~0.318 ~0.9 ~-0.318 0 0 0 0 1 force
+particle minecraft:dust{color:[0.4,0.7,0.8],scale:0.65} ~0.390 ~0.9 ~-0.225 0 0 0 0 1 force
+particle minecraft:dust{color:[0.4,0.7,0.8],scale:0.65} ~0.435 ~0.9 ~-0.116 0 0 0 0 1 force
+playsound minecraft:block.chain.place master @s ~ ~ ~ 0.5 0.8

@@ -39,6 +39,8 @@ function world(){
    while(prefix){let m;
     if((m=prefix.match(/^as (\S+)(?: |$)/)))contexts=contexts.flatMap(c=>select(m[1],c));
     else if((m=prefix.match(/^at @s(?: |$)/))){}
+    // Fixture entities have no origin relation; execute on origin has no contexts.
+    else if((m=prefix.match(/^on origin(?: |$)/)))contexts=[];
     else if((m=prefix.match(/^(if|unless) entity (\S+)(?: |$)/)))contexts=contexts.filter(c=>(select(m[2],c).length>0)===(m[1]==='if'));
     else if((m=prefix.match(/^(if|unless) score (\S+) (\S+) matches (\S+)(?: |$)/)))contexts=contexts.filter(c=>range(get(m[2],m[3],c),m[4])===(m[1]==='if'));
     else if((m=prefix.match(/^(if|unless) score (\S+) (\S+) (=|<|>) (\S+) (\S+)(?: |$)/)))contexts=contexts.filter(c=>{const a=get(m[2],m[3],c),b=get(m[5],m[6],c);return (a!==undefined&&b!==undefined&&(m[4]==='='?a===b:m[4]==='<'?a<b:a>b))===(m[1]==='if');});

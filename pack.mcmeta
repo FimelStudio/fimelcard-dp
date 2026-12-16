@@ -1,13 +1,7 @@
 {
   "pack": {
-    "description": "Fimel Card 26.2 数据包 v1.1.1",
-    "min_format": [
-      107,
-      1
-    ],
-    "max_format": [
-      107,
-      1
-    ]
+    "description": "Fimel Card 26.2 数据包 v1.2",
+    "min_format": 107,
+    "max_format": 107
   }
 }

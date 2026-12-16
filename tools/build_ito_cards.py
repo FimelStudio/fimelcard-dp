@@ -1,3 +1,4 @@
+from i18n import read_text as i18n_read_text
 from build_table_pause_guards import write_guarded
 from pathlib import Path
 import json,shutil
@@ -7,7 +8,7 @@ def build():
  def put(n,s):
   f=F/(n+'.mcfunction');f.parent.mkdir(parents=True,exist_ok=True);write_guarded(f, s.strip()+'\n',encoding='utf8')
  def edit(n,a,b):
-  f=F/(n+'.mcfunction');s=f.read_text(encoding='utf8');put(n,s.replace(a,b))
+  f=F/(n+'.mcfunction');s=i18n_read_text(f, encoding='utf8');put(n,s.replace(a,b))
  put('input/number_cards','scoreboard players operation #actor it_ctx = @s it_seat\n'+'\n'.join(f'scoreboard players set #slot it_ctx {i}\nfunction ito:input/number_card' for i in range(1,4)))
  put('input/number_card',"""function ito:input/focus
 execute unless entity @e[tag=it.focus,limit=1] run return 0
@@ -25,14 +26,14 @@ execute unless score #card_owner it_ctx = @s it_seat run return 0
 execute unless score @e[tag=it.current,limit=1] it_state matches 2 run return 0
 execute as @e[tag=it.current,limit=1] at @s run function ito:game/play
 execute if score @e[tag=it.current,limit=1] it_state matches 2 run function ito:input/number_cards""")
- f=F/'input/give.mcfunction';s=f.read_text(encoding='utf8');s=s.replace('function ito:input/number_cards\n','');put('input/give','function ito:input/number_cards\n'+s)
+ f=F/'input/give.mcfunction';s=i18n_read_text(f, encoding='utf8');s=s.replace('function ito:input/number_cards\n','');put('input/give','function ito:input/number_cards\n'+s)
  edit('input/from_player','execute if score @e[tag=it.current,limit=1] it_state matches 2 run function ito:input/book_read','execute if data entity @e[tag=it.drop,limit=1] Item.components."minecraft:custom_data".ito{kind:2} run return run function ito:input/play_number\nexecute if score @e[tag=it.current,limit=1] it_state matches 2 run function ito:input/book_read')
- f=F/'ui/card.mcfunction';s=f.read_text(encoding='utf8');s=s.split('function ito:ui/play_label')[0];put('ui/card',s)
- f=F/'input/submit.mcfunction';put('input/submit','\n'.join(l for l in f.read_text(encoding='utf8').splitlines() if 'matches 21..23' not in l))
+ f=F/'ui/card.mcfunction';s=i18n_read_text(f, encoding='utf8');s=s.split('function ito:ui/play_label')[0];put('ui/card',s)
+ f=F/'input/submit.mcfunction';put('input/submit','\n'.join(l for l in i18n_read_text(f, encoding='utf8').splitlines() if 'matches 21..23' not in l))
  for i in range(1,4):
   needle=f'execute unless entity @e[tag=it.focus,limit=1] run clear @s *[minecraft:custom_data~{{ito:{{tool:1b,kind:1,slot:{i}}}}}]'
   edit('input/clear_spent_books',needle,needle.replace('kind:1,',''))
- f=F/'game/start.mcfunction';s=f.read_text(encoding='utf8');needle='execute if score #occupied it_ctx matches 1 run return run function ito:game/bad_slots'
+ f=F/'game/start.mcfunction';s=i18n_read_text(f, encoding='utf8');needle='execute if score #occupied it_ctx matches 1 run return run function ito:game/bad_slots'
  s=s.replace(needle,'\n'.join(f'execute as @a[tag=it.joining] if items entity @s hotbar.{i} * run scoreboard players set #occupied it_ctx 1' for i in [3,4,5])+'\n'+needle);put('game/start',s)
  edit('game/bad_slots','第1、2、3、9格','第1至6格和第9格')
  edit('round/begin','按Q使用紫色染料查看手牌和出牌；输入方式以游戏设置为准。','拿数字牌按Q出牌；紫色染料用于查看手牌和填写描述。')

@@ -3,6 +3,7 @@
 在重新生成任意游戏后运行本工具。所有游戏仍使用各自的状态机；只在
 外部输入和逐刻驱动入口阻止暂停桌继续推进，不改变状态编号或计时值。
 """
+from i18n import read_text as i18n_read_text
 from pathlib import Path
 import json
 import re
@@ -17,7 +18,7 @@ GAMES = {
     'doudizhu': 'dd', 'uno': 'un', 'chess': 'ch',
     'xiangqi': 'xq', 'gomoku': 'gm', 'aeroplane_chess': 'ac',
     'avalon': 'av', 'love_letter': 'll', 'guandan': 'gd',
-    'ito': 'it', 'weiqi': 'go', 'catan': 'ca', 'splendor': 'sp', 'magical_athlete': 'ma',
+    'ito': 'it', 'weiqi': 'go', 'catan': 'ca', 'splendor': 'sp', 'magical_athlete': 'ma', 'sanguosha': 'sgs',
 }
 BEGIN = '# table-pause: begin (tools/build_table_pause_guards.py)'
 END = '# table-pause: end'
@@ -94,7 +95,7 @@ def is_global_driver(name):
 def saved_entries(namespace):
     path = PACK / 'tools/table_pause_guard_manifest.json'
     if not path.exists(): return set()
-    return set(json.loads(path.read_text(encoding='utf-8')).get(namespace, []))
+    return set(json.loads(i18n_read_text(path, encoding='utf-8')).get(namespace, []))
 
 
 def rules_text(text):
@@ -128,6 +129,9 @@ def remove_legacy_offline(name, lines):
 
 
 def augment(namespace, name, text, extra_entries=()):
+    # Shared bodies already contain their original executable commands.
+    # Compaction excludes input guards and never changes their policy.
+    if text.startswith('# fimel:shared-v1\n'):return text,False
     clean = strip_guards(text)
     if name.startswith('rules/'): clean = rules_text(clean)
     lines = remove_legacy_offline(name, clean.splitlines())
@@ -171,13 +175,19 @@ def write_guarded(path, text, *args, **kwargs):
             text = normalize_recovery(parts[pos + 1], name, text)
             from build_table_end_results import normalize_results
             text = normalize_results(parts[pos + 1], name, text)
+            from build_optional_autopass import normalize_autopass
+            text = normalize_autopass(parts[pos + 1], name, text)
+            from fix_guandan_actions import normalize_actions
+            text = normalize_actions(parts[pos + 1], name, text)
             if name.startswith('settings/'):
                 from table_chair_settings import normalize_settings_file
                 text = normalize_settings_file(path, text)
-            if name in ('rules/show', 'rules/show_dialog', 'rules/open', 'rules/player'):
+            if name in ('rules/show', 'rules/show_dialog', 'rules/open', 'rules/player', 'rules/panel'):
                 from build_game_rules import normalize_rule_output
                 text = normalize_rule_output(path, text)
             text = text.rstrip('\r\n') + '\n'
+    from i18n import localize_output
+    text = localize_output(path, text)
     kwargs.setdefault('newline', '\n')
     with path.open('w', *args, **kwargs) as output:
         return output.write(text)
@@ -190,18 +200,20 @@ def game_guards(namespaces=None):
         entries = set()
         # 进度入口必须撤销自身后再阻止输入，避免暂停期间点一次导致以后失效。
         for path in (DATA / namespace / 'advancement').rglob('*.json'):
-            reward = json.loads(path.read_text(encoding='utf-8')).get('rewards', {}).get('function', '')
+            reward = json.loads(i18n_read_text(path, encoding='utf-8')).get('rewards', {}).get('function', '')
             if reward.startswith(namespace + ':'):
                 entries.add(reward.split(':', 1)[1])
         tick_targets = set()
         for path in root.rglob('*.mcfunction'):
             name = path.relative_to(root).as_posix()[:-11]
             if is_global_driver(name):
-                tick_targets.update(re.findall(r'\bfunction ' + re.escape(namespace) + r':([a-z0-9_/]+)', path.read_text(encoding='utf-8')))
+                tick_targets.update(re.findall(r'\bfunction ' + re.escape(namespace) + r':([a-z0-9_/]+)', i18n_read_text(path, encoding='utf-8')))
         entries.update(n for n in tick_targets if not n.startswith(('settings/', 'rules/', 'player/clear', 'game/init_table', 'game/return_lobby')))
         guarded = []
         for path in root.rglob('*.mcfunction'):
             name = path.relative_to(root).as_posix()[:-11]
+            # Only insert command guards. Decoding translated components back
+            # into Chinese here would lose existing keys when writing bytes.
             original = path.read_text(encoding='utf-8')
             result, apply = augment(namespace, name, original, entries)
             if apply: guarded.append(name)
@@ -217,7 +229,7 @@ def discard_inputs():
     resets = set()
     for namespace in GAMES:
         for path in (DATA / namespace / 'function').rglob('*.mcfunction'):
-            resets.update(re.findall(r'^scoreboard objectives add (\S+) (?:trigger|minecraft\.dropped:\S+)\s*$', path.read_text(encoding='utf-8'), re.M))
+            resets.update(re.findall(r'^scoreboard objectives add (\S+) (?:trigger|minecraft\.dropped:\S+)\s*$', i18n_read_text(path, encoding='utf-8'), re.M))
     emit('discard_paused_player_inputs', [
         '# @s 为暂停桌的在线玩家；只清本游戏输入，不修改 ct_voted 等公共结束投票。',
         *[f'execute if score @s {obj} matches 1.. run scoreboard players set @s {obj} 0' for obj in sorted(resets)],
@@ -281,13 +293,22 @@ def discard_inputs():
     ])
 
 
-def main():
-    changed, manifest = game_guards()
+def main(namespaces=None):
+    changed, manifest = game_guards(namespaces)
     discard_inputs()
     report = PACK / 'tools/table_pause_guard_manifest.json'
+    if namespaces is not None and report.exists():
+        manifest=dict(json.loads(report.read_text(encoding='utf8')),**manifest)
     report.write_bytes((json.dumps(manifest, ensure_ascii=False, indent=2) + '\n').encode('utf-8'))
     print(f'暂停护栏：{len(GAMES)} 个游戏，{sum(map(len, manifest.values()))} 个入口；更新 {changed} 个函数。')
+    from compact_game_functions import build as compact
+    savings=compact(namespaces,apply=True)
+    total=sum(info['before_bytes']-info['after_bytes'] for info in savings.values())
+    print(f'共享固定参数函数：{len(savings)} 个游戏，运行文件减少 {total:,} 字节；命令展开校验通过。')
 
 
 if __name__ == '__main__':
-    main()
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--namespace',action='append',choices=GAMES,help='Only rebuild named games, preserving other games and their manifest entries.')
+    main(parser.parse_args().namespace)

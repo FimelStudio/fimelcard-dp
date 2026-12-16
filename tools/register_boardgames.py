@@ -1,4 +1,6 @@
 """幂等注册五子棋14、飞行棋15；保留已有和未来游戏的按钮、分派与编号。"""
+from i18n import read_text as i18n_read_text
+from i18n import write_text as i18n_write_text, write_bytes as i18n_write_bytes
 from pathlib import Path
 import json
 import re
@@ -11,10 +13,10 @@ MINIMUM={12:1,13:1,14:1,15:1,16:5,17:2,18:1,19:2,20:1,21:2,22:2,23:2}
 COMPUTER={12,13,14,15,18,20}
 
 
-def read(name):return (COMMON/(name+'.mcfunction')).read_text(encoding='utf-8')
+def read(name):return i18n_read_text(COMMON/(name+'.mcfunction'), encoding='utf-8')
 def write(name,body):
     path=COMMON/(name+'.mcfunction');path.parent.mkdir(parents=True,exist_ok=True)
-    path.write_text(body.rstrip()+'\n',encoding='utf-8')
+    i18n_write_text(path, body.rstrip()+'\n',encoding='utf-8')
 
 
 def insert(name,line,before=None):
@@ -106,9 +108,9 @@ def main():
         picker_button(game)
         for kind in ('load','tick'):
             path=PACK/f'data/minecraft/tags/function/{kind}.json'
-            content=json.loads(path.read_text(encoding='utf-8'))
+            content=json.loads(i18n_read_text(path, encoding='utf-8'))
             if namespace+':'+kind not in content['values']:content['values'].append(namespace+':'+kind)
-            path.write_text(json.dumps(content,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+            i18n_write_text(path, json.dumps(content,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     existing=[int(value) for value in re.findall(r'#game_count ct_ctx (\d+)',read('load'))]
     existing+=[int(value) for value in re.findall(r'cardtable:picker p(\d+) int',read('menu/picker/open'))]
     count=max(15,*existing)

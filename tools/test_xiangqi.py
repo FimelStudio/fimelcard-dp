@@ -217,7 +217,7 @@ def run(suite, prefix='fimel-xiangqi-game-', setup_ticks=240, manual_tick=False)
                 line=line.replace('@a[tag=xq.audience','@e[tag=xq.audience')
             lines.append(line)
         path.write_text('\n'.join(lines)+'\n',encoding='utf-8')
-    macro_requirements={'ui/actions_show':1,'ui/notice_show':1,'settings/root_show':3}
+    macro_requirements=getattr(suite,'dialog_macro_requirements',{'ui/actions_show':1,'ui/notice_show':1,'settings/root_show':3})
     for name in macro_requirements:
         path=target/'data/xiangqi/function'/(name+'.mcfunction')
         path.write_text(path.read_text(encoding='utf-8')+'say XIANGQI_DIALOG_MACRO '+name.replace('/','_')+'\n',encoding='utf-8')
