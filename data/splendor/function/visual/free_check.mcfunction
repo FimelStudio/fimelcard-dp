@@ -17,5 +17,6 @@ execute if score #vis_cost sp_ctx > #vis_bonus sp_ctx run scoreboard players set
 execute unless score #vis_free sp_ctx matches 1 run return 0
 $data modify storage splendor:visual pose set from storage splendor:layout $(layout).free_labels[$(slot)]
 data modify storage splendor:visual kind set value 7
-data modify storage splendor:visual text set value {text:"免费",color:"green",bold:true}
+# 原中文：["免费"]
+data modify storage splendor:visual text set value {"translate":"fimel_card.game.22.splendor.visual.free_check.text_001","fallback":"免费",color:"green",bold:true}
 function splendor:visual/label_spawn

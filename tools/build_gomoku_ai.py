@@ -7,6 +7,7 @@ from build_table_pause_guards import write_guarded
 from pathlib import Path
 from textwrap import dedent
 import re
+from generated_function_cleanup import prune_functions
 
 PACK = Path(__file__).resolve().parents[1]
 DIRECTIONS = ((1, 0), (0, 1), (1, 1), (1, -1))
@@ -15,10 +16,12 @@ DIRECTIONS = ((1, 0), (0, 1), (1, 1), (1, -1))
 def build(root=PACK):
     root=Path(root)
     if root.name != 'function': root=root/'data/gomoku/function'
+    written = set()
     def put(name,body):
         path=root/'ai'/(name+'.mcfunction')
         path.parent.mkdir(parents=True,exist_ok=True)
         write_guarded(path, '\n'.join(re.sub(r' {2,}', ' ', line.strip()) for line in dedent(body).strip().splitlines())+'\n',encoding='utf-8')
+        written.add(path)
 
     put('reset','''
         scoreboard players set @s gm_aistate 0
@@ -178,6 +181,11 @@ def build(root=PACK):
         execute if score #length gm_ctx matches 3 if score #open gm_ctx matches 2 run scoreboard players add #fork gm_ctx 1
         scoreboard players operation #shape gm_ctx += #part gm_ctx
     ''')
+    for length in range(1,5):
+        ray=['scoreboard players set #run gm_ctx 1']
+        for d in range(length):
+            ray += [f'$execute if score #run gm_ctx matches 1 if score #b$(s{d}) gm_ctx = #stone gm_ctx run scoreboard players add #length gm_ctx 1',f'$execute if score #run gm_ctx matches 1 if score #b$(s{d}) gm_ctx matches 0 run scoreboard players add #open gm_ctx 1',f'$execute unless score #b$(s{d}) gm_ctx = #stone gm_ctx run scoreboard players set #run gm_ctx 0']
+        put(f'ray/{length}','\n'.join(ray))
     for i in range(361):
         f,r=i%19,i//19
         neighbors=[rr*19+ff for rr in range(max(0,r-2),min(18,r+2)+1) for ff in range(max(0,f-2),min(18,f+2)+1) if (ff,rr)!=(f,r)]
@@ -185,27 +193,30 @@ def build(root=PACK):
         for df,dr in DIRECTIONS:
             shape += ['scoreboard players set #length gm_ctx 1','scoreboard players set #open gm_ctx 0']
             for sign in (-1,1):
-                shape.append('scoreboard players set #run gm_ctx 1')
+                ray=[]
                 for d in range(1,5):
                     tf,tr=f+df*d*sign,r+dr*d*sign
                     if not(0<=tf<19 and 0<=tr<19): break
                     dest=tr*19+tf
-                    shape += [f'execute if score #run gm_ctx matches 1 if score #b{dest} gm_ctx = #stone gm_ctx run scoreboard players add #length gm_ctx 1',f'execute if score #run gm_ctx matches 1 if score #b{dest} gm_ctx matches 0 run scoreboard players add #open gm_ctx 1',f'execute unless score #b{dest} gm_ctx = #stone gm_ctx run scoreboard players set #run gm_ctx 0']
+                    ray.append(dest)
+                if ray:
+                    args=','.join(f's{d}:{square}' for d,square in enumerate(ray))
+                    shape.append(f'function gomoku:ai/ray/{len(ray)} {{{args}}}')
             shape.append('function gomoku:ai/shape_score')
         put(f'shape/{i}', '\n'.join(shape))
         cell=[f'execute unless score #b{i} gm_ctx matches 0 run return 0','scoreboard players set #neighbor gm_ctx 0']
-        cell += [f'execute if score #b{dest} gm_ctx matches -1 run scoreboard players set #neighbor gm_ctx 1\nexecute if score #b{dest} gm_ctx matches 1 run scoreboard players set #neighbor gm_ctx 1' for dest in neighbors]
-        cell += ['execute unless score #neighbor gm_ctx matches 1 run return 0',f'scoreboard players set #candidate gm_ctx {i}',f'execute if score #stage gm_ctx matches 2 run return run function gomoku:ai/reply/{i}',f'function gomoku:ai/score/{i}','function gomoku:ai/consider']
+        cell += [f'execute if score #b{dest} gm_ctx matches -1..1 unless score #b{dest} gm_ctx matches 0 run scoreboard players set #neighbor gm_ctx 1' for dest in neighbors]
+        cell += ['execute unless score #neighbor gm_ctx matches 1 run return 0',f'scoreboard players set #candidate gm_ctx {i}',f'execute if score #stage gm_ctx matches 2 run return run function gomoku:ai/reply {{sq:{i}}}',f'function gomoku:ai/score {{sq:{i}}}','function gomoku:ai/consider']
         put(f'cell/{i}', '\n'.join(cell))
         # Mandatory one-move wins/blocks are shared by all levels; easy differs in
         # the remaining choice, normal balances contiguous shapes, hard adds forks.
-        put(f'score/{i}',f'''
+    put('score','''
             scoreboard players operation #stone gm_ctx = #side gm_ctx
-            function gomoku:ai/shape/{i}
+            $function gomoku:ai/shape/$(sq)
             scoreboard players operation #own gm_ctx = #shape gm_ctx
             scoreboard players operation #ownfork gm_ctx = #fork gm_ctx
             scoreboard players operation #stone gm_ctx *= #minus gm_ctx
-            function gomoku:ai/shape/{i}
+            $function gomoku:ai/shape/$(sq)
             scoreboard players operation #enemy gm_ctx = #shape gm_ctx
             execute store result score #random gm_ctx run random value 0..100
             scoreboard players operation #score gm_ctx = #random gm_ctx
@@ -213,10 +224,10 @@ def build(root=PACK):
             execute if score #enemy gm_ctx matches 100000000.. run scoreboard players set #score gm_ctx 10000000
             execute if score #own gm_ctx matches 100000000.. run scoreboard players set #score gm_ctx 100000000
         ''')
-        put(f'reply/{i}',f'''
+    put('reply','''
             scoreboard players operation #stone gm_ctx = #side gm_ctx
             scoreboard players operation #stone gm_ctx *= #minus gm_ctx
-            function gomoku:ai/shape/{i}
+            $function gomoku:ai/shape/$(sq)
             execute if score #fork gm_ctx matches 2.. run scoreboard players add #shape gm_ctx 200000
             execute store result score #reply gm_ctx run data get entity @s data.gomoku.ai.reply
             execute if score #shape gm_ctx > #reply gm_ctx store result entity @s data.gomoku.ai.reply int 1 run scoreboard players get #shape gm_ctx
@@ -229,6 +240,7 @@ def build(root=PACK):
         execute if score @s gm_level matches 3 if score #ownfork gm_ctx matches 2.. run scoreboard players add #score gm_ctx 200000
         execute if score @s gm_level matches 3 if score #fork gm_ctx matches 2.. run scoreboard players add #score gm_ctx 150000
     ''')
+    prune_functions(root, ('ai/score','ai/reply','ai/ray','ai/shape','ai/cell'), written)
 
 
 if __name__=='__main__':

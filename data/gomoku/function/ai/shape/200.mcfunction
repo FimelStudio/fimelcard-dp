@@ -2,117 +2,21 @@ scoreboard players set #shape gm_ctx 0
 scoreboard players set #fork gm_ctx 0
 scoreboard players set #length gm_ctx 1
 scoreboard players set #open gm_ctx 0
-scoreboard players set #run gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b199 gm_ctx = #stone gm_ctx run scoreboard players add #length gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b199 gm_ctx matches 0 run scoreboard players add #open gm_ctx 1
-execute unless score #b199 gm_ctx = #stone gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b198 gm_ctx = #stone gm_ctx run scoreboard players add #length gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b198 gm_ctx matches 0 run scoreboard players add #open gm_ctx 1
-execute unless score #b198 gm_ctx = #stone gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b197 gm_ctx = #stone gm_ctx run scoreboard players add #length gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b197 gm_ctx matches 0 run scoreboard players add #open gm_ctx 1
-execute unless score #b197 gm_ctx = #stone gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b196 gm_ctx = #stone gm_ctx run scoreboard players add #length gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b196 gm_ctx matches 0 run scoreboard players add #open gm_ctx 1
-execute unless score #b196 gm_ctx = #stone gm_ctx run scoreboard players set #run gm_ctx 0
-scoreboard players set #run gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b201 gm_ctx = #stone gm_ctx run scoreboard players add #length gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b201 gm_ctx matches 0 run scoreboard players add #open gm_ctx 1
-execute unless score #b201 gm_ctx = #stone gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b202 gm_ctx = #stone gm_ctx run scoreboard players add #length gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b202 gm_ctx matches 0 run scoreboard players add #open gm_ctx 1
-execute unless score #b202 gm_ctx = #stone gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b203 gm_ctx = #stone gm_ctx run scoreboard players add #length gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b203 gm_ctx matches 0 run scoreboard players add #open gm_ctx 1
-execute unless score #b203 gm_ctx = #stone gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b204 gm_ctx = #stone gm_ctx run scoreboard players add #length gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b204 gm_ctx matches 0 run scoreboard players add #open gm_ctx 1
-execute unless score #b204 gm_ctx = #stone gm_ctx run scoreboard players set #run gm_ctx 0
+function gomoku:ai/ray/4 {s0:199,s1:198,s2:197,s3:196}
+function gomoku:ai/ray/4 {s0:201,s1:202,s2:203,s3:204}
 function gomoku:ai/shape_score
 scoreboard players set #length gm_ctx 1
 scoreboard players set #open gm_ctx 0
-scoreboard players set #run gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b181 gm_ctx = #stone gm_ctx run scoreboard players add #length gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b181 gm_ctx matches 0 run scoreboard players add #open gm_ctx 1
-execute unless score #b181 gm_ctx = #stone gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b162 gm_ctx = #stone gm_ctx run scoreboard players add #length gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b162 gm_ctx matches 0 run scoreboard players add #open gm_ctx 1
-execute unless score #b162 gm_ctx = #stone gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b143 gm_ctx = #stone gm_ctx run scoreboard players add #length gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b143 gm_ctx matches 0 run scoreboard players add #open gm_ctx 1
-execute unless score #b143 gm_ctx = #stone gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b124 gm_ctx = #stone gm_ctx run scoreboard players add #length gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b124 gm_ctx matches 0 run scoreboard players add #open gm_ctx 1
-execute unless score #b124 gm_ctx = #stone gm_ctx run scoreboard players set #run gm_ctx 0
-scoreboard players set #run gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b219 gm_ctx = #stone gm_ctx run scoreboard players add #length gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b219 gm_ctx matches 0 run scoreboard players add #open gm_ctx 1
-execute unless score #b219 gm_ctx = #stone gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b238 gm_ctx = #stone gm_ctx run scoreboard players add #length gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b238 gm_ctx matches 0 run scoreboard players add #open gm_ctx 1
-execute unless score #b238 gm_ctx = #stone gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b257 gm_ctx = #stone gm_ctx run scoreboard players add #length gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b257 gm_ctx matches 0 run scoreboard players add #open gm_ctx 1
-execute unless score #b257 gm_ctx = #stone gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b276 gm_ctx = #stone gm_ctx run scoreboard players add #length gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b276 gm_ctx matches 0 run scoreboard players add #open gm_ctx 1
-execute unless score #b276 gm_ctx = #stone gm_ctx run scoreboard players set #run gm_ctx 0
+function gomoku:ai/ray/4 {s0:181,s1:162,s2:143,s3:124}
+function gomoku:ai/ray/4 {s0:219,s1:238,s2:257,s3:276}
 function gomoku:ai/shape_score
 scoreboard players set #length gm_ctx 1
 scoreboard players set #open gm_ctx 0
-scoreboard players set #run gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b180 gm_ctx = #stone gm_ctx run scoreboard players add #length gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b180 gm_ctx matches 0 run scoreboard players add #open gm_ctx 1
-execute unless score #b180 gm_ctx = #stone gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b160 gm_ctx = #stone gm_ctx run scoreboard players add #length gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b160 gm_ctx matches 0 run scoreboard players add #open gm_ctx 1
-execute unless score #b160 gm_ctx = #stone gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b140 gm_ctx = #stone gm_ctx run scoreboard players add #length gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b140 gm_ctx matches 0 run scoreboard players add #open gm_ctx 1
-execute unless score #b140 gm_ctx = #stone gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b120 gm_ctx = #stone gm_ctx run scoreboard players add #length gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b120 gm_ctx matches 0 run scoreboard players add #open gm_ctx 1
-execute unless score #b120 gm_ctx = #stone gm_ctx run scoreboard players set #run gm_ctx 0
-scoreboard players set #run gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b220 gm_ctx = #stone gm_ctx run scoreboard players add #length gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b220 gm_ctx matches 0 run scoreboard players add #open gm_ctx 1
-execute unless score #b220 gm_ctx = #stone gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b240 gm_ctx = #stone gm_ctx run scoreboard players add #length gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b240 gm_ctx matches 0 run scoreboard players add #open gm_ctx 1
-execute unless score #b240 gm_ctx = #stone gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b260 gm_ctx = #stone gm_ctx run scoreboard players add #length gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b260 gm_ctx matches 0 run scoreboard players add #open gm_ctx 1
-execute unless score #b260 gm_ctx = #stone gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b280 gm_ctx = #stone gm_ctx run scoreboard players add #length gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b280 gm_ctx matches 0 run scoreboard players add #open gm_ctx 1
-execute unless score #b280 gm_ctx = #stone gm_ctx run scoreboard players set #run gm_ctx 0
+function gomoku:ai/ray/4 {s0:180,s1:160,s2:140,s3:120}
+function gomoku:ai/ray/4 {s0:220,s1:240,s2:260,s3:280}
 function gomoku:ai/shape_score
 scoreboard players set #length gm_ctx 1
 scoreboard players set #open gm_ctx 0
-scoreboard players set #run gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b218 gm_ctx = #stone gm_ctx run scoreboard players add #length gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b218 gm_ctx matches 0 run scoreboard players add #open gm_ctx 1
-execute unless score #b218 gm_ctx = #stone gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b236 gm_ctx = #stone gm_ctx run scoreboard players add #length gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b236 gm_ctx matches 0 run scoreboard players add #open gm_ctx 1
-execute unless score #b236 gm_ctx = #stone gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b254 gm_ctx = #stone gm_ctx run scoreboard players add #length gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b254 gm_ctx matches 0 run scoreboard players add #open gm_ctx 1
-execute unless score #b254 gm_ctx = #stone gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b272 gm_ctx = #stone gm_ctx run scoreboard players add #length gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b272 gm_ctx matches 0 run scoreboard players add #open gm_ctx 1
-execute unless score #b272 gm_ctx = #stone gm_ctx run scoreboard players set #run gm_ctx 0
-scoreboard players set #run gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b182 gm_ctx = #stone gm_ctx run scoreboard players add #length gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b182 gm_ctx matches 0 run scoreboard players add #open gm_ctx 1
-execute unless score #b182 gm_ctx = #stone gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b164 gm_ctx = #stone gm_ctx run scoreboard players add #length gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b164 gm_ctx matches 0 run scoreboard players add #open gm_ctx 1
-execute unless score #b164 gm_ctx = #stone gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b146 gm_ctx = #stone gm_ctx run scoreboard players add #length gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b146 gm_ctx matches 0 run scoreboard players add #open gm_ctx 1
-execute unless score #b146 gm_ctx = #stone gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b128 gm_ctx = #stone gm_ctx run scoreboard players add #length gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b128 gm_ctx matches 0 run scoreboard players add #open gm_ctx 1
-execute unless score #b128 gm_ctx = #stone gm_ctx run scoreboard players set #run gm_ctx 0
+function gomoku:ai/ray/4 {s0:218,s1:236,s2:254,s3:272}
+function gomoku:ai/ray/4 {s0:182,s1:164,s2:146,s3:128}
 function gomoku:ai/shape_score

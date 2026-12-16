@@ -60,9 +60,17 @@ scoreboard players set #tool_allowed un_ctx 0
 execute as @e[type=minecraft:marker,tag=ct.controller,tag=un.controller,scores={ct_game=11,un_state=2}] if score @s ct_id = #tool_table un_ctx if score @s un_turn = #tool_seat un_ctx run scoreboard players set #tool_allowed un_ctx 1
 execute unless score #tool_allowed un_ctx matches 1 run clear @s minecraft:purple_dye[minecraft:custom_data~{uno:{tool:1b}}]
 execute unless score #tool_allowed un_ctx matches 1 run return 0
+execute store result storage uno:input table int 1 run scoreboard players get @s un_table
+function uno:input/restore_tool with storage uno:input
 execute store result score #tool_have un_ctx run clear @s minecraft:purple_dye[minecraft:custom_data~{uno:{tool:1b}}] 0
 execute if score #tool_have un_ctx matches 1.. run return 0
 execute store result storage uno:input table int 1 run scoreboard players get @s un_table
+function uno:input/give_tool with storage uno:input
+''')
+put("input/restore_tool", '''
+# 兼容旧版本操作物落入背包的情况；只在第1格空闲时恢复本桌操作物。
+execute if items entity @s hotbar.0 * run return 0
+$clear @s minecraft:purple_dye[minecraft:custom_data~{uno:{tool:1b,table:$(table)}}]
 function uno:input/give_tool with storage uno:input
 ''')
 put("input/give_tool", '''
@@ -282,6 +290,10 @@ $data modify storage uno:ui name set value "$(name)"
 data modify storage uno:ui card_font set value "card:uno/dialog"
 data modify storage uno:ui pick_hint set value "点击选择"
 $execute if score @s un_pick matches $(id) run data modify storage uno:ui card_font set value "card:uno/dialog_selected"
+$execute if score @s un_pick matches $(id) run data modify storage uno:ui glyph set value "$(selected)"
+$execute if score @s un_pick matches $(id) if score #ui_count un_ctx matches 2 run data modify storage uno:ui glyph set value "$(selected2)"
+$execute if score @s un_pick matches $(id) if score #ui_count un_ctx matches 3 run data modify storage uno:ui glyph set value "$(selected3)"
+$execute if score @s un_pick matches $(id) if score #ui_count un_ctx matches 4.. run data modify storage uno:ui glyph set value "$(selected4)"
 $execute if score @s un_pick matches $(id) run data modify storage uno:ui pick_hint set value "已选中 · 再点取消"
 $execute if score @s un_pick matches $(id) run data modify storage uno:ui selected set value {text:"$(name)",color:"gold"}
 function uno:ui/append_card with storage uno:ui

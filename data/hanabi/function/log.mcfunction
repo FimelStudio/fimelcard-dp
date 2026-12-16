@@ -1,3 +1,4 @@
 # 调用示例：function hanabi:log {text:"测试消息"}
 # 只要有玩家自行添加ct.debug标签，就向聊天和服务端控制台输出
-$execute if entity @a[tag=ct.debug] as @a[tag=ct.debug] run tellraw @s [{text:"[花火 Debug] $(text)"}]
+# 原中文：["[花火 Debug] $(text)"]
+$execute if entity @a[tag=ct.debug] as @a[tag=ct.debug] run tellraw @s [{"translate":"fimel_card.game.03.hanabi.log.text_001","fallback":"[花火 Debug] %1$s","with":[{"translate":"$(text)","fallback":"$(text)"}]}]

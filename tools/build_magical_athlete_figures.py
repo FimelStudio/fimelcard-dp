@@ -1,4 +1,5 @@
 """36 个独立体素运动员：桌面脚底统一在模型 Y=8，手持使用独立姿态。"""
+from i18n import read_text as i18n_read_text
 import hashlib
 import json
 import math
@@ -7,7 +8,7 @@ from boardgame_assets import PACK, RP, CARD, export_model, export_texture, json_
 
 GAME='magical_athlete'
 SOURCE=RP/'.source'/GAME
-CHARS=json.loads((PACK/'tools/magical_athlete_characters.json').read_text(encoding='utf-8'))
+CHARS=json.loads(i18n_read_text(PACK/'tools/magical_athlete_characters.json', encoding='utf-8'))
 COLORS={
     'ink':'#26313f','white':'#fff4dc','cream':'#e8d9ad','skin':'#e6b181',
     'brown':'#92613f','darkbrown':'#593e32','gold':'#e9b53f','yellow':'#ffe26b',
@@ -350,7 +351,7 @@ def build():
         for kind in ('racer','token','hand'):
             export_model(GAME,kind+'/'+slug,body)
             source=SOURCE/f'models/{kind}/{slug}.bbmodel'
-            editable=json.loads(source.read_text(encoding='utf-8'))
+            editable=json.loads(i18n_read_text(source, encoding='utf-8'))
             editable['display']=DISPLAY;json_file(source,editable)
         if slug!='back':
             json_file(CARD/f'items/magical_athlete/hand/{slug}.json',{'model':{

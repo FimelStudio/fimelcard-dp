@@ -1,1 +1,2 @@
-$tellraw @a[tag=ca.audience] [{text:"[卡坦岛] ",color:"gold"},{nbt:"data.catan.p$(actor).name",entity:"@s",interpret:true},{text:" · $(label)",color:"gray"}]
+# 原中文：["[卡坦岛] "," · $(label)"]
+$tellraw @a[tag=ca.audience] [{"translate":"fimel_card.game.21.catan.game.log_actor.text_001","fallback":"[卡坦岛] ",color:"gold"},{nbt:"data.catan.p$(actor).name",entity:"@s",interpret:true},{"translate":"fimel_card.game.21.catan.game.log_actor.text_002","fallback":" · %1$s","with":[$(label)],color:"gray"}]

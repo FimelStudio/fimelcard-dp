@@ -168,6 +168,8 @@ def run(suite):
     output=Path(tempfile.mkdtemp(prefix='fimel-'+suite.namespace.replace('_','-')+'-'));target=output/'packs/gomoku'
     for part in ('engine','ai'):
         shutil.copytree(PACK/'data/gomoku/function'/part,target/'data/gomoku/function'/part)
+    helpers=PACK/'data/gomoku/function/_compact'
+    if helpers.exists():shutil.copytree(helpers,target/'data/gomoku/function/_compact')
     shutil.copy2(PACK/'pack.mcmeta',target/'pack.mcmeta')
     for name,body in suite.files.items():
         path=target/'data'/suite.namespace/'function'/(name+'.mcfunction');path.parent.mkdir(parents=True,exist_ok=True);path.write_text(body,encoding='utf-8')

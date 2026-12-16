@@ -1,0 +1,15 @@
+execute if score #r3 dd_ctx matches 1.. if score #hold3 dd_ctx matches 1.. run function doudizhu:bot/resource_rank {rank:3}
+execute if score #r4 dd_ctx matches 1.. if score #hold4 dd_ctx matches 1.. run function doudizhu:bot/resource_rank {rank:4}
+execute if score #r5 dd_ctx matches 1.. if score #hold5 dd_ctx matches 1.. run function doudizhu:bot/resource_rank {rank:5}
+execute if score #r6 dd_ctx matches 1.. if score #hold6 dd_ctx matches 1.. run function doudizhu:bot/resource_rank {rank:6}
+execute if score #r7 dd_ctx matches 1.. if score #hold7 dd_ctx matches 1.. run function doudizhu:bot/resource_rank {rank:7}
+execute if score #r8 dd_ctx matches 1.. if score #hold8 dd_ctx matches 1.. run function doudizhu:bot/resource_rank {rank:8}
+execute if score #r9 dd_ctx matches 1.. if score #hold9 dd_ctx matches 1.. run function doudizhu:bot/resource_rank {rank:9}
+execute if score #r10 dd_ctx matches 1.. if score #hold10 dd_ctx matches 1.. run function doudizhu:bot/resource_rank {rank:10}
+execute if score #r11 dd_ctx matches 1.. if score #hold11 dd_ctx matches 1.. run function doudizhu:bot/resource_rank {rank:11}
+execute if score #r12 dd_ctx matches 1.. if score #hold12 dd_ctx matches 1.. run function doudizhu:bot/resource_rank {rank:12}
+execute if score #r13 dd_ctx matches 1.. if score #hold13 dd_ctx matches 1.. run function doudizhu:bot/resource_rank {rank:13}
+execute if score #r14 dd_ctx matches 1.. if score #hold14 dd_ctx matches 1.. run function doudizhu:bot/resource_rank {rank:14}
+execute if score #r15 dd_ctx matches 1.. if score #hold15 dd_ctx matches 1.. run function doudizhu:bot/resource_rank {rank:15}
+execute if score #r16 dd_ctx matches 1.. if score #hold16 dd_ctx matches 1.. run function doudizhu:bot/resource_rank {rank:16}
+execute if score #r17 dd_ctx matches 1.. if score #hold17 dd_ctx matches 1.. run function doudizhu:bot/resource_rank {rank:17}

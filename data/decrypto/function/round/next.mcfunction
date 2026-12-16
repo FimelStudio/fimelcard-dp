@@ -1,11 +1,15 @@
 function decrypto:player/audience
 scoreboard players add @s dc_round 1
-execute if score @s dc_mode matches 3 if score @s dc_round matches 6.. run tellraw @a[tag=dc.audience] [{text:'[谍报风云] ',color:'aqua'},{text:'五轮结束，合作队获胜！',color:'gold'}]
-execute if score @s dc_mode matches 3 if score @s dc_round matches 6.. run function cardtable:game/result/title {audience:"@a[tag=dc.audience]",title:{text:"合作队获胜",color:"green",bold:true},subtitle:{selector:"@a[tag=dc.audience,scores={dc_team=1}]",separator:{text:"、"}}}
+# 原中文：["[谍报风云] ","五轮结束，合作队获胜！"]
+execute if score @s dc_mode matches 3 if score @s dc_round matches 6.. run tellraw @a[tag=dc.audience] [{"translate":"fimel_card.game.06.decrypto.round.next.text_007","fallback":"[谍报风云] ",color:'aqua'},{"translate":"fimel_card.game.06.decrypto.round.next.text_001","fallback":"五轮结束，合作队获胜！",color:'gold'}]
+# 原中文：["合作队获胜"]
+execute if score @s dc_mode matches 3 if score @s dc_round matches 6.. run function cardtable:game/result/title {audience:"@a[tag=dc.audience]",title:{"translate":"fimel_card.game.06.decrypto.round.next.text_002","fallback":"合作队获胜",color:"green",bold:true},subtitle:{selector:"@a[tag=dc.audience,scores={dc_team=1}]",separator:{text:"、"}}}
 execute if score @s dc_mode matches 3 if score @s dc_round matches 6.. run function decrypto:game/finish
 execute if score @s dc_mode matches 3 if score @s dc_round matches 6.. run return 0
-execute if score @s dc_mode matches 4 if score @s dc_round > @s dc_round_limit run tellraw @a[tag=dc.audience] [{text:'[谍报风云] ',color:'aqua'},{text:'已完成设定的 ',color:'yellow'},{score:{name:'@s',objective:'dc_round_limit'},color:'gold'},{text:' 轮，回合数耗尽，本局结束。',color:'yellow'}]
-execute if score @s dc_mode matches 4 if score @s dc_round > @s dc_round_limit run function cardtable:game/result/title {audience:"@a[tag=dc.audience]",title:{text:"回合数耗尽",color:"yellow",bold:true},subtitle:{text:"双方未达成胜利条件"}}
+# 原中文：["[谍报风云] ","已完成设定的 "," 轮，回合数耗尽，本局结束。"]
+execute if score @s dc_mode matches 4 if score @s dc_round > @s dc_round_limit run tellraw @a[tag=dc.audience] [{"translate":"fimel_card.game.06.decrypto.round.next.text_007","fallback":"[谍报风云] ",color:'aqua'},{"translate":"fimel_card.game.06.decrypto.round.next.text_003","fallback":"已完成设定的 ",color:'yellow'},{score:{name:'@s',objective:'dc_round_limit'},color:'gold'},{"translate":"fimel_card.game.06.decrypto.round.next.text_004","fallback":" 轮，回合数耗尽，本局结束。",color:'yellow'}]
+# 原中文：["回合数耗尽","双方未达成胜利条件"]
+execute if score @s dc_mode matches 4 if score @s dc_round > @s dc_round_limit run function cardtable:game/result/title {audience:"@a[tag=dc.audience]",title:{"translate":"fimel_card.game.06.decrypto.round.next.text_005","fallback":"回合数耗尽",color:"yellow",bold:true},subtitle:{"translate":"fimel_card.game.06.decrypto.round.next.text_006","fallback":"双方未达成胜利条件"}}
 execute if score @s dc_mode matches 4 if score @s dc_round > @s dc_round_limit run function decrypto:game/finish
 execute if score @s dc_mode matches 4 if score @s dc_round > @s dc_round_limit run return 0
 # 整局沿用开局词条和累计电报记录；回合间只生成新数字密码。

@@ -128,7 +128,7 @@ $data modify storage uno:settings option.click_event set value {action:"run_comm
     dialog = {
         "type": "minecraft:notice",
         "title": {"text": "UNO · 游戏设置", "color": "gold"},
-        "body": [{"type": "minecraft:plain_message", "width": 460, "contents": {"text": "【牌桌皮肤 · 点击选择】", "color": "aqua", "underlined": True, "click_event": {"action": "run_command", "command": "trigger ct_skin_pick set 4"}}}]
+        "body": [{"type": "minecraft:plain_message", "width": 460, "contents": {"text": "【牌桌皮肤】", "color": "aqua", "underlined": True, "click_event": {"action": "run_command", "command": "trigger ct_skin_pick set 4"}}}]
                 + [{"type": "minecraft:plain_message", "width": 460, "contents": "__" + key + "_row__"} for _, key, _, _ in fields],
         "action": {"label": {"text": "完成"}, "width": 140, "action": {"type": "minecraft:run_command", "command": "trigger un_settings set $(close)"}},
         "pause": False, "can_close_with_escape": True, "after_action": "none",

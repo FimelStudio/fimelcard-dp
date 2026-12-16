@@ -4,7 +4,8 @@ execute if score @s ct_game matches 5 run function bullshit:game/resume
 execute if score @s ct_game matches 6 run function decrypto:game/resume
 execute if score @s ct_game matches 7 run function critical_point:game/resume
 execute if score @s ct_game matches 9 run function skull:game/resume
-execute if score @s ct_game matches 10 run function doudizhu:system/resume
+execute if score @s ct_game matches 10 as @a[tag=dd.player,tag=ct.player] if score @s ct_id = #session_table ct_ctx run function doudizhu:input/give
+execute if score @s ct_game matches 10 run function doudizhu:system/refresh
 execute if score @s ct_game matches 11 run function uno:system/context
 execute if score @s ct_game matches 11 run function uno:ui/refresh
 execute if score @s ct_game matches 11 run function uno:hud/refresh
@@ -40,3 +41,6 @@ execute if score @s ct_game matches 22 run function splendor:system/context
 execute if score @s ct_game matches 22 as @a[tag=sp.player,tag=ct.player] if score @s ct_id = #session_table ct_ctx run function splendor:input/give
 execute if score @s ct_game matches 23 run function magical_athlete:system/context
 execute if score @s ct_game matches 23 run function magical_athlete:ui/refresh
+execute if score @s ct_game matches 23 as @a[tag=ma.player,tag=ct.player] if score @s ct_id = #session_table ct_ctx run function magical_athlete:input/give
+execute if score @s ct_game matches 24 run function sanguosha:system/context
+execute if score @s ct_game matches 24 run function sanguosha:ui/refresh

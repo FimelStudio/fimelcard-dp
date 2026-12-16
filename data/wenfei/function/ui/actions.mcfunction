@@ -6,4 +6,5 @@ execute on origin if score @s ct_paused matches 1 run return 0
 data modify storage wenfei:ui dialog.type set value "minecraft:multi_action"
 data modify storage wenfei:ui dialog.actions set value []
 data modify storage wenfei:ui dialog.columns set value 2
-data modify storage wenfei:ui dialog.exit_action set value {label:{text:"关闭（按Q可重开）"}}
+# 原中文：["关闭（按Q可重开）"]
+data modify storage wenfei:ui dialog.exit_action set value {label:{"translate":"fimel_card.game.08.wenfei.ui.actions.text_001","fallback":"关闭（按%1$s可重开）","with":[{"keybind":"key.drop"}]}}

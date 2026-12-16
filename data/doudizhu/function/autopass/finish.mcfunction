@@ -1,3 +1,4 @@
+execute unless score @s dd_fastpass matches 1 run return 0
 execute unless score @s dd_state matches 3 run return 0
 execute if score @s dd_type matches 0 run return 0
 execute unless score @s dd_turn = @s dd_auto_seat run return 0

@@ -1,11 +1,12 @@
 """璀璨宝石的可恢复物品镜像；规则状态只从牌桌控制器读取。"""
+from i18n import read_text as i18n_read_text
 from pathlib import Path
 import json
 from build_table_pause_guards import write_guarded
 
 PACK = Path(__file__).resolve().parents[1]
 ROOT = PACK / 'data/splendor/function/inventory'
-DATA = json.loads((PACK / 'tools/splendor_cards.json').read_text(encoding='utf-8'))
+DATA = json.loads(i18n_read_text(PACK / 'tools/splendor_cards.json', encoding='utf-8'))
 NAMES = ('钻石', '蓝宝石', '祖母绿', '红宝石', '缟玛瑙', '黄金')
 ITEMS = ('diamond', 'lapis_lazuli', 'emerald', 'redstone', 'coal', 'gold_ingot')
 COLORS = ('aqua', 'blue', 'green', 'red', 'dark_gray', 'gold')

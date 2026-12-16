@@ -1,0 +1,1 @@
+execute if data entity @e[type=minecraft:marker,tag=sgs.actor,limit=1] data.sgs.hero.skills[{key:"hongyan"}] if data storage sanguosha:runtime response{suit:0} run data modify storage sanguosha:runtime response merge value {suit:1,red:1}

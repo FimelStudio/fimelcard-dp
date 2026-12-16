@@ -2,13 +2,6 @@
   "condition": "minecraft:entity_properties",
   "entity": "this",
   "predicate": {
-    "vehicle": {
-      "nbt": {
-        "Tags": [
-          "ct.seat"
-        ]
-      }
-    },
     "type_specific": {
       "type": "minecraft:player",
       "input": {
@@ -19,6 +12,13 @@
       "Tags": [
         "ct.player"
       ]
+    },
+    "vehicle": {
+      "nbt": {
+        "Tags": [
+          "ct.seat"
+        ]
+      }
     }
   }
 }

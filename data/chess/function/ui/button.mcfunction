@@ -6,6 +6,7 @@ execute on origin if score @s ct_paused matches 1 run return 0
 $scoreboard players set #ui_code ch_ctx $(code)
 scoreboard players operation #ui_code ch_ctx += #ui_base ch_ctx
 execute store result storage chess:ui code int 1 run scoreboard players get #ui_code ch_ctx
-$data modify storage chess:ui label set value "$(label)"
+# 原中文：["$(label)"]
+$data modify storage chess:ui label set value {"translate":"fimel_card.game.12.chess.ui.button.label_001","fallback":"%1$s","with":[$(label)]}
 $data modify storage chess:ui color set value "$(color)"
-function chess:ui/button_append with storage chess:ui
+function cardtable:i18n/call {"fn":"chess:ui/button_append","source":"storage","target":"chess:ui","path":"","prefix":"","label":1,"line_count":0,"count_text":0,"name":0,"estimate_note":0}

@@ -12,7 +12,8 @@ scoreboard players operation @a[tag=ct.chair_actor,limit=1] ct_ch_seen = @s ct_c
 scoreboard players operation @a[tag=ct.chair_actor,limit=1] ct_ch_seat = @a[tag=ct.chair_actor,limit=1] ct_seat
 scoreboard players set @a[tag=ct.chair_actor,limit=1] ct_chair_pick 0
 scoreboard players enable @a[tag=ct.chair_actor,limit=1] ct_chair_pick
-data modify storage cardtable:chairs row set value {text:"椅子数量：",color:"gray",extra:[]}
+# 原中文：["椅子数量："]
+data modify storage cardtable:chairs row set value {"translate":"fimel_card.common.cardtable.chairs.settings.open.text_001","fallback":"椅子数量：",color:"gray",extra:[]}
 execute store result storage cardtable:chairs current int 1 run scoreboard players get @s ct_chairs
 execute store result storage cardtable:chairs minimum int 1 run scoreboard players get #chair_min ct_ctx
 scoreboard players operation #chair_base ct_ctx = #chair_serial ct_ctx

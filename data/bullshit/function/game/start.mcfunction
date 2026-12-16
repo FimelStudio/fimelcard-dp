@@ -1,5 +1,6 @@
 execute if score @s ct_joined > @s ct_capacity run return fail
-execute unless score @s ct_joined matches 3..8 run tellraw @a[tag=ct.start_actor,limit=1] [{text:'[瞎掰王] ',color:'yellow'},{text:'需要3至8名玩家入座。',color:'red'}]
+# 原中文：["[瞎掰王] ","需要3至8名玩家入座。"]
+execute unless score @s ct_joined matches 3..8 run tellraw @a[tag=ct.start_actor,limit=1] [{"translate":"fimel_card.game.05.bullshit.game.start.text_002","fallback":"[瞎掰王] ",color:'yellow'},{"translate":"fimel_card.game.05.bullshit.game.start.text_001","fallback":"需要3至8名玩家入座。",color:'red'}]
 execute unless score @s ct_joined matches 3..8 run return fail
 scoreboard players operation #ctx bw_ctx = @s ct_id
 tag @s add bw.controller

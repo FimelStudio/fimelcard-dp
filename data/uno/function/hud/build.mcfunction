@@ -15,12 +15,12 @@ data modify storage fimel_title:io panel_buffer set value []
 data modify storage fimel_title:io text_buffer set value []
 data modify storage fimel_title:io neg_text_buffer set value []
 # 正 y 向上；预留四张万能牌堆叠的高度，各行互不遮挡。
-execute if score #hud_types un_ctx matches 1..18 run function uno:hud/line {row:0,y:42}
-execute if score #hud_types un_ctx matches 19..36 run function uno:hud/line {row:0,y:36}
-execute if score #hud_types un_ctx matches 19..36 run function uno:hud/line {row:1,y:106}
-execute if score #hud_types un_ctx matches 37.. run function uno:hud/line {row:0,y:27}
-execute if score #hud_types un_ctx matches 37.. run function uno:hud/line {row:1,y:78}
-execute if score #hud_types un_ctx matches 37.. run function uno:hud/line {row:2,y:129}
+execute if score #hud_types un_ctx matches 1..18 run function uno:hud/line {row:0,y:38}
+execute if score #hud_types un_ctx matches 19..36 run function uno:hud/line {row:0,y:32}
+execute if score #hud_types un_ctx matches 19..36 run function uno:hud/line {row:1,y:102}
+execute if score #hud_types un_ctx matches 37.. run function uno:hud/line {row:0,y:23}
+execute if score #hud_types un_ctx matches 37.. run function uno:hud/line {row:1,y:74}
+execute if score #hud_types un_ctx matches 37.. run function uno:hud/line {row:2,y:125}
 execute if score #hud_types un_ctx matches 0 run function uno:hud/no_cards
 function uno:hud/status
 scoreboard players operation panel_id fbt_io = @s un_panel

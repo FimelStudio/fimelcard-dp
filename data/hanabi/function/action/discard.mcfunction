@@ -8,7 +8,7 @@ execute unless entity @e[tag=hb.chosen,limit=1] run return run execute as @a[tag
 
 execute as @e[tag=hb.chosen,limit=1] run function hanabi:card/load_definition
 function hanabi:player/tag_audience
-function hanabi:message/discard with storage hanabi:card def
+function cardtable:i18n/call {"fn":"hanabi:message/discard","source":"storage","target":"hanabi:card","path":"def","prefix":"def.","label":0,"line_count":0,"count_text":0,"name":1,"estimate_note":0}
 playsound minecraft:item.book.page_turn master @a[tag=hb.audience] ~ ~ ~ 0.7 0.85
 function hanabi:log {text:"弃牌合法，返还提示标记并尝试补牌"}
 scoreboard players add @s hb_clues 1

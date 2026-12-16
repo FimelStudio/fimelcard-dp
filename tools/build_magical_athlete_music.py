@@ -1,4 +1,6 @@
 """Import user-provided wild-track music and route music by the actual board."""
+from i18n import read_text as i18n_read_text
+from i18n import write_text as i18n_write_text, write_bytes as i18n_write_bytes
 import argparse
 import hashlib
 import json
@@ -56,28 +58,28 @@ def build(import_from=None):
         'normalization':{'reference':'magical_athlete:bgm','reference_lufs':float(reference['input_i']),
                          'source_mono_lufs':float(incoming['input_i']),'method':'two-pass loudnorm with transient peak limiting',
                          'output_lufs':float(measured['input_i']),'output_true_peak_dbfs':float(measured['input_tp'])}}
-    manifest=json.loads((SOURCE/'manifest.json').read_text(encoding='utf-8'))
+    manifest=json.loads(i18n_read_text(SOURCE/'manifest.json', encoding='utf-8'))
     for entry in manifest['audio'].values():entry.setdefault('license','CC0-1.0')
     manifest['license']='Mixed; see each audio entry'
     manifest['audio']['bgm_wild']=record
     json_file(SOURCE/'manifest.json',manifest)
-    definitions=json.loads((RP/'assets/magical_athlete/sounds.json').read_text(encoding='utf-8'))
+    definitions=json.loads(i18n_read_text(RP/'assets/magical_athlete/sounds.json', encoding='utf-8'))
     definitions['bgm_wild']={'sounds':[{'name':record['resource'],'stream':True}]}
     json_file(RP/'assets/magical_athlete/sounds.json',definitions)
     readme=SOURCE/'README.md'
-    text=readme.read_text(encoding='utf-8').split('\n## 狂野赛道音乐')[0].rstrip()
+    text=i18n_read_text(readme, encoding='utf-8').split('\n## 狂野赛道音乐')[0].rstrip()
     text+='\n\n## 狂野赛道音乐\n\n`bgm_wild.ogg` 为用户提供的《wake up》，原始文件保留在 `imports/wake up.ogg`。普通赛道仍使用原创 `bgm`。两首均按 0.16 播放；新增曲目先转单声道，再以两遍响度归一化与瞬时峰值限制对齐普通曲目的综合响度，保留完整时长，按实际长度循环。响度、时长与哈希见 manifest。\n\n此曲不属于本目录原创合成音频的 CC0 授权；未提供额外许可信息。重建时运行 `python tools/build_magical_athlete_music.py`，无需再次访问原始磁盘路径。切换赛道会先停止旧曲，暂停、关闭音乐、结束游戏及离桌均停止两种音乐。\n'
-    readme.write_text(text,encoding='utf-8')
+    i18n_write_text(readme, text,encoding='utf-8')
     license_file=SOURCE/'LICENSE.txt'
-    text=license_file.read_text(encoding='utf-8').split('\nUser-provided music exclusion:')[0].rstrip()
-    license_file.write_text(text+'\n\nUser-provided music exclusion: imports/wake up.ogg and its converted bgm_wild.ogg are not covered by the CC0 dedication above. No additional license was supplied.\n',encoding='utf-8')
+    text=i18n_read_text(license_file, encoding='utf-8').split('\nUser-provided music exclusion:')[0].rstrip()
+    i18n_write_text(license_file, text+'\n\nUser-provided music exclusion: imports/wake up.ogg and its converted bgm_wild.ogg are not covered by the CC0 dedication above. No additional license was supplied.\n',encoding='utf-8')
     functions()
     return record
 
 
 def functions():
     from build_magical_athlete_game import put
-    manifest=json.loads((SOURCE/'manifest.json').read_text(encoding='utf-8'))
+    manifest=json.loads(i18n_read_text(SOURCE/'manifest.json', encoding='utf-8'))
     wild_ticks=manifest['audio']['bgm_wild']['loop_ticks']
     put('sound/start',['execute if score @s ct_paused matches 1 run return 0',
         'function magical_athlete:sound/stop','execute if score @s ma_music matches 1 run function magical_athlete:sound/play'])

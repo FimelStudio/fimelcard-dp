@@ -8,10 +8,12 @@ data modify storage skull:io visual.model set from storage skull:io revealed.mod
 function skull:visual/reveal with storage skull:io visual
 function skull:visual/refresh
 scoreboard players operation #source sk_ctx = @s sk_source
-execute as @a[tag=sk.audience] if score @s sk_seat = #source sk_ctx run tellraw @a[tag=sk.audience] [{text:"翻开 ",color:"yellow"},{selector:"@s"},{text:" 的堆顶："},{"nbt":"revealed.name","storage":"skull:io"}]
+# 原中文：["翻开 "," 的堆顶："]
+execute as @a[tag=sk.audience] if score @s sk_seat = #source sk_ctx run tellraw @a[tag=sk.audience] [{"translate":"fimel_card.game.09.skull.challenge.flip.text_001","fallback":"翻开 ",color:"yellow"},{selector:"@s"},{"translate":"fimel_card.game.09.skull.challenge.flip.text_002","fallback":" 的堆顶："},{"nbt":"revealed.name","storage":"skull:io",interpret:true}]
 execute if data storage skull:io revealed{type:1} run return run function skull:challenge/fail
 scoreboard players add @s sk_flipped 1
-tellraw @a[tag=sk.audience] [{text:"花牌进度：",color:"green"},{score:{name:"@s",objective:"sk_flipped"}},{text:" / "},{score:{name:"@s",objective:"sk_bid"}}]
+# 原中文：["花牌进度：","@s"]
+tellraw @a[tag=sk.audience] [{"translate":"fimel_card.game.09.skull.challenge.flip.text_003","fallback":"花牌进度：",color:"green"},{score:{name:"@s",objective:"sk_flipped"}},{text:" / "},{score:{name:"@s",objective:"sk_bid"}}]
 execute if score @s sk_flipped >= @s sk_bid run return run function skull:challenge/success
 scoreboard players set @s sk_timer 10
 function skull:round/epoch

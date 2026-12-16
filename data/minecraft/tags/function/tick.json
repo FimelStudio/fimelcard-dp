@@ -33,6 +33,7 @@
     "ito:tick",
     "catan:tick",
     "splendor:tick",
-    "magical_athlete:tick"
+    "magical_athlete:tick",
+    "sanguosha:tick"
   ]
 }

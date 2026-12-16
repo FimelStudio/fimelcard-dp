@@ -23,4 +23,5 @@ function fast_card:transition/cleanup
 function fast_card:transition/ranking_header
 
 # 仍保留个人聊天提示，中央排行榜负责展示四人的整体变化
-execute as @a[tag=fc.player] if score @s fc_id = #ctx_id fc_ctx run tellraw @s [{text:'[Fast Card] ',color:'gold'},{text:'你当前的总分：',color:'gray'},{score:{name:'@s',objective:'fc_score'},color:'yellow'},{text:'（本局变化：',color:'dark_gray'},{score:{name:'@s',objective:'fc_delta'},color:'aqua'},{text:'）',color:'dark_gray'}]
+# 原中文：["你当前的总分：","（本局变化："]
+execute as @a[tag=fc.player] if score @s fc_id = #ctx_id fc_ctx run tellraw @s [{text:'[Fast Card] ',color:'gold'},{"translate":"fimel_card.game.01.fast_card.round.end.text_002","fallback":"你当前的总分：",color:'gray'},{score:{name:'@s',objective:'fc_score'},color:'yellow'},{"translate":"fimel_card.game.01.fast_card.round.end.text_003","fallback":"（本局变化：",color:'dark_gray'},{score:{name:'@s',objective:'fc_delta'},color:'aqua'},{text:'）',color:'dark_gray'}]

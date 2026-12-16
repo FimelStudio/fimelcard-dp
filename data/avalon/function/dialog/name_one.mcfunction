@@ -1,5 +1,5 @@
 function avalon:name/resolve
-data modify storage avalon:name portrait set value {text:"",extra:[{object:"player",player:{},hat:true},{text:" "}]}
+data modify storage avalon:name portrait set value {text:"",extra:[{object:"player",player:{},hat:true,shadow_color:0},{text:" "}]}
 data modify storage avalon:name portrait.extra[0].player.id set from entity @s UUID
 data modify storage avalon:name portrait.extra append from storage avalon:name resolved
 execute if score @s av_seat = #leader av_ctx run data modify storage avalon:names leader set from storage avalon:name portrait

@@ -1,4 +1,6 @@
 """Public played cards and announcements for Ito, applied after both modes."""
+from i18n import read_text as i18n_read_text
+from i18n import write_text as i18n_write_text, write_bytes as i18n_write_bytes
 from pathlib import Path
 import json
 from build_ito import put
@@ -8,7 +10,7 @@ R=P.parents[3]/'resourcepacks/fimelcard-rp'
 def build():
  put('game/reveal', 'scoreboard players set @s it_used 2\nfunction ito:game/history\nscoreboard players operation #revealed_owner it_ctx = @s it_owner\nscoreboard players operation #revealed_number it_ctx = @s it_number\nexecute as @a[tag=it.audience] if score @s it_seat = #revealed_owner it_ctx run tellraw @a[tag=it.audience] [{text:"[命悬一线] ",color:"gold"},{selector:"@s"},{text:" 打出了 [",color:"white"},{score:{name:"#revealed_number",objective:"it_ctx"},color:"gold"},{text:"]",color:"white"}]\n')
  history=P/'data/ito/function/game/history.mcfunction'
- text=history.read_text(encoding='utf8')
+ text=i18n_read_text(history, encoding='utf8')
  hook='execute as @e[tag=it.current,limit=1] at @s run function ito:visual/refresh'
  if hook not in text:put('game/history',text.rstrip()+'\n'+hook)
  lines=['scoreboard players operation #visual_table it_ctx = @s ct_id',
@@ -22,7 +24,7 @@ def build():
  # Separate table models preserve the existing private hand/front and public hand/back.
  for rp in (R,R.parent/'Fimel桌游馆'):
   def save(relative,obj):
-   f=rp/relative;f.parent.mkdir(parents=True,exist_ok=True);f.write_text(json.dumps(obj,separators=(',',':')),encoding='utf8')
+   f=rp/relative;f.parent.mkdir(parents=True,exist_ok=True);i18n_write_text(f, json.dumps(obj,separators=(',',':')),encoding='utf8')
   save('assets/card/models/item/ito/table_base.json',{'textures':{'back':'card:item/card'},'elements':[{'from':[3,8,0],'to':[13,8.15,16],'faces':{'up':{'uv':[1,0,10.667,16],'texture':'#front'},'down':{'uv':[1,0,10.667,16],'texture':'#back'}}}]})
   for n in range(1,101):
    save(f'assets/card/models/item/ito/table/{n}.json',{'parent':'card:item/ito/table_base','textures':{'front':f'card:item/ito/{n}'}})

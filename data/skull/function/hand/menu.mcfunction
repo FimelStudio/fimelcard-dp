@@ -1,1 +1,1 @@
-$give @s minecraft:purple_dye[minecraft:item_name="骷髅牌操作（Q打开）",minecraft:custom_data={skull:{menu:1b,table:$(table),owner:$(seat)}},minecraft:max_stack_size=1]
+$give @s minecraft:purple_dye[minecraft:item_name={"translate":"fimel_card.game.09.skull.controls.menu","fallback":"叫几张花（%1$s打开）","with":[{"keybind":"key.drop"}]},minecraft:custom_data={skull:{menu:1b,table:$(table),owner:$(seat),epoch:$(epoch)}},minecraft:max_stack_size=1]

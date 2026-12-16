@@ -1,4 +1,5 @@
 """掼蛋18：108张实卡、四方队伍、贡还、接风及多副升级生命周期。"""
+from i18n import read_text as i18n_read_text
 from build_table_pause_guards import write_guarded
 
 from pathlib import Path
@@ -162,7 +163,7 @@ scoreboard players add @s ct_seat 1
 scoreboard players add #assign gd_ctx 1
 ''')
     # random_sides needs its own constant even if the first match is random.
-    put('game/random_sides',(ROOT/'game/random_sides.mcfunction').read_text(encoding='utf-8').replace('scoreboard players set #assign','scoreboard players set #two gd_ctx 2\nscoreboard players set #assign',1))
+    put('game/random_sides',i18n_read_text(ROOT/'game/random_sides.mcfunction', encoding='utf-8').replace('scoreboard players set #assign','scoreboard players set #two gd_ctx 2\nscoreboard players set #assign',1))
     put('player/join','''
 tag @s add gd.player
 scoreboard players operation @s gd_table = @s ct_id

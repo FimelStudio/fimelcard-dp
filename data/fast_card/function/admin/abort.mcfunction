@@ -1,6 +1,7 @@
 # 中止附近最近的Fast Card游戏；方块牌桌和大厅会保留
 execute unless entity @s[type=minecraft:player] run return fail
-execute unless entity @e[type=minecraft:marker,tag=fc.controller,scores={fc_state=1..5},distance=..8,sort=nearest,limit=1] run tellraw @s [{text:'[Fast Card] ',color:'gold'},{text:'附近没有正在进行的Fast Card游戏。',color:'red'}]
+# 原中文：["附近没有正在进行的Fast Card游戏。"]
+execute unless entity @e[type=minecraft:marker,tag=fc.controller,scores={fc_state=1..5},distance=..8,sort=nearest,limit=1] run tellraw @s [{text:'[Fast Card] ',color:'gold'},{"translate":"fimel_card.game.01.fast_card.admin.abort.text_001","fallback":"附近没有正在进行的Fast Card游戏。",color:'red'}]
 execute unless entity @e[type=minecraft:marker,tag=fc.controller,scores={fc_state=1..5},distance=..8,sort=nearest,limit=1] run return fail
 
 tag @s add fc.admin

@@ -19,8 +19,11 @@ function hanabi:title/activate_all
 function hanabi:player/tag_audience
 execute as @a[tag=hb.player] if score @s hb_id = #ctx_id hb_ctx run function hanabi:hand/sync
 function hanabi:input/restore_table
-execute if score @s hb_storm matches 0 run tellraw @a[tag=hb.audience] [{text:"[花火] ",color:"light_purple"},{text:"游戏开始！请共同完成五色烟花。",color:"gold"}]
-execute if score @s hb_storm matches 1 run tellraw @a[tag=hb.audience] [{text:"[花火] ",color:"light_purple"},{text:"彩色风暴来临！请共同完成六色烟花。",color:"light_purple",bold:true}]
-tellraw @a[tag=hb.audience] [{text:"[花火] ",color:"light_purple"},{text:"首先轮到 ",color:"gray"},{selector:"@a[tag=hb.turn,tag=hb.audience,limit=1]",color:"yellow"},{text:"。",color:"gray"}]
+# 原中文：["[花火] ","游戏开始！请共同完成五色烟花。"]
+execute if score @s hb_storm matches 0 run tellraw @a[tag=hb.audience] [{"translate":"fimel_card.game.03.hanabi.deal.complete.text_004","fallback":"[花火] ",color:"light_purple"},{"translate":"fimel_card.game.03.hanabi.deal.complete.text_001","fallback":"游戏开始！请共同完成五色烟花。",color:"gold"}]
+# 原中文：["[花火] ","彩色风暴来临！请共同完成六色烟花。"]
+execute if score @s hb_storm matches 1 run tellraw @a[tag=hb.audience] [{"translate":"fimel_card.game.03.hanabi.deal.complete.text_004","fallback":"[花火] ",color:"light_purple"},{"translate":"fimel_card.game.03.hanabi.deal.complete.text_002","fallback":"彩色风暴来临！请共同完成六色烟花。",color:"light_purple",bold:true}]
+# 原中文：["[花火] ","首先轮到 "]
+tellraw @a[tag=hb.audience] [{"translate":"fimel_card.game.03.hanabi.deal.complete.text_004","fallback":"[花火] ",color:"light_purple"},{"translate":"fimel_card.game.03.hanabi.deal.complete.text_003","fallback":"首先轮到 ",color:"gray"},{selector:"@a[tag=hb.turn,tag=hb.audience,limit=1]",color:"yellow"},{text:"。",color:"gray"}]
 playsound minecraft:entity.firework_rocket.launch master @a[tag=hb.audience] ~ ~ ~ 0.8 1.15
 function hanabi:log {text:"起始手牌发放完成，随机第一回合开始"}

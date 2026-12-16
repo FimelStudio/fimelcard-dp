@@ -14,11 +14,14 @@ execute store result storage hanabi:dialog strikes int 1 run scoreboard players 
 execute store result storage hanabi:dialog strike_max int 1 run scoreboard players get @e[tag=hb.dialog_controller,limit=1] hb_strike_max
 execute store result storage hanabi:dialog deck int 1 run scoreboard players get @e[tag=hb.dialog_controller,limit=1] hb_deck_count
 execute store result storage hanabi:dialog reward int 1 run scoreboard players get @e[tag=hb.dialog_controller,limit=1] hb_reward_left
-data modify storage hanabi:dialog play set value {text:"出牌：　",color:"green",bold:true,extra:[]}
-data modify storage hanabi:dialog discard set value {text:"弃牌：　",color:"red",bold:true,extra:[]}
+# 原中文：["出牌：　"]
+data modify storage hanabi:dialog play set value {"translate":"fimel_card.game.03.hanabi.dialog.main.open.text_001","fallback":"出牌：　",color:"green",bold:true,extra:[]}
+# 原中文：["弃牌：　"]
+data modify storage hanabi:dialog discard set value {"translate":"fimel_card.game.03.hanabi.dialog.main.open.text_002","fallback":"弃牌：　",color:"red",bold:true,extra:[]}
 scoreboard players set #dialog_added hb_ctx 0
 scoreboard players operation #actor_seat hb_ctx = @s hb_seat
-data modify storage hanabi:dialog rows set value {text:"其他玩家的手牌（你能够看见，持有者本人看不见）\n",color:"gray",extra:[]}
+# 原中文：["其他玩家的手牌（你能够看见，持有者本人看不见）\n"]
+data modify storage hanabi:dialog rows set value {"translate":"fimel_card.game.03.hanabi.dialog.main.open.text_003","fallback":"其他玩家的手牌（你能够看见，持有者本人看不见）\n",color:"gray",extra:[]}
 execute unless score #actor_seat hb_ctx matches 1 run function hanabi:dialog/main/append_row {seat:1}
 execute unless score #actor_seat hb_ctx matches 2 run function hanabi:dialog/main/append_row {seat:2}
 execute unless score #actor_seat hb_ctx matches 3 run function hanabi:dialog/main/append_row {seat:3}

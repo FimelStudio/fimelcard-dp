@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """生成掼蛋公开牌面、双牌盒及逐刻动画；不读取玩家的隐藏手牌。"""
+from i18n import read_text as i18n_read_text
 import json
 import math
 from boardgame_assets import PACK, text_file
@@ -216,7 +217,7 @@ execute if data storage guandan:visual exchanges[0] run function guandan:visual/
 ''')
     put('tribute_path','$data modify storage guandan:visual card set from storage guandan:layout c$(cap).s$(from).t$(to)')
     # cap 单独并入参数，避免一次宏跨两个 storage 读取字段。
-    put('tribute_loop',(ROOT/'tribute_loop.mcfunction').read_text(encoding='utf8').replace('function guandan:visual/tribute_path','data modify storage guandan:visual exchange.cap set from storage guandan:visual cap\nfunction guandan:visual/tribute_path'))
+    put('tribute_loop',i18n_read_text(ROOT/'tribute_loop.mcfunction', encoding='utf8').replace('function guandan:visual/tribute_path','data modify storage guandan:visual exchange.cap set from storage guandan:visual cap\nfunction guandan:visual/tribute_path'))
     put('exchange_face',r'''
 tag @s add gd.visual
 tag @s add gd.fx
@@ -255,7 +256,7 @@ tag @s remove gd.playing
 data remove entity @s data.path
 ''')
     # 高级别按J/Q/K/A显示，玩家无需把11～14换算成牌点。
-    body=(ROOT/'status.mcfunction').read_text(encoding='utf8')
+    body=i18n_read_text(ROOT/'status.mcfunction', encoding='utf8')
     body=body.replace('# text_display', 'function guandan:visual/status_fields\n# text_display')
     put('status','kill @s\n')
     fields=[]

@@ -20,7 +20,8 @@ execute if score @s un_wildbad matches 1 run return run function uno:action/chal
 scoreboard players operation #seat un_ctx = @s un_challenger
 scoreboard players set #amount un_ctx 6
 function uno:deck/draw
-tellraw @a[tag=un.audience] [{text:'[UNO] 质疑失败：+4 合法。质疑者摸六张并跳过回合。',color:'yellow'}]
+# 原中文：["[UNO] 质疑失败：+4 合法。质疑者摸六张并跳过回合。"]
+tellraw @a[tag=un.audience] [{"translate":"fimel_card.game.11.uno.action.challenge.text_001","fallback":"[UNO] 质疑失败：+4 合法。质疑者摸六张并跳过回合。",color:'yellow'}]
 scoreboard players operation @s un_turn = @s un_challenger
 function uno:round/step
 execute if score @s un_winner matches 1..8 run return run function uno:round/win

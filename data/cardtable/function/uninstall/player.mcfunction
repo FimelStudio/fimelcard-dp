@@ -19,6 +19,7 @@ clear @s *[minecraft:custom_data~{ito:{}}]
 clear @s *[minecraft:custom_data~{liars_holdem:{}}]
 clear @s *[minecraft:custom_data~{love_letter:{}}]
 clear @s *[minecraft:custom_data~{magical_athlete:{}}]
+clear @s *[minecraft:custom_data~{sanguosha:{}}]
 clear @s *[minecraft:custom_data~{skull:{}}]
 clear @s *[minecraft:custom_data~{splendor:{}}]
 clear @s *[minecraft:custom_data~{uno:{}}]
@@ -484,6 +485,33 @@ execute if items entity @s enderchest.23 *[minecraft:custom_data~{magical_athlet
 execute if items entity @s enderchest.24 *[minecraft:custom_data~{magical_athlete:{}}] run item replace entity @s enderchest.24 with minecraft:air
 execute if items entity @s enderchest.25 *[minecraft:custom_data~{magical_athlete:{}}] run item replace entity @s enderchest.25 with minecraft:air
 execute if items entity @s enderchest.26 *[minecraft:custom_data~{magical_athlete:{}}] run item replace entity @s enderchest.26 with minecraft:air
+execute if items entity @s enderchest.0 *[minecraft:custom_data~{sanguosha:{}}] run item replace entity @s enderchest.0 with minecraft:air
+execute if items entity @s enderchest.1 *[minecraft:custom_data~{sanguosha:{}}] run item replace entity @s enderchest.1 with minecraft:air
+execute if items entity @s enderchest.2 *[minecraft:custom_data~{sanguosha:{}}] run item replace entity @s enderchest.2 with minecraft:air
+execute if items entity @s enderchest.3 *[minecraft:custom_data~{sanguosha:{}}] run item replace entity @s enderchest.3 with minecraft:air
+execute if items entity @s enderchest.4 *[minecraft:custom_data~{sanguosha:{}}] run item replace entity @s enderchest.4 with minecraft:air
+execute if items entity @s enderchest.5 *[minecraft:custom_data~{sanguosha:{}}] run item replace entity @s enderchest.5 with minecraft:air
+execute if items entity @s enderchest.6 *[minecraft:custom_data~{sanguosha:{}}] run item replace entity @s enderchest.6 with minecraft:air
+execute if items entity @s enderchest.7 *[minecraft:custom_data~{sanguosha:{}}] run item replace entity @s enderchest.7 with minecraft:air
+execute if items entity @s enderchest.8 *[minecraft:custom_data~{sanguosha:{}}] run item replace entity @s enderchest.8 with minecraft:air
+execute if items entity @s enderchest.9 *[minecraft:custom_data~{sanguosha:{}}] run item replace entity @s enderchest.9 with minecraft:air
+execute if items entity @s enderchest.10 *[minecraft:custom_data~{sanguosha:{}}] run item replace entity @s enderchest.10 with minecraft:air
+execute if items entity @s enderchest.11 *[minecraft:custom_data~{sanguosha:{}}] run item replace entity @s enderchest.11 with minecraft:air
+execute if items entity @s enderchest.12 *[minecraft:custom_data~{sanguosha:{}}] run item replace entity @s enderchest.12 with minecraft:air
+execute if items entity @s enderchest.13 *[minecraft:custom_data~{sanguosha:{}}] run item replace entity @s enderchest.13 with minecraft:air
+execute if items entity @s enderchest.14 *[minecraft:custom_data~{sanguosha:{}}] run item replace entity @s enderchest.14 with minecraft:air
+execute if items entity @s enderchest.15 *[minecraft:custom_data~{sanguosha:{}}] run item replace entity @s enderchest.15 with minecraft:air
+execute if items entity @s enderchest.16 *[minecraft:custom_data~{sanguosha:{}}] run item replace entity @s enderchest.16 with minecraft:air
+execute if items entity @s enderchest.17 *[minecraft:custom_data~{sanguosha:{}}] run item replace entity @s enderchest.17 with minecraft:air
+execute if items entity @s enderchest.18 *[minecraft:custom_data~{sanguosha:{}}] run item replace entity @s enderchest.18 with minecraft:air
+execute if items entity @s enderchest.19 *[minecraft:custom_data~{sanguosha:{}}] run item replace entity @s enderchest.19 with minecraft:air
+execute if items entity @s enderchest.20 *[minecraft:custom_data~{sanguosha:{}}] run item replace entity @s enderchest.20 with minecraft:air
+execute if items entity @s enderchest.21 *[minecraft:custom_data~{sanguosha:{}}] run item replace entity @s enderchest.21 with minecraft:air
+execute if items entity @s enderchest.22 *[minecraft:custom_data~{sanguosha:{}}] run item replace entity @s enderchest.22 with minecraft:air
+execute if items entity @s enderchest.23 *[minecraft:custom_data~{sanguosha:{}}] run item replace entity @s enderchest.23 with minecraft:air
+execute if items entity @s enderchest.24 *[minecraft:custom_data~{sanguosha:{}}] run item replace entity @s enderchest.24 with minecraft:air
+execute if items entity @s enderchest.25 *[minecraft:custom_data~{sanguosha:{}}] run item replace entity @s enderchest.25 with minecraft:air
+execute if items entity @s enderchest.26 *[minecraft:custom_data~{sanguosha:{}}] run item replace entity @s enderchest.26 with minecraft:air
 execute if items entity @s enderchest.0 *[minecraft:custom_data~{skull:{}}] run item replace entity @s enderchest.0 with minecraft:air
 execute if items entity @s enderchest.1 *[minecraft:custom_data~{skull:{}}] run item replace entity @s enderchest.1 with minecraft:air
 execute if items entity @s enderchest.2 *[minecraft:custom_data~{skull:{}}] run item replace entity @s enderchest.2 with minecraft:air
@@ -701,6 +729,280 @@ stopsound @s * card:love_letter.round_win
 stopsound @s * card:love_letter.seal
 stopsound @s * card:love_letter.start
 stopsound @s * card:love_letter.swap
+stopsound @s * card:sanguosha.card.common.armor
+stopsound @s * card:sanguosha.card.common.horse
+stopsound @s * card:sanguosha.card.common.weapon
+stopsound @s * card:sanguosha.card.female.amazing_grace
+stopsound @s * card:sanguosha.card.female.analeptic
+stopsound @s * card:sanguosha.card.female.archery_attack
+stopsound @s * card:sanguosha.card.female.collateral
+stopsound @s * card:sanguosha.card.female.dismantlement
+stopsound @s * card:sanguosha.card.female.duel
+stopsound @s * card:sanguosha.card.female.ex_nihilo
+stopsound @s * card:sanguosha.card.female.fire_attack
+stopsound @s * card:sanguosha.card.female.fire_slash
+stopsound @s * card:sanguosha.card.female.god_salvation
+stopsound @s * card:sanguosha.card.female.indulgence
+stopsound @s * card:sanguosha.card.female.iron_chain
+stopsound @s * card:sanguosha.card.female.jink
+stopsound @s * card:sanguosha.card.female.lightning
+stopsound @s * card:sanguosha.card.female.nullification
+stopsound @s * card:sanguosha.card.female.peach
+stopsound @s * card:sanguosha.card.female.savage_assault
+stopsound @s * card:sanguosha.card.female.slash
+stopsound @s * card:sanguosha.card.female.snatch
+stopsound @s * card:sanguosha.card.female.supply_shortage
+stopsound @s * card:sanguosha.card.female.thunder_slash
+stopsound @s * card:sanguosha.card.male.amazing_grace
+stopsound @s * card:sanguosha.card.male.analeptic
+stopsound @s * card:sanguosha.card.male.archery_attack
+stopsound @s * card:sanguosha.card.male.collateral
+stopsound @s * card:sanguosha.card.male.dismantlement
+stopsound @s * card:sanguosha.card.male.duel
+stopsound @s * card:sanguosha.card.male.ex_nihilo
+stopsound @s * card:sanguosha.card.male.fire_attack
+stopsound @s * card:sanguosha.card.male.fire_slash
+stopsound @s * card:sanguosha.card.male.god_salvation
+stopsound @s * card:sanguosha.card.male.indulgence
+stopsound @s * card:sanguosha.card.male.iron_chain
+stopsound @s * card:sanguosha.card.male.jink
+stopsound @s * card:sanguosha.card.male.lightning
+stopsound @s * card:sanguosha.card.male.nullification
+stopsound @s * card:sanguosha.card.male.peach
+stopsound @s * card:sanguosha.card.male.savage_assault
+stopsound @s * card:sanguosha.card.male.slash
+stopsound @s * card:sanguosha.card.male.snatch
+stopsound @s * card:sanguosha.card.male.supply_shortage
+stopsound @s * card:sanguosha.card.male.thunder_slash
+stopsound @s * card:sanguosha.death.caocao
+stopsound @s * card:sanguosha.death.caopi
+stopsound @s * card:sanguosha.death.daqiao
+stopsound @s * card:sanguosha.death.dianwei
+stopsound @s * card:sanguosha.death.diaochan
+stopsound @s * card:sanguosha.death.ganning
+stopsound @s * card:sanguosha.death.guanyu
+stopsound @s * card:sanguosha.death.guojia
+stopsound @s * card:sanguosha.death.huanggai
+stopsound @s * card:sanguosha.death.huangyueying
+stopsound @s * card:sanguosha.death.huangzhong
+stopsound @s * card:sanguosha.death.huatuo
+stopsound @s * card:sanguosha.death.jiangwei
+stopsound @s * card:sanguosha.death.jiaxu
+stopsound @s * card:sanguosha.death.liubei
+stopsound @s * card:sanguosha.death.luxun
+stopsound @s * card:sanguosha.death.lvbu
+stopsound @s * card:sanguosha.death.lvmeng
+stopsound @s * card:sanguosha.death.machao
+stopsound @s * card:sanguosha.death.menghuo
+stopsound @s * card:sanguosha.death.pangde
+stopsound @s * card:sanguosha.death.pangtong
+stopsound @s * card:sanguosha.death.simayi
+stopsound @s * card:sanguosha.death.sunce
+stopsound @s * card:sanguosha.death.sunjian
+stopsound @s * card:sanguosha.death.sunquan
+stopsound @s * card:sanguosha.death.sunshangxiang
+stopsound @s * card:sanguosha.death.taishici
+stopsound @s * card:sanguosha.death.weiyan
+stopsound @s * card:sanguosha.death.xiahoudun
+stopsound @s * card:sanguosha.death.xiahouyuan
+stopsound @s * card:sanguosha.death.xiaoqiao
+stopsound @s * card:sanguosha.death.xuchu
+stopsound @s * card:sanguosha.death.xuhuang
+stopsound @s * card:sanguosha.death.xunyu
+stopsound @s * card:sanguosha.death.yanliangwenchou
+stopsound @s * card:sanguosha.death.yuanshao
+stopsound @s * card:sanguosha.death.zhangfei
+stopsound @s * card:sanguosha.death.zhangjiao
+stopsound @s * card:sanguosha.death.zhangliao
+stopsound @s * card:sanguosha.death.zhaoyun
+stopsound @s * card:sanguosha.death.zhenji
+stopsound @s * card:sanguosha.death.zhouyu
+stopsound @s * card:sanguosha.death.zhugeliang
+stopsound @s * card:sanguosha.death.zhurong
+stopsound @s * card:sanguosha.equip.axe
+stopsound @s * card:sanguosha.equip.blade
+stopsound @s * card:sanguosha.equip.crossbow
+stopsound @s * card:sanguosha.equip.double_sword
+stopsound @s * card:sanguosha.equip.eight_diagram
+stopsound @s * card:sanguosha.equip.fan
+stopsound @s * card:sanguosha.equip.halberd
+stopsound @s * card:sanguosha.equip.ice_sword
+stopsound @s * card:sanguosha.equip.kylin_bow
+stopsound @s * card:sanguosha.equip.qinggang_sword
+stopsound @s * card:sanguosha.equip.renwang_shield
+stopsound @s * card:sanguosha.equip.silver_lion
+stopsound @s * card:sanguosha.equip.spear
+stopsound @s * card:sanguosha.equip.vine
+stopsound @s * card:sanguosha.skill.biyue1
+stopsound @s * card:sanguosha.skill.biyue2
+stopsound @s * card:sanguosha.skill.duanliang1
+stopsound @s * card:sanguosha.skill.duanliang2
+stopsound @s * card:sanguosha.skill.fangzhu1
+stopsound @s * card:sanguosha.skill.fangzhu2
+stopsound @s * card:sanguosha.skill.fanjian1
+stopsound @s * card:sanguosha.skill.fanjian2
+stopsound @s * card:sanguosha.skill.fankui1
+stopsound @s * card:sanguosha.skill.fankui2
+stopsound @s * card:sanguosha.skill.ganglie1
+stopsound @s * card:sanguosha.skill.ganglie2
+stopsound @s * card:sanguosha.skill.guanxing1
+stopsound @s * card:sanguosha.skill.guanxing2
+stopsound @s * card:sanguosha.skill.guanxing3
+stopsound @s * card:sanguosha.skill.guicai1
+stopsound @s * card:sanguosha.skill.guicai2
+stopsound @s * card:sanguosha.skill.guidao1
+stopsound @s * card:sanguosha.skill.guidao2
+stopsound @s * card:sanguosha.skill.guose1
+stopsound @s * card:sanguosha.skill.guose2
+stopsound @s * card:sanguosha.skill.huangtian1
+stopsound @s * card:sanguosha.skill.huangtian2
+stopsound @s * card:sanguosha.skill.hujia1
+stopsound @s * card:sanguosha.skill.hujia2
+stopsound @s * card:sanguosha.skill.hujia3
+stopsound @s * card:sanguosha.skill.hunzi1
+stopsound @s * card:sanguosha.skill.hunzi2
+stopsound @s * card:sanguosha.skill.huoshou1
+stopsound @s * card:sanguosha.skill.huoshou2
+stopsound @s * card:sanguosha.skill.jiang1
+stopsound @s * card:sanguosha.skill.jiang2
+stopsound @s * card:sanguosha.skill.jiangwei_guanxing1
+stopsound @s * card:sanguosha.skill.jiangwei_guanxing2
+stopsound @s * card:sanguosha.skill.jianxiong
+stopsound @s * card:sanguosha.skill.jianxiong1
+stopsound @s * card:sanguosha.skill.jianxiong2
+stopsound @s * card:sanguosha.skill.jieming1
+stopsound @s * card:sanguosha.skill.jieming2
+stopsound @s * card:sanguosha.skill.jieyin1
+stopsound @s * card:sanguosha.skill.jieyin2
+stopsound @s * card:sanguosha.skill.jijiang1
+stopsound @s * card:sanguosha.skill.jijiang2
+stopsound @s * card:sanguosha.skill.jijiang3
+stopsound @s * card:sanguosha.skill.jijiu1
+stopsound @s * card:sanguosha.skill.jijiu2
+stopsound @s * card:sanguosha.skill.jijiu3
+stopsound @s * card:sanguosha.skill.jiuyuan1
+stopsound @s * card:sanguosha.skill.jiuyuan2
+stopsound @s * card:sanguosha.skill.jizhi1
+stopsound @s * card:sanguosha.skill.jizhi2
+stopsound @s * card:sanguosha.skill.juxiang1
+stopsound @s * card:sanguosha.skill.juxiang2
+stopsound @s * card:sanguosha.skill.keji1
+stopsound @s * card:sanguosha.skill.keji2
+stopsound @s * card:sanguosha.skill.keji3
+stopsound @s * card:sanguosha.skill.kongcheng1
+stopsound @s * card:sanguosha.skill.kongcheng2
+stopsound @s * card:sanguosha.skill.kuanggu1
+stopsound @s * card:sanguosha.skill.kuanggu2
+stopsound @s * card:sanguosha.skill.kurou1
+stopsound @s * card:sanguosha.skill.kurou2
+stopsound @s * card:sanguosha.skill.leiji1
+stopsound @s * card:sanguosha.skill.leiji2
+stopsound @s * card:sanguosha.skill.lianhuan1
+stopsound @s * card:sanguosha.skill.lianhuan2
+stopsound @s * card:sanguosha.skill.lianying1
+stopsound @s * card:sanguosha.skill.lianying2
+stopsound @s * card:sanguosha.skill.liegong1
+stopsound @s * card:sanguosha.skill.liegong2
+stopsound @s * card:sanguosha.skill.lieren1
+stopsound @s * card:sanguosha.skill.lieren2
+stopsound @s * card:sanguosha.skill.lijian1
+stopsound @s * card:sanguosha.skill.lijian2
+stopsound @s * card:sanguosha.skill.liuli1
+stopsound @s * card:sanguosha.skill.liuli2
+stopsound @s * card:sanguosha.skill.liuli3
+stopsound @s * card:sanguosha.skill.longdan1
+stopsound @s * card:sanguosha.skill.longdan2
+stopsound @s * card:sanguosha.skill.longdan3
+stopsound @s * card:sanguosha.skill.luanji1
+stopsound @s * card:sanguosha.skill.luanji2
+stopsound @s * card:sanguosha.skill.luanwu1
+stopsound @s * card:sanguosha.skill.luanwu2
+stopsound @s * card:sanguosha.skill.luoshen1
+stopsound @s * card:sanguosha.skill.luoshen2
+stopsound @s * card:sanguosha.skill.luoyi1
+stopsound @s * card:sanguosha.skill.luoyi2
+stopsound @s * card:sanguosha.skill.mengjin1
+stopsound @s * card:sanguosha.skill.mengjin2
+stopsound @s * card:sanguosha.skill.niepan1
+stopsound @s * card:sanguosha.skill.niepan2
+stopsound @s * card:sanguosha.skill.paoxiao1
+stopsound @s * card:sanguosha.skill.paoxiao2
+stopsound @s * card:sanguosha.skill.paoxiao3
+stopsound @s * card:sanguosha.skill.qiangxi1
+stopsound @s * card:sanguosha.skill.qiangxi2
+stopsound @s * card:sanguosha.skill.qianxun1
+stopsound @s * card:sanguosha.skill.qianxun2
+stopsound @s * card:sanguosha.skill.qingguo1
+stopsound @s * card:sanguosha.skill.qingguo2
+stopsound @s * card:sanguosha.skill.qingnang1
+stopsound @s * card:sanguosha.skill.qingnang2
+stopsound @s * card:sanguosha.skill.qixi1
+stopsound @s * card:sanguosha.skill.qixi2
+stopsound @s * card:sanguosha.skill.qixi3
+stopsound @s * card:sanguosha.skill.quhu1
+stopsound @s * card:sanguosha.skill.quhu2
+stopsound @s * card:sanguosha.skill.rende1
+stopsound @s * card:sanguosha.skill.rende2
+stopsound @s * card:sanguosha.skill.shensu1
+stopsound @s * card:sanguosha.skill.shensu2
+stopsound @s * card:sanguosha.skill.shuangxiong1
+stopsound @s * card:sanguosha.skill.shuangxiong2
+stopsound @s * card:sanguosha.skill.songwei1
+stopsound @s * card:sanguosha.skill.songwei2
+stopsound @s * card:sanguosha.skill.sunce_yinghun1
+stopsound @s * card:sanguosha.skill.sunce_yinghun2
+stopsound @s * card:sanguosha.skill.sunce_yingzi1
+stopsound @s * card:sanguosha.skill.sunce_yingzi2
+stopsound @s * card:sanguosha.skill.tiandu1
+stopsound @s * card:sanguosha.skill.tiandu2
+stopsound @s * card:sanguosha.skill.tiandu3
+stopsound @s * card:sanguosha.skill.tianxiang1
+stopsound @s * card:sanguosha.skill.tianxiang2
+stopsound @s * card:sanguosha.skill.tianyi1
+stopsound @s * card:sanguosha.skill.tianyi2
+stopsound @s * card:sanguosha.skill.tiaoxin1
+stopsound @s * card:sanguosha.skill.tiaoxin2
+stopsound @s * card:sanguosha.skill.tieji1
+stopsound @s * card:sanguosha.skill.tieji2
+stopsound @s * card:sanguosha.skill.tuxi1
+stopsound @s * card:sanguosha.skill.tuxi2
+stopsound @s * card:sanguosha.skill.wansha1
+stopsound @s * card:sanguosha.skill.wansha2
+stopsound @s * card:sanguosha.skill.weimu1
+stopsound @s * card:sanguosha.skill.weimu2
+stopsound @s * card:sanguosha.skill.wusheng1
+stopsound @s * card:sanguosha.skill.wusheng2
+stopsound @s * card:sanguosha.skill.wusheng3
+stopsound @s * card:sanguosha.skill.wushuang1
+stopsound @s * card:sanguosha.skill.wushuang2
+stopsound @s * card:sanguosha.skill.wushuang3
+stopsound @s * card:sanguosha.skill.xiaoji1
+stopsound @s * card:sanguosha.skill.xiaoji2
+stopsound @s * card:sanguosha.skill.xiaoji3
+stopsound @s * card:sanguosha.skill.xingshang1
+stopsound @s * card:sanguosha.skill.xingshang2
+stopsound @s * card:sanguosha.skill.xueyi1
+stopsound @s * card:sanguosha.skill.xueyi2
+stopsound @s * card:sanguosha.skill.yiji1
+stopsound @s * card:sanguosha.skill.yiji2
+stopsound @s * card:sanguosha.skill.yinghun1
+stopsound @s * card:sanguosha.skill.yinghun2
+stopsound @s * card:sanguosha.skill.yingzi1
+stopsound @s * card:sanguosha.skill.yingzi2
+stopsound @s * card:sanguosha.skill.yingzi3
+stopsound @s * card:sanguosha.skill.zaiqi1
+stopsound @s * card:sanguosha.skill.zaiqi2
+stopsound @s * card:sanguosha.skill.zhiba1
+stopsound @s * card:sanguosha.skill.zhiba2
+stopsound @s * card:sanguosha.skill.zhiheng1
+stopsound @s * card:sanguosha.skill.zhiheng2
+stopsound @s * card:sanguosha.skill.zhiji1
+stopsound @s * card:sanguosha.skill.zhiji2
+stopsound @s * card:sanguosha.system.background
+stopsound @s * card:sanguosha.system.injure1
+stopsound @s * card:sanguosha.system.lose
+stopsound @s * card:sanguosha.system.prelude
+stopsound @s * card:sanguosha.system.win
 stopsound @s * card:weiqi.capture
 stopsound @s * card:weiqi.end
 stopsound @s * card:weiqi.illegal
@@ -880,6 +1182,7 @@ tag @s remove ca.owns_hud
 tag @s remove ca.player
 tag @s remove ca.q_aim
 tag @s remove ca.ray
+tag @s remove ca.result
 tag @s remove ca.setting_table
 tag @s remove ca.surface
 tag @s remove ca.visual
@@ -943,6 +1246,7 @@ tag @s remove ct.deal_frozen
 tag @s remove ct.deal_receiver
 tag @s remove ct.dealt_card
 tag @s remove ct.debug
+tag @s remove ct.final_winner
 tag @s remove ct.join_controller
 tag @s remove ct.joiner
 tag @s remove ct.layout_busy
@@ -1044,6 +1348,7 @@ tag @s remove dd.actor
 tag @s remove dd.actors
 tag @s remove dd.audience
 tag @s remove dd.bot
+tag @s remove dd.ai_candidate
 tag @s remove dd.bot_best
 tag @s remove dd.bottom
 tag @s remove dd.bottom_card
@@ -1062,6 +1367,7 @@ tag @s remove dd.player
 tag @s remove dd.pool
 tag @s remove dd.pred_controller
 tag @s remove dd.public_card
+tag @s remove dd.result_winner
 tag @s remove dd.speed_pool
 tag @s remove dd.transition
 tag @s remove dd.ui_saved
@@ -1075,6 +1381,7 @@ tag @s remove fc.deal_box
 tag @s remove fc.dealt_card
 tag @s remove fc.deck
 tag @s remove fc.drawn_card
+tag @s remove fc.finish_audience
 tag @s remove fc.five_cards
 tag @s remove fc.game_entity
 tag @s remove fc.new_dealt_card
@@ -1255,6 +1562,7 @@ tag @s remove hb.reward_deck
 tag @s remove hb.reward_drawn
 tag @s remove hb.reward_external_wait
 tag @s remove hb.reward_pending
+tag @s remove hb.reward_reopen_actor
 tag @s remove hb.reward_reopen_controller
 tag @s remove hb.reward_reopen_drop
 tag @s remove hb.stack
@@ -1401,6 +1709,33 @@ tag @s remove ma.sound_audience
 tag @s remove ma.special
 tag @s remove ma.table_info
 tag @s remove ma.visual
+tag @s remove sgs.actor
+tag @s remove sgs.aim_card
+tag @s remove sgs.aim_preview
+tag @s remove sgs.audience
+tag @s remove sgs.board
+tag @s remove sgs.candidate
+tag @s remove sgs.check_target
+tag @s remove sgs.controller
+tag @s remove sgs.current
+tag @s remove sgs.draw_entity
+tag @s remove sgs.ext_actor
+tag @s remove sgs.flight
+tag @s remove sgs.fx_display
+tag @s remove sgs.hit
+tag @s remove sgs.hud
+tag @s remove sgs.inspect_target
+tag @s remove sgs.name_resolver
+tag @s remove sgs.new
+tag @s remove sgs.operator
+tag @s remove sgs.part
+tag @s remove sgs.player
+tag @s remove sgs.ray
+tag @s remove sgs.source
+tag @s remove sgs.target
+tag @s remove sgs.view_part
+tag @s remove sgs.viewer
+tag @s remove sgs.visual
 tag @s remove sk.actor
 tag @s remove sk.audience
 tag @s remove sk.board
@@ -1426,6 +1761,7 @@ tag @s remove sp.label
 tag @s remove sp.name_resolver
 tag @s remove sp.owns_hud
 tag @s remove sp.player
+tag @s remove sp.result
 tag @s remove sp.selected
 tag @s remove sp.setting_table
 tag @s remove sp.visual
@@ -1484,3 +1820,14 @@ tag @s remove xq.tile
 tag @s remove xq.visual
 tag @s remove ct.uninstall_member
 tag @s remove ct.uninstall_pending
+scoreboard players reset @s dd_double
+scoreboard players reset @s dd_factor
+scoreboard players reset @s dd_dchosen
+scoreboard players reset @s dd_dtime
+scoreboard players reset @s dd_depoch
+scoreboard players reset @s dd_double_pick
+tag @s remove dd.plan1
+tag @s remove dd.plan2
+tag @s remove dd.plan3
+tag @s remove dd.plan_pick
+tag @s remove dd.plan4
