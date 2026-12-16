@@ -12,7 +12,8 @@ execute store result storage abraca:debug damage int 1 run scoreboard players ge
 function abraca:debug/log_fail_dragon with storage abraca:debug
 tag @a[tag=ab.audience] remove ab.audience
 execute as @a[tag=ab.player] if score @s ab_id = #ctx ab_ctx run tag @s add ab.audience
-tellraw @a[tag=ab.audience] [{text:'[古代巨龙] ',color:'red'},{selector:'@a[tag=ab.actor,limit=1]',color:'gold'},{text:'召唤失败！骰子为 ',color:'gray'},{score:{name:'#roll',objective:'ab_ctx'},color:'gold'},{text:'；该玩家失去等量生命。',color:'red'}]
+# 原中文：["[古代巨龙] ","召唤失败！骰子为 ","；该玩家失去等量生命。"]
+tellraw @a[tag=ab.audience] [{"translate":"fimel_card.game.04.abraca.action.fail_dragon.text_001","fallback":"[古代巨龙] ",color:'red'},{selector:'@a[tag=ab.actor,limit=1]',color:'gold'},{"translate":"fimel_card.game.04.abraca.action.fail_dragon.text_002","fallback":"召唤失败！骰子为 ",color:'gray'},{score:{name:'#roll',objective:'ab_ctx'},color:'gold'},{"translate":"fimel_card.game.04.abraca.action.fail_dragon.text_003","fallback":"；该玩家失去等量生命。",color:'red'}]
 function abraca:sound/fail
 tag @a[tag=ab.audience] remove ab.audience
 function abraca:hud/update

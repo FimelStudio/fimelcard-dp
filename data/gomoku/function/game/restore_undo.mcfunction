@@ -746,5 +746,7 @@ scoreboard players set @s gm_state 2
 scoreboard players set @s gm_timer 6
 function gomoku:clock/update
 function gomoku:ui/refresh
-execute if score @s gm_bot matches 0 run tellraw @a[tag=gm.audience] {"text": "[五子棋] 对手同意悔棋，已撤回最后一步，并恢复该步之前的局面与时钟。", "color": "yellow"}
-execute unless score @s gm_bot matches 0 run tellraw @a[tag=gm.audience] {"text": "[五子棋] 人机同意悔棋，已恢复到你上次落子之前的局面与时钟。", "color": "yellow"}
+# 原中文：["[五子棋] 对手同意悔棋，已撤回最后一步，并恢复该步之前的局面与时钟。"]
+execute if score @s gm_bot matches 0 run tellraw @a[tag=gm.audience] {"translate":"fimel_card.game.14.gomoku.game.restore_undo.text_001","fallback":"[五子棋] 对手同意悔棋，已撤回最后一步，并恢复该步之前的局面与时钟。", "color": "yellow"}
+# 原中文：["[五子棋] 人机同意悔棋，已恢复到你上次落子之前的局面与时钟。"]
+execute unless score @s gm_bot matches 0 run tellraw @a[tag=gm.audience] {"translate":"fimel_card.game.14.gomoku.game.restore_undo.text_002","fallback":"[五子棋] 人机同意悔棋，已恢复到你上次落子之前的局面与时钟。", "color": "yellow"}

@@ -1,1 +1,2 @@
-$tellraw @a[tag=ac.audience] [{text:"[飞行棋] ",color:"gold"},{text:"$(color)方掷出 $(dice) 点。",color:"yellow"}]
+# 原中文：["[飞行棋] ","$(color)方掷出 $(dice) 点。"]
+$tellraw @a[tag=ac.audience] [{"translate":"fimel_card.game.15.aeroplane_chess.game.announce_roll.text_001","fallback":"[飞行棋] ",color:"gold"},{"translate":"fimel_card.game.15.aeroplane_chess.game.announce_roll.text_002","fallback":"%1$s方掷出 %2$s 点。","with":[{"translate":"$(color)","fallback":"$(color)"},{"translate":"$(dice)","fallback":"$(dice)"}],color:"yellow"}]

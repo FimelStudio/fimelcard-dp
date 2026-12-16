@@ -21,7 +21,8 @@ execute store result storage abraca:debug seat int 1 run scoreboard players get 
 function abraca:debug/log_turn with storage abraca:debug
 tag @a[tag=ab.announce] remove ab.announce
 execute as @a[tag=ab.player] if score @s ab_id = #ctx ab_ctx run tag @s add ab.announce
-execute as @a[tag=ab.turn] if score @s ab_id = #ctx ab_ctx run tellraw @a[tag=ab.announce] [{text:'[出包魔法师] ',color:'dark_purple'},{selector:'@s',color:'gold'},{text:' 正在施法。',color:'gray'}]
+# 原中文：["[出包魔法师] "," 正在施法。"]
+execute as @a[tag=ab.turn] if score @s ab_id = #ctx ab_ctx run tellraw @a[tag=ab.announce] [{"translate":"fimel_card.game.04.abraca.turn.begin.text_002","fallback":"[出包魔法师] ",color:'dark_purple'},{selector:'@s',color:'gold'},{"translate":"fimel_card.game.04.abraca.turn.begin.text_001","fallback":" 正在施法。",color:'gray'}]
 tag @a[tag=ab.announce] remove ab.announce
 
 function abraca:hud/update

@@ -37,6 +37,8 @@ execute if score @s ct_state matches 1 if score @s ct_game matches 22 run functi
 execute if score @s ct_game matches 22 run function splendor:game/remove
 execute if score @s ct_state matches 1 if score @s ct_game matches 23 run function magical_athlete:game/abort
 execute if score @s ct_game matches 23 run function magical_athlete:game/remove
+execute if score @s ct_state matches 1 if score @s ct_game matches 24 run function sanguosha:game/abort
+execute if score @s ct_game matches 24 run function sanguosha:game/remove
 execute if score @s ct_skin matches 1..6 unless score @s ct_capacity matches 8 run function cardtable:skin/default4
 execute if score @s ct_skin matches 1..6 if score @s ct_capacity matches 8 run function cardtable:skin/default8
 # BEGIN public session end
@@ -45,5 +47,6 @@ function cardtable:session/end
 scoreboard players operation #ctx_id ct_ctx = @s ct_id
 execute as @a[tag=ct.player] if score @s ct_id = #ctx_id ct_ctx run function cardtable:seat/remove_player
 execute as @e[tag=ct.part] if score @s ct_id = #ctx_id ct_ctx run kill @s
-tellraw @a[tag=ct.remove_actor,limit=1] [{text:'[牌桌] ',color:'dark_aqua'},{text:'牌桌会话和交互实体已移除；方块桌及玩家改装均已保留。',color:'green'}]
+# 原中文：["[牌桌] ","牌桌会话和交互实体已移除；方块桌及玩家改装均已保留。"]
+tellraw @a[tag=ct.remove_actor,limit=1] [{"translate":"fimel_card.common.cardtable.table.remove.text_001","fallback":"[牌桌] ",color:'dark_aqua'},{"translate":"fimel_card.common.cardtable.table.remove.text_002","fallback":"牌桌会话和交互实体已移除；方块桌及玩家改装均已保留。",color:'green'}]
 kill @s

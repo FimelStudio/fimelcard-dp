@@ -20,7 +20,8 @@ execute if entity @s[tag=lh.turn,scores={lh_alive=1,lh_fold=0}] if entity @e[tag
 execute if entity @s[tag=lh.turn,scores={lh_alive=1,lh_fold=0}] if entity @e[tag=lh.action_controller,scores={lh_state=7},limit=1] run scoreboard players set #action_valid lh_ctx 1
 execute if entity @s[tag=lh.turn,scores={lh_alive=1,lh_fold=0}] if entity @e[tag=lh.action_controller,scores={lh_state=9},limit=1] run scoreboard players set #action_valid lh_ctx 1
 execute if entity @s[tag=lh.turn,scores={lh_alive=1,lh_fold=0}] if entity @e[tag=lh.action_controller,scores={lh_state=11..12},limit=1] run scoreboard players set #action_valid lh_ctx 1
-execute unless score #action_valid lh_ctx matches 1 run tellraw @s [{text:'[赌命德州扑克] ',color:'red'},{text:'现在不能弃牌。',color:'yellow'}]
+# 原中文：["[赌命德州扑克] ","现在不能弃牌。"]
+execute unless score #action_valid lh_ctx matches 1 run tellraw @s [{"translate":"fimel_card.game.02.liars_holdem.action.drop_fold.text_002","fallback":"[赌命德州扑克] ",color:'red'},{"translate":"fimel_card.game.02.liars_holdem.action.drop_fold.text_001","fallback":"现在不能弃牌。",color:'yellow'}]
 execute unless score #action_valid lh_ctx matches 1 run tag @s remove lh.action_actor
 execute unless score #action_valid lh_ctx matches 1 run tag @e[tag=lh.action_controller] remove lh.action_controller
 execute unless score #action_valid lh_ctx matches 1 run tag @e[tag=lh.dropped_owned] remove lh.dropped_owned

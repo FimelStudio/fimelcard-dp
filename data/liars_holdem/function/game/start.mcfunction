@@ -1,14 +1,16 @@
 execute if score @s ct_joined > @s ct_capacity run return fail
 # 赌命德州扑克允许任意2至8个座位开局；空座位不会被加入发牌、轮转和存活统计
 function liars_holdem:log {text:"开始执行赌命德州扑克开局检查"}
-execute unless score @s ct_joined matches 2..8 run tellraw @a[tag=ct.start_actor,limit=1] [{text:'[赌命德州扑克] ',color:'red'},{text:'需要2至8名玩家入座。',color:'yellow'}]
+# 原中文：["[赌命德州扑克] ","需要2至8名玩家入座。"]
+execute unless score @s ct_joined matches 2..8 run tellraw @a[tag=ct.start_actor,limit=1] [{"translate":"fimel_card.game.02.liars_holdem.game.start.text_001","fallback":"[赌命德州扑克] ",color:'red'},{"translate":"fimel_card.game.02.liars_holdem.game.start.text_002","fallback":"需要2至8名玩家入座。",color:'yellow'}]
 execute unless score @s ct_joined matches 2..8 run function liars_holdem:log {text:"开局失败：入座人数不在2至8人范围内"}
 execute unless score @s ct_joined matches 2..8 run return fail
 
 scoreboard players operation #ctx_id lh_ctx = @s ct_id
 scoreboard players set #online lh_ctx 0
 execute as @a[tag=ct.player] if score @s ct_id = #ctx_id lh_ctx run scoreboard players add #online lh_ctx 1
-execute unless score #online lh_ctx = @s ct_joined run tellraw @a[tag=ct.start_actor,limit=1] [{text:'[赌命德州扑克] ',color:'red'},{text:'有已入座的玩家不在线。',color:'yellow'}]
+# 原中文：["[赌命德州扑克] ","有已入座的玩家不在线。"]
+execute unless score #online lh_ctx = @s ct_joined run tellraw @a[tag=ct.start_actor,limit=1] [{"translate":"fimel_card.game.02.liars_holdem.game.start.text_001","fallback":"[赌命德州扑克] ",color:'red'},{"translate":"fimel_card.game.02.liars_holdem.game.start.text_004","fallback":"有已入座的玩家不在线。",color:'yellow'}]
 execute unless score #online lh_ctx = @s ct_joined run return fail
 
 scoreboard players set #blocked lh_ctx 0

@@ -1,0 +1,1 @@
+$execute if data entity @e[type=minecraft:marker,tag=sgs.actor,limit=1] data.sgs.hand[$(before)] run data modify entity @e[type=minecraft:marker,tag=sgs.actor,limit=1] data.sgs.yiji append from entity @e[type=minecraft:marker,tag=sgs.actor,limit=1] data.sgs.hand[$(before)]

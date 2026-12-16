@@ -11,5 +11,6 @@ tag @a[tag=lh.showdown] remove lh.showdown
 tag @a[tag=lh.winner] remove lh.winner
 tag @a[tag=lh.audience] remove lh.audience
 tag @a[tag=lh.round_winner] remove lh.round_winner
-execute as @a[tag=lh.player] if score @s lh_id = #ctx_id lh_ctx run title @s actionbar {text:'本局结束，正在重新洗牌……',color:'gray'}
+# 原中文：["本局结束，正在重新洗牌……"]
+execute as @a[tag=lh.player] if score @s lh_id = #ctx_id lh_ctx run title @s actionbar {"translate":"fimel_card.game.02.liars_holdem.round.end.text_001","fallback":"本局结束，正在重新洗牌……",color:'gray'}
 function liars_holdem:log {text:"本局结束，等待下一局"}

@@ -412,6 +412,8 @@ data remove storage love_letter:private target_card
         rules['body'].append({'type':'minecraft:plain_message','width':480,'contents':[{'text':title+'\n','color':'aqua','bold':True},{'text':text,'color':'white'}]})
     put('rules/show','dialog show @a[tag=ct.rules_actor,limit=1] '+js(rules))
     put('rules/player','dialog show @s '+js(rules))
+    from build_love_letter_shared import build_ui as share_dialog_faces
+    share_dialog_faces()
     from build_love_letter_settings import build as build_settings
     build_settings()
 

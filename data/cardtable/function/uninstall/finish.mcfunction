@@ -1,4 +1,5 @@
 function cardtable:uninstall/cancel_schedules
+stopwatch remove sanguosha:music
 kill @e[type=minecraft:item_display,tag=ct.uninstall_resolver]
 function cardtable:uninstall/release_chunks
 execute in minecraft:overworld if data storage cardtable:uninstall {helper_existed:0b} run forceload remove 0 0
@@ -304,6 +305,8 @@ scoreboard objectives remove ct_meme_cd
 scoreboard objectives remove ct_online
 scoreboard objectives remove ct_paused
 scoreboard objectives remove ct_pick_base
+scoreboard objectives remove ct_pick_count
+scoreboard objectives remove ct_pick_kind
 scoreboard objectives remove ct_pick_table
 scoreboard objectives remove ct_rejoin
 scoreboard objectives remove ct_seat
@@ -320,6 +323,7 @@ scoreboard objectives remove ct_st_seen
 scoreboard objectives remove ct_st_table
 scoreboard objectives remove ct_start
 scoreboard objectives remove ct_state
+scoreboard objectives remove ct_ui_close
 scoreboard objectives remove ct_voice_cd
 scoreboard objectives remove ct_voted
 scoreboard objectives remove ct_votes
@@ -391,6 +395,9 @@ scoreboard objectives remove dc_wg3
 scoreboard objectives remove dc_wi
 scoreboard objectives remove dc_winter
 scoreboard objectives remove dc_wset
+scoreboard objectives remove dd_ai_shape
+scoreboard objectives remove dd_ai_pass
+scoreboard objectives remove dd_ai_chain
 scoreboard objectives remove dd_action
 scoreboard objectives remove dd_audio
 scoreboard objectives remove dd_auto_seat
@@ -407,11 +414,18 @@ scoreboard objectives remove dd_classic_bid
 scoreboard objectives remove dd_count
 scoreboard objectives remove dd_counter
 scoreboard objectives remove dd_counts
+scoreboard objectives remove dd_double
+scoreboard objectives remove dd_factor
+scoreboard objectives remove dd_dchosen
+scoreboard objectives remove dd_dtime
+scoreboard objectives remove dd_depoch
+scoreboard objectives remove dd_double_pick
 scoreboard objectives remove dd_ctx
 scoreboard objectives remove dd_deckpos
 scoreboard objectives remove dd_drop
 scoreboard objectives remove dd_drop_dye
 scoreboard objectives remove dd_eligible
+scoreboard objectives remove dd_fastpass
 scoreboard objectives remove dd_firstcall
 scoreboard objectives remove dd_hide_score
 scoreboard objectives remove dd_high
@@ -541,6 +555,7 @@ scoreboard objectives remove gd_dealt
 scoreboard objectives remove gd_done
 scoreboard objectives remove gd_drop
 scoreboard objectives remove gd_epoch
+scoreboard objectives remove gd_fastpass
 scoreboard objectives remove gd_first
 scoreboard objectives remove gd_firstorder
 scoreboard objectives remove gd_giftid
@@ -1055,6 +1070,94 @@ scoreboard objectives remove ma_vid
 scoreboard objectives remove ma_vpos
 scoreboard objectives remove ma_vtimer
 scoreboard objectives remove ma_vto
+scoreboard objectives remove sgs_acted
+scoreboard objectives remove sgs_aim
+scoreboard objectives remove sgs_aimmode
+scoreboard objectives remove sgs_aimttl
+scoreboard objectives remove sgs_alive
+scoreboard objectives remove sgs_cast
+scoreboard objectives remove sgs_chain
+scoreboard objectives remove sgs_chosen
+scoreboard objectives remove sgs_clock
+scoreboard objectives remove sgs_count
+scoreboard objectives remove sgs_counter
+scoreboard objectives remove sgs_ctx
+scoreboard objectives remove sgs_direction
+scoreboard objectives remove sgs_dirty
+scoreboard objectives remove sgs_draftleft
+scoreboard objectives remove sgs_draftteam
+scoreboard objectives remove sgs_drop
+scoreboard objectives remove sgs_drunk
+scoreboard objectives remove sgs_dying
+scoreboard objectives remove sgs_epoch
+scoreboard objectives remove sgs_face
+scoreboard objectives remove sgs_finish
+scoreboard objectives remove sgs_fxid
+scoreboard objectives remove sgs_gallery
+scoreboard objectives remove sgs_glow
+scoreboard objectives remove sgs_headmode
+scoreboard objectives remove sgs_hero
+scoreboard objectives remove sgs_heromode
+scoreboard objectives remove sgs_hint
+scoreboard objectives remove sgs_hp
+scoreboard objectives remove sgs_keji
+scoreboard objectives remove sgs_leader
+scoreboard objectives remove sgs_luoyi
+scoreboard objectives remove sgs_maxhp
+scoreboard objectives remove sgs_mode
+scoreboard objectives remove sgs_music
+scoreboard objectives remove sgs_musicat
+scoreboard objectives remove sgs_musicplay
+scoreboard objectives remove sgs_musicttl
+scoreboard objectives remove sgs_need
+scoreboard objectives remove sgs_neworder
+scoreboard objectives remove sgs_newseat
+scoreboard objectives remove sgs_nonce
+scoreboard objectives remove sgs_notice
+scoreboard objectives remove sgs_oldorder
+scoreboard objectives remove sgs_order
+scoreboard objectives remove sgs_panel
+scoreboard objectives remove sgs_phase
+scoreboard objectives remove sgs_pick
+scoreboard objectives remove sgs_place
+scoreboard objectives remove sgs_prevpanel
+scoreboard objectives remove sgs_prompt_epoch
+scoreboard objectives remove sgs_rende
+scoreboard objectives remove sgs_rendeheal
+scoreboard objectives remove sgs_role
+scoreboard objectives remove sgs_round
+scoreboard objectives remove sgs_seat
+scoreboard objectives remove sgs_selected
+scoreboard objectives remove sgs_seq
+scoreboard objectives remove sgs_setlayout
+scoreboard objectives remove sgs_setload
+scoreboard objectives remove sgs_setnonce
+scoreboard objectives remove sgs_setseat
+scoreboard objectives remove sgs_settable
+scoreboard objectives remove sgs_settings
+scoreboard objectives remove sgs_setup
+scoreboard objectives remove sgs_skipdraw
+scoreboard objectives remove sgs_skipplay
+scoreboard objectives remove sgs_slash
+scoreboard objectives remove sgs_slashany
+scoreboard objectives remove sgs_state
+scoreboard objectives remove sgs_step
+scoreboard objectives remove sgs_subturn
+scoreboard objectives remove sgs_table
+scoreboard objectives remove sgs_team
+scoreboard objectives remove sgs_teams
+scoreboard objectives remove sgs_turn
+scoreboard objectives remove sgs_ui
+scoreboard objectives remove sgs_uiepoch
+scoreboard objectives remove sgs_uiload
+scoreboard objectives remove sgs_uitbl
+scoreboard objectives remove sgs_unit_team
+scoreboard objectives remove sgs_vid
+scoreboard objectives remove sgs_vseat
+scoreboard objectives remove sgs_vslot
+scoreboard objectives remove sgs_wait
+scoreboard objectives remove sgs_win
+scoreboard objectives remove sgs_wineused
 scoreboard objectives remove sk_action
 scoreboard objectives remove sk_alive
 scoreboard objectives remove sk_bid
@@ -1271,11 +1374,11 @@ scoreboard objectives remove xq_ui_tmp
 scoreboard objectives remove xq_undo
 scoreboard objectives remove xq_variant
 scoreboard objectives remove xq_weight
-scoreboard objectives remove ct_ui_close
 scoreboard objectives remove ct_ctx
 data remove storage cardtable:uninstall queue
 data remove storage cardtable:uninstall scan
 data remove storage cardtable:uninstall chunks
 data remove storage cardtable:uninstall helper_existed
 data remove storage cardtable:uninstall active
-tellraw @a {text:"[牌桌] 卸载完成：已结束牌局并清理已加载实体、在线玩家状态、storage 和计分板。现在可以移除数据包；以后重新放回并 /reload 即可全新安装。",color:"green"}
+# 原中文：["[牌桌] 卸载完成：已结束牌局并清理已加载实体、在线玩家状态、storage 和计分板。现在可以移除数据包；以后重新放回并 /reload 即可全新安装。"]
+tellraw @a {"translate":"fimel_card.common.cardtable.uninstall.finish.text_001","fallback":"[牌桌] 卸载完成：已结束牌局并清理已加载实体、在线玩家状态、storage 和计分板。现在可以移除数据包；以后重新放回并 /reload 即可全新安装。",color:"green"}

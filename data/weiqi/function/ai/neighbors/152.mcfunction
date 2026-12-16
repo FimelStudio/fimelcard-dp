@@ -1,9 +1,2 @@
-execute if score @e[tag=go.board,scores={go_sq=153},limit=1] go_piece = @s go_turn run scoreboard players add #ai_own go_ctx 1
-execute if score @e[tag=go.board,scores={go_sq=153},limit=1] go_piece matches 0 run scoreboard players add #ai_empty go_ctx 1
-execute if score @e[tag=go.board,scores={go_sq=153},limit=1] go_piece matches -1..1 unless score @e[tag=go.board,scores={go_sq=153},limit=1] go_piece matches 0 unless score @e[tag=go.board,scores={go_sq=153},limit=1] go_piece = @s go_turn run scoreboard players add #ai_opp go_ctx 1
-execute if score @e[tag=go.board,scores={go_sq=133},limit=1] go_piece = @s go_turn run scoreboard players add #ai_own go_ctx 1
-execute if score @e[tag=go.board,scores={go_sq=133},limit=1] go_piece matches 0 run scoreboard players add #ai_empty go_ctx 1
-execute if score @e[tag=go.board,scores={go_sq=133},limit=1] go_piece matches -1..1 unless score @e[tag=go.board,scores={go_sq=133},limit=1] go_piece matches 0 unless score @e[tag=go.board,scores={go_sq=133},limit=1] go_piece = @s go_turn run scoreboard players add #ai_opp go_ctx 1
-execute if score @e[tag=go.board,scores={go_sq=171},limit=1] go_piece = @s go_turn run scoreboard players add #ai_own go_ctx 1
-execute if score @e[tag=go.board,scores={go_sq=171},limit=1] go_piece matches 0 run scoreboard players add #ai_empty go_ctx 1
-execute if score @e[tag=go.board,scores={go_sq=171},limit=1] go_piece matches -1..1 unless score @e[tag=go.board,scores={go_sq=171},limit=1] go_piece matches 0 unless score @e[tag=go.board,scores={go_sq=171},limit=1] go_piece = @s go_turn run scoreboard players add #ai_opp go_ctx 1
+# fimel:shared-v1
+return run function weiqi:_compact/314d70e64884418f {"a":153,"b":133,"c":171}

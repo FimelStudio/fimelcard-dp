@@ -15,16 +15,18 @@ for seat in range(1,9):
   assert u and a and tuple(map(float,u.groups()))==tuple(map(float,a.groups()))
   if condition=='unless':assert float(u.group(1 if seat<=2 or 5<=seat<=6 else 2))==0
 # Check transformed north-face normal: back upward initially, front upward after flip.
-for stage,expected in [('init',-1),('flip',1)]:
- text=read('reveal/'+stage)
- qs=re.findall(r'left_rotation set value \[([^]]+)\]',text)
- assert len(qs)==8
- for values in qs:
-  x,y,z,w=[float(v.rstrip('f')) for v in values.split(',')]
-  ny=2*(w*x-y*z)
-  assert abs(ny-expected)<1e-6,(stage,ny)
-for timer,stage in [(95,'lift'),(85,'flip'),(75,'lower')]:
- assert f'av_timer matches {timer} as @e[type=minecraft:item_display,tag=av.reveal] if score @s av_id = #reveal_table av_ctx run function avalon:reveal/{stage}' in read('game/ending_tick')
+qs=re.findall(r'left_rotation set value \[([^]]+)\]',read('reveal/init'))
+assert len(qs)==8
+for values in qs:
+ x,y,z,w=[float(v.rstrip('f')) for v in values.split(',')]
+ # Seat orientation now contributes only yaw; on_shelf supplies the flat pose.
+ assert x==0 and z==0 and abs(y*y+w*w-1)<1e-6
+assert 'item_display:"on_shelf"' in read('reveal/init')
+assert 'right_rotation:[0f,0f,-1f,0f]' in read('reveal/flip')
+assert 'interpolation_duration:15' in read('reveal/flip')
+assert 'translation:' not in read('reveal/flip')
+assert 'av_timer matches 95 as @e[type=minecraft:item_display,tag=av.reveal] if score @s av_id = #reveal_table av_ctx run function avalon:reveal/flip' in read('game/ending_tick')
+assert 'reveal/lift' not in read('game/ending_tick') and 'reveal/lower' not in read('game/ending_tick')
 assert 'tag @s add av.game_entity' in read('reveal/init')
 assert 'av_timer matches ..0 run function avalon:game/abort' in read('game/ending_tick')
 assert '@e[tag=av.game_entity] if score @s av_id = #table av_ctx run kill @s' in read('game/abort')

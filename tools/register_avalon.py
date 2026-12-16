@@ -1,11 +1,13 @@
 """Register Avalon as game 16 without replacing other games. Safe to rerun."""
+from i18n import read_text as i18n_read_text
+from i18n import write_text as i18n_write_text, write_bytes as i18n_write_bytes
 from pathlib import Path
 import json,re
 import register_boardgames as base
 from game_picker_ui import load_picker, write_picker
 P=Path(__file__).resolve().parents[1];C=P/'data/cardtable/function'
-def read(n):return (C/(n+'.mcfunction')).read_text(encoding='utf-8')
-def write(n,s):(C/(n+'.mcfunction')).write_text(s.rstrip()+'\n',encoding='utf-8')
+def read(n):return i18n_read_text(C/(n+'.mcfunction'), encoding='utf-8')
+def write(n,s):i18n_write_text(C/(n+'.mcfunction'), s.rstrip()+'\n',encoding='utf-8')
 def insert(n,line,before=None):
  s=read(n)
  if line in s:return
@@ -14,12 +16,12 @@ def insert(n,line,before=None):
  else:s=s.rstrip()+'\n'+line
  write(n,s)
 for path in C.rglob('*.mcfunction'):
- s=path.read_text(encoding='utf-8');lines=[]
+ s=i18n_read_text(path, encoding='utf-8');lines=[]
  for line in s.splitlines():
   if 'avalon' in line:line=line.replace('ct_game matches 14','ct_game matches 16')
   lines.append(line)
  new='\n'.join(lines)+'\n'
- if new!=s:path.write_text(new,encoding='utf-8')
+ if new!=s:i18n_write_text(path, new,encoding='utf-8')
 for n,endpoint in [('game/init_selected','game/init_table'),('game/start','game/start'),('game/open_rules','rules/show'),('game/open_settings','settings/open'),('vote/finish','game/end_vote')]:
  ret='return run ' if n in ['game/open_rules','game/open_settings','vote/finish'] else ''
  line=f'execute if score @s ct_game matches 16 run {ret}function avalon:{endpoint}'
@@ -47,9 +49,9 @@ write('load',re.sub(r'(#game_count ct_ctx )\d+',lambda m:m[1]+str(max(highest,in
 for n in ['menu/render','menu/picker/handle']:
  write(n,re.sub(r'(ct_game matches 1\.\.|#pick_choice ct_ctx matches 1\.\.)(\d+)',lambda m:m[1]+str(max(highest,int(m[2]))),read(n)))
 for kind in ['load','tick']:
- path=P/f'data/minecraft/tags/function/{kind}.json';v=json.loads(path.read_text(encoding='utf-8'))
+ path=P/f'data/minecraft/tags/function/{kind}.json';v=json.loads(i18n_read_text(path, encoding='utf-8'))
  if 'avalon:'+kind not in v['values']:v['values'].append('avalon:'+kind)
- path.write_text(json.dumps(v,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+ i18n_write_text(path, json.dumps(v,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 # Only identifiable active Avalon controllers are migrated in a pack with Gomoku.
 if 'function gomoku:game/init_table' in read('game/init_selected'):
  migration='execute as @e[type=minecraft:marker,tag=ct.controller,tag=av.controller,scores={ct_game=14}] run scoreboard players set @s ct_game 16'

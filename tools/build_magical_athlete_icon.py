@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """生成胡闹运动会23的原创SVG/PNG图标；保留1～22及八分片协议。"""
 from __future__ import annotations
+from i18n import read_text as i18n_read_text
 
 import argparse
 import hashlib
@@ -10,7 +11,8 @@ from pathlib import Path
 
 from PIL import Image
 from boardgame_assets import PACK, RP, CARD, export_model
-from build_splendor_icon import render, write
+from build_splendor_icon import render, write, preview
+from game_picker_ui import ICON_PITCH,build_fonts
 
 SOURCE=RP/'.source/magical_athlete'
 DOCS=PACK/'docs/game-icons'
@@ -58,7 +60,7 @@ SVG='''<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBo
 
 
 def register_font(image):
-    path=CARD/'font/game_icons.json';body=json.loads(path.read_text(encoding='utf-8'))
+    path=CARD/'font/game_icons.json';body=json.loads(i18n_read_text(path, encoding='utf-8'))
     provider={'type':'bitmap','file':'card:gui/game_icons/23.png','ascent':8,'height':9,
               'chars':[chr(0xe600+23*8+i) for i in range(8)]}
     found=next((i for i,p in enumerate(body['providers']) if p.get('file')==provider['file']),None)
@@ -68,29 +70,20 @@ def register_font(image):
     for strip in range(8):
         bounds=image.crop((0,strip*32,256,(strip+1)*32)).getchannel('A').getbbox()
         assert bounds is not None
-        spaces[chr(0xe800+23*8+strip)]=80-(math.floor(bounds[2]*9/32+.5)+1)
+        spaces[chr(0xe800+23*8+strip)]=ICON_PITCH-(math.floor(bounds[2]*9/32+.5)+1)
     write(path,(json.dumps(body,ensure_ascii=False,indent=2)+'\n').encode('utf-8'))
+    build_fonts()
 
 
 # 现行图标改用独立SVG模板，避免旧版圆形立牌插画在生成时复活。
-SVG=Path(__file__).with_name('magical_athlete_icon.svg').read_text(encoding='utf-8')
-
-
-def preview(folder):
-    image=Image.new('RGBA',(1024,1536),'#151725')
-    for game in range(1,24):
-        path=folder/f'{game}.png'
-        if not path.exists():path=CARD/f'textures/gui/game_icons/{game}.png'
-        with Image.open(path) as icon:
-            image.paste(icon.convert('RGBA'),(((game-1)%4)*256,((game-1)//4)*256))
-    image.save(folder/'preview.png')
+SVG=i18n_read_text(Path(__file__).with_name('magical_athlete_icon.svg'), encoding='utf-8')
 
 
 def build(publish_dir=None,force_render=False):
     encoded=SVG.encode('utf-8');digest=hashlib.sha256(encoded).hexdigest()
     svg_path=SOURCE/'icon.svg';png_path=SOURCE/'icon.png';meta_path=SOURCE/'icon.json'
     write(svg_path,encoded)
-    metadata=json.loads(meta_path.read_text(encoding='utf-8')) if meta_path.exists() else {}
+    metadata=json.loads(i18n_read_text(meta_path, encoding='utf-8')) if meta_path.exists() else {}
     cached=(not force_render and png_path.exists() and metadata.get('svg_sha256')==digest and
             metadata.get('png_sha256')==hashlib.sha256(png_path.read_bytes()).hexdigest())
     if cached:

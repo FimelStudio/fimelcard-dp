@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
 """胡闹运动会23：按桌生命周期，角色引擎到动画/无OP界面的桥接。"""
+from i18n import read_text as i18n_read_text
+from i18n import write_text as i18n_write_text, write_bytes as i18n_write_bytes
 from pathlib import Path
 from build_table_pause_guards import write_guarded
 
@@ -109,10 +111,10 @@ function magical_athlete:player/store with storage magical_athlete:runtime
 $data modify entity @e[tag=ma.current,limit=1] data.magical_athlete.p$(side).name set from storage magical_athlete:runtime name.value
 $data modify entity @e[tag=ma.current,limit=1] data.magical_athlete.p$(side).seat set value $(seat)
 ''')
-    source=(PACK/'data/weiqi/function/name/capture.mcfunction').read_text(encoding='utf-8')
+    source=i18n_read_text(PACK/'data/weiqi/function/name/capture.mcfunction', encoding='utf-8')
     put('name/capture',source.replace('weiqi:','magical_athlete:').replace('go.name_resolver','ma.name_resolver'))
     loot=PACK/'data/magical_athlete/loot_table/player_name.json';loot.parent.mkdir(parents=True,exist_ok=True)
-    loot.write_text((PACK/'data/weiqi/loot_table/player_name.json').read_text(encoding='utf-8'),encoding='utf-8')
+    i18n_write_text(loot, i18n_read_text(PACK/'data/weiqi/loot_table/player_name.json', encoding='utf-8'),encoding='utf-8')
     put('game/sync',[f'execute store result score @s ma_{score} run data get entity @s data.magical_athlete.{field}' for score,field in [('state','phase'),('epoch','epoch'),('turn','turn')]]+['scoreboard players set @s ma_pending 0','execute store result score @s ma_pending run data get entity @s data.magical_athlete.pending.owner'])
     put('game/action','''
 execute if score @s ct_paused matches 1 run return 0

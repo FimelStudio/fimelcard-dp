@@ -1,0 +1,1 @@
+$execute if predicate {type:"minecraft:int_value_check",value:$(checked),test:{min:0}} if score @e[type=minecraft:marker,tag=sgs.current,limit=1] sgs_state matches 2 run function sanguosha:trick/count with storage sanguosha:runtime frame

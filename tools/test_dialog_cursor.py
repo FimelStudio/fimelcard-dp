@@ -4,7 +4,7 @@ import re
 import sys
 from pathlib import Path
 import test_uno as base
-from build_dialog_cursor import PATHS, fields, normalize_dialog
+from build_dialog_cursor import PATHS, ACTION_LISTS, fields, normalize_dialog
 
 
 def audit():
@@ -26,6 +26,12 @@ def audit():
     guess = base.PACK / 'data/decrypto/function/guess'
     assert 'after_action:"none"' in (guess / 'render.mcfunction').read_text(encoding='utf-8')
     assert 'dialog clear' not in (guess / 'handle.mcfunction').read_text(encoding='utf-8').split('matches 91')[0]
+    for namespace in ACTION_LISTS:
+        name = 'dialog/show' if namespace == 'doudizhu' else 'ui/show'
+        text = (base.PACK / 'data' / namespace / 'function' / (name+'.mcfunction')).read_text(encoding='utf-8')
+        assert 'cardtable:dialog/text_only' in text, (namespace,'missing empty-action branch')
+        assert 'cardtable:dialog/with_actions' in text, (namespace,'missing button branch')
+        assert not re.search(r'^\$?dialog show',text,re.M), (namespace,'unsafe eager macro parsing')
     print(f'Continuous dialog audit: {count} templates; regeneration and Decrypto digit selection checked', flush=True)
 
 

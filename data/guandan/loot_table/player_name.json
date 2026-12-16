@@ -7,11 +7,11 @@
           "type": "minecraft:item",
           "name": "minecraft:paper",
           "modifier": {
+            "type": "minecraft:set_name",
             "entity": "this",
             "name": {
               "selector": "@s"
-            },
-            "type": "minecraft:set_name"
+            }
           }
         }
       ]

@@ -6,13 +6,14 @@ execute on origin if score @s ct_paused matches 1 run return 0
 # #restore_option来自本次trigger，只有当前桌、当前弃牌堆且序号仍匹配的标记有效
 tag @e[tag=hb.restore_selected] remove hb.restore_selected
 execute as @e[type=minecraft:marker,tag=hb.discard] if score @s hb_id = #ctx_id hb_ctx if score @s hb_option = #restore_option hb_ctx run tag @s add hb.restore_selected
-execute unless entity @e[tag=hb.restore_selected,limit=1] run tellraw @a[tag=hb.action_actor,limit=1] [{text:"[花火] ",color:"light_purple"},{text:"该弃牌选项已经失效，请重新选择。",color:"yellow"}]
+# 原中文：["[花火] ","该弃牌选项已经失效，请重新选择。"]
+execute unless entity @e[tag=hb.restore_selected,limit=1] run tellraw @a[tag=hb.action_actor,limit=1] [{"translate":"fimel_card.game.03.hanabi.action.reward.restore.select.text_002","fallback":"[花火] ",color:"light_purple"},{"translate":"fimel_card.game.03.hanabi.action.reward.restore.select.text_001","fallback":"该弃牌选项已经失效，请重新选择。",color:"yellow"}]
 execute unless entity @e[tag=hb.restore_selected,limit=1] as @a[tag=hb.action_actor,limit=1] run function hanabi:dialog/restore/open
 execute unless entity @e[tag=hb.restore_selected,limit=1] run return 0
 
 execute as @e[tag=hb.restore_selected,limit=1] run function hanabi:card/load_definition
 function hanabi:player/tag_audience
-function hanabi:message/restore with storage hanabi:card def
+function cardtable:i18n/call {"fn":"hanabi:message/restore","source":"storage","target":"hanabi:card","path":"def","prefix":"def.","label":0,"line_count":0,"count_text":0,"name":1,"estimate_note":0}
 playsound minecraft:block.enchantment_table.use master @a[tag=hb.audience] ~ ~ ~ 0.8 1.2
 playsound minecraft:item.bundle.insert master @a[tag=hb.audience] ~ ~ ~ 0.8 0.9
 

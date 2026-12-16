@@ -1,4 +1,5 @@
 """璀璨宝石／卡坦岛终局资产展示。只读权威终局数据，复用现有字体和表现清理。"""
+from i18n import read_text as i18n_read_text
 from pathlib import Path
 import json
 
@@ -128,7 +129,7 @@ execute store result storage {store} p.d{i} int 1 run scoreboard players get #re
             put('result/details','\n'.join(f'$data modify storage {store} line set value {line}\nfunction catan:result/emit' for line in lines))
         for name in ('game/win','visual/refresh'):
             path = root/(name+'.mcfunction')
-            write_guarded(path,normalize_results(game,name,path.read_text(encoding='utf-8')),encoding='utf-8')
+            write_guarded(path,normalize_results(game,name,i18n_read_text(path, encoding='utf-8')),encoding='utf-8')
 
 
 if __name__ == '__main__': build()

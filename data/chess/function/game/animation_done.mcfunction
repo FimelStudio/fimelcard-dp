@@ -4,4 +4,5 @@ function chess:sound/landing
 scoreboard players set @s ch_state 1
 function chess:clock/update
 function chess:ui/refresh
-execute if score @s ch_check matches 1 run tellraw @a[tag=ch.audience] {"text": "[国际象棋] 将军！轮到的一方必须解除将军。", "color": "red"}
+# 原中文：["[国际象棋] 将军！轮到的一方必须解除将军。"]
+execute if score @s ch_check matches 1 run tellraw @a[tag=ch.audience] {"translate":"fimel_card.game.12.chess.game.animation_done.text_001","fallback":"[国际象棋] 将军！轮到的一方必须解除将军。", "color": "red"}

@@ -1,2 +1,3 @@
-$data modify storage decrypto:guess row.contents.extra append value {text:"[ $(digit) ]",color:"$(color)",bold:true,click_event:{action:"run_command",command:"/trigger dc_action set $(command)"},hover_event:{action:"show_text",value:{text:"选择 $(digit)"}}}
+# 原中文：["[ $(digit) ]","选择 $(digit)"]
+$data modify storage decrypto:guess row.contents.extra append value {"translate":"fimel_card.game.06.decrypto.guess.digit_button.text_001","fallback":"[ %1$s ]","with":[{"translate":"$(digit)","fallback":"$(digit)"}],color:"$(color)",bold:true,click_event:{action:"run_command",command:"/trigger dc_action set $(command)"},hover_event:{action:"show_text",value:{"translate":"fimel_card.game.06.decrypto.guess.digit_button.text_002","fallback":"选择 %1$s","with":[{"translate":"$(digit)","fallback":"$(digit)"}]}}}
 data modify storage decrypto:guess row.contents.extra append value {text:"   "}

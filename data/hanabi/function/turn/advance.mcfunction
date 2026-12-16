@@ -27,6 +27,7 @@ execute unless score #found hb_ctx matches 1 run scoreboard players set @s hb_re
 execute unless score #found hb_ctx matches 1 run return run function hanabi:game/finish
 scoreboard players operation @s hb_turn = @s hb_scan
 function hanabi:log {text:"回合已推进到下一名玩家"}
-tellraw @a[tag=hb.audience] [{text:"[花火] ",color:"light_purple"},{text:"现在轮到 ",color:"gray"},{selector:"@a[tag=hb.turn,tag=hb.audience,limit=1]",color:"yellow"},{text:"。",color:"gray"}]
+# 原中文：["[花火] ","现在轮到 "]
+tellraw @a[tag=hb.audience] [{"translate":"fimel_card.game.03.hanabi.turn.advance.text_001","fallback":"[花火] ",color:"light_purple"},{"translate":"fimel_card.game.03.hanabi.turn.advance.text_002","fallback":"现在轮到 ",color:"gray"},{selector:"@a[tag=hb.turn,tag=hb.audience,limit=1]",color:"yellow"},{text:"。",color:"gray"}]
 execute if score @s hb_clues matches 1.. as @a[tag=hb.turn] if score @s hb_id = #ctx_id hb_ctx run function hanabi:input/give_hint
 execute as @a[tag=hb.turn] if score @s hb_id = #ctx_id hb_ctx run playsound minecraft:block.note_block.hat master @s ~ ~ ~ 0.8 1.35

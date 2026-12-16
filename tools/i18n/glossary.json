@@ -1,0 +1,95 @@
+{
+  "common": {
+    "胡闹运动会": "Magical Athlete",
+    "璀璨宝石": "Splendor",
+    "摧残宝石": "Splendor",
+    "卡坦岛": "CATAN",
+    "情书": "Love Letter",
+    "出包魔法师": "Abracada...What?",
+    "赌命德州扑克": "Liar's Hold'em",
+    "德州扑克": "Texas Hold'em",
+    "谍报风云": "Decrypto",
+    "命悬一线": "ito",
+    "问非所答": "Off-Topic Answers",
+    "瞎掰王": "Bluff Master",
+    "临界点": "Critical Point",
+    "斗地主": "Dou Dizhu",
+    "掼蛋": "Guandan",
+    "骷髅牌": "Skull",
+    "飞行棋": "Aeroplane Chess",
+    "国际象棋": "Chess",
+    "中国象棋": "Xiangqi",
+    "五子棋": "Gomoku",
+    "围棋": "Go",
+    "花火": "Hanabi",
+    "阿瓦隆": "Avalon",
+    "右键": "right-click",
+    "左键": "left-click",
+    "快捷栏": "hotbar",
+    "物品栏": "inventory",
+    "潜行": "sneak",
+    "对话框": "dialog",
+    "玩家": "player"
+  },
+  "love_letter": {
+    "间谍": "Spy", "侍卫": "Guard", "牧师": "Priest", "男爵": "Baron",
+    "侍女": "Handmaid", "王子": "Prince", "大臣": "Chancellor", "国王": "King",
+    "女爵": "Countess", "公主": "Princess", "好感": "favor"
+  },
+  "splendor": {
+    "发展卡": "development card", "贵族卡": "noble tile", "贵族": "noble",
+    "钻石": "diamond", "蓝宝石": "sapphire", "绿宝石": "emerald", "红宝石": "ruby",
+    "黑玛瑙": "onyx", "玛瑙": "onyx", "黄金": "gold", "预约": "reserve", "预定": "reserve"
+  },
+  "catan": {
+    "最长道路": "Longest Road", "最大骑士团": "Largest Army", "骑士团": "army",
+    "村庄": "settlement", "城市": "city", "木材": "lumber", "砖块": "brick",
+    "羊毛": "wool", "粮食": "grain", "矿石": "ore", "骑士": "Knight",
+    "丰收": "Year of Plenty", "垄断": "Monopoly", "修路": "Road Building",
+    "胜利点": "victory point", "强盗": "robber", "开发牌": "development card",
+    "港口": "harbor", "道路": "road", "银行": "bank"
+  },
+  "chess": {
+    "王车易位": "castling", "吃过路兵": "en passant", "将死": "checkmate",
+    "逼和": "stalemate", "升变": "promotion", "将军": "check", "和棋": "draw"
+  },
+  "xiangqi": {
+    "将死": "checkmate", "将军": "check", "困毙": "stalemate",
+    "红帅": "Red General", "黑将": "Black General", "将帅照面": "flying generals"
+  },
+  "weiqi": {
+    "贴目": "komi", "打劫": "ko", "禁入点": "illegal point", "停一手": "pass",
+    "数子": "area scoring", "死子": "dead stones", "提子": "capture"
+  },
+  "doudizhu": {
+    "三带一": "triple with a single", "三带二": "triple with a pair",
+    "四带二": "four with two", "王炸": "rocket", "炸弹": "bomb", "顺子": "straight",
+    "连对": "consecutive pairs", "飞机": "airplane", "癞子": "wild card",
+    "地主": "landlord", "农民": "farmer", "春天": "spring", "反春": "reverse spring"
+  },
+  "guandan": {
+    "逢人配": "wild card", "同花顺": "straight flush", "钢板": "two consecutive triples",
+    "三连对": "three consecutive pairs", "炸弹": "bomb", "顺子": "straight",
+    "进贡": "tribute", "还贡": "return tribute", "抗贡": "tribute exemption",
+    "头游": "first out", "二游": "second out", "三游": "third out", "末游": "last out"
+  },
+  "liars_holdem": {
+    "皇家同花顺": "royal flush", "同花顺": "straight flush", "四条": "four of a kind",
+    "葫芦": "full house", "同花": "flush", "顺子": "straight", "三条": "three of a kind",
+    "两对": "two pair", "一对": "one pair", "高牌": "high card", "跟注": "call",
+    "加注": "raise", "弃牌": "fold", "过牌": "check", "底池": "pot", "盲注": "blind"
+  },
+  "avalon": {
+    "梅林": "Merlin", "派西维尔": "Percival", "派西瓦尔": "Percival", "莫甘娜": "Morgana",
+    "莫德雷德": "Mordred", "奥伯伦": "Oberon", "刺客": "Assassin", "忠臣": "Loyal Servant of Arthur",
+    "爪牙": "Minion of Mordred", "湖中仙女": "Lady of the Lake"
+  },
+  "decrypto": {
+    "加密者": "Encryptor", "截密者": "Interceptor", "拦截": "interception", "解密": "decryption"
+  },
+  "abraca": {
+    "古代巨龙": "Ancient Dragon", "黑暗幽灵": "Dark Wanderer", "甜蜜的梦": "Sweet Dream",
+    "夜之歌者": "Night Singer", "猫头鹰": "Night Singer", "闪电暴风雨": "Lightning Tempest",
+    "暴风雪": "Blizzard", "火焰球": "Fireball", "火球": "Fireball", "魔法药水": "Magic Potion"
+  }
+}

@@ -6,6 +6,7 @@ execute on origin if score @s ct_paused matches 1 run return 0
 $scoreboard players set #ui_code xq_ctx $(code)
 scoreboard players operation #ui_code xq_ctx += #ui_base xq_ctx
 execute store result storage xiangqi:ui code int 1 run scoreboard players get #ui_code xq_ctx
-$data modify storage xiangqi:ui label set value "$(label)"
+# 原中文：["$(label)"]
+$data modify storage xiangqi:ui label set value {"translate":"fimel_card.game.13.xiangqi.ui.button.label_001","fallback":"%1$s","with":[$(label)]}
 $data modify storage xiangqi:ui color set value "$(color)"
-function xiangqi:ui/button_append with storage xiangqi:ui
+function cardtable:i18n/call {"fn":"xiangqi:ui/button_append","source":"storage","target":"xiangqi:ui","path":"","prefix":"","label":1,"line_count":0,"count_text":0,"name":0,"estimate_note":0}

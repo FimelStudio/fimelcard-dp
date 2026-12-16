@@ -1,10 +1,12 @@
 $data modify storage catan:result p set from entity @s data.catan.p$(side)
 $data modify storage catan:result p.side set value $(side)
 data modify storage catan:result p.mark set value ""
-$execute unless data storage catan:result p.name run data modify storage catan:result p.name set value {text:"玩家$(side)",color:"white"}
+# 原中文：["玩家$(side)"]
+$execute unless data storage catan:result p.name run data modify storage catan:result p.name set value {"translate":"fimel_card.game.21.catan.result.player.text_001","fallback":"玩家%1$s","with":[{"translate":"$(side)","fallback":"$(side)"}],color:"white"}
 data modify storage catan:result p.name.color set value "white"
 
-$execute if data entity @s data.catan{winner:$(side)} run data modify storage catan:result p.mark set value " ★ 胜者"
+# 原中文：[" ★ 胜者"]
+$execute if data entity @s data.catan{winner:$(side)} run data modify storage catan:result p.mark set value "fimel_card.game.21.catan.result.player.value_001"
 scoreboard players set #result_longest ca_ctx 0
 scoreboard players set #result_army ca_ctx 0
 $execute if data entity @s data.catan{longest:$(side)} run scoreboard players set #result_longest ca_ctx 2

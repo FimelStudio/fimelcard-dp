@@ -7,6 +7,12 @@ tag @s remove dd.low_cards_announced
 execute unless score @s dd_audio matches 0 as @a[tag=dd.audience] run function doudizhu:music/start_normal
 # 新一局或全不叫重发时清除旧出牌记录，累计分数保持。
 data modify entity @s data.doudizhu set value {}
+execute as @e[tag=dd.actors] run scoreboard players set @s dd_ai_shape 0
+execute as @e[tag=dd.actors] run scoreboard players set @s dd_ai_pass 0
+execute as @e[tag=dd.actors] run scoreboard players set @s dd_ai_chain 0
+scoreboard players set @e[tag=dd.actors] dd_factor 1
+scoreboard players set @e[tag=dd.actors] dd_dchosen 0
+scoreboard players reset @a[tag=dd.audience] dd_double_pick
 execute as @e[tag=dd.actors] run scoreboard players set @s dd_action 0
 execute as @a[tag=dd.audience] run dialog clear @s
 function doudizhu:deck/prepare
@@ -38,7 +44,9 @@ execute unless score @s dd_lane matches 1..2 as @e[tag=dd.actors] run function d
 tag @e[tag=dd.pool] remove dd.pool
 execute unless score @s dd_lane matches 2 run function cardtable:animation/deal/clear
 execute unless score @s dd_lane matches 2 run function cardtable:animation/deal/box/spawn
-tellraw @a[tag=dd.audience] [{text:"[斗地主] 第 ",color:"gold"},{score:{name:"@s",objective:"dd_round"}},{text:" / "},{score:{name:"@s",objective:"dd_limit"}},{text:" 局：发牌中，每人17张，留3张底牌。"}]
-execute if score @s dd_humans matches 4 as @e[tag=dd.actor] if score @s dd_id = #ctx dd_ctx if score @s dd_seat = #out dd_ctx run tellraw @a[tag=dd.audience] [{selector:"@s",color:"yellow"},{text:" 本局叫分轮空。",color:"gray"}]
+# 原中文：["[斗地主] 第 "," 局：发牌中，每人17张，留3张底牌。"]
+tellraw @a[tag=dd.audience] [{"translate":"fimel_card.game.10.doudizhu.deal.start.text_001","fallback":"[斗地主] 第 ",color:"gold"},{score:{name:"@s",objective:"dd_round"}},{text:" / "},{score:{name:"@s",objective:"dd_limit"}},{"translate":"fimel_card.game.10.doudizhu.deal.start.text_002","fallback":" 局：发牌中，每人17张，留3张底牌。"}]
+# 原中文：[" 本局叫分轮空。"]
+execute if score @s dd_humans matches 4 as @e[tag=dd.actor] if score @s dd_id = #ctx dd_ctx if score @s dd_seat = #out dd_ctx run tellraw @a[tag=dd.audience] [{selector:"@s",color:"yellow"},{"translate":"fimel_card.game.10.doudizhu.deal.start.text_003","fallback":" 本局叫分轮空。",color:"gray"}]
 tag @a[tag=dd.audience] remove dd.audience
 tag @e[tag=dd.actors] remove dd.actors

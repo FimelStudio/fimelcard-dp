@@ -1,1 +1,2 @@
-$give @s minecraft:paper[minecraft:item_model="$(model)",minecraft:custom_name={text:"$(name)",color:"aqua",italic:false},minecraft:lore=[{text:"Q：弃牌／资源选择；普通回合Q选择银行支付资源",color:"gray",italic:false}],minecraft:custom_data={catan:{tool:1b,resource:1b,id:$(id),table:$(table)}}] $(count)
+# 原中文：["$(name)","Q：弃牌／资源选择；普通回合Q选择银行支付资源"]
+$give @s minecraft:paper[minecraft:item_model="$(model)",minecraft:custom_name={"translate":"$(name)","fallback":"$(name)",color:"aqua",italic:false},minecraft:lore=[{"translate":"fimel_card.game.21.catan.items.text_008","fallback":"%1$s：弃牌／资源选择；普通回合%1$s选择银行支付资源","with":[{"keybind":"key.drop"}],color:"gray",italic:false}],minecraft:custom_data={catan:{tool:1b,resource:1b,id:$(id),table:$(table)}}] $(count)

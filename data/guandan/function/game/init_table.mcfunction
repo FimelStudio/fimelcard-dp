@@ -1,3 +1,4 @@
+execute unless score @s gd_fastpass matches 0..1 run scoreboard players set @s gd_fastpass 1
 tag @s add gd.controller
 execute unless score @s gd_pair matches 0..1 run scoreboard players set @s gd_pair 1
 execute unless score @s gd_startlevel matches 2..14 run scoreboard players set @s gd_startlevel 2

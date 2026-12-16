@@ -1,0 +1,2 @@
+# 原中文：["【黄天】"," 主公技：其他群势力角色各自出牌阶段限一次，可交给你一张闪或闪电。"]
+data modify storage sanguosha:ui dialog.body append value {"type":"minecraft:plain_message","width":470,"contents":{"translate":"fimel_card.game.24.sanguosha.ext.lord_readonly_huangtian.text_001","fallback":"【黄天】","color":"light_purple","extra":[{"translate":"fimel_card.game.24.sanguosha.ext.lord_readonly_huangtian.text_002","fallback":" 主公技：其他群势力角色各自出牌阶段限一次，可交给你一张闪或闪电。","color":"white"}]}}

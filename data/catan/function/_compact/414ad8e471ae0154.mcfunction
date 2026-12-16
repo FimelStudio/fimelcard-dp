@@ -1,0 +1,25 @@
+# fimel:shared-v1
+$execute unless score #actor ca_ctx matches 1 if score #n ca_ctx matches 1.. if score #vo$(a) ca_ctx matches 1 run scoreboard players set #victim1 ca_ctx 1
+$execute unless score #actor ca_ctx matches 2 if score #n ca_ctx matches 2.. if score #vo$(a) ca_ctx matches 2 run scoreboard players set #victim2 ca_ctx 1
+$execute unless score #actor ca_ctx matches 3 if score #n ca_ctx matches 3.. if score #vo$(a) ca_ctx matches 3 run scoreboard players set #victim3 ca_ctx 1
+$execute unless score #actor ca_ctx matches 4 if score #n ca_ctx matches 4.. if score #vo$(a) ca_ctx matches 4 run scoreboard players set #victim4 ca_ctx 1
+$execute unless score #actor ca_ctx matches 1 if score #n ca_ctx matches 1.. if score #vo$(b) ca_ctx matches 1 run scoreboard players set #victim1 ca_ctx 1
+$execute unless score #actor ca_ctx matches 2 if score #n ca_ctx matches 2.. if score #vo$(b) ca_ctx matches 2 run scoreboard players set #victim2 ca_ctx 1
+$execute unless score #actor ca_ctx matches 3 if score #n ca_ctx matches 3.. if score #vo$(b) ca_ctx matches 3 run scoreboard players set #victim3 ca_ctx 1
+$execute unless score #actor ca_ctx matches 4 if score #n ca_ctx matches 4.. if score #vo$(b) ca_ctx matches 4 run scoreboard players set #victim4 ca_ctx 1
+$execute unless score #actor ca_ctx matches 1 if score #n ca_ctx matches 1.. if score #vo$(c) ca_ctx matches 1 run scoreboard players set #victim1 ca_ctx 1
+$execute unless score #actor ca_ctx matches 2 if score #n ca_ctx matches 2.. if score #vo$(c) ca_ctx matches 2 run scoreboard players set #victim2 ca_ctx 1
+$execute unless score #actor ca_ctx matches 3 if score #n ca_ctx matches 3.. if score #vo$(c) ca_ctx matches 3 run scoreboard players set #victim3 ca_ctx 1
+$execute unless score #actor ca_ctx matches 4 if score #n ca_ctx matches 4.. if score #vo$(c) ca_ctx matches 4 run scoreboard players set #victim4 ca_ctx 1
+$execute unless score #actor ca_ctx matches 1 if score #n ca_ctx matches 1.. if score #vo$(d) ca_ctx matches 1 run scoreboard players set #victim1 ca_ctx 1
+$execute unless score #actor ca_ctx matches 2 if score #n ca_ctx matches 2.. if score #vo$(d) ca_ctx matches 2 run scoreboard players set #victim2 ca_ctx 1
+$execute unless score #actor ca_ctx matches 3 if score #n ca_ctx matches 3.. if score #vo$(d) ca_ctx matches 3 run scoreboard players set #victim3 ca_ctx 1
+$execute unless score #actor ca_ctx matches 4 if score #n ca_ctx matches 4.. if score #vo$(d) ca_ctx matches 4 run scoreboard players set #victim4 ca_ctx 1
+$execute unless score #actor ca_ctx matches 1 if score #n ca_ctx matches 1.. if score #vo$(e) ca_ctx matches 1 run scoreboard players set #victim1 ca_ctx 1
+$execute unless score #actor ca_ctx matches 2 if score #n ca_ctx matches 2.. if score #vo$(e) ca_ctx matches 2 run scoreboard players set #victim2 ca_ctx 1
+$execute unless score #actor ca_ctx matches 3 if score #n ca_ctx matches 3.. if score #vo$(e) ca_ctx matches 3 run scoreboard players set #victim3 ca_ctx 1
+$execute unless score #actor ca_ctx matches 4 if score #n ca_ctx matches 4.. if score #vo$(e) ca_ctx matches 4 run scoreboard players set #victim4 ca_ctx 1
+$execute unless score #actor ca_ctx matches 1 if score #n ca_ctx matches 1.. if score #vo$(f) ca_ctx matches 1 run scoreboard players set #victim1 ca_ctx 1
+$execute unless score #actor ca_ctx matches 2 if score #n ca_ctx matches 2.. if score #vo$(f) ca_ctx matches 2 run scoreboard players set #victim2 ca_ctx 1
+$execute unless score #actor ca_ctx matches 3 if score #n ca_ctx matches 3.. if score #vo$(f) ca_ctx matches 3 run scoreboard players set #victim3 ca_ctx 1
+$execute unless score #actor ca_ctx matches 4 if score #n ca_ctx matches 4.. if score #vo$(f) ca_ctx matches 4 run scoreboard players set #victim4 ca_ctx 1

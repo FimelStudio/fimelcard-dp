@@ -1,0 +1,2 @@
+$execute if score @e[type=minecraft:marker,tag=sgs.actor,limit=1] sgs_hero matches 17 if score @e[type=minecraft:marker,tag=sgs.actor,limit=1] sgs_slashany matches 0 run return run function sanguosha:queue/push {"event":{"fn":"sanguosha:skill/offer","actor":$(actor),"skill":"keji","continuation":"sanguosha:turn/discard_check"}}
+function sanguosha:turn/discard_check with storage sanguosha:runtime frame

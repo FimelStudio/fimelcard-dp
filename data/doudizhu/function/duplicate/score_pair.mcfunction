@@ -16,6 +16,9 @@ function doudizhu:duplicate/match_audience
 execute unless score @s dd_hide_score matches 1 run function doudizhu:duplicate/announce_score
 execute if score @s dd_void matches 1 if score @e[tag=dd.other_lane,limit=1] dd_void matches 1 run scoreboard players set @s dd_timer 0
 execute if score @s dd_scoring matches 0 if score @s dd_hide_score matches 1 if score @s dd_pred_round matches 1.. if score @s dd_pred_phase matches 0 if score @s dd_round >= @s dd_pred_round run return 0
-execute unless score @s dd_round < @s dd_limit if score @s dd_team_one = @s dd_team_two run return run tellraw @a[tag=dd.audience] {text:"比赛进入加副，两桌将同时发下一副。",color:"yellow"}
-execute if score @s dd_timer matches 1.. if score @s dd_round < @s dd_limit run tellraw @a[tag=dd.audience] {text:"5秒后两桌同时发下一副。",color:"yellow"}
-execute if score @s dd_timer matches 1.. unless score @s dd_round < @s dd_limit run tellraw @a[tag=dd.audience] {text:"5秒后公布比赛结果并返回大厅。",color:"yellow"}
+# 原中文：["比赛进入加副，两桌将同时发下一副。"]
+execute unless score @s dd_round < @s dd_limit if score @s dd_team_one = @s dd_team_two run return run tellraw @a[tag=dd.audience] {"translate":"fimel_card.game.10.doudizhu.duplicate.score_pair.text_001","fallback":"比赛进入加副，两桌将同时发下一副。",color:"yellow"}
+# 原中文：["5秒后两桌同时发下一副。"]
+execute if score @s dd_timer matches 1.. if score @s dd_round < @s dd_limit run tellraw @a[tag=dd.audience] {"translate":"fimel_card.game.10.doudizhu.duplicate.score_pair.text_002","fallback":"5秒后两桌同时发下一副。",color:"yellow"}
+# 原中文：["5秒后公布比赛结果并返回大厅。"]
+execute if score @s dd_timer matches 1.. unless score @s dd_round < @s dd_limit run tellraw @a[tag=dd.audience] {"translate":"fimel_card.game.10.doudizhu.duplicate.score_pair.text_003","fallback":"5秒后公布比赛结果并返回大厅。",color:"yellow"}

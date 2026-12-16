@@ -1,2 +1,3 @@
-$data modify storage splendor:result line set value {text:"",extra:[{text:"$(side)号　",color:"gray"},$(name),{text:" · $(vp)分 · 发展卡$(cards_count)张／贵族$(noble_count)张",color:"yellow"},{text:"$(mark)",color:"gold"}]}
+# 原中文：["$(side)号　"," · $(vp)分 · 发展卡$(cards_count)张／贵族$(noble_count)张","$(mark)"]
+$data modify storage splendor:result line set value {text:"",extra:[{"translate":"fimel_card.game.22.splendor.result.header.text_001","fallback":"%1$s号　","with":[{"translate":"$(side)","fallback":"$(side)"}],color:"gray"},$(name),{"translate":"fimel_card.game.22.splendor.result.header.text_002","fallback":" · %1$s分 · 发展卡%2$s张／贵族%3$s张","with":[{"translate":"$(vp)","fallback":"$(vp)"},{"translate":"$(cards_count)","fallback":"$(cards_count)"},{"translate":"$(noble_count)","fallback":"$(noble_count)"}],color:"yellow"},{"translate":"$(mark)","fallback":"$(mark)",color:"gold"}]}
 function splendor:result/emit

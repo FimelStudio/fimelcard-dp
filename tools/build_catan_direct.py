@@ -2,6 +2,8 @@
 
 玩家间多项报价沿用单页编辑器。其余入口不打开日常操作菜单。
 """
+from i18n import read_text as i18n_read_text
+from i18n import write_text as i18n_write_text, write_bytes as i18n_write_bytes
 import json
 from pathlib import Path
 from build_catan_game import put, PACK
@@ -19,7 +21,7 @@ def notice(t,color='yellow'):
 
 
 def extend(name,text):
-    body=(ROOT/(name+'.mcfunction')).read_text(encoding='utf-8').split('# direct-v2')[0].rstrip()
+    body=i18n_read_text(ROOT/(name+'.mcfunction'), encoding='utf-8').split('# direct-v2')[0].rstrip()
     put(name,body+'\n# direct-v2\n'+text)
 
 
@@ -28,7 +30,7 @@ def tool(slot,action,label,model='minecraft:paper'):
 
 
 def build():
-    for name,body in json.loads((PACK/'tools/direct_interaction_templates/catan.json').read_text(encoding='utf-8')).items():put(name,body)
+    for name,body in json.loads(i18n_read_text(PACK/'tools/direct_interaction_templates/catan.json', encoding='utf-8')).items():put(name,body)
     from build_table_direct_hud import build as hud
     hud('catan','ca','卡坦岛',4)
     put('direct/load',[f'scoreboard objectives add ca_{n} dummy' for n in ('depoch','confirm','cepoch','cmode','step','lastres','dphase','discepoch','dclock')])
@@ -36,7 +38,7 @@ def build():
     extend('player/clear_state','function catan:hud/deactivate\nscoreboard players reset @s ca_depoch\nscoreboard players reset @s ca_confirm')
     extend('system/reload','execute as @a[tag=ca.audience] run scoreboard players set @s ca_depoch -1')
     # 九个操作位从开局就预留，不会在开始后突然挤掉普通物品。
-    path=ROOT/'game/start.mcfunction';body=path.read_text(encoding='utf-8')
+    path=ROOT/'game/start.mcfunction';body=i18n_read_text(path, encoding='utf-8')
     lines=body.splitlines()
     at=next(i for i,l in enumerate(lines) if 'hotbar.' in l and '#blocked' in l)
     lines=[l for l in lines if not ('hotbar.' in l and '#blocked' in l)]
@@ -93,13 +95,13 @@ function catan:direct/control_item with storage catan:direct control
     put('direct/controls',controls)
     # 让建筑物带上可回收标记与中文成本；资源不足沿用灰色模型。
     for name in ('build_item','build_gray'):
-        path=ROOT/f'direct/{name}.mcfunction';body=path.read_text(encoding='utf-8')
+        path=ROOT/f'direct/{name}.mcfunction';body=i18n_read_text(path, encoding='utf-8')
         body=body.replace('tool:1b,action:1','tool:1b,control:1b,action:1')
         body=body.replace('tool:1b,build:$(mode)','tool:1b,control:1b,build:$(mode)')
         body=body.replace('title @s actionbar {text:"请腾空游戏操作物品需要的快捷栏位置",color:"yellow"}','function catan:direct/space')
         body=body.replace('建筑 · 手持后右键桌面建造','$(label) · 右键或Q选择／确认')
         put('direct/'+name,body)
-    path=ROOT/'direct/buildings.mcfunction';body=path.read_text(encoding='utf-8')
+    path=ROOT/'direct/buildings.mcfunction';body=i18n_read_text(path, encoding='utf-8')
     body=body.replace('data modify storage catan:direct kind set value "settlement"','data modify storage catan:direct label set value "村庄〔木材砖块羊毛粮食各1〕"\ndata modify storage catan:direct kind set value "settlement"')
     body=body.replace('data modify storage catan:direct kind set value "road"','data modify storage catan:direct label set value "道路〔木材1＋砖块1〕"\ndata modify storage catan:direct kind set value "road"')
     body=body.replace('data modify storage catan:direct kind set value "city"','data modify storage catan:direct label set value "城市〔粮食2＋矿石3〕"\ndata modify storage catan:direct kind set value "city"')
@@ -223,12 +225,12 @@ function catan:ui/simple {code:10}
     put('ui/open','function catan:input/context\nexecute unless entity @s[tag=ca.actor] run return 0\nfunction catan:direct/controls\n'+notice('建筑右键或Q；资源和发展卡在物品栏，交易使用交易物品。'))
     put('ui/stale',notice('局面或交易报价已变化，请重新操作。','red'))
     put('game/illegal_message','$execute as @a[tag=ca.actor] run function catan:hud/notice {text:{text:"$(error)",color:"red"}}')
-    path=ROOT/'game/illegal.mcfunction';body=path.read_text(encoding='utf-8').replace('重新打开菜单查看下一步','查看当前阶段和操作提示').replace('这个窗口已经过期，请从第9格 Q 菜单重新操作。','局面已经变化，请重新选择。').replace('请看菜单顶部的个人提示','请看当前阶段提示')
+    path=ROOT/'game/illegal.mcfunction';body=i18n_read_text(path, encoding='utf-8').replace('重新打开菜单查看下一步','查看当前阶段和操作提示').replace('这个窗口已经过期，请从第9格 Q 菜单重新操作。','局面已经变化，请重新选择。').replace('请看菜单顶部的个人提示','请看当前阶段提示')
     put('game/illegal',body)
     put('direct/private','execute store result storage catan:ui side int 1 run scoreboard players get @s ca_side\nfunction catan:ui/color_label\nfunction catan:ui/private with storage catan:ui')
     for path in (ROOT/'direct').glob('*.mcfunction'):
         if path.stem=='private':continue
-        body=path.read_text(encoding='utf-8')
+        body=i18n_read_text(path, encoding='utf-8')
         if 'function catan:ui/private with storage catan:ui' in body:
             put('direct/'+path.stem,body.replace('function catan:ui/private with storage catan:ui','function catan:direct/private'))
     from build_catan_usability import build as usability
@@ -305,17 +307,17 @@ function catan:direct/resource_controls
     for i,(name,slug,effect) in enumerate(DEV):
         names={'road_building':['road_building','roads'],'plenty':['year_of_plenty','plenty','invention'],'victory_point':['victory_point','victory','vp']}.get(slug,[slug])
         found=next((f for f in candidates if f.stem in names and '/hand/' not in f.as_posix()),None)
-        fallback=('minecraft:item/'+['iron_sword','rail','emerald','bread','nether_star'][i]) if found is None else json.loads(found.read_text(encoding='utf-8'))['model'].get('model','minecraft:item/book')
+        fallback=('minecraft:item/'+['iron_sword','rail','emerald','bread','nether_star'][i]) if found is None else json.loads(i18n_read_text(found, encoding='utf-8'))['model'].get('model','minecraft:item/book')
         write_private(rp,'dev/'+slug,fallback)
     for name,slug,item in RES:
         write_private(rp,'resource/'+slug,'card:item/catan/resource/'+slug)
     target=rp/'.source/catan/direct-interaction.json';target.parent.mkdir(parents=True,exist_ok=True)
-    target.write_text(js({'source':'tools/build_catan_direct.py','private_cards':'card:catan/hand/{resource,dev}/<name>','rule_authority':'controller.data.catan'})+'\n',encoding='utf-8')
+    i18n_write_text(target, js({'source':'tools/build_catan_direct.py','private_cards':'card:catan/hand/{resource,dev}/<name>','rule_authority':'controller.data.catan'})+'\n',encoding='utf-8')
 
 
 def write_private(rp,name,model):
     path=rp/f'assets/card/items/catan/hand/{name}.json';path.parent.mkdir(parents=True,exist_ok=True)
-    path.write_text(js({'model':{'type':'minecraft:select','property':'minecraft:display_context','cases':[{'when':['thirdperson_righthand','thirdperson_lefthand','ground'],'model':{'type':'minecraft:model','model':'minecraft:item/paper'}}],'fallback':{'type':'minecraft:model','model':model}}})+'\n',encoding='utf-8')
+    i18n_write_text(path, js({'model':{'type':'minecraft:select','property':'minecraft:display_context','cases':[{'when':['thirdperson_righthand','thirdperson_lefthand','ground'],'model':{'type':'minecraft:model','model':'minecraft:item/paper'}}],'fallback':{'type':'minecraft:model','model':model}}})+'\n',encoding='utf-8')
 
 
 def resources():
@@ -412,7 +414,7 @@ function catan:direct/partner_item with storage catan:direct partner
     put('direct/partner_item','$item replace entity @s hotbar.$(side) with minecraft:paper[minecraft:item_model="minecraft:emerald",minecraft:custom_name={text:"交易：",italic:false,extra:[$(name)]},minecraft:custom_data={catan:{tool:1b,control:1b,action:50$(side),table:$(table),epoch:$(epoch)}}]')
     put('direct/partner','scoreboard players operation @s ca_partner = #code ca_ctx\nscoreboard players remove @s ca_partner 500\nscoreboard players operation @s ca_seen = @e[tag=ca.current,limit=1] ca_epoch\nfunction catan:ui/trade_begin')
     path=ROOT/'ui/trade_guard.mcfunction'
-    body=path.read_text(encoding='utf-8').replace('unless score @s ca_side matches $(to) run return run function catan:ui/open','unless score @s ca_side matches $(to) run return run function catan:direct/trade_unrelated')
+    body=i18n_read_text(path, encoding='utf-8').replace('unless score @s ca_side matches $(to) run return run function catan:ui/open','unless score @s ca_side matches $(to) run return run function catan:direct/trade_unrelated')
     put('ui/trade_guard',body)
     put('direct/trade_unrelated',notice('当前报价不属于你，请等待交易双方处理；报价内容仅双方可见。','red'))
     # 仅报价与查看报价需要对话框。银行、弃牌、垄断和丰收的旧入口也转到直接操作。
@@ -430,7 +432,7 @@ function catan:direct/victim_item with storage catan:direct victim
 ''')
     put('direct/victim_item','$item replace entity @s hotbar.$(side) with minecraft:paper[minecraft:item_model="minecraft:player_head",minecraft:custom_name={text:"偷取：",color:"red",italic:false,extra:[$(name)]},minecraft:custom_data={catan:{tool:1b,control:1b,action:40$(side),table:$(table),epoch:$(epoch)}}]')
     for name in ('partner_item','victim_item'):
-        path=ROOT/f'direct/{name}.mcfunction';body=path.read_text(encoding='utf-8')
+        path=ROOT/f'direct/{name}.mcfunction';body=i18n_read_text(path, encoding='utf-8')
         put('direct/'+name,'$execute if items entity @s hotbar.$(side) * unless items entity @s hotbar.$(side) *[minecraft:custom_data~{catan:{tool:1b}}] run return run function catan:direct/space\n'+body)
     put('direct/steal','scoreboard players operation #target ca_ctx = #code ca_ctx\nscoreboard players remove #target ca_ctx 400\nexecute store result storage catan:direct target int 1 run scoreboard players get #target ca_ctx\nfunction catan:ui/steal with storage catan:direct')
 
@@ -466,11 +468,11 @@ execute if score #deck_orient ca_ctx matches 1 run data modify entity @s transfo
 
 def looking():
     for name in ('input/aim','input/roll'):
-        path=ROOT/(name+'.mcfunction');body=path.read_text(encoding='utf-8')
+        path=ROOT/(name+'.mcfunction');body=i18n_read_text(path, encoding='utf-8')
         guard='execute unless entity @s[tag=ca.actor] run return 0'
         body=body.replace(guard,guard+'\nexecute if entity @e[tag=ca.current,scores={ca_state=7},limit=1] run return run function catan:direct/steal_look')
         put(name,body)
-    path=ROOT/'direct/trade_begin.mcfunction';body=path.read_text(encoding='utf-8')
+    path=ROOT/'direct/trade_begin.mcfunction';body=i18n_read_text(path, encoding='utf-8')
     first='execute if data entity @e[tag=ca.current,limit=1] data.catan.trade run return run function catan:ui/trade_response'
     body=body.replace(first,first+'\nfunction catan:direct/look\nexecute if score #look_side ca_ctx matches 1..4 run return run function catan:direct/look_trade')
     put('direct/trade_begin',body)

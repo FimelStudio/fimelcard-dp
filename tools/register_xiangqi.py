@@ -1,4 +1,6 @@
 """幂等接入第13款游戏中国象棋，保留既有游戏与牌桌接口。"""
+from i18n import read_text as i18n_read_text
+from i18n import write_text as i18n_write_text, write_bytes as i18n_write_bytes
 from pathlib import Path
 import json
 import register_boardgames as base
@@ -10,11 +12,11 @@ COMMON = PACK/'data/cardtable/function'
 
 
 def read(name):
-    return (COMMON/(name+'.mcfunction')).read_text(encoding='utf-8')
+    return i18n_read_text(COMMON/(name+'.mcfunction'), encoding='utf-8')
 
 
 def write(name, body):
-    (COMMON/(name+'.mcfunction')).write_text(body.rstrip()+'\n', encoding='utf-8')
+    i18n_write_text(COMMON/(name+'.mcfunction'), body.rstrip()+'\n', encoding='utf-8')
 
 
 def insert(name, line, before=None):
@@ -70,27 +72,27 @@ def main():
     base.normalize_picker_ids()
     for kind in ('load','tick'):
         path = PACK/f'data/minecraft/tags/function/{kind}.json'
-        data = json.loads(path.read_text(encoding='utf-8'))
+        data = json.loads(i18n_read_text(path, encoding='utf-8'))
         if 'xiangqi:'+kind not in data['values']:
             data['values'].append('xiangqi:'+kind)
-        path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+        i18n_write_text(path, json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     path = PACK/'tools/check_game_picker.mjs'
-    code = path.read_text(encoding='utf-8')
+    code = i18n_read_text(path, encoding='utf-8')
     code = code.replace("'UNO','国际象棋'];", "'UNO','国际象棋','中国象棋'];")
     code = code.replace('3,8,2];','3,8,2,2];').replace('1,2,1],max=', '1,2,1,1],max=')
     code = code.replace('[9,11].includes(i)', '[9,11,12].includes(i)')
-    path.write_text(code,encoding='utf-8')
+    i18n_write_text(path, code,encoding='utf-8')
     path = PACK/'tools/check_admin_abort.mjs'
-    code = path.read_text(encoding='utf-8')
+    code = i18n_read_text(path, encoding='utf-8')
     if "['xiangqi', 'xq']" not in code:
         code = code.replace("['chess', 'ch'],", "['chess', 'ch'], ['xiangqi', 'xq'],")
-    path.write_text(code,encoding='utf-8')
+    i18n_write_text(path, code,encoding='utf-8')
     path = PACK/'tools/check_table_end_reentry.cjs'
-    code = path.read_text(encoding='utf-8').replace("'uno','chess'];", "'uno','chess','xiangqi'];")
-    path.write_text(code,encoding='utf-8')
+    code = i18n_read_text(path, encoding='utf-8').replace("'uno','chess'];", "'uno','chess','xiangqi'];")
+    i18n_write_text(path, code,encoding='utf-8')
     path = PACK/'tools/check_table_vote_remote.mjs'
-    code = path.read_text(encoding='utf-8').replace('game<=10','game<=13').replace('10游戏结束分派','13游戏结束分派')
-    path.write_text(code,encoding='utf-8')
+    code = i18n_read_text(path, encoding='utf-8').replace('game<=10','game<=13').replace('10游戏结束分派','13游戏结束分派')
+    i18n_write_text(path, code,encoding='utf-8')
     print('中国象棋已注册为游戏13。')
 
 

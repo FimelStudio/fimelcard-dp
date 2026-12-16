@@ -7,6 +7,7 @@
           "type": "minecraft:all_of",
           "terms": [
             {
+              "type": "minecraft:int_value_check",
               "value": {
                 "type": "minecraft:score",
                 "target": {
@@ -15,7 +16,6 @@
                 },
                 "score": "ct_ctx"
               },
-              "type": "minecraft:int_value_check",
               "test": {
                 "min": 1
               }

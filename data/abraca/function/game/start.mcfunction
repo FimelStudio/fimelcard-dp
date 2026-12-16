@@ -1,11 +1,13 @@
 function abraca:settings/init
 execute if score @s ct_joined > @s ct_capacity run return fail
-execute unless score @s ct_joined matches 2..5 run tellraw @a[tag=ct.start_actor,limit=1] [{text:'[出包魔法师] ',color:'dark_purple'},{text:'需要2至5名玩家入座；五人局请使用八座桌。',color:'yellow'}]
+# 原中文：["[出包魔法师] ","需要2至5名玩家入座；五人局请使用八座桌。"]
+execute unless score @s ct_joined matches 2..5 run tellraw @a[tag=ct.start_actor,limit=1] [{"translate":"fimel_card.game.04.abraca.game.start.text_003","fallback":"[出包魔法师] ",color:'dark_purple'},{"translate":"fimel_card.game.04.abraca.game.start.text_001","fallback":"需要2至5名玩家入座；五人局请使用八座桌。",color:'yellow'}]
 execute unless score @s ct_joined matches 2..5 run return fail
 scoreboard players operation #ctx ab_ctx = @s ct_id
 scoreboard players set #cast_blocked ab_ctx 0
 execute as @a[tag=ct.player] if score @s ct_id = #ctx ab_ctx run function abraca:game/check_cast_slots
-execute if score #cast_blocked ab_ctx matches 1 run tellraw @a[tag=ct.start_actor,limit=1] [{text:'[出包魔法师] ',color:'dark_purple'},{text:'开始前请所有玩家清空快捷栏全部9格，用于放置施法牌和结束回合染料。',color:'yellow'}]
+# 原中文：["[出包魔法师] ","开始前请所有玩家清空快捷栏全部9格，用于放置施法牌和结束回合染料。"]
+execute if score #cast_blocked ab_ctx matches 1 run tellraw @a[tag=ct.start_actor,limit=1] [{"translate":"fimel_card.game.04.abraca.game.start.text_003","fallback":"[出包魔法师] ",color:'dark_purple'},{"translate":"fimel_card.game.04.abraca.game.start.text_002","fallback":"开始前请所有玩家清空快捷栏全部9格，用于放置施法牌和结束回合染料。",color:'yellow'}]
 execute if score #cast_blocked ab_ctx matches 1 run return fail
 # 上一局留下的最终生命面板只展示到下一局开始。
 execute as @e[type=minecraft:text_display,tag=ab.final_info] if score @s ab_id = #ctx ab_ctx run kill @s

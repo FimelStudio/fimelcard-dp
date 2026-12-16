@@ -30,7 +30,8 @@ LAYOUTS = {
 
 def stack_text(index: int, count: int, selected: bool = False) -> str:
     # 沿用斗地主：先画上方牌，再画向下错开的前层，露出每张牌顶部的角标。
-    return "\uE7F5".join(chr(0xE600 + depth * 0x200 + int(selected) * 0x100 + index)
+    # 一次只出一张；只给最前层亮框，后面的同型牌仍用普通牌面。
+    return "\uE7F5".join(chr(0xE600 + depth * 0x200 + int(selected and depth == count - 1) * 0x100 + index)
                          for depth in range(count))
 
 
@@ -113,12 +114,12 @@ def functions() -> None:
         data modify storage fimel_title:io text_buffer set value []
         data modify storage fimel_title:io neg_text_buffer set value []
         # 正 y 向上；预留四张万能牌堆叠的高度，各行互不遮挡。
-        execute if score #hud_types un_ctx matches 1..18 run function uno:hud/line {row:0,y:42}
-        execute if score #hud_types un_ctx matches 19..36 run function uno:hud/line {row:0,y:36}
-        execute if score #hud_types un_ctx matches 19..36 run function uno:hud/line {row:1,y:106}
-        execute if score #hud_types un_ctx matches 37.. run function uno:hud/line {row:0,y:27}
-        execute if score #hud_types un_ctx matches 37.. run function uno:hud/line {row:1,y:78}
-        execute if score #hud_types un_ctx matches 37.. run function uno:hud/line {row:2,y:129}
+        execute if score #hud_types un_ctx matches 1..18 run function uno:hud/line {row:0,y:38}
+        execute if score #hud_types un_ctx matches 19..36 run function uno:hud/line {row:0,y:32}
+        execute if score #hud_types un_ctx matches 19..36 run function uno:hud/line {row:1,y:102}
+        execute if score #hud_types un_ctx matches 37.. run function uno:hud/line {row:0,y:23}
+        execute if score #hud_types un_ctx matches 37.. run function uno:hud/line {row:1,y:74}
+        execute if score #hud_types un_ctx matches 37.. run function uno:hud/line {row:2,y:125}
         execute if score #hud_types un_ctx matches 0 run function uno:hud/no_cards
         function uno:hud/status
         scoreboard players operation panel_id fbt_io = @s un_panel
@@ -134,7 +135,8 @@ def functions() -> None:
         execute if score #hud_col un_ctx matches 18 run function uno:hud/next_row
         execute store result storage uno:hud row int 1 run scoreboard players get #hud_row un_ctx
         execute store result storage uno:hud count int 1 run scoreboard players get #hud_count un_ctx
-        $data modify storage uno:hud card set value {text:"$(glyph)",color:"white"}
+        data modify storage uno:hud card set value {color:"white"}
+        $data modify storage uno:hud card.text set value "$(glyph)"
         $execute if score #hud_count un_ctx matches 2 run data modify storage uno:hud card.text set value "$(glyph2)"
         $execute if score #hud_count un_ctx matches 3 run data modify storage uno:hud card.text set value "$(glyph3)"
         $execute if score #hud_count un_ctx matches 4.. run data modify storage uno:hud card.text set value "$(glyph4)"
@@ -188,7 +190,7 @@ def functions() -> None:
     put("no_cards", """
         data modify storage fimel_title:io text set value {text:"暂无手牌",color:"gray",shadow_color:0}
         execute if score @e[tag=un.current,limit=1] un_state matches 1 run data modify storage fimel_title:io text.text set value "正在发牌…"
-        data modify storage fimel_title:io y set value 12.0d
+        data modify storage fimel_title:io y set value 8.0d
         function uno:hud/text_default
     """)
     put("status", """
@@ -206,10 +208,10 @@ def functions() -> None:
         execute if score @e[tag=un.current,limit=1] un_color matches 3 run data modify storage fimel_title:io text.extra append value {text:"蓝色",color:"blue"}
         execute if score @e[tag=un.current,limit=1] un_dir matches 1 run data modify storage fimel_title:io text.extra append value {text:" · 顺时针",color:"gray"}
         execute if score @e[tag=un.current,limit=1] un_dir matches -1 run data modify storage fimel_title:io text.extra append value {text:" · 逆时针",color:"gray"}
-        data modify storage fimel_title:io y set value 108.0d
-        execute if score #hud_types un_ctx matches 0 run data modify storage fimel_title:io y set value 36.0d
-        execute if score #hud_types un_ctx matches 19..36 run data modify storage fimel_title:io y set value 154.0d
-        execute if score #hud_types un_ctx matches 37..54 run data modify storage fimel_title:io y set value 167.0d
+        data modify storage fimel_title:io y set value 104.0d
+        execute if score #hud_types un_ctx matches 0 run data modify storage fimel_title:io y set value 32.0d
+        execute if score #hud_types un_ctx matches 19..36 run data modify storage fimel_title:io y set value 150.0d
+        execute if score #hud_types un_ctx matches 37..54 run data modify storage fimel_title:io y set value 163.0d
         function uno:hud/text_default
     """)
 
@@ -234,11 +236,12 @@ def fonts(resource_pack: Path) -> None:
         definitions[layout + ".json"] = {"providers": providers}
         definitions[layout + "_neg.json"] = {"providers": [{"type": "space", "advances": advances}, {"type": "reference", "id": "minecraft:default_neg"}]}
     # Dialog 独立换行，牌种之间保留间隔。重复牌沿用HUD的字形编码。
-    for selected, prefix in [(False, ""), (True, "selected/")]:
+    for selected in (False, True):
         providers = []
         for depth in range(4):
-            for index, name in enumerate(NAMES):
-                providers.append({"type": "bitmap", "file": f"card:font/uno/{prefix}{name}.png", "height": 54, "ascent": 50 - depth * 10, "chars": [chr(0xE600 + depth * 0x200 + index)]})
+            for highlighted, prefix in ([(False, ""), (True, "selected/")] if selected else [(False, "")]):
+                for index, name in enumerate(NAMES):
+                    providers.append({"type": "bitmap", "file": f"card:font/uno/{prefix}{name}.png", "height": 54, "ascent": 50 - depth * 10, "chars": [chr(0xE600 + depth * 0x200 + int(highlighted) * 0x100 + index)]})
         providers.append({"type": "space", "advances": {"\uE7F0": 4, "\uE7F5": -33}})
         definitions["dialog_selected.json" if selected else "dialog.json"] = {"providers": providers}
     for name, definition in definitions.items():
