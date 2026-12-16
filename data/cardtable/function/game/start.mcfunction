@@ -30,6 +30,7 @@ execute if score @s ct_game matches 19 run function ito:game/start
 execute if score @s ct_game matches 21 run function catan:game/start
 execute if score @s ct_game matches 22 run function splendor:game/start
 execute if score @s ct_game matches 23 run function magical_athlete:game/start
+execute if score @s ct_game matches 24 run function sanguosha:game/start
 execute unless score @s ct_start matches 1 run return fail
 
 # 游戏确认成功后才隐藏中央菜单并生成结束投票按钮

@@ -1,0 +1,49 @@
+# 原中文：["[三国杀] "," 阵亡。"]
+tellraw @a[tag=sgs.audience] [{"translate":"fimel_card.game.24.sanguosha.feedback.death.text_001","fallback":"[三国杀] ",color:"gold"},{nbt:"data.sgs.name",entity:"@e[type=minecraft:marker,tag=sgs.target,limit=1]",interpret:true},{"translate":"fimel_card.game.24.sanguosha.feedback.death.text_002","fallback":" 阵亡。",color:"red"}]
+scoreboard players operation #effect_seat sgs_ctx = @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_seat
+execute as @a[tag=sgs.audience] if score @s sgs_seat = #effect_seat sgs_ctx at @s run function sanguosha:feedback/dead_player
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 1 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.caocao master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 2 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.simayi master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 3 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.xiahoudun master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 4 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.zhangliao master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 5 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.xuchu master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 6 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.guojia master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 7 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.zhenji master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 8 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.liubei master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 9 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.guanyu master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 10 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.zhangfei master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 11 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.zhugeliang master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 12 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.zhaoyun master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 13 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.machao master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 14 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.huangyueying master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 15 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.sunquan master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 16 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.ganning master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 17 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.lvmeng master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 18 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.huanggai master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 19 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.zhouyu master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 20 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.daqiao master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 21 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.luxun master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 22 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.sunshangxiang master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 23 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.huatuo master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 24 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.lvbu master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 25 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.diaochan master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 26 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.xiahouyuan master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 27 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.dianwei master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 28 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.huangzhong master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 29 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.weiyan master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 30 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.xiaoqiao master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 31 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.taishici master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 32 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.pangde master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 33 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.yanliangwenchou master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 34 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.yuanshao master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 35 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.zhangjiao master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 36 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.xuhuang master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 37 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.xunyu master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 38 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.caopi master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 39 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.pangtong master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 40 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.menghuo master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 41 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.zhurong master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 42 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.jiangwei master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 43 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.sunjian master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 44 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.sunce master @s ~ ~ ~ 0.65
+execute if score @e[type=minecraft:marker,tag=sgs.target,limit=1] sgs_hero matches 45 as @a[tag=sgs.audience] at @s run playsound card:sanguosha.death.jiaxu master @s ~ ~ ~ 0.65

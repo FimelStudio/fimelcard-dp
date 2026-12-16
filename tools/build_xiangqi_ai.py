@@ -6,6 +6,7 @@ from build_table_pause_guards import write_guarded
 
 from pathlib import Path
 from textwrap import dedent
+from generated_function_cleanup import prune_functions
 
 
 def candidates(source, kind):
@@ -28,10 +29,12 @@ def build(root):
     # Callers normally pass the data/xiangqi/function root.
     if root.name != 'function':
         root = root / 'data/xiangqi/function'
+    written=set()
     def put(name, body):
         dest = root / 'ai' / (name+'.mcfunction')
         dest.parent.mkdir(parents=True, exist_ok=True)
         write_guarded(dest, '\n'.join(line.strip() for line in dedent(body).strip().splitlines())+'\n', encoding='utf-8')
+        written.add(dest)
     put('reset', '''
         # 只清理本桌搜索；提交走法后调用时不改规则引擎的临时分数。
         scoreboard players set @s xq_aistate 0
@@ -67,7 +70,9 @@ def build(root):
         queue += [f'scoreboard players operation #ai_kind xq_ctx = #b{source} xq_ctx',
                   'scoreboard players operation #ai_kind xq_ctx *= #side xq_ctx']
         for kind in range(1,8):
-            queue += [f'execute if score #ai_kind xq_ctx matches {kind} run function xiangqi:ai/queue/s{source}_k{kind}']
+            shared_kind={6:1,5:4}.get(kind,kind)
+            queue += [f'execute if score #ai_kind xq_ctx matches {kind} run function xiangqi:ai/queue/s{source}_k{shared_kind}']
+            if shared_kind!=kind:continue
             moves = ','.join(f'{{f:{source},t:{target}}}' for target in candidates(source,kind))
             put(f'queue/s{source}_k{kind}', f'data modify entity @s data.xiangqi.ai.batch set value [{moves}]\nfunction xiangqi:ai/flatten_queue')
     # 通过 [] 把候选列表中的复合项逐个追加，避免嵌套 NBT 列表。
@@ -277,6 +282,7 @@ def build(root):
         function xiangqi:engine/evaluate
         execute if score @s xq_result matches 1.. run function xiangqi:game/finish
     ''')
+    prune_functions(root, ('ai/queue',), written)
 
 
 if __name__ == '__main__':

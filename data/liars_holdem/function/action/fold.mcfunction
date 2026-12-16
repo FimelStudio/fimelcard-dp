@@ -11,7 +11,8 @@ execute as @a[tag=lh.action_actor,limit=1] run function liars_holdem:util/clear_
 scoreboard players operation @s lh_return = @s lh_state
 scoreboard players operation @s lh_gun_seat = @a[tag=lh.action_actor,limit=1] lh_seat
 scoreboard players operation #ctx_id lh_ctx = @s lh_id
-execute as @a[tag=lh.player] if score @s lh_id = #ctx_id lh_ctx run tellraw @s [{selector:'@a[tag=lh.action_actor,limit=1]',color:'yellow'},{text:' 选择弃牌，并立即接受左轮判定。',color:'gray'}]
+# 原中文：[" 选择弃牌，并立即接受左轮判定。"]
+execute as @a[tag=lh.player] if score @s lh_id = #ctx_id lh_ctx run tellraw @s [{selector:'@a[tag=lh.action_actor,limit=1]',color:'yellow'},{"translate":"fimel_card.game.02.liars_holdem.action.fold.text_001","fallback":" 选择弃牌，并立即接受左轮判定。",color:'gray'}]
 function liars_holdem:sound/fold
 function liars_holdem:log {text:"当前玩家弃牌，进入即时左轮判定"}
 function liars_holdem:gun/start_fold

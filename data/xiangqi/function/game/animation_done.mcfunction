@@ -4,4 +4,5 @@ function xiangqi:sound/landing
 scoreboard players set @s xq_state 1
 function xiangqi:clock/update
 function xiangqi:ui/refresh
-execute if score @s xq_check matches 1 run tellraw @a[tag=xq.audience] {"text": "[中国象棋] 将军！轮到的一方必须解除将军。", "color": "red"}
+# 原中文：["[中国象棋] 将军！轮到的一方必须解除将军。"]
+execute if score @s xq_check matches 1 run tellraw @a[tag=xq.audience] {"translate":"fimel_card.game.13.xiangqi.game.animation_done.text_001","fallback":"[中国象棋] 将军！轮到的一方必须解除将军。", "color": "red"}

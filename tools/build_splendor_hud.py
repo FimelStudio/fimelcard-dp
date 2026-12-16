@@ -1,5 +1,6 @@
 """璀璨宝石全员资产 HUD；普通操作提示与面板共享 actionbar。"""
 from __future__ import annotations
+from i18n import read_text as i18n_read_text
 
 import json
 from boardgame_assets import PACK, RP, text_file, json_file
@@ -151,12 +152,14 @@ def build():
 def fonts():
     # BetterTitle每行输出两遍负字距，每遍必须为原宽度的一半。
     from PIL import Image
-    font = json.loads((RP/'assets/card/font/splendor/small.json').read_text(encoding='utf-8'))
+    from build_splendor_assets import vanilla
+    font = json.loads(i18n_read_text(RP/'assets/card/font/splendor/small.json', encoding='utf-8'))
     advances = {}
     for provider in font['providers']:
         if provider['type'] != 'bitmap':
             continue
-        with Image.open(RP/'assets'/provider['file'].replace(':', '/textures/')) as image:
+        namespace, location = provider['file'].split(':', 1)
+        with (vanilla(location.removesuffix('.png')).copy() if namespace == 'minecraft' else Image.open(RP/'assets'/namespace/'textures'/location)) as image:
             rows = provider['chars']
             cellw, cellh = image.width//len(rows[0]), image.height//len(rows)
             for y, row in enumerate(rows):

@@ -4,7 +4,8 @@ $scoreboard players set #ui_setting_delta un_ctx $(delta)
 scoreboard players operation #ui_setting_value un_ctx += #ui_setting_delta un_ctx
 $execute if score #ui_setting_value un_ctx matches ..$(min) run scoreboard players set #ui_setting_value un_ctx $(min)
 $execute if score #ui_setting_value un_ctx matches $(max).. run scoreboard players set #ui_setting_value un_ctx $(max)
-$data modify storage uno:settings option set value {text:" [$(label)] ",color:"aqua"}
+# 原中文：[" [$(label)] "]
+$data modify storage uno:settings option set value {"translate":"fimel_card.game.11.uno.settings.step.text_001","fallback":" [%1$s] ","with":[$(label)],color:"aqua"}
 scoreboard players operation #ui_setting_code un_ctx = #ui_setting_base un_ctx
 $scoreboard players add #ui_setting_code un_ctx $(offset)
 scoreboard players operation #ui_setting_code un_ctx += #ui_setting_value un_ctx

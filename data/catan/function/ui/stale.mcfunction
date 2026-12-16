@@ -3,4 +3,5 @@ execute if score @s ct_paused matches 1 run return 0
 execute if entity @s[type=minecraft:item,tag=ct.paused_return] run return 0
 execute on origin if score @s ct_paused matches 1 run return 0
 # table-pause: end
-function catan:hud/notice {"text":{"text":"局面或交易报价已变化，请重新操作。","color":"red"}}
+# 原中文：["局面或交易报价已变化，请重新操作。"]
+function catan:hud/notice {"text":{"translate":"fimel_card.game.21.catan.ui.stale.text_001","fallback":"局面或交易报价已变化，请重新操作。","color":"red"}}

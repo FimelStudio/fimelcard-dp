@@ -1,7 +1,7 @@
 """璀璨宝石单页即时设置；只接受本桌大厅的一次性窗口。"""
 import json
 from build_splendor_game import put
-from table_chair_settings import SKIN_ROW, CHAIR_ROW
+from table_chair_settings import APPEARANCE_ROW
 
 FIELDS = [(1, 'first', '行动顺序', [(0, '按座位'), (1, '随机')]),
           (2, 'music', '背景音乐', [(0, '关闭'), (1, '开启')])]
@@ -55,7 +55,7 @@ $data modify storage splendor:settings $(key)_row.extra append from storage sple
 ''')
     put('settings/command','$data modify storage splendor:settings option.click_event set value {action:"run_command",command:"trigger sp_settings set $(code)"}')
     dialog = {'type':'minecraft:notice','title':{'text':'璀璨宝石 · 游戏设置','color':'gold'},
-        'body':[json.loads(SKIN_ROW),json.loads(CHAIR_ROW)]+[{'type':'minecraft:plain_message','width':440,'contents':'__'+key+'__'} for _,key,_,_ in FIELDS]+
+        'body':[json.loads(APPEARANCE_ROW)]+[{'type':'minecraft:plain_message','width':440,'contents':'__'+key+'__'} for _,key,_,_ in FIELDS]+
         [{'type':'minecraft:plain_message','width':440,'contents':{'text':'2～4人 · 经典基础版 · 15分触发末轮。金色为当前选项，点击其他值立即生效。','color':'gray'}}],
         'action':{'label':{'text':'完成'},'width':140,'action':{'type':'minecraft:run_command','command':'trigger sp_settings set $(close)'}},
         'pause':False,'can_close_with_escape':True,'after_action':'none'}

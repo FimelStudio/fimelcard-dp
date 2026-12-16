@@ -1,6 +1,7 @@
 # 当前执行者必须是需要解析名字的在线玩家。
 # Dialog不会解析选择器组件，因此借助set_name在战利品上下文中先把@s固化成静态文本。
-data modify storage avalon:name resolved set value {text:"未知玩家"}
+# 原中文：["未知玩家"]
+data modify storage avalon:name resolved set value {"translate":"fimel_card.game.16.avalon.name.resolve.text_001","fallback":"未知玩家"}
 kill @e[type=minecraft:item_display,tag=av.name_resolver,distance=..1,limit=1]
 summon minecraft:item_display ~ ~ ~ {Tags:["av.name_resolver"],view_range:0f,item:{id:"minecraft:paper"}}
 loot replace entity @e[type=minecraft:item_display,tag=av.name_resolver,distance=..1,sort=nearest,limit=1] contents loot avalon:player_name

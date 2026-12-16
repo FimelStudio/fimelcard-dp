@@ -1,6 +1,7 @@
 function magical_athlete:hud/activate
 data modify storage fimel_title:io panel_buffer set value []
-data modify storage fimel_title:io text set value {"text":"胡闹运动会","color":"gold","bold":false}
+# 原中文：["胡闹运动会"]
+data modify storage fimel_title:io text set value {"translate":"fimel_card.game.23.magical_athlete.hud.build.text_001","fallback":"胡闹运动会","color":"gold","bold":false}
 function magical_athlete:hud/line {x:8,y:-8,origin:"left_top",align:"left"}
 execute if data entity @e[tag=ma.current,limit=1] data.magical_athlete.p1.name run function magical_athlete:hud/row {"side":1,"x":8,"y":-24,"y2":-36,"y3":-48,"origin":"left_top","align":"left"}
 execute if data entity @e[tag=ma.current,limit=1] data.magical_athlete.p2.name run function magical_athlete:hud/row {"side":2,"x":-8,"y":-24,"y2":-36,"y3":-48,"origin":"right_top","align":"right"}

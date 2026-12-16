@@ -3,12 +3,14 @@ execute if score @s ct_paused matches 1 run return 0
 execute if entity @s[type=minecraft:item,tag=ct.paused_return] run return 0
 execute on origin if score @s ct_paused matches 1 run return 0
 # table-pause: end
-data modify storage magical_athlete:ui title set value "胡闹运动会 · 秘密参赛阵容"
+# 原中文：["胡闹运动会 · 秘密参赛阵容"]
+data modify storage magical_athlete:ui title set value "fimel_card.game.23.magical_athlete.ui.lineup.value_001"
 scoreboard players set #selected ma_ctx 0
 execute store result score #selected ma_ctx run data get storage magical_athlete:ui hand.selected
 execute if data entity @e[tag=ma.current,limit=1] data.magical_athlete{n:2} if score #selected ma_ctx matches 2.. run return run function magical_athlete:ui/lineup_wait
 execute unless data entity @e[tag=ma.current,limit=1] data.magical_athlete{n:2} if score #selected ma_ctx matches 1.. run return run function magical_athlete:ui/lineup_wait
-data modify storage magical_athlete:ui detail.extra append value {text:"从尚未参赛的队员中选择，各队选好后一起公开。两人局每队选择两位，先选的角色先行动，此后本场顺序固定。\n\n",color:"yellow"}
+# 原中文：["从尚未参赛的队员中选择，各队选好后一起公开。两人局每队选择两位，先选的角色先行动，此后本场顺序固定。\n\n"]
+data modify storage magical_athlete:ui detail.extra append value {"translate":"fimel_card.game.23.magical_athlete.ui.lineup.text_001","fallback":"从尚未参赛的队员中选择，各队选好后一起公开。两人局每队选择两位，先选的角色先行动，此后本场顺序固定。\n\n",color:"yellow"}
 execute if data storage magical_athlete:ui hand{hand:[0]} run function magical_athlete:ui/character {id:0,code:200}
 execute if data storage magical_athlete:ui hand{hand:[1]} run function magical_athlete:ui/character {id:1,code:201}
 execute if data storage magical_athlete:ui hand{hand:[2]} run function magical_athlete:ui/character {id:2,code:202}

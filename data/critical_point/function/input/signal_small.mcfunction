@@ -16,7 +16,8 @@ function critical_point:input/clear_signal_tools
 function critical_point:player/restore_cards
 tag @s add cp.signal_actor
 execute as @a[tag=cp.player] if score @s cp_id = #ctx cp_ctx run tag @s add cp.audience
-tellraw @a[tag=cp.audience] [{text:'[临界点] ',color:'red'},{selector:'@a[tag=cp.signal_actor,limit=1]',color:'yellow'},{text:'：我这把会出偏小的牌。',color:'gray'}]
+# 原中文：["[临界点] ","：我这把会出偏小的牌。"]
+tellraw @a[tag=cp.audience] [{"translate":"fimel_card.game.07.critical_point.input.signal_small.text_002","fallback":"[临界点] ",color:'red'},{selector:'@a[tag=cp.signal_actor,limit=1]',color:'yellow'},{"translate":"fimel_card.game.07.critical_point.input.signal_small.text_001","fallback":"：我这把会出偏小的牌。",color:'gray'}]
 tag @a[tag=cp.audience] remove cp.audience
 tag @s remove cp.signal_actor
 tag @e[type=minecraft:marker,tag=cp.current] remove cp.current

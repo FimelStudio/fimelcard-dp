@@ -4,5 +4,6 @@ scoreboard players set #point gd_ctx 13
 scoreboard players set #high gd_ctx 13
 scoreboard players set #power gd_ctx 0
 scoreboard players set #suit gd_ctx -1
-data modify storage guandan:cards candidate set value {"label":"顺子 910JQK"}
+# 原中文：["顺子 910JQK"]
+data modify storage guandan:cards candidate set value {"label":{"translate":"fimel_card.game.18.guandan.cards.seq_append_7_9.label_001","fallback":"顺子 910JQK"}}
 function guandan:cards/append

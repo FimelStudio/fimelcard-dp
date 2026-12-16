@@ -1,6 +1,7 @@
 # uninstall-guard: begin (tools/build_uninstall.py)
 execute if data storage cardtable:uninstall active run return 0
 # uninstall-guard: end
+scoreboard objectives add dd_fastpass dummy
 scoreboard objectives add dd_mode dummy
 scoreboard objectives add dd_classic_bid dummy
 scoreboard objectives add dd_scoring dummy
@@ -35,6 +36,15 @@ scoreboard objectives add dd_turn_clock dummy
 scoreboard objectives add dd_autopass dummy
 scoreboard objectives add dd_auto_seat dummy
 scoreboard objectives add dd_audio dummy
+scoreboard objectives add dd_ai_shape dummy
+scoreboard objectives add dd_ai_pass dummy
+scoreboard objectives add dd_ai_chain dummy
+scoreboard objectives add dd_double dummy
+scoreboard objectives add dd_factor dummy
+scoreboard objectives add dd_dchosen dummy
+scoreboard objectives add dd_dtime dummy
+scoreboard objectives add dd_depoch dummy
+scoreboard objectives add dd_double_pick trigger
 scoreboard objectives add dd_ctx dummy
 execute unless score #version dd_ctx matches 1.. run function doudizhu:system/install
 execute if score #version dd_ctx matches 1 run function doudizhu:system/upgrade_v2

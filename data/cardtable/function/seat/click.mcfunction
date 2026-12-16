@@ -16,14 +16,16 @@ scoreboard players operation #ctx_id ct_ctx = @e[tag=ct.clicked_seat,limit=1] ct
 scoreboard players operation #ctx_seat ct_ctx = @e[tag=ct.clicked_seat,limit=1] ct_seat
 tag @e[tag=ct.join_controller] remove ct.join_controller
 execute as @e[type=minecraft:marker,tag=ct.controller,scores={ct_state=0}] if score @s ct_id = #ctx_id ct_ctx run tag @s add ct.join_controller
-execute unless entity @e[tag=ct.join_controller,limit=1] run tellraw @s [{text:'[牌桌] ',color:'dark_aqua'},{text:'这张牌桌当前不能加入。',color:'red'}]
+# 原中文：["[牌桌] ","这张牌桌当前不能加入。"]
+execute unless entity @e[tag=ct.join_controller,limit=1] run tellraw @s [{"translate":"fimel_card.common.cardtable.seat.click.text_003","fallback":"[牌桌] ",color:'dark_aqua'},{"translate":"fimel_card.common.cardtable.seat.click.text_001","fallback":"这张牌桌当前不能加入。",color:'red'}]
 execute unless entity @e[tag=ct.join_controller,limit=1] run tag @e[tag=ct.clicked_seat] remove ct.clicked_seat
 execute unless entity @e[tag=ct.join_controller,limit=1] run return fail
 
 # 同桌同座已有玩家时拒绝入座
 scoreboard players set #occupied ct_ctx 0
 execute as @a[tag=ct.player] if score @s ct_id = #ctx_id ct_ctx if score @s ct_seat = #ctx_seat ct_ctx run scoreboard players set #occupied ct_ctx 1
-execute if score #occupied ct_ctx matches 1 run tellraw @s [{text:'[牌桌] ',color:'dark_aqua'},{text:'这个座位已经有人了。',color:'red'}]
+# 原中文：["[牌桌] ","这个座位已经有人了。"]
+execute if score #occupied ct_ctx matches 1 run tellraw @s [{"translate":"fimel_card.common.cardtable.seat.click.text_003","fallback":"[牌桌] ",color:'dark_aqua'},{"translate":"fimel_card.common.cardtable.seat.click.text_002","fallback":"这个座位已经有人了。",color:'red'}]
 execute if score #occupied ct_ctx matches 1 run tag @e[tag=ct.clicked_seat] remove ct.clicked_seat
 execute if score #occupied ct_ctx matches 1 run tag @e[tag=ct.join_controller] remove ct.join_controller
 execute if score #occupied ct_ctx matches 1 run return fail

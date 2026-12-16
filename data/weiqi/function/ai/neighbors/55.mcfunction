@@ -1,12 +1,2 @@
-execute if score @e[tag=go.board,scores={go_sq=54},limit=1] go_piece = @s go_turn run scoreboard players add #ai_own go_ctx 1
-execute if score @e[tag=go.board,scores={go_sq=54},limit=1] go_piece matches 0 run scoreboard players add #ai_empty go_ctx 1
-execute if score @e[tag=go.board,scores={go_sq=54},limit=1] go_piece matches -1..1 unless score @e[tag=go.board,scores={go_sq=54},limit=1] go_piece matches 0 unless score @e[tag=go.board,scores={go_sq=54},limit=1] go_piece = @s go_turn run scoreboard players add #ai_opp go_ctx 1
-execute if score @e[tag=go.board,scores={go_sq=56},limit=1] go_piece = @s go_turn run scoreboard players add #ai_own go_ctx 1
-execute if score @e[tag=go.board,scores={go_sq=56},limit=1] go_piece matches 0 run scoreboard players add #ai_empty go_ctx 1
-execute if score @e[tag=go.board,scores={go_sq=56},limit=1] go_piece matches -1..1 unless score @e[tag=go.board,scores={go_sq=56},limit=1] go_piece matches 0 unless score @e[tag=go.board,scores={go_sq=56},limit=1] go_piece = @s go_turn run scoreboard players add #ai_opp go_ctx 1
-execute if score @e[tag=go.board,scores={go_sq=36},limit=1] go_piece = @s go_turn run scoreboard players add #ai_own go_ctx 1
-execute if score @e[tag=go.board,scores={go_sq=36},limit=1] go_piece matches 0 run scoreboard players add #ai_empty go_ctx 1
-execute if score @e[tag=go.board,scores={go_sq=36},limit=1] go_piece matches -1..1 unless score @e[tag=go.board,scores={go_sq=36},limit=1] go_piece matches 0 unless score @e[tag=go.board,scores={go_sq=36},limit=1] go_piece = @s go_turn run scoreboard players add #ai_opp go_ctx 1
-execute if score @e[tag=go.board,scores={go_sq=74},limit=1] go_piece = @s go_turn run scoreboard players add #ai_own go_ctx 1
-execute if score @e[tag=go.board,scores={go_sq=74},limit=1] go_piece matches 0 run scoreboard players add #ai_empty go_ctx 1
-execute if score @e[tag=go.board,scores={go_sq=74},limit=1] go_piece matches -1..1 unless score @e[tag=go.board,scores={go_sq=74},limit=1] go_piece matches 0 unless score @e[tag=go.board,scores={go_sq=74},limit=1] go_piece = @s go_turn run scoreboard players add #ai_opp go_ctx 1
+# fimel:shared-v1
+return run function weiqi:_compact/a10ffb7820ff1a97 {"a":54,"b":56,"c":36,"d":74}

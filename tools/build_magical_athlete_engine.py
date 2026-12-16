@@ -4,6 +4,7 @@
 Rules: CMYK 36-racer edition, with August 2026 simultaneous-arrival clarification.
 Only factual game rules are transcribed; no publisher artwork/code is incorporated.
 """
+from i18n import read_text as i18n_read_text
 from pathlib import Path
 from textwrap import dedent
 import json
@@ -11,8 +12,8 @@ from build_table_pause_guards import write_guarded
 
 PACK=Path(__file__).resolve().parents[1]
 ROOT=PACK/'data/magical_athlete/function/engine'
-CHARS=json.loads((PACK/'tools/magical_athlete_characters.json').read_text(encoding='utf-8'))
-TRACK=json.loads((PACK/'tools/magical_athlete_track.json').read_text(encoding='utf-8'))
+CHARS=json.loads(i18n_read_text(PACK/'tools/magical_athlete_characters.json', encoding='utf-8'))
+TRACK=json.loads(i18n_read_text(PACK/'tools/magical_athlete_track.json', encoding='utf-8'))
 NS='magical_athlete'
 S='storage magical_athlete:engine'
 O='ma_ctx'
@@ -144,7 +145,7 @@ def build_choices():
     put('choices/suckerfish',[f'$execute if score #target ma_ctx matches 1 run data modify {S} s.followers append value $(pawn)',f'execute if score #target ma_ctx matches 1 run data modify {S} job set value {{type:"power",pawn:0}}',f'$execute if score #target ma_ctx matches 1 run data modify {S} job.pawn set value $(pawn)',f'execute if score #target ma_ctx matches 1 run '+fn('jobs/power')+' with storage magical_athlete:engine job'])
     # Main roll acceptance is its own job, so every reroll discards the previous number entirely.
     put('jobs/roll_accept',fn('roll_accept'))
-    path=ROOT/'job_dispatch.mcfunction';text=path.read_text(encoding='utf-8');text+=f'execute if data {S} job{{type:"roll_accept"}} run return run {fn("roll_accept")}\n';write_guarded(path,text,encoding='utf-8')
+    path=ROOT/'job_dispatch.mcfunction';text=i18n_read_text(path, encoding='utf-8');text+=f'execute if data {S} job{{type:"roll_accept"}} run return run {fn("roll_accept")}\n';write_guarded(path,text,encoding='utf-8')
 
 def build_turn():
     powers=[]
@@ -382,7 +383,7 @@ def build_race():
     next_race +=['scoreboard players set #ok ma_ctx 1'];put('next_race',next_race)
 
 def extend(name,lines,prepend=False):
-    path=ROOT/(name+'.mcfunction');old=path.read_text(encoding='utf-8').splitlines()
+    path=ROOT/(name+'.mcfunction');old=i18n_read_text(path, encoding='utf-8').splitlines()
     put(name,list(lines)+old if prepend else old+list(lines))
 
 def build_refinements():
@@ -402,20 +403,20 @@ def build_refinements():
     put('advance/choose',[f'$data modify {S} s.turn set from {S} s.racers[$(pawn)].owner',f'$data modify {S} s.forced set value $(pawn)',f'data modify {S} s.extra set value -1',f'data modify {S} s.next_override set value -1']+[f'data modify {S} s.racers[{j}].done set value 0' for j in range(6)])
     # A tripped racer retains before-main powers. Recovery only replaces the
     # actual main move; it does not suppress Cheerleader, Hypnotist, etc.
-    p=ROOT/'jobs/pre.mcfunction';b=p.read_text(encoding='utf-8').splitlines();b=[x for x in b if 'engine/turn/trip' not in x and '#tripped ma_ctx matches 1 run return' not in x];put('jobs/pre',b)
+    p=ROOT/'jobs/pre.mcfunction';b=i18n_read_text(p, encoding='utf-8').splitlines();b=[x for x in b if 'engine/turn/trip' not in x and '#tripped ma_ctx matches 1 run return' not in x];put('jobs/pre',b)
     extend('jobs/roll',[fn('active_context'),fn('turn/trip')+' with storage magical_athlete:engine job','execute if score #tripped ma_ctx matches 1 run return 0'],prepend=True)
     for k in ('flip','legs'):
         extend('turn/offer_'+k,[fn('turn/trip')+' with storage magical_athlete:engine job','execute if score #tripped ma_ctx matches 1 run return 0'],prepend=True)
     # Copycat has no power when it alone leads; a tied leader can be selected.
     for i in range(6):
-        path='copy/'+str(i);b=(ROOT/(path+'.mcfunction')).read_text(encoding='utf-8').splitlines()
+        path='copy/'+str(i);b=i18n_read_text(ROOT/(path+'.mcfunction'), encoding='utf-8').splitlines()
         b.insert(3,f'execute if score #s{i} ma_ctx matches 0 if score #x{i} ma_ctx > #lead ma_ctx run scoreboard players operation #lead ma_ctx = #x{i} ma_ctx')
         put(path,b)
     # Expose all tied leaders before the Copycat's turn. The choice is frozen
     # for that action and its power continues to track unique leaders off-turn.
     copyoffer=[fn('active_context'),f'data modify {S} copystate set from {S} job',f'execute store result score #basepower ma_ctx run data get {S} s.racers[0].power']
     # Separate job so choosing does not re-open the same offer on resume.
-    original=(ROOT/'jobs/begin.mcfunction').read_text(encoding='utf-8').splitlines();put('jobs/begin_actual',original)
+    original=i18n_read_text(ROOT/'jobs/begin.mcfunction', encoding='utf-8').splitlines();put('jobs/begin_actual',original)
     for i in range(6):copyoffer +=[f'execute if score #i ma_ctx matches {i} run execute store result score #basepower ma_ctx run data get {S} s.racers[{i}].power']
     copyoffer +=[front('begin_actual'),'execute unless score #basepower ma_ctx matches 7 run return 0','scoreboard players set #lead ma_ctx -1']
     for j in range(6):copyoffer +=[f'execute if score #s{j} ma_ctx matches 0 if score #x{j} ma_ctx > #lead ma_ctx run scoreboard players operation #lead ma_ctx = #x{j} ma_ctx']
@@ -427,7 +428,7 @@ def build_refinements():
     extend('init',[f'execute if data {S} s{{track_mode:2}} run data modify entity @s data.magical_athlete.track set value 1'])
     # Per-racer main-move modifiers activate separately for Scoocher. These
     # power notifications are queued ahead of the main movement, not rerolls.
-    main=(ROOT/'jobs/main.mcfunction').read_text(encoding='utf-8').splitlines()
+    main=i18n_read_text(ROOT/'jobs/main.mcfunction', encoding='utf-8').splitlines()
     # The base amount is saved before nested power notifications can reuse scores.
     mod=[]
     for j in range(6):
@@ -437,7 +438,7 @@ def build_refinements():
     put('jobs/main',main)
     # Ordinary movement generated by a skill also records the responsible power
     # for Scoocher, including every occupied square skipped by Leaptoad.
-    post=(ROOT/'jobs/postmove.mcfunction').read_text(encoding='utf-8').splitlines()
+    post=i18n_read_text(ROOT/'jobs/postmove.mcfunction', encoding='utf-8').splitlines()
     post +=[fn('move/notify')]
     put('jobs/postmove',post)
     notify=[get('source','motion.source'),'execute unless score #source ma_ctx matches 0..35 run return 0','scoreboard players set #author ma_ctx -1']
@@ -447,7 +448,7 @@ def build_refinements():
     for j in range(6):notify +=[f'execute if data {S} s.motion{{group:[{j}]}} if score #p{j} ma_ctx matches 33 unless data {S} s.motion{{pawn:{j}}} run '+front('power',pawn=j)]
     put('move/notify',notify)
     # Mastermind's prediction cannot survive its elimination.
-    p=ROOT/'race/mastermind.mcfunction';b=p.read_text(encoding='utf-8').splitlines();b=[x.replace(f'if score #p{j} ma_ctx matches 24 if score #pred',f'unless score #s{j} ma_ctx matches 2 if score #p{j} ma_ctx matches 24 if score #pred') for x in b for j in [next((k for k in range(6) if f'#p{k} ma_ctx matches 24' in x),0)]];put('race/mastermind',b)
+    p=ROOT/'race/mastermind.mcfunction';b=i18n_read_text(p, encoding='utf-8').splitlines();b=[x.replace(f'if score #p{j} ma_ctx matches 24 if score #pred',f'unless score #s{j} ma_ctx matches 2 if score #p{j} ma_ctx matches 24 if score #pred') for x in b for j in [next((k for k in range(6) if f'#p{k} ma_ctx matches 24' in x),0)]];put('race/mastermind',b)
     build_batches()
     build_power_refinements()
     build_copy_interrupt()
@@ -457,16 +458,16 @@ def build_refinements():
     build_warp_arrivals()
     build_batch_distance()
     # Per-turn allowances reset only after loading the controller state.
-    start=(ROOT/'turn/start.mcfunction').read_text(encoding='utf-8').splitlines();start=[x for x in start if 's.used_merchants set value []' not in x and 's.transmuted set value 0' not in x];ix=next(i for i,x in enumerate(start) if 's.active set from' in x);start[ix:ix]=[f'data modify {S} s.used_merchants set value []',f'data modify {S} s.transmuted set value 0'];put('turn/start',start)
-    finish=(ROOT/'jobs/finish.mcfunction').read_text(encoding='utf-8').splitlines();ix=next(i for i,x in enumerate(finish) if '#finishers ma_ctx matches 2..' in x);finish.insert(ix,f'execute store result score #finishers ma_ctx run data get {S} s.finishers');put('jobs/finish',finish)
-    finish=(ROOT/'jobs/finish.mcfunction').read_text(encoding='utf-8').splitlines();ix=next(i for i,x in enumerate(finish) if 'score #finishers ma_ctx run data get' in x);finish.insert(ix+1,save('events[-1].amount','finishers'));put('jobs/finish',finish)
-    action=(ROOT/'action.mcfunction').read_text(encoding='utf-8').splitlines();put('action',[('execute unless score #code ma_ctx matches 4 run '+x) if x==f'data modify {S} s.seen set value []' else x for x in action])
+    start=i18n_read_text(ROOT/'turn/start.mcfunction', encoding='utf-8').splitlines();start=[x for x in start if 's.used_merchants set value []' not in x and 's.transmuted set value 0' not in x];ix=next(i for i,x in enumerate(start) if 's.active set from' in x);start[ix:ix]=[f'data modify {S} s.used_merchants set value []',f'data modify {S} s.transmuted set value 0'];put('turn/start',start)
+    finish=i18n_read_text(ROOT/'jobs/finish.mcfunction', encoding='utf-8').splitlines();ix=next(i for i,x in enumerate(finish) if '#finishers ma_ctx matches 2..' in x);finish.insert(ix,f'execute store result score #finishers ma_ctx run data get {S} s.finishers');put('jobs/finish',finish)
+    finish=i18n_read_text(ROOT/'jobs/finish.mcfunction', encoding='utf-8').splitlines();ix=next(i for i,x in enumerate(finish) if 'score #finishers ma_ctx run data get' in x);finish.insert(ix+1,save('events[-1].amount','finishers'));put('jobs/finish',finish)
+    action=i18n_read_text(ROOT/'action.mcfunction', encoding='utf-8').splitlines();put('action',[('execute unless score #code ma_ctx matches 4 run '+x) if x==f'data modify {S} s.seen set value []' else x for x in action])
 
 def build_batches():
     # Uniform and non-uniform multi-racer moves use one immutable before-image.
     # Landing hooks carry the entire arrival group, implementing the 2026 rule.
     apply=[f'$data modify {S} s.racers[$(pawn)].pos set from {S} s.motion.to',f'$execute if data {S} s.motion.targets[$(pawn)] run data modify {S} s.racers[$(pawn)].pos set from {S} s.motion.targets[$(pawn)]',f'$data modify {S} e set value {{kind:1,pawn:$(pawn),from:0,to:0,source:-2,amount:0,die:0}}',f'$data modify {S} e.from set from {S} s.motion.before[$(pawn)]',f'$data modify {S} e.to set from {S} s.racers[$(pawn)].pos',f'data modify {S} e.source set from {S} s.motion.source',f'data modify {S} s.events append from {S} e'];put('move/apply',apply)
-    hooks=(ROOT/'move/hooks.mcfunction').read_text(encoding='utf-8').splitlines();hooks=[x.replace(f'hook.from set from {S} s.motion.from',f'hook.from set from {S} s.motion.before[$(pawn)]') for x in hooks];put('move/hooks',['$'+x if '$(pawn)' in x and not x.startswith('$') else x for x in hooks])
+    hooks=i18n_read_text(ROOT/'move/hooks.mcfunction', encoding='utf-8').splitlines();hooks=[x.replace(f'hook.from set from {S} s.motion.from',f'hook.from set from {S} s.motion.before[$(pawn)]') for x in hooks];put('move/hooks',['$'+x if '$(pawn)' in x and not x.startswith('$') else x for x in hooks])
     batchbase=[fn('active_context'),f'data modify {S} s.motion set value {{pawn:0,from:0,to:0,source:0,group:[],before:[],targets:[]}}',f'data modify {S} s.motion.pawn set from {S} s.active',save('motion.from','position')]
     for j in range(6):batchbase +=[f'data modify {S} s.motion.before append from {S} s.racers[{j}].pos',f'data modify {S} s.motion.targets append from {S} s.racers[{j}].pos']
     cheer=batchbase+[f'data modify {S} s.motion.source set value 5','scoreboard players set #last ma_ctx 31']
@@ -481,7 +482,7 @@ def build_batches():
 
 def build_power_refinements():
     # Every bonus/penalty actually used is an independent power activation.
-    main=(ROOT/'jobs/main.mcfunction').read_text(encoding='utf-8').splitlines()
+    main=i18n_read_text(ROOT/'jobs/main.mcfunction', encoding='utf-8').splitlines()
     ix=next(i for i,x in enumerate(main) if 's.queue append from' in x)
     own=[]
     for p in (3,14):own +=[f'execute if score #power ma_ctx matches {p} run '+fn('notify_active')]
@@ -509,27 +510,27 @@ def build_power_refinements():
     reroll +=[queue('roll')];put('reroll',reroll)
     # Leaptoad activates once for each occupied square skipped, even if adjacent.
     extend('move/leap',['scoreboard players set #jumped ma_ctx 0'],prepend=True)
-    leap=(ROOT/'move/leap_step.mcfunction').read_text(encoding='utf-8').splitlines();idx=next(i for i,x in enumerate(leap) if '#occupied ma_ctx matches 0 run scoreboard players remove' in x);leap[idx:idx]=['execute if score #occupied ma_ctx matches 1 run scoreboard players add #jumped ma_ctx 1'];put('move/leap_step',leap)
-    move=(ROOT/'jobs/move.mcfunction').read_text(encoding='utf-8').splitlines();idx=next(i for i,x in enumerate(move) if 's.motion.to int' in x);move[idx:idx]=[f'execute if score #power ma_ctx matches 20 run data modify {S} s.motion.jumps set value 0',f'execute if score #power ma_ctx matches 20 run execute store result {S} s.motion.jumps int 1 run scoreboard players get #jumped ma_ctx'];put('jobs/move',move)
-    notify=(ROOT/'move/notify.mcfunction').read_text(encoding='utf-8').splitlines();notify[0:0]=[f'execute if data {S} s.motion.jumps run '+fn('notify_jumps')];put('move/notify',notify)
+    leap=i18n_read_text(ROOT/'move/leap_step.mcfunction', encoding='utf-8').splitlines();idx=next(i for i,x in enumerate(leap) if '#occupied ma_ctx matches 0 run scoreboard players remove' in x);leap[idx:idx]=['execute if score #occupied ma_ctx matches 1 run scoreboard players add #jumped ma_ctx 1'];put('move/leap_step',leap)
+    move=i18n_read_text(ROOT/'jobs/move.mcfunction', encoding='utf-8').splitlines();idx=next(i for i,x in enumerate(move) if 's.motion.to int' in x);move[idx:idx]=[f'execute if score #power ma_ctx matches 20 run data modify {S} s.motion.jumps set value 0',f'execute if score #power ma_ctx matches 20 run execute store result {S} s.motion.jumps int 1 run scoreboard players get #jumped ma_ctx'];put('jobs/move',move)
+    notify=i18n_read_text(ROOT/'move/notify.mcfunction', encoding='utf-8').splitlines();notify[0:0]=[f'execute if data {S} s.motion.jumps run '+fn('notify_jumps')];put('move/notify',notify)
     put('notify_jumps',[get('jump_count','motion.jumps'),f'data modify {S} jump_notify set value {{type:"power",pawn:0}}',f'data modify {S} jump_notify.pawn set from {S} s.motion.pawn',fn('notify_jump_loop')])
     put('notify_jump_loop',['execute unless score #jump_count ma_ctx matches 1.. run return 0',f'data modify {S} s.queue prepend from {S} jump_notify','scoreboard players remove #jump_count ma_ctx 1',fn('notify_jump_loop')])
     # Giant Baby displacements land on their final square, including its track
     # effects, while landing on Banana also counts as passing that Banana.
-    baby=(ROOT/'move/baby.mcfunction').read_text(encoding='utf-8').splitlines()
+    baby=i18n_read_text(ROOT/'move/baby.mcfunction', encoding='utf-8').splitlines()
     baby +=[f'$execute if score #p$(pawn) ma_ctx matches 2 if data {S} s.motion{{group:[$(baby)]}} run '+front('trip',pawn='BABY',source=2).replace('"BABY"','$(baby)'),f'$data modify {S} baby_hook set value {{type:"land",pawn:$(pawn),from:0,to:0,source:16,group:[$(pawn)],before:[],moved:0}}',f'$data modify {S} baby_hook.from set from {S} s.motion.before[$(pawn)]',f'$data modify {S} baby_hook.to set from {S} s.racers[$(pawn)].pos',f'data modify {S} baby_hook.before set from {S} s.motion.before',f'$execute unless data {S} s.motion{{group:[$(pawn)]}} run data modify {S} s.queue prepend from {S} baby_hook',f'$data modify {S} baby_hook set value {{type:"power",pawn:$(baby)}}',f'data modify {S} s.queue append from {S} baby_hook']
     put('move/baby',baby)
     # The above placement powers are subject to the same exact-state loop rule
     # as ordinary landings. A second blocked arrival is suppressed completely.
-    post=(ROOT/'jobs/postmove.mcfunction').read_text(encoding='utf-8').splitlines();post.insert(0,fn('motion_cycle'));post.insert(1,'execute if score #motion_repeat ma_ctx matches 1 run return 0');put('jobs/postmove',post)
+    post=i18n_read_text(ROOT/'jobs/postmove.mcfunction', encoding='utf-8').splitlines();post.insert(0,fn('motion_cycle'));post.insert(1,'execute if score #motion_repeat ma_ctx matches 1 run return 0');put('jobs/postmove',post)
     put('motion_cycle',[f'data modify {S} motion_signature.sig set value {{motion:{{}},racers:[]}}',f'data modify {S} motion_signature.sig.motion set from {S} s.motion',f'data modify {S} motion_signature.sig.racers set from {S} s.racers',fn('motion_match')+' with storage magical_athlete:engine motion_signature','execute if score #motion_repeat ma_ctx matches 1 run return 0',f'data modify {S} s.seen append from {S} motion_signature.sig'])
     put('motion_match',[f'$execute store success score #motion_repeat ma_ctx if data {S} s.seen[$(sig)]',f'execute if score #motion_repeat ma_ctx matches 1 run data modify {S} s.loop set value 1'])
 
 def build_copy_interrupt():
     # Copycat's tied-leader choice belongs to its owner, even on someone else's
     # turn. Freeze a choice throughout one action; allow a new choice next turn.
-    action=(ROOT/'action.mcfunction').read_text(encoding='utf-8').splitlines();ix=next(i for i,x in enumerate(action) if x==fn('dispatch'));action[ix:ix]=[f'execute unless score #code ma_ctx matches 4 run data modify {S} s.copy_locks set value [0,0,0,0,0,0]'];put('action',action)
-    drain=(ROOT/'drain_loop.mcfunction').read_text(encoding='utf-8').splitlines();ix=next(i for i,x in enumerate(drain) if x==fn('job_dispatch'));drain[ix:ix]=[fn('copy_interrupt'),f'execute if data {S} s.pending.options[0] run data modify {S} s.queue prepend from {S} job',f'execute if data {S} s.pending.options[0] run return 0'];put('drain_loop',drain)
+    action=i18n_read_text(ROOT/'action.mcfunction', encoding='utf-8').splitlines();ix=next(i for i,x in enumerate(action) if x==fn('dispatch'));action[ix:ix]=[f'execute unless score #code ma_ctx matches 4 run data modify {S} s.copy_locks set value [0,0,0,0,0,0]'];put('action',action)
+    drain=i18n_read_text(ROOT/'drain_loop.mcfunction', encoding='utf-8').splitlines();ix=next(i for i,x in enumerate(drain) if x==fn('job_dispatch'));drain[ix:ix]=[fn('copy_interrupt'),f'execute if data {S} s.pending.options[0] run data modify {S} s.queue prepend from {S} job',f'execute if data {S} s.pending.options[0] run return 0'];put('drain_loop',drain)
     body=[]
     for j in range(6):body +=[get('raw',f'racers[{j}].power'),get('lock',f'copy_locks[{j}]'),f'execute if score #s{j} ma_ctx matches 0 if score #raw ma_ctx matches 7 if score #lock ma_ctx matches 0 run '+fn('copy/offer')+f' {{pawn:{j}}}',f'execute if data {S} s.pending.options[0] run return 0']
     put('copy_interrupt',body)
@@ -539,12 +540,12 @@ def build_copy_interrupt():
     for j in range(6):offer +=[f'execute if score #s{j} ma_ctx matches 0 if score #x{j} ma_ctx = #lead ma_ctx unless score #p{j} ma_ctx matches -1 run data modify {S} s.pending.options append value {j}']
     offer +=[f'execute store result score #count ma_ctx run data get {S} s.pending.options',f'execute unless score #count ma_ctx matches 2.. run data modify {S} s.pending set value {{kind:"",owner:0,pawn:-1,options:[]}}'];put('copy/offer',offer)
     # The universal interrupt supersedes the old owner-turn-only wrapper.
-    put('jobs/begin',(ROOT/'jobs/begin_actual.mcfunction').read_text(encoding='utf-8'))
+    put('jobs/begin',i18n_read_text(ROOT/'jobs/begin_actual.mcfunction', encoding='utf-8'))
 
 def build_immediate_finish():
     # Crossing the finish line immediately disables powers. In particular a
     # Scoocher/follower arrival must not open another follow prompt at space 30.
-    post=(ROOT/'jobs/postmove.mcfunction').read_text(encoding='utf-8').splitlines()
+    post=i18n_read_text(ROOT/'jobs/postmove.mcfunction', encoding='utf-8').splitlines()
     ix=max(i for i,x in enumerate(post) if 'engine/move/apply' in x)+1
     post[ix:ix+0]=[fn('move/finish_arrivals'),f'execute if data {S} s{{phase:4}} run return 0',f'execute if data {S} s{{phase:5}} run return 0']
     put('jobs/postmove',post)
@@ -564,7 +565,7 @@ def build_survivor_checks():
     extend('jobs/finish',[f'execute if data {S} s{{phase:3}} run '+fn('race/survivor')])
     # Recover already-stuck saved races through a normal, validated action.
     # Keep all ownership, pending-choice and queue checks before settlement.
-    start=(ROOT/'turn/start.mcfunction').read_text(encoding='utf-8').splitlines()
+    start=i18n_read_text(ROOT/'turn/start.mcfunction', encoding='utf-8').splitlines()
     ix=next(i for i,line in enumerate(start) if 'unless score #valid ma_ctx matches 1' in line)+1
     start[ix:ix]=[
         fn('race/survivor'),
@@ -577,7 +578,7 @@ def build_survivor_checks():
 def build_activation_timing():
     # A skill's separate physical movements are not separate activations. A
     # Cheerleader use moves a group then herself, but awakens Scoocher once.
-    notify=(ROOT/'move/notify.mcfunction').read_text(encoding='utf-8').splitlines()
+    notify=i18n_read_text(ROOT/'move/notify.mcfunction', encoding='utf-8').splitlines()
     # Keep follower notifications independent, even for a group ability.
     followers=[x for x in notify if 's.motion{group:' in x]
     notify=[x for x in notify if x not in followers]
@@ -590,24 +591,24 @@ def build_activation_timing():
     z=next(i for i,x in enumerate(notify) if x.startswith('execute if score #author'))
     notify[a:z]=[get('author','motion.author')]
     put('move/notify',notify)
-    move=(ROOT/'jobs/move.mcfunction').read_text(encoding='utf-8').splitlines();ix=next(i for i,x in enumerate(move) if 's.motion.source set' in x);move[ix+1:ix+1]=[f'data modify {S} s.motion.author set from {S} job.pawn',f'execute if data {S} job.author run data modify {S} s.motion.author set from {S} job.author'];put('jobs/move',move)
-    centaur=(ROOT/'react/centaur.mcfunction').read_text(encoding='utf-8').splitlines();put('react/centaur',[('$'+x.replace('"source":4}', '"source":4,"author":$(reactor)}')) if '"source":4}' in x else x for x in centaur])
-    duel=(ROOT/'duel_roll.mcfunction').read_text(encoding='utf-8').splitlines();ix=next(i for i,x in enumerate(duel) if 's.queue prepend from' in x);duel.insert(ix,f'$data modify {S} add.author set value $(pawn)');put('duel_roll',duel)
+    move=i18n_read_text(ROOT/'jobs/move.mcfunction', encoding='utf-8').splitlines();ix=next(i for i,x in enumerate(move) if 's.motion.source set' in x);move[ix+1:ix+1]=[f'data modify {S} s.motion.author set from {S} job.pawn',f'execute if data {S} job.author run data modify {S} s.motion.author set from {S} job.author'];put('jobs/move',move)
+    centaur=i18n_read_text(ROOT/'react/centaur.mcfunction', encoding='utf-8').splitlines();put('react/centaur',[('$'+x.replace('"source":4}', '"source":4,"author":$(reactor)}')) if '"source":4}' in x else x for x in centaur])
+    duel=i18n_read_text(ROOT/'duel_roll.mcfunction', encoding='utf-8').splitlines();ix=next(i for i,x in enumerate(duel) if 's.queue prepend from' in x);duel.insert(ix,f'$data modify {S} add.author set value $(pawn)');put('duel_roll',duel)
     # All other actual activations (rather than predictions/declined choices).
-    roll=(ROOT/'jobs/roll_done.mcfunction').read_text(encoding='utf-8').splitlines();ix=next(i for i,x in enumerate(roll) if 's.extra set from' in x);roll.insert(ix+1,'execute if score #power ma_ctx matches 12 if score #prediction ma_ctx = #die ma_ctx run '+fn('notify_active'))
+    roll=i18n_read_text(ROOT/'jobs/roll_done.mcfunction', encoding='utf-8').splitlines();ix=next(i for i,x in enumerate(roll) if 's.extra set from' in x);roll.insert(ix+1,'execute if score #power ma_ctx matches 12 if score #prediction ma_ctx = #die ma_ctx run '+fn('notify_active'))
     for j in range(6):roll +=[f'execute if score #s{j} ma_ctx matches 0 if score #p{j} ma_ctx matches 31 if score #die ma_ctx matches 1 run '+queue('power',pawn=j)]
     roll +=['execute if score #power ma_ctx matches 30 if score #die ma_ctx matches 6 run '+fn('notify_active')];put('jobs/roll_done',roll)
-    pre=(ROOT/'jobs/pre.mcfunction').read_text(encoding='utf-8').splitlines();ix=next(i for i,x in enumerate(pre) if '#power ma_ctx matches 14' in x and 'turn_end' in x);pre.insert(ix,'execute if score #power ma_ctx matches 14 if score #position ma_ctx = #lead ma_ctx if score #alone ma_ctx matches 1 run '+fn('notify_active'));put('jobs/pre',pre)
+    pre=i18n_read_text(ROOT/'jobs/pre.mcfunction', encoding='utf-8').splitlines();ix=next(i for i,x in enumerate(pre) if '#power ma_ctx matches 14' in x and 'turn_end' in x);pre.insert(ix,'execute if score #power ma_ctx matches 14 if score #position ma_ctx = #lead ma_ctx if score #alone ma_ctx matches 1 run '+fn('notify_active'));put('jobs/pre',pre)
     # When Baba Yaga arrives on multiple stationary racers, each trip is a
     # distinct trigger. No shared-arrival trigger is created between co-movers.
-    baba=(ROOT/'react/baba_moving.mcfunction').read_text(encoding='utf-8').splitlines();extra=[]
+    baba=i18n_read_text(ROOT/'react/baba_moving.mcfunction', encoding='utf-8').splitlines();extra=[]
     for j in range(6):extra +=[f'$execute unless data {S} job{{group:[{j}]}} if score #s{j} ma_ctx matches 0 if score #x{j} ma_ctx = #to ma_ctx run '+front('power',pawn='REACTOR').replace('"REACTOR"','$(reactor)')]
     put('react/baba_moving',baba+extra)
-    mouth=(ROOT/'react/mouth_target.mcfunction').read_text(encoding='utf-8').splitlines();ix=next(i for i,x in enumerate(mouth) if 'race/survivor' in x);mouth[ix:ix]=[f'data modify {S} mouth_notify set value {{type:"power",pawn:0}}',f'data modify {S} mouth_notify.pawn set from {S} job.reactor',f'data modify {S} s.queue prepend from {S} mouth_notify'];put('react/mouth_target',mouth)
+    mouth=i18n_read_text(ROOT/'react/mouth_target.mcfunction', encoding='utf-8').splitlines();ix=next(i for i,x in enumerate(mouth) if 'race/survivor' in x);mouth[ix:ix]=[f'data modify {S} mouth_notify set value {{type:"power",pawn:0}}',f'data modify {S} mouth_notify.pawn set from {S} job.reactor',f'data modify {S} s.queue prepend from {S} mouth_notify'];put('react/mouth_target',mouth)
     extend('prerace/sisyphus',[f'$'+queue('power',pawn='PAWN').replace('"PAWN"','$(pawn)')])
     # On a blocked overshoot the moving racer stays still, but Stickler's power
     # did happen and can therefore move an active Scoocher.
-    move=(ROOT/'jobs/move.mcfunction').read_text(encoding='utf-8').splitlines()
+    move=i18n_read_text(ROOT/'jobs/move.mcfunction', encoding='utf-8').splitlines()
     for j in range(6):
         move=[x.replace('run return 0','run return run '+fn('stickler_block')+f' {{pawn:{j}}}') if f'if score #p{j} ma_ctx matches 32' in x and '31..' in x else x for x in move]
     put('jobs/move',move);put('stickler_block',f'$'+front('power',pawn='PAWN').replace('"PAWN"','$(pawn)')+'\nreturn 0')
@@ -619,10 +620,10 @@ def build_warp_arrivals():
     warp=[fn('pawn_context')+' with storage magical_athlete:engine job','execute unless score #status ma_ctx matches 0 run return 0',f'data modify {S} s.motion set value {{pawn:0,from:0,to:0,source:-2,author:0,warp:1,group:[],before:[]}}',f'data modify {S} s.motion.pawn set from {S} job.pawn',f'data modify {S} s.motion.author set from {S} job.pawn',save('motion.from','position'),f'data modify {S} s.motion.to set from {S} job.to',f'data modify {S} s.motion.source set from {S} job.source',f'$data modify {S} s.motion.group append value $(pawn)']
     for j in range(6):warp +=[f'data modify {S} s.motion.before append from {S} s.racers[{j}].pos']
     warp +=[fn('jobs/postmove')];put('jobs/warp',warp)
-    apply=(ROOT/'move/apply.mcfunction').read_text(encoding='utf-8').splitlines();ix=next(i for i,x in enumerate(apply) if 's.events append from' in x);apply.insert(ix,f'execute if data {S} s.motion{{warp:1}} run data modify {S} e.kind set value 2');put('move/apply',apply)
-    hooks=(ROOT/'move/hooks.mcfunction').read_text(encoding='utf-8').splitlines();ix=next(i for i,x in enumerate(hooks) if 's.queue prepend from' in x);hooks.insert(ix,f'execute if data {S} s.motion{{warp:1}} run data modify {S} hook.moved set value 0');put('move/hooks',hooks)
+    apply=i18n_read_text(ROOT/'move/apply.mcfunction', encoding='utf-8').splitlines();ix=next(i for i,x in enumerate(apply) if 's.events append from' in x);apply.insert(ix,f'execute if data {S} s.motion{{warp:1}} run data modify {S} e.kind set value 2');put('move/apply',apply)
+    hooks=i18n_read_text(ROOT/'move/hooks.mcfunction', encoding='utf-8').splitlines();ix=next(i for i,x in enumerate(hooks) if 's.queue prepend from' in x);hooks.insert(ix,f'execute if data {S} s.motion{{warp:1}} run data modify {S} hook.moved set value 0');put('move/hooks',hooks)
     extend('move/notify',[f'execute if data {S} s.motion{{warp:1}} run return 0'],prepend=True)
-    baby=(ROOT/'move/baby.mcfunction').read_text(encoding='utf-8').splitlines();put('move/baby',[x.replace('if score #p$(pawn)',f'unless data {S} s.motion{{warp:1}} if score #p$(pawn)') if '#p$(pawn) ma_ctx matches 2' in x else x for x in baby])
+    baby=i18n_read_text(ROOT/'move/baby.mcfunction', encoding='utf-8').splitlines();put('move/baby',[x.replace('if score #p$(pawn)',f'unless data {S} s.motion{{warp:1}} if score #p$(pawn)') if '#p$(pawn) ma_ctx matches 2' in x else x for x in baby])
     swap=[fn('active_context'),f'data modify {S} s.motion set value {{pawn:0,from:0,to:0,source:11,author:0,warp:1,group:[],before:[],targets:[]}}',f'data modify {S} s.motion.pawn set from {S} s.active',f'data modify {S} s.motion.author set from {S} s.active',save('motion.from','position')]
     for j in range(6):swap +=[f'data modify {S} s.motion.before append from {S} s.racers[{j}].pos',f'data modify {S} s.motion.targets append from {S} s.racers[{j}].pos']
     swap +=[f'data modify {S} swap_args.pawn set from {S} s.active',f'data modify {S} swap_args.target set from {S} s.swap',fn('swap/targets')+' with storage magical_athlete:engine swap_args',fn('jobs/postmove'),fn('notify_active')];put('jobs/swap',swap)
@@ -642,7 +643,7 @@ def build_batch_distance():
 def build_event_authors():
     """为展示事件保留发动棋子编号；不改变原 author 的规则语义。"""
     def insert(name,marker,lines,before=False):
-        body=(ROOT/(name+'.mcfunction')).read_text(encoding='utf-8').splitlines()
+        body=i18n_read_text(ROOT/(name+'.mcfunction'), encoding='utf-8').splitlines()
         at=next(i for i,line in enumerate(body) if marker in line)+(0 if before else 1)
         body[at:at]=lines;put(name,body)
     for name in ('jobs/move','jobs/warp'):
@@ -660,7 +661,7 @@ def build_event_authors():
     insert('react/mouth_target','s.events append value',[f'data modify {S} s.events[-1].source_actor set from {S} job.reactor'])
     # 触发反应时就保存 reactor，后续队列执行不再靠能力种类猜发动者。
     for name in ('react/banana','react/baba','react/baba_moving','move/baby'):
-        body=(ROOT/(name+'.mcfunction')).read_text(encoding='utf-8').splitlines()
+        body=i18n_read_text(ROOT/(name+'.mcfunction'), encoding='utf-8').splitlines()
         origin='$(pawn)' if name=='move/baby' else '$(reactor)'
         for i,line in enumerate(body):
             if '"type":"trip"' not in line:continue

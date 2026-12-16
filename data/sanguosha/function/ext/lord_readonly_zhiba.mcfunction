@@ -1,0 +1,2 @@
+# 原中文：["【制霸】"," 主公技：其他吴势力角色各自出牌阶段限一次，可与你拼点；其没赢时，你可获得两张拼点牌。魂姿觉醒后可拒绝该拼点。"]
+data modify storage sanguosha:ui dialog.body append value {"type":"minecraft:plain_message","width":470,"contents":{"translate":"fimel_card.game.24.sanguosha.ext.lord_readonly_zhiba.text_001","fallback":"【制霸】","color":"light_purple","extra":[{"translate":"fimel_card.game.24.sanguosha.ext.lord_readonly_zhiba.text_002","fallback":" 主公技：其他吴势力角色各自出牌阶段限一次，可与你拼点；其没赢时，你可获得两张拼点牌。魂姿觉醒后可拒绝该拼点。","color":"white"}]}}

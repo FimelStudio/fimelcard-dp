@@ -26,7 +26,11 @@ execute if score #hand fc_ctx matches 3 run scoreboard players add @a[tag=fc.cli
 execute if score #hand fc_ctx matches 1 as @a[tag=fc.player] if score @s fc_id = #ctx_id fc_ctx at @s run playsound minecraft:block.note_block.bell master @s ~ ~ ~ 1.2 1.6
 execute if score #hand fc_ctx matches 2 as @a[tag=fc.player] if score @s fc_id = #ctx_id fc_ctx at @s run playsound minecraft:entity.wither.spawn master @s ~ ~ ~ 0.8 1.25
 execute if score #hand fc_ctx matches 3 as @a[tag=fc.player] if score @s fc_id = #ctx_id fc_ctx at @s run playsound minecraft:entity.wither.spawn master @s ~ ~ ~ 1.4 0.85
-execute as @a[tag=fc.player] if score @s fc_id = #ctx_id fc_ctx run title @s title {text:'快按按钮！',color:'red',bold:true}
-execute if score #hand fc_ctx matches 1 as @a[tag=fc.player] if score @s fc_id = #ctx_id fc_ctx run tellraw @s [{text:'[Fast Card] ',color:'gold'},{selector:'@a[tag=fc.clicker,limit=1]',color:'yellow'},{text:' 凑齐了四张同点数牌！',color:'green'}]
-execute if score #hand fc_ctx matches 2 as @a[tag=fc.player] if score @s fc_id = #ctx_id fc_ctx run tellraw @s [{text:'[Fast Card] ',color:'gold'},{selector:'@a[tag=fc.clicker,limit=1]',color:'light_purple'},{text:' 凑齐了三张同点数牌和小丑牌！',color:'light_purple',bold:true}]
-execute if score #hand fc_ctx matches 3 as @a[tag=fc.player] if score @s fc_id = #ctx_id fc_ctx run tellraw @s [{text:'[Fast Card] ',color:'gold'},{selector:'@a[tag=fc.clicker,limit=1]',color:'yellow',bold:true},{text:' 凑齐了四张同点数牌和小丑牌——超级牌型！',color:'gold',bold:true}]
+# 原中文：["快按按钮！"]
+execute as @a[tag=fc.player] if score @s fc_id = #ctx_id fc_ctx run title @s title {"translate":"fimel_card.game.01.fast_card.button.start_rush.text_004","fallback":"快按按钮！",color:'red',bold:true}
+# 原中文：[" 凑齐了四张同点数牌！"]
+execute if score #hand fc_ctx matches 1 as @a[tag=fc.player] if score @s fc_id = #ctx_id fc_ctx run tellraw @s [{text:'[Fast Card] ',color:'gold'},{selector:'@a[tag=fc.clicker,limit=1]',color:'yellow'},{"translate":"fimel_card.game.01.fast_card.button.start_rush.text_005","fallback":" 凑齐了四张同点数牌！",color:'green'}]
+# 原中文：[" 凑齐了三张同点数牌和小丑牌！"]
+execute if score #hand fc_ctx matches 2 as @a[tag=fc.player] if score @s fc_id = #ctx_id fc_ctx run tellraw @s [{text:'[Fast Card] ',color:'gold'},{selector:'@a[tag=fc.clicker,limit=1]',color:'light_purple'},{"translate":"fimel_card.game.01.fast_card.button.start_rush.text_006","fallback":" 凑齐了三张同点数牌和小丑牌！",color:'light_purple',bold:true}]
+# 原中文：[" 凑齐了四张同点数牌和小丑牌——超级牌型！"]
+execute if score #hand fc_ctx matches 3 as @a[tag=fc.player] if score @s fc_id = #ctx_id fc_ctx run tellraw @s [{text:'[Fast Card] ',color:'gold'},{selector:'@a[tag=fc.clicker,limit=1]',color:'yellow',bold:true},{"translate":"fimel_card.game.01.fast_card.button.start_rush.text_007","fallback":" 凑齐了四张同点数牌和小丑牌——超级牌型！",color:'gold',bold:true}]

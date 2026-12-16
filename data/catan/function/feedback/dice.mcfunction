@@ -1,1 +1,2 @@
-$tellraw @a[tag=ca.audience] [{"text":"[卡坦岛] ","color":"gold"},{"nbt":"data.catan.p$(turn).name","entity":"@s","interpret":true},{"text":" 掷出 ","color":"gray"},{"nbt":"data.catan.dice[0]","entity":"@s"},{"text":" + "},{"nbt":"data.catan.dice[1]","entity":"@s"}]
+# 原中文：["[卡坦岛] "," 掷出 "]
+$tellraw @a[tag=ca.audience] [{"translate":"fimel_card.game.21.catan.feedback.dice.text_002","fallback":"[卡坦岛] ","color":"gold"},{"nbt":"data.catan.p$(turn).name","entity":"@s","interpret":true},{"translate":"fimel_card.game.21.catan.feedback.dice.text_001","fallback":" 掷出 ","color":"gray"},{"nbt":"data.catan.dice[0]","entity":"@s"},{"text":" + "},{"nbt":"data.catan.dice[1]","entity":"@s"}]

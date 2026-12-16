@@ -5,6 +5,7 @@ execute on origin if score @s ct_paused matches 1 run return 0
 # table-pause: end
 scoreboard players remove @s sk_timer 1
 execute if score @s sk_timer matches 1.. run return 0
+execute if data entity @s data.skull.finishing run return run function skull:game/abort
 function skull:player/audience
 scoreboard players operation @s sk_first = @s sk_lead
 scoreboard players operation #first sk_ctx = @s sk_first

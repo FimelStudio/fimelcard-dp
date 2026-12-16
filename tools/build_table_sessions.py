@@ -1,11 +1,13 @@
 """公共对局会话、断线暂停和跨局清理。只生成公共层，不改游戏规则。"""
+from i18n import read_text as i18n_read_text
+from i18n import write_text as i18n_write_text, write_bytes as i18n_write_bytes
 from pathlib import Path
 import json
 
 PACK=Path(__file__).resolve().parents[1]
 ROOT=PACK/'data/cardtable/function'
 DIMS=('minecraft:overworld','minecraft:the_nether','minecraft:the_end')
-GAMES=[('fast_card','fc'),('liars_holdem','lh'),('hanabi','hb'),('abraca','ab'),('bullshit','bw'),('decrypto','dc'),('critical_point','cp'),('wenfei','wq'),('skull','sk'),('doudizhu','dd'),('uno','un'),('chess','ch'),('xiangqi','xq'),('gomoku','gm'),('aeroplane_chess','ac'),('avalon','av'),('love_letter','ll'),('guandan','gd'),('ito','it'),('weiqi','go'),('catan','ca'),('splendor','sp'),('magical_athlete','ma')]
+GAMES=[('fast_card','fc'),('liars_holdem','lh'),('hanabi','hb'),('abraca','ab'),('bullshit','bw'),('decrypto','dc'),('critical_point','cp'),('wenfei','wq'),('skull','sk'),('doudizhu','dd'),('uno','un'),('chess','ch'),('xiangqi','xq'),('gomoku','gm'),('aeroplane_chess','ac'),('avalon','av'),('love_letter','ll'),('guandan','gd'),('ito','it'),('weiqi','go'),('catan','ca'),('splendor','sp'),('magical_athlete','ma'),('sanguosha','sgs')]
 # 仅整场终局，不能把尚有下一局的局间结算当成结束。
 # 统一检测也能在升级/重载时解开已经卡在最终展示的旧桌。
 FINAL_CONDITIONS = {
@@ -27,14 +29,15 @@ FINAL_CONDITIONS = {
     21: 'if score @s ca_state matches 11',
     22: 'if score @s sp_state matches 4',
     23: 'if score @s ma_state matches 5',
+    24: 'if score @s sgs_state matches 3',
 }
 
 def put(name,lines):
     p=ROOT/(name+'.mcfunction');p.parent.mkdir(parents=True,exist_ok=True)
-    p.write_bytes((('\n'.join(lines) if isinstance(lines,list) else lines).strip()+'\n').encode('utf-8'))
+    i18n_write_bytes(p, (('\n'.join(lines) if isinstance(lines,list) else lines).strip()+'\n').encode('utf-8'))
 
 def hook(name,key,body,before=None,after=None):
-    p=ROOT/(name+'.mcfunction');s=p.read_text(encoding='utf-8')
+    p=ROOT/(name+'.mcfunction');s=i18n_read_text(p, encoding='utf-8')
     begin='# BEGIN '+key;end='# END '+key
     block=begin+'\n'+body.strip()+'\n'+end+'\n'
     if begin in s:
@@ -45,7 +48,7 @@ def hook(name,key,body,before=None,after=None):
     elif after:
         assert after in s,(name,after);s=s.replace(after,after+'\n'+block,1)
     else:s=block+s
-    p.write_bytes(s.replace('\r\n','\n').rstrip().encode('utf-8')+b'\n')
+    i18n_write_bytes(p, s.replace('\r\n','\n').rstrip().encode('utf-8')+b'\n')
 
 def build():
     put('session/load',[
@@ -179,13 +182,19 @@ def build():
     put('session/reattach_player',[
         'scoreboard players operation @s ct_session = #rejoin_session ct_ctx',
         'scoreboard players set @s ct_online 1','scoreboard players set @s ct_rejoin 0',
-        'tag @s remove ct.rejoining','function cardtable:seat/mount'])
+        'tag @s remove ct.rejoining','function cardtable:seat/mount',
+        # A reconnecting client has no playing sound or response screen.
+        'execute if entity @s[tag=sgs.player] run scoreboard players set @s sgs_musicttl 0',
+        'execute if entity @s[tag=sgs.player] run scoreboard players reset @s sgs_prompt_epoch'])
     put('session/check_table',[
         'execute if score @s ct_finishing matches 1 run return 0',
         'scoreboard players operation #session_table ct_ctx = @s ct_id',
         'scoreboard players operation #session_id ct_ctx = @s ct_session',
         'scoreboard players set #session_online ct_ctx 0',
         'execute as @a[tag=ct.player,tag=!ct.rejoining] if score @s ct_id = #session_table ct_ctx if score @s ct_session = #session_id ct_ctx run scoreboard players add #session_online ct_ctx 1',
+        # Sanguosha retains deceased viewers' association for public HUD,
+        # audio and reconnects, but only living players can pause the match.
+        'execute if score @s ct_game matches 24 run function sanguosha:session/count_living',
         'scoreboard players operation #was_paused ct_ctx = @s ct_paused',
         'scoreboard players set @s ct_paused 0',
         'execute if score #session_online ct_ctx < @s ct_expected run scoreboard players set @s ct_paused 1',
@@ -202,6 +211,7 @@ def build():
         'execute if score @s ct_game matches 18 run function guandan:music/pause',
         'execute if score @s ct_game matches 22 run function splendor:sound/pause',
         'execute if score @s ct_game matches 23 run function magical_athlete:sound/pause',
+        'execute if score @s ct_game matches 24 run function sanguosha:audio/pause',
         'execute as @a[tag=ct.player] if score @s ct_id = #session_table ct_ctx run dialog clear @s',
         'execute as @a[tag=ct.player] if score @s ct_id = #session_table ct_ctx run tellraw @s {text:"[牌桌] 有玩家离线，对局已暂停；全部玩家回来后继续，也可投票结束游戏。",color:"yellow"}'])
     put('session/wait',[
@@ -214,6 +224,7 @@ def build():
     put('session/resume',[
         'scoreboard players set @s ct_wait 0',
         'execute if score @s ct_game matches 23 run function magical_athlete:sound/resume',
+        'execute if score @s ct_game matches 24 run function sanguosha:audio/resume',
         'execute as @a[tag=ct.player] if score @s ct_id = #session_table ct_ctx run title @s actionbar {text:""}',
         'execute as @a[tag=ct.player] if score @s ct_id = #session_table ct_ctx run tellraw @s {text:"[牌桌] 玩家已全部返回，对局继续。",color:"green"}',
         'function cardtable:session/refresh_ui'])
@@ -249,21 +260,21 @@ def build():
     for name in ('seat/leave','seat/remove_player'):
         hook(name,'public session player reset','function cardtable:session/end_player')
     hook('seat/remove_player','public session member departure','function cardtable:session/drop_member',before='# BEGIN public session player reset')
-    p=ROOT/'game/remove_offline_player.mcfunction';s=p.read_text(encoding='utf-8')
+    p=ROOT/'game/remove_offline_player.mcfunction';s=i18n_read_text(p, encoding='utf-8')
     s=s.replace('function critical_point:game/player_left','function critical_point:player/clear_state')
     s=s.replace('# 离线即视为离开牌桌；保持静默，不发送入座或离座提示','# 仅用于旧局已经结束/桌被移除的重连者；仍在进行的同局交给session恢复。')
-    p.write_bytes(s.replace('\r\n','\n').rstrip().encode('utf-8')+b'\n')
-    p=ROOT/'tick.mcfunction';s=p.read_text(encoding='utf-8')
+    i18n_write_bytes(p, s.replace('\r\n','\n').rstrip().encode('utf-8')+b'\n')
+    p=ROOT/'tick.mcfunction';s=i18n_read_text(p, encoding='utf-8')
     s=s.replace('# 上一刻不在线却仍保留牌桌身份，说明该玩家离线后刚刚返回\n# 先通过游戏分派清除其旧游戏状态，再释放旧座位\nexecute as @a[tag=ct.player] unless score @s ct_online matches 1 run function cardtable:game/remove_offline_player\n','')
     s=s.replace('run function cardtable:animation/deal/flying_tick','run function cardtable:session/deal_tick')
     s=s.replace('# 牌桌人数以当前在线且仍持有牌桌身份的玩家为准，离线后座位立即变为空闲','# 在线人数用于大厅与结束投票；局内断线席位由独立ct_expected快照保留。')
     s=s.replace('# 每刻末尾更新在线心跳；离线玩家的记分会保持为0\nscoreboard players set * ct_online 0\nscoreboard players set @a[tag=ct.player] ct_online 1\n','')
-    p.write_bytes(s.replace('\r\n','\n').rstrip().encode('utf-8')+b'\n')
+    i18n_write_bytes(p, s.replace('\r\n','\n').rstrip().encode('utf-8')+b'\n')
     hook('tick','public chair settings tick','execute as @a[scores={ct_chair_pick=1..}] at @s run function cardtable:chairs/settings/handle')
     hook('tick','public game settings tick','execute as @a[scores={ct_setting=1..}] at @s run function cardtable:settings/handle')
-    p=PACK/'data/minecraft/tags/function/tick.json';tag=json.loads(p.read_text(encoding='utf-8'))
+    p=PACK/'data/minecraft/tags/function/tick.json';tag=json.loads(i18n_read_text(p, encoding='utf-8'))
     tag['values']=[v for v in tag['values'] if v!='cardtable:session/pre_tick'];tag['values'].insert(0,'cardtable:session/pre_tick')
-    p.write_text(json.dumps(tag,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    i18n_write_text(p, json.dumps(tag,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 
 if __name__=='__main__':
     build()

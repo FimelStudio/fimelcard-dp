@@ -18,7 +18,8 @@ execute store result storage wenfei:io submit.seat int 1 run scoreboard players 
 execute as @e[tag=wq.form_controller,limit=1] run function wenfei:input/save_answer with storage wenfei:io submit
 scoreboard players set @s wq_done 1
 clear @s minecraft:purple_dye[minecraft:custom_data~{wenfei:{tool:"answer_dialog"}}]
-tellraw @s {text:"[问非所答] 答案已锁定，等待其他玩家。",color:"green"}
+# 原中文：["[问非所答] 答案已锁定，等待其他玩家。"]
+tellraw @s {"translate":"fimel_card.game.08.wenfei.form.receive.text_001","fallback":"[问非所答] 答案已锁定，等待其他玩家。",color:"green"}
 execute as @e[tag=wq.form_controller,limit=1] at @s run function wenfei:round/check_answers
 tag @e[tag=wq.form_controller] remove wq.form_controller
 data remove storage wenfei:form incoming

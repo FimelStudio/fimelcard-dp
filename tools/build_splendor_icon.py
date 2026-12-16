@@ -1,5 +1,7 @@
 """重建璀璨宝石22的矢量图标；仅修改22，桌面导出使用可选 --publish-dir。"""
 from __future__ import annotations
+from i18n import read_text as i18n_read_text
+from i18n import write_text as i18n_write_text, write_bytes as i18n_write_bytes
 
 import argparse
 import hashlib
@@ -13,6 +15,7 @@ from pathlib import Path
 
 from PIL import Image
 from boardgame_assets import PACK, RP, CARD, export_model
+from game_picker_ui import ICON_PITCH,build_fonts
 
 DOCS = PACK/'docs/game-icons'
 SOURCE = RP/'.source/splendor'
@@ -40,7 +43,7 @@ def make_svg():
         for (r,g,b,a), segments in colors.items():
             paths.append(f'<path fill="#{r:02x}{g:02x}{b:02x}" fill-opacity="{a/255:.4f}" d="'+''.join(segments)+'"/>')
         sprites.append(f'<g id="{name}" shape-rendering="crispEdges">'+''.join(paths)+'</g>')
-    template = Path(__file__).with_name('splendor_icon.svg').read_text(encoding='utf-8')
+    template = i18n_read_text(Path(__file__).with_name('splendor_icon.svg'), encoding='utf-8')
     assert template.count('<!-- sprites -->') == 1
     return template.replace('<!-- sprites -->', '\n'.join(sprites))
 
@@ -49,7 +52,7 @@ def make_svg():
 def write(path, content):
     path.parent.mkdir(parents=True, exist_ok=True)
     if not path.exists() or path.read_bytes() != content:
-        path.write_bytes(content)
+        i18n_write_bytes(path, content)
 
 
 def find_browser():
@@ -88,20 +91,20 @@ def render(svg_path):
 
 def preview(folder):
     games = sorted({int(p.stem) for p in (CARD/'textures/gui/game_icons').glob('*.png') if p.stem.isdecimal()})
-    image = Image.new('RGBA', (1280, math.ceil(len(games)/5)*256), '#151725')
+    image = Image.new('RGBA', (1536, math.ceil(len(games)/6)*256), '#151725')
     for index, game in enumerate(games):
         path = folder/f'{game}.png'
         if not path.is_file():
             path = CARD/f'textures/gui/game_icons/{game}.png'
         with Image.open(path) as icon:
             assert icon.size == (256, 256), path
-            image.alpha_composite(icon.convert('RGBA'), ((index % 5)*256, (index//5)*256))
+            image.alpha_composite(icon.convert('RGBA'), ((index % 6)*256, (index//6)*256))
     image.save(folder/'preview.png')
 
 
 def register_font(image):
     path = CARD/'font/game_icons.json'
-    body = json.loads(path.read_text(encoding='utf-8'))
+    body = json.loads(i18n_read_text(path, encoding='utf-8'))
     provider = {'type': 'bitmap', 'file': 'card:gui/game_icons/22.png', 'ascent': 8, 'height': 9,
                 'chars': [chr(0xe600+22*8+i) for i in range(8)]}
     previous = next((i for i, entry in enumerate(body['providers']) if entry.get('file') == provider['file']), None)
@@ -114,9 +117,10 @@ def register_font(image):
         bounds = image.crop((0, strip*32, 256, (strip+1)*32)).getchannel('A').getbbox()
         assert bounds is not None, '图标切片不得全透明'
         advance = math.floor(bounds[2]*9/32+.5)+1
-        spaces[chr(0xe800+22*8+strip)] = 80-advance
-        assert advance+spaces[chr(0xe800+22*8+strip)] == 80
+        spaces[chr(0xe800+22*8+strip)] = ICON_PITCH-advance
+        assert advance+spaces[chr(0xe800+22*8+strip)] == ICON_PITCH
     write(path, (json.dumps(body, ensure_ascii=False, indent=2)+'\n').encode('utf-8'))
+    build_fonts()
 
 
 def build(publish_dir=None, force_render=False, refresh_preview=True):
@@ -124,7 +128,7 @@ def build(publish_dir=None, force_render=False, refresh_preview=True):
     digest = hashlib.sha256(encoded).hexdigest()
     svg_path, png_path, meta_path = SOURCE/'icon.svg', SOURCE/'icon.png', SOURCE/'icon.json'
     write(svg_path, encoded)
-    metadata = json.loads(meta_path.read_text(encoding='utf-8')) if meta_path.exists() else {}
+    metadata = json.loads(i18n_read_text(meta_path, encoding='utf-8')) if meta_path.exists() else {}
     cached = (not force_render and png_path.exists() and metadata.get('svg_sha256') == digest
               and metadata.get('png_sha256') == hashlib.sha256(png_path.read_bytes()).hexdigest())
     if cached:

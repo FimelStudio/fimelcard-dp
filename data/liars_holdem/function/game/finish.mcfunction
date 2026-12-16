@@ -9,7 +9,9 @@ tag @a[tag=lh.audience] remove lh.audience
 execute as @a[tag=lh.player] if score @s lh_id = #ctx_id lh_ctx run tag @s add lh.audience
 tag @a[tag=lh.final_winner] remove lh.final_winner
 execute as @a[tag=lh.player,scores={lh_alive=1}] if score @s lh_id = #ctx_id lh_ctx run tag @s add lh.final_winner
-execute if entity @a[tag=lh.final_winner] run function cardtable:game/result/title {audience:"@a[tag=lh.audience]",title:{text:"最终胜利者",color:"gold",bold:true},subtitle:{selector:"@a[tag=lh.final_winner]"}}
-execute as @a[tag=lh.player] if score @s lh_id = #ctx_id lh_ctx run tellraw @s [{text:'整场胜者：',color:'gold'},{selector:'@a[tag=lh.final_winner,limit=1]',color:'yellow',bold:true}]
+# 原中文：["最终胜利者"]
+execute if entity @a[tag=lh.final_winner] run function cardtable:game/result/title {audience:"@a[tag=lh.audience]",title:{"translate":"fimel_card.game.02.liars_holdem.game.finish.text_001","fallback":"最终胜利者",color:"gold",bold:true},subtitle:{selector:"@a[tag=lh.final_winner]"}}
+# 原中文：["整场胜者："]
+execute as @a[tag=lh.player] if score @s lh_id = #ctx_id lh_ctx run tellraw @s [{"translate":"fimel_card.game.02.liars_holdem.game.finish.text_002","fallback":"整场胜者：",color:'gold'},{selector:'@a[tag=lh.final_winner,limit=1]',color:'yellow',bold:true}]
 function liars_holdem:log {text:"整场只剩一名存活玩家，播放最终胜利过场"}
 tag @a[tag=lh.audience] remove lh.audience

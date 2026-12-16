@@ -1,0 +1,2 @@
+# 原中文：["体力 $(hp)／$(maximum)\n\n降到0或以下时进入濒死，依次询问救援；无人救回才会阵亡。弃牌阶段的手牌上限通常为当前体力。"]
+$function sanguosha:inspect/image {"model":"health/$(maximum)_$(hp)","description":{"translate":"fimel_card.game.24.sanguosha.inspect.health_image.text_001","fallback":"体力 %1$s／%2$s\n\n降到0或以下时进入濒死，依次询问救援；无人救回才会阵亡。弃牌阶段的手牌上限通常为当前体力。","with":[{"translate":"$(hp)","fallback":"$(hp)"},{"translate":"$(maximum)","fallback":"$(maximum)"}],"color":"green"}}

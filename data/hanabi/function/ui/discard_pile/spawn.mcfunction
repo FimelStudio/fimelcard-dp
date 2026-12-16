@@ -7,7 +7,8 @@ execute on origin if score @s ct_paused matches 1 run return 0
 scoreboard players operation #ctx_id hb_ctx = @s hb_id
 execute as @e[tag=hb.discard_button] if score @s hb_id = #ctx_id hb_ctx run kill @s
 
-summon minecraft:text_display ~-1.05 ~1.1 ~-1.05 {data:{hanabi:{new_discard_button:1b}},text:{text:"弃牌堆",color:"aqua",bold:true},billboard:"vertical",Rotation:[0f,-90f],alignment:"center",line_width:100,background:0,default_background:0b,shadow:1b,see_through:0b,view_range:20f,brightness:{block:15,sky:15}}
+# 原中文：["弃牌堆"]
+summon minecraft:text_display ~-1.05 ~1.1 ~-1.05 {data:{hanabi:{new_discard_button:1b}},text:{"translate":"fimel_card.game.03.hanabi.ui.discard_pile.spawn.text_001","fallback":"弃牌堆",color:"aqua",bold:true},billboard:"vertical",Rotation:[0f,-90f],alignment:"center",line_width:100,background:0,default_background:0b,shadow:1b,see_through:0b,view_range:20f,brightness:{block:15,sky:15}}
 summon minecraft:interaction ~-1.05 ~0.98 ~-1.05 {data:{hanabi:{new_discard_button:1b}},width:0.82f,height:0.20f,response:1b}
 
 tag @e[nbt={data:{hanabi:{new_discard_button:1b}}},distance=..2] add hb.new_discard_button

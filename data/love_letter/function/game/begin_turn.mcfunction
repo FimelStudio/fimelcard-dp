@@ -12,4 +12,5 @@ function love_letter:visual/refresh
 function love_letter:hud/refresh
 
 scoreboard players operation #announce_turn ll_ctx = @s ll_turn
-execute as @e[tag=ll.audience] if score @s ll_seat = #announce_turn ll_ctx run tellraw @a[tag=ll.audience] [{text:"[情书] 轮到 ",color:"gold"},{selector:"@s"},{text:" 行动，请选择一张手牌打出。",color:"yellow"}]
+# 原中文：["[情书] 轮到 "," 行动，请选择一张手牌打出。"]
+execute as @e[tag=ll.audience] if score @s ll_seat = #announce_turn ll_ctx run tellraw @a[tag=ll.audience] [{"translate":"fimel_card.game.17.love_letter.game.begin_turn.text_001","fallback":"[情书] 轮到 ",color:"gold"},{selector:"@s"},{"translate":"fimel_card.game.17.love_letter.game.begin_turn.text_002","fallback":" 行动，请选择一张手牌打出。",color:"yellow"}]

@@ -27,6 +27,8 @@ scoreboard players set @s bw_timer 0
 scoreboard players set @s bw_state 1
 execute store result score @s bw_question run random value 1..64
 function bullshit:question/show
-execute as @a[tag=bw.player] if score @s bw_id = #ctx bw_ctx run tellraw @s [{text:'[瞎掰王] ',color:'yellow'},{text:'请阅读题目，20秒后公布大聪明。老实人请阅读私密对话框，期间可按Q丢出紫色染料重开；公布身份后不能再查看。',color:'gray'}]
-execute as @a[tag=bw.player,scores={bw_role=2}] if score @s bw_id = #ctx bw_ctx run tellraw @s [{text:'[瞎掰王] ',color:'yellow'},{text:'你是本轮老实人。请记住对话框中的私密答案。',color:'green'}]
+# 原中文：["[瞎掰王] ","请阅读题目，20秒后公布大聪明。老实人请阅读私密对话框，期间可按Q丢出紫色染料重开；公布身份后不能再查看。"]
+execute as @a[tag=bw.player] if score @s bw_id = #ctx bw_ctx run tellraw @s [{"translate":"fimel_card.game.05.bullshit.round.begin.text_003","fallback":"[瞎掰王] ",color:'yellow'},{"translate":"fimel_card.game.05.bullshit.round.begin.text_001","fallback":"请阅读题目，20秒后公布大聪明。老实人请阅读私密对话框，期间可按%1$s丢出紫色染料重开；公布身份后不能再查看。","with":[{"keybind":"key.drop"}],color:'gray'}]
+# 原中文：["[瞎掰王] ","你是本轮老实人。请记住对话框中的私密答案。"]
+execute as @a[tag=bw.player,scores={bw_role=2}] if score @s bw_id = #ctx bw_ctx run tellraw @s [{"translate":"fimel_card.game.05.bullshit.round.begin.text_003","fallback":"[瞎掰王] ",color:'yellow'},{"translate":"fimel_card.game.05.bullshit.round.begin.text_002","fallback":"你是本轮老实人。请记住对话框中的私密答案。",color:'green'}]
 function bullshit:question/resume_reading

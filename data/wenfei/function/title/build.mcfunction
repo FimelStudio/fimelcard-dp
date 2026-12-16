@@ -10,7 +10,8 @@ data modify storage fimel_title:io dx set value 0.0d
 data modify storage fimel_title:io dy set value 0.0d
 data modify storage fimel_title:io align set value "left"
 data modify storage fimel_title:io origin set value "up-left"
-data modify storage fimel_title:io text set value [{text:"    ",bold:false},{text:"本轮回答 · 每页最多四人 · 5秒翻页",color:"gold",bold:false,shadow_color:0}]
+# 原中文：["本轮回答 · 每页最多四人 · 5秒翻页"]
+data modify storage fimel_title:io text set value [{text:"    ",bold:false},{"translate":"fimel_card.game.08.wenfei.title.build.text_001","fallback":"本轮回答 · 每页最多四人 · 5秒翻页",color:"gold",bold:false,shadow_color:0}]
 data modify storage fimel_title:io y set value -18.0d
 function fimel_title:new_text
 scoreboard players set #y wq_ctx -36

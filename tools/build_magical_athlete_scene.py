@@ -1,4 +1,5 @@
 """运动会持续场景：复用实体、沿赛道连续插值、桌面公开信息。"""
+from i18n import read_text as i18n_read_text
 import json
 from build_magical_athlete_game import PACK,put
 
@@ -6,7 +7,7 @@ ROOT=PACK/'data/magical_athlete/function'
 
 
 def append(name,body):
-    old=(ROOT/(name+'.mcfunction')).read_text(encoding='utf-8').split('# scene-v2')[0].rstrip()
+    old=i18n_read_text(ROOT/(name+'.mcfunction'), encoding='utf-8').split('# scene-v2')[0].rstrip()
     put(name,old+'\n# scene-v2\n'+body)
 
 
@@ -153,7 +154,7 @@ def pool():
         'execute as @e[tag=ma.outdated] if score @s ct_id = #table ma_ctx run kill @s',
         'execute if score @s ma_state matches 3 run function magical_athlete:direct/racer_hits'])
     path=ROOT/'direct/pool_data.mcfunction'
-    body=path.read_text(encoding='utf-8').splitlines()
+    body=i18n_read_text(path, encoding='utf-8').splitlines()
     put('direct/pool_data',[line for line in body if 'execute positioned ' not in line]+['function magical_athlete:direct/pool_place with storage magical_athlete:direct'])
     put('direct/pool_place',[
         '$execute unless entity @e[tag=ma.pool,scores={ct_id=$(table),ma_did=$(id)}] positioned ~$(x) ~1.055 ~$(z) summon minecraft:item_display run function magical_athlete:direct/pool_init with storage magical_athlete:direct',

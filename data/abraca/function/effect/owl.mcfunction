@@ -13,7 +13,8 @@ function abraca:debug/log_owl with storage abraca:debug
 execute as @e[type=minecraft:marker,tag=ab.secret_candidate,sort=random,limit=1] run tag @s add ab.secret_pick
 tag @e[tag=ab.this_secret_pick] remove ab.this_secret_pick
 execute as @e[tag=ab.secret_pick] if score @s ab_id = #ctx ab_ctx run tag @s add ab.this_secret_pick
-execute unless entity @e[tag=ab.this_secret_pick,limit=1] run tellraw @a[tag=ab.actor,limit=1] [{text:'[猫头鹰] ',color:'gold'},{text:'没有剩余的秘密咒语石。',color:'gray'}]
+# 原中文：["[猫头鹰] ","没有剩余的秘密咒语石。"]
+execute unless entity @e[tag=ab.this_secret_pick,limit=1] run tellraw @a[tag=ab.actor,limit=1] [{"translate":"fimel_card.game.04.abraca.effect.owl.text_002","fallback":"[猫头鹰] ",color:'gold'},{"translate":"fimel_card.game.04.abraca.effect.owl.text_001","fallback":"没有剩余的秘密咒语石。",color:'gray'}]
 execute as @e[tag=ab.this_secret_pick,limit=1] run scoreboard players operation @s ab_owner = #seat ab_ctx
 execute as @e[tag=ab.this_secret_pick,limit=1] run function abraca:effect/reveal_secret
 execute as @e[tag=ab.secret_pick] if score @s ab_id = #ctx ab_ctx run tag @s remove ab.secret_pick

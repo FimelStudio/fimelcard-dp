@@ -5,6 +5,8 @@ python tools/build_release_rules.py
 需要 Pillow、numpy；从本机已安装客户端读取原版物品纹理。
 """
 from __future__ import annotations
+from i18n import read_text as i18n_read_text
+from i18n import write_text as i18n_write_text, write_bytes as i18n_write_bytes
 
 import argparse
 import hashlib
@@ -29,6 +31,8 @@ BEGIN, END = '<!-- BEGIN COMPONENTS -->', '<!-- END COMPONENTS -->'
 RECORDS = []
 COMPONENT_IMAGES = {}
 GALLERY_IMAGES = {}
+# These manuals have dedicated generators and must not receive legacy catalogs.
+EXTRA_MANUALS = ['24-三国杀.md']
 GAMES = [
     ('01-Fast Card.md','Fast Card'),('02-赌命德州扑克.md','赌命德州扑克'),
     ('03-花火.md','花火'),('04-出包魔法师.md','出包魔法师'),
@@ -44,7 +48,7 @@ GAMES = [
 
 
 def load(path):
-    return json.loads(Path(path).read_text(encoding='utf-8'))
+    return json.loads(i18n_read_text(Path(path), encoding='utf-8'))
 
 
 @lru_cache(None)
@@ -542,7 +546,7 @@ def all_components():
 def write_catalogs(components):
     for number,(filename,_) in enumerate(GAMES,1):
         path=ROOT/filename
-        text=path.read_text(encoding='utf-8')
+        text=i18n_read_text(path, encoding='utf-8')
         catalog='## 组件实图与逐件图鉴\n\n这些图片直接取自配套资源包，立体物件按实际 Java 模型渲染。卡牌展示真实正面，动画纹理取第一帧；皮肤头像、发光和粒子属于游戏内动态效果。\n\n'+'\n\n'.join(components[number])
         if not components[number]:
             catalog+='本游戏的信息通过文字、书本和原版染料显示；没有额外的独立棋盘或插画牌组。正文逐项说明身份、操作物与题卡类别。\n'
@@ -551,12 +555,12 @@ def write_catalogs(components):
             text=re.sub(re.escape(BEGIN)+r'.*?'+re.escape(END),lambda _:block,text,flags=re.S)
         else:
             text+='\n\n'+block+'\n'
-        path.write_text(text,encoding='utf-8')
+        i18n_write_text(path, text,encoding='utf-8')
     # These two generated directories belong exclusively to this tool. Prune
     # obsolete numeric sheets and unused duplicates; never touch migrated icons.
     used=set()
     for path in ROOT.glob('*.md'):
-        text=path.read_text(encoding='utf-8')
+        text=i18n_read_text(path, encoding='utf-8')
         used.update(re.findall(r'(images/(?:components|catalogs)/[^)"\s<>]+\.png)',text))
     for folder in ('components','catalogs'):
         owned=(IMAGES/folder).resolve()
@@ -570,16 +574,20 @@ def write_catalogs(components):
     manifest=dict(version=1,generator='tools/build_release_rules.py',note='Native resource images; no Minecraft screenshot claims.',
         catalog_counts={'games':23,'splendor_development_cards':90,'splendor_nobles':10,'magical_athlete_characters':36},
         images=list(unique.values()))
-    (IMAGES/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    previous=load(IMAGES/'manifest.json')
+    manifest['images'] += [r for r in previous['images'] if r['image'].startswith('images/sanguosha/')]
+    manifest['catalog_counts'].update({k:v for k,v in previous['catalog_counts'].items() if k.startswith('sanguosha_')})
+    manifest['catalog_counts']['games']=len(GAMES)+sum((ROOT/f).exists() for f in EXTRA_MANUALS)
+    i18n_write_text(IMAGES/'manifest.json', json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 
 
 def validate():
     problems=[]
-    paths=[ROOT/f for f,_ in GAMES]+[ROOT/'README.md',ROOT/'00-新手入门与界面图例.md',IMAGES/'README.md']
+    paths=[ROOT/f for f,_ in GAMES]+[ROOT/f for f in EXTRA_MANUALS]+[ROOT/'README.md',ROOT/'00-新手入门与界面图例.md',IMAGES/'README.md']
     for path in paths:
         if not path.exists():
             problems.append('missing '+str(path));continue
-        text=path.read_text(encoding='utf-8')
+        text=i18n_read_text(path, encoding='utf-8')
         if path.name in {f for f,_ in GAMES}:
             if text.count(BEGIN)!=1 or text.count(END)!=1:
                 problems.append(path.name+': missing/duplicate component section')
@@ -600,14 +608,14 @@ def validate():
         if hashlib.sha256(path.read_bytes()).hexdigest()!=item['sha256']:
             problems.append('hash mismatch '+str(path))
     preview=Image.open(IMAGES/'icons/preview.png')
-    if preview.size!=(1280,1280):
-        problems.append(f'icon preview should be 5 columns, got {preview.size}')
+    if preview.size!=(1536,1024):
+        problems.append(f'icon preview should be 4 rows and 6 columns, got {preview.size}')
     icon=Image.open(IMAGES/'icons/22.png').convert('RGBA')
     if icon.getpixel((0,0))[3]!=0:
         problems.append('Splendor icon corners are not transparent')
     for folder in ('components','catalogs'):
         for path in (IMAGES/folder).rglob('*.png'):
-            if not any(path.relative_to(ROOT).as_posix() in p.read_text(encoding='utf-8') for p in ROOT.glob('*.md')):
+            if not any(path.relative_to(ROOT).as_posix() in i18n_read_text(p, encoding='utf-8') for p in ROOT.glob('*.md')):
                 problems.append('unreferenced image '+str(path))
     if problems:
         raise SystemExit('\n'.join(problems))

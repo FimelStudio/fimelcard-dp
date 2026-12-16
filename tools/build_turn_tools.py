@@ -1,4 +1,5 @@
 """Keep turn-specific tools only while their owner can act; menus stay available."""
+from i18n import read_text as i18n_read_text
 from build_table_pause_guards import write_guarded
 from pathlib import Path
 P=Path(__file__).resolve().parents[1]
@@ -49,11 +50,11 @@ $execute if score #tools_have ac_ctx matches 0 run function aeroplane_chess:inpu
  # 保留远端逐刻丢失恢复。正常持有时只计数，不 clear/give 刷新物品名称。
  path=root/'input/tick.mcfunction'
  if path.exists():
-  text=path.read_text(encoding='utf8');line='execute as @a[tag=ac.player] run function aeroplane_chess:input/sync_turn_tool'
+  text=i18n_read_text(path, encoding='utf8');line='execute as @a[tag=ac.player] run function aeroplane_chess:input/sync_turn_tool'
   write_guarded(path, text.replace(line+'\n','').rstrip()+'\n'+line+'\n',encoding='utf8')
  path=root/'ui/refresh.mcfunction'
  if path.exists():
-  text=path.read_text(encoding='utf8')
+  text=i18n_read_text(path, encoding='utf8')
   text=text.replace('execute as @a[tag=ac.audience] run function aeroplane_chess:input/sync_turn_tool\n','')
   line='execute as @a[tag=ac.audience] run function aeroplane_chess:input/give'
   text=text.replace(line+'\n','')
@@ -88,8 +89,8 @@ execute store result storage {g}:input table int 1 run scoreboard players get @s
 function {g}:input/ensure_turn_tool with storage {g}:input""")
   put(g,'input/ensure_turn_tool',f"""$execute store result score #item_count {pre}_ctx run clear @s *[minecraft:custom_data~{{{g}:{{tool:1b,action:{action},table:$(table)}}}}] 0
 $execute if score #item_count {pre}_ctx matches 0 run function {g}:input/{tool} {{table:$(table),{spec}}}""")
-  f=root/'input/give.mcfunction';s=f.read_text(encoding='utf8');line=f'function {g}:input/tool_eligibility';s=s.replace(line+'\n','');s=line+'\n'+s;write_guarded(f, s,encoding='utf8')
-  f=root/('input/give_tools.mcfunction' if g=='guandan' else 'input/tools.mcfunction');s=f.read_text(encoding='utf8');original=f'$function {g}:input/{tool} {{table:$(table),{spec}}}';replacement=f'$execute if score #item_allowed {pre}_ctx matches 1 run function {g}:input/{tool} {{table:$(table),{spec}}}';s=s.replace(original,replacement);write_guarded(f, s,encoding='utf8')
+  f=root/'input/give.mcfunction';s=i18n_read_text(f, encoding='utf8');line=f'function {g}:input/tool_eligibility';s=s.replace(line+'\n','');s=line+'\n'+s;write_guarded(f, s,encoding='utf8')
+  f=root/('input/give_tools.mcfunction' if g=='guandan' else 'input/tools.mcfunction');s=i18n_read_text(f, encoding='utf8');original=f'$function {g}:input/{tool} {{table:$(table),{spec}}}';replacement=f'$execute if score #item_allowed {pre}_ctx matches 1 run function {g}:input/{tool} {{table:$(table),{spec}}}';s=s.replace(original,replacement);write_guarded(f, s,encoding='utf8')
   for name in ['input/tick','ui/refresh']:
-   f=root/(name+'.mcfunction');s=f.read_text(encoding='utf8');tag=f'{pre}.player' if name=='input/tick' else f'{pre}.audience';line=f'execute as @a[tag={tag}] run function {g}:input/sync_turn_tool';s=s.replace(line+'\n','').rstrip()+'\n'+line+'\n';write_guarded(f, s,encoding='utf8')
+   f=root/(name+'.mcfunction');s=i18n_read_text(f, encoding='utf8');tag=f'{pre}.player' if name=='input/tick' else f'{pre}.audience';line=f'execute as @a[tag={tag}] run function {g}:input/sync_turn_tool';s=s.replace(line+'\n','').rstrip()+'\n'+line+'\n';write_guarded(f, s,encoding='utf8')
 if __name__=='__main__':build()

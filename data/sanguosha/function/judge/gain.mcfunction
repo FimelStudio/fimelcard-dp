@@ -1,0 +1,4 @@
+execute unless data entity @e[type=minecraft:marker,tag=sgs.current,limit=1] data.sgs.judgment{id:0} run data modify entity @e[type=minecraft:marker,tag=sgs.actor,limit=1] data.sgs.hand append from entity @e[type=minecraft:marker,tag=sgs.current,limit=1] data.sgs.judgment
+data remove entity @e[type=minecraft:marker,tag=sgs.current,limit=1] data.sgs.judgment
+function sanguosha:system/bump
+function sanguosha:feedback/skill {key:"tiandu"}
