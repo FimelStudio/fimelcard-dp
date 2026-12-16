@@ -20,8 +20,10 @@ def validate_styles():
         assert dialog['title']['text'].endswith(' · 游戏设置'), path
         assert dialog['title']['color'] == 'gold', path
         assert not dialog.get('inputs'), path
-        assert dialog['body'][0]['contents']['click_event']['command'] == 'trigger ct_skin_pick set 4', path
-        assert dialog['body'][1]['contents']['click_event']['command'] == 'trigger ct_chair_pick set 1', path
+        appearance = dialog['body'][0]['contents']['extra']
+        assert appearance[0]['click_event']['command'] == 'trigger ct_skin_pick set 4', path
+        assert appearance[1]['text'].isspace() and 'click_event' not in appearance[1], path
+        assert appearance[2]['click_event']['command'] == 'trigger ct_chair_pick set 1', path
         assert all(row['width'] == 440 for row in dialog['body']), path
         assert dialog['pause'] is False, path
         pages.append(path)

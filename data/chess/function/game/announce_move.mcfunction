@@ -3,21 +3,34 @@ execute store result score #log_to ch_ctx run data get entity @s data.chess.last
 execute store result score #log_piece ch_ctx run data get entity @s data.chess.last.piece
 execute store result score #log_cap ch_ctx run data get entity @s data.chess.last.captured
 execute store result score #log_promo ch_ctx run data get entity @s data.chess.last.promotion
-data modify storage chess:runtime move.side set value "白方"
-execute if score #log_piece ch_ctx matches ..-1 run data modify storage chess:runtime move.side set value "黑方"
+# 原中文：["白方"]
+data modify storage chess:runtime move.side set value "fimel_card.game.12.chess.game.announce_move.value_001"
+# 原中文：["黑方"]
+execute if score #log_piece ch_ctx matches ..-1 run data modify storage chess:runtime move.side set value "fimel_card.game.12.chess.game.announce_move.value_002"
 execute if score #log_piece ch_ctx matches ..-1 run scoreboard players operation #log_piece ch_ctx *= #minus ch_ctx
 data modify storage chess:runtime move.extra set value ""
-execute unless score #log_cap ch_ctx matches 0 run data modify storage chess:runtime move.extra set value "（吃子）"
-execute if score #log_piece ch_ctx matches 1 run data modify storage chess:runtime move.piece set value "兵"
-execute if score #log_piece ch_ctx matches 2 run data modify storage chess:runtime move.piece set value "马"
-execute if score #log_promo ch_ctx matches 2 run data modify storage chess:runtime move.extra set value "（升变为马）"
-execute if score #log_piece ch_ctx matches 3 run data modify storage chess:runtime move.piece set value "象"
-execute if score #log_promo ch_ctx matches 3 run data modify storage chess:runtime move.extra set value "（升变为象）"
-execute if score #log_piece ch_ctx matches 4 run data modify storage chess:runtime move.piece set value "车"
-execute if score #log_promo ch_ctx matches 4 run data modify storage chess:runtime move.extra set value "（升变为车）"
-execute if score #log_piece ch_ctx matches 5 run data modify storage chess:runtime move.piece set value "后"
-execute if score #log_promo ch_ctx matches 5 run data modify storage chess:runtime move.extra set value "（升变为后）"
-execute if score #log_piece ch_ctx matches 6 run data modify storage chess:runtime move.piece set value "王"
+# 原中文：["（吃子）"]
+execute unless score #log_cap ch_ctx matches 0 run data modify storage chess:runtime move.extra set value "fimel_card.game.12.chess.game.announce_move.value_003"
+# 原中文：["兵"]
+execute if score #log_piece ch_ctx matches 1 run data modify storage chess:runtime move.piece set value "fimel_card.game.12.chess.game.announce_move.value_004"
+# 原中文：["马"]
+execute if score #log_piece ch_ctx matches 2 run data modify storage chess:runtime move.piece set value "fimel_card.game.12.chess.game.announce_move.value_005"
+# 原中文：["（升变为马）"]
+execute if score #log_promo ch_ctx matches 2 run data modify storage chess:runtime move.extra set value "fimel_card.game.12.chess.game.announce_move.value_006"
+# 原中文：["象"]
+execute if score #log_piece ch_ctx matches 3 run data modify storage chess:runtime move.piece set value "fimel_card.game.12.chess.game.announce_move.value_007"
+# 原中文：["（升变为象）"]
+execute if score #log_promo ch_ctx matches 3 run data modify storage chess:runtime move.extra set value "fimel_card.game.12.chess.game.announce_move.value_008"
+# 原中文：["车"]
+execute if score #log_piece ch_ctx matches 4 run data modify storage chess:runtime move.piece set value "fimel_card.game.12.chess.game.announce_move.value_009"
+# 原中文：["（升变为车）"]
+execute if score #log_promo ch_ctx matches 4 run data modify storage chess:runtime move.extra set value "fimel_card.game.12.chess.game.announce_move.value_010"
+# 原中文：["后"]
+execute if score #log_piece ch_ctx matches 5 run data modify storage chess:runtime move.piece set value "fimel_card.game.12.chess.game.announce_move.value_011"
+# 原中文：["（升变为后）"]
+execute if score #log_promo ch_ctx matches 5 run data modify storage chess:runtime move.extra set value "fimel_card.game.12.chess.game.announce_move.value_012"
+# 原中文：["王"]
+execute if score #log_piece ch_ctx matches 6 run data modify storage chess:runtime move.piece set value "fimel_card.game.12.chess.game.announce_move.value_013"
 execute if score #log_from ch_ctx matches 0 run data modify storage chess:runtime move.from set value "a1"
 execute if score #log_to ch_ctx matches 0 run data modify storage chess:runtime move.to set value "a1"
 execute if score #log_from ch_ctx matches 1 run data modify storage chess:runtime move.from set value "b1"

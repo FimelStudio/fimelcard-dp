@@ -1,157 +1,41 @@
 execute unless score #b275 gm_ctx = #mover gm_ctx run return 0
 scoreboard players set #length gm_ctx 1
 scoreboard players set #left gm_ctx 0
-scoreboard players set #run gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b274 gm_ctx = #mover gm_ctx run scoreboard players add #left gm_ctx 1
-execute unless score #b274 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b273 gm_ctx = #mover gm_ctx run scoreboard players add #left gm_ctx 1
-execute unless score #b273 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b272 gm_ctx = #mover gm_ctx run scoreboard players add #left gm_ctx 1
-execute unless score #b272 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b271 gm_ctx = #mover gm_ctx run scoreboard players add #left gm_ctx 1
-execute unless score #b271 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b270 gm_ctx = #mover gm_ctx run scoreboard players add #left gm_ctx 1
-execute unless score #b270 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b269 gm_ctx = #mover gm_ctx run scoreboard players add #left gm_ctx 1
-execute unless score #b269 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b268 gm_ctx = #mover gm_ctx run scoreboard players add #left gm_ctx 1
-execute unless score #b268 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b267 gm_ctx = #mover gm_ctx run scoreboard players add #left gm_ctx 1
-execute unless score #b267 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b266 gm_ctx = #mover gm_ctx run scoreboard players add #left gm_ctx 1
-execute unless score #b266 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
+function gomoku:engine/ray_count/9 {key:"left",s0:274,s1:273,s2:272,s3:271,s4:270,s5:269,s6:268,s7:267,s8:266}
 scoreboard players operation #length gm_ctx += #left gm_ctx
 scoreboard players set #right gm_ctx 0
-scoreboard players set #run gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b276 gm_ctx = #mover gm_ctx run scoreboard players add #right gm_ctx 1
-execute unless score #b276 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b277 gm_ctx = #mover gm_ctx run scoreboard players add #right gm_ctx 1
-execute unless score #b277 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b278 gm_ctx = #mover gm_ctx run scoreboard players add #right gm_ctx 1
-execute unless score #b278 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b279 gm_ctx = #mover gm_ctx run scoreboard players add #right gm_ctx 1
-execute unless score #b279 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b280 gm_ctx = #mover gm_ctx run scoreboard players add #right gm_ctx 1
-execute unless score #b280 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b281 gm_ctx = #mover gm_ctx run scoreboard players add #right gm_ctx 1
-execute unless score #b281 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b282 gm_ctx = #mover gm_ctx run scoreboard players add #right gm_ctx 1
-execute unless score #b282 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b283 gm_ctx = #mover gm_ctx run scoreboard players add #right gm_ctx 1
-execute unless score #b283 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b284 gm_ctx = #mover gm_ctx run scoreboard players add #right gm_ctx 1
-execute unless score #b284 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
+function gomoku:engine/ray_count/9 {key:"right",s0:276,s1:277,s2:278,s3:279,s4:280,s5:281,s6:282,s7:283,s8:284}
 scoreboard players operation #length gm_ctx += #right gm_ctx
-execute if score #length gm_ctx matches 5.. run function gomoku:engine/win/275_0
+execute if score #length gm_ctx matches 5.. unless data entity @s data.gomoku{win:[275]} run data modify entity @s data.gomoku.win append value 275
+execute if score #length gm_ctx matches 5.. run function gomoku:engine/ray_win/9 {key:"left",s0:274,s1:273,s2:272,s3:271,s4:270,s5:269,s6:268,s7:267,s8:266}
+execute if score #length gm_ctx matches 5.. run function gomoku:engine/ray_win/9 {key:"right",s0:276,s1:277,s2:278,s3:279,s4:280,s5:281,s6:282,s7:283,s8:284}
 scoreboard players set #length gm_ctx 1
 scoreboard players set #left gm_ctx 0
-scoreboard players set #run gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b256 gm_ctx = #mover gm_ctx run scoreboard players add #left gm_ctx 1
-execute unless score #b256 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b237 gm_ctx = #mover gm_ctx run scoreboard players add #left gm_ctx 1
-execute unless score #b237 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b218 gm_ctx = #mover gm_ctx run scoreboard players add #left gm_ctx 1
-execute unless score #b218 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b199 gm_ctx = #mover gm_ctx run scoreboard players add #left gm_ctx 1
-execute unless score #b199 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b180 gm_ctx = #mover gm_ctx run scoreboard players add #left gm_ctx 1
-execute unless score #b180 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b161 gm_ctx = #mover gm_ctx run scoreboard players add #left gm_ctx 1
-execute unless score #b161 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b142 gm_ctx = #mover gm_ctx run scoreboard players add #left gm_ctx 1
-execute unless score #b142 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b123 gm_ctx = #mover gm_ctx run scoreboard players add #left gm_ctx 1
-execute unless score #b123 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b104 gm_ctx = #mover gm_ctx run scoreboard players add #left gm_ctx 1
-execute unless score #b104 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b85 gm_ctx = #mover gm_ctx run scoreboard players add #left gm_ctx 1
-execute unless score #b85 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b66 gm_ctx = #mover gm_ctx run scoreboard players add #left gm_ctx 1
-execute unless score #b66 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b47 gm_ctx = #mover gm_ctx run scoreboard players add #left gm_ctx 1
-execute unless score #b47 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b28 gm_ctx = #mover gm_ctx run scoreboard players add #left gm_ctx 1
-execute unless score #b28 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b9 gm_ctx = #mover gm_ctx run scoreboard players add #left gm_ctx 1
-execute unless score #b9 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
+function gomoku:engine/ray_count/14 {key:"left",s0:256,s1:237,s2:218,s3:199,s4:180,s5:161,s6:142,s7:123,s8:104,s9:85,s10:66,s11:47,s12:28,s13:9}
 scoreboard players operation #length gm_ctx += #left gm_ctx
 scoreboard players set #right gm_ctx 0
-scoreboard players set #run gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b294 gm_ctx = #mover gm_ctx run scoreboard players add #right gm_ctx 1
-execute unless score #b294 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b313 gm_ctx = #mover gm_ctx run scoreboard players add #right gm_ctx 1
-execute unless score #b313 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b332 gm_ctx = #mover gm_ctx run scoreboard players add #right gm_ctx 1
-execute unless score #b332 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b351 gm_ctx = #mover gm_ctx run scoreboard players add #right gm_ctx 1
-execute unless score #b351 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
+function gomoku:engine/ray_count/4 {key:"right",s0:294,s1:313,s2:332,s3:351}
 scoreboard players operation #length gm_ctx += #right gm_ctx
-execute if score #length gm_ctx matches 5.. run function gomoku:engine/win/275_1
+execute if score #length gm_ctx matches 5.. unless data entity @s data.gomoku{win:[275]} run data modify entity @s data.gomoku.win append value 275
+execute if score #length gm_ctx matches 5.. run function gomoku:engine/ray_win/14 {key:"left",s0:256,s1:237,s2:218,s3:199,s4:180,s5:161,s6:142,s7:123,s8:104,s9:85,s10:66,s11:47,s12:28,s13:9}
+execute if score #length gm_ctx matches 5.. run function gomoku:engine/ray_win/4 {key:"right",s0:294,s1:313,s2:332,s3:351}
 scoreboard players set #length gm_ctx 1
 scoreboard players set #left gm_ctx 0
-scoreboard players set #run gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b255 gm_ctx = #mover gm_ctx run scoreboard players add #left gm_ctx 1
-execute unless score #b255 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b235 gm_ctx = #mover gm_ctx run scoreboard players add #left gm_ctx 1
-execute unless score #b235 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b215 gm_ctx = #mover gm_ctx run scoreboard players add #left gm_ctx 1
-execute unless score #b215 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b195 gm_ctx = #mover gm_ctx run scoreboard players add #left gm_ctx 1
-execute unless score #b195 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b175 gm_ctx = #mover gm_ctx run scoreboard players add #left gm_ctx 1
-execute unless score #b175 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b155 gm_ctx = #mover gm_ctx run scoreboard players add #left gm_ctx 1
-execute unless score #b155 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b135 gm_ctx = #mover gm_ctx run scoreboard players add #left gm_ctx 1
-execute unless score #b135 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b115 gm_ctx = #mover gm_ctx run scoreboard players add #left gm_ctx 1
-execute unless score #b115 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b95 gm_ctx = #mover gm_ctx run scoreboard players add #left gm_ctx 1
-execute unless score #b95 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
+function gomoku:engine/ray_count/9 {key:"left",s0:255,s1:235,s2:215,s3:195,s4:175,s5:155,s6:135,s7:115,s8:95}
 scoreboard players operation #length gm_ctx += #left gm_ctx
 scoreboard players set #right gm_ctx 0
-scoreboard players set #run gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b295 gm_ctx = #mover gm_ctx run scoreboard players add #right gm_ctx 1
-execute unless score #b295 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b315 gm_ctx = #mover gm_ctx run scoreboard players add #right gm_ctx 1
-execute unless score #b315 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b335 gm_ctx = #mover gm_ctx run scoreboard players add #right gm_ctx 1
-execute unless score #b335 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b355 gm_ctx = #mover gm_ctx run scoreboard players add #right gm_ctx 1
-execute unless score #b355 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
+function gomoku:engine/ray_count/4 {key:"right",s0:295,s1:315,s2:335,s3:355}
 scoreboard players operation #length gm_ctx += #right gm_ctx
-execute if score #length gm_ctx matches 5.. run function gomoku:engine/win/275_2
+execute if score #length gm_ctx matches 5.. unless data entity @s data.gomoku{win:[275]} run data modify entity @s data.gomoku.win append value 275
+execute if score #length gm_ctx matches 5.. run function gomoku:engine/ray_win/9 {key:"left",s0:255,s1:235,s2:215,s3:195,s4:175,s5:155,s6:135,s7:115,s8:95}
+execute if score #length gm_ctx matches 5.. run function gomoku:engine/ray_win/4 {key:"right",s0:295,s1:315,s2:335,s3:355}
 scoreboard players set #length gm_ctx 1
 scoreboard players set #left gm_ctx 0
-scoreboard players set #run gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b293 gm_ctx = #mover gm_ctx run scoreboard players add #left gm_ctx 1
-execute unless score #b293 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b311 gm_ctx = #mover gm_ctx run scoreboard players add #left gm_ctx 1
-execute unless score #b311 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b329 gm_ctx = #mover gm_ctx run scoreboard players add #left gm_ctx 1
-execute unless score #b329 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b347 gm_ctx = #mover gm_ctx run scoreboard players add #left gm_ctx 1
-execute unless score #b347 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
+function gomoku:engine/ray_count/4 {key:"left",s0:293,s1:311,s2:329,s3:347}
 scoreboard players operation #length gm_ctx += #left gm_ctx
 scoreboard players set #right gm_ctx 0
-scoreboard players set #run gm_ctx 1
-execute if score #run gm_ctx matches 1 if score #b257 gm_ctx = #mover gm_ctx run scoreboard players add #right gm_ctx 1
-execute unless score #b257 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b239 gm_ctx = #mover gm_ctx run scoreboard players add #right gm_ctx 1
-execute unless score #b239 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b221 gm_ctx = #mover gm_ctx run scoreboard players add #right gm_ctx 1
-execute unless score #b221 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b203 gm_ctx = #mover gm_ctx run scoreboard players add #right gm_ctx 1
-execute unless score #b203 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b185 gm_ctx = #mover gm_ctx run scoreboard players add #right gm_ctx 1
-execute unless score #b185 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b167 gm_ctx = #mover gm_ctx run scoreboard players add #right gm_ctx 1
-execute unless score #b167 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b149 gm_ctx = #mover gm_ctx run scoreboard players add #right gm_ctx 1
-execute unless score #b149 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b131 gm_ctx = #mover gm_ctx run scoreboard players add #right gm_ctx 1
-execute unless score #b131 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
-execute if score #run gm_ctx matches 1 if score #b113 gm_ctx = #mover gm_ctx run scoreboard players add #right gm_ctx 1
-execute unless score #b113 gm_ctx = #mover gm_ctx run scoreboard players set #run gm_ctx 0
+function gomoku:engine/ray_count/9 {key:"right",s0:257,s1:239,s2:221,s3:203,s4:185,s5:167,s6:149,s7:131,s8:113}
 scoreboard players operation #length gm_ctx += #right gm_ctx
-execute if score #length gm_ctx matches 5.. run function gomoku:engine/win/275_3
+execute if score #length gm_ctx matches 5.. unless data entity @s data.gomoku{win:[275]} run data modify entity @s data.gomoku.win append value 275
+execute if score #length gm_ctx matches 5.. run function gomoku:engine/ray_win/4 {key:"left",s0:293,s1:311,s2:329,s3:347}
+execute if score #length gm_ctx matches 5.. run function gomoku:engine/ray_win/9 {key:"right",s0:257,s1:239,s2:221,s3:203,s4:185,s5:167,s6:149,s7:131,s8:113}

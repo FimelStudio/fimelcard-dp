@@ -21,6 +21,7 @@ execute if items entity @e[tag=cp.input_drop,limit=1] contents minecraft:paper[m
 execute if items entity @e[tag=cp.input_drop,limit=1] contents minecraft:paper[minecraft:custom_data~{critical_point:{card:5b}}] run scoreboard players set @s cp_play 5
 kill @e[tag=cp.input_drop,limit=1]
 scoreboard players set @s cp_locked 1
-tellraw @s [{text:'[临界点] ',color:'red'},{text:'已秘密锁定 ',color:'gray'},{score:{name:'@s',objective:'cp_play'},color:'gold',bold:true},{text:' 点。',color:'gray'}]
+# 原中文：["[临界点] ","已秘密锁定 "," 点。"]
+tellraw @s [{"translate":"fimel_card.game.07.critical_point.input.card.text_003","fallback":"[临界点] ",color:'red'},{"translate":"fimel_card.game.07.critical_point.input.card.text_001","fallback":"已秘密锁定 ",color:'gray'},{score:{name:'@s',objective:'cp_play'},color:'gold',bold:true},{"translate":"fimel_card.game.07.critical_point.input.card.text_002","fallback":" 点。",color:'gray'}]
 execute as @e[tag=cp.current,limit=1] at @s run function critical_point:round/check_all
 tag @e[tag=cp.current] remove cp.current

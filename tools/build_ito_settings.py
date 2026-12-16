@@ -1,10 +1,11 @@
+from i18n import read_text as i18n_read_text
 from build_ito import *
 
 def build():
  def edit(name, old, new):
-  path=F/(name+'.mcfunction');s=path.read_text(encoding='utf8');s=s.replace(old,new);put(name,s)
+  path=F/(name+'.mcfunction');s=i18n_read_text(path, encoding='utf8');s=s.replace(old,new);put(name,s)
  def prepend(name, line):
-  path=F/(name+'.mcfunction');s=path.read_text(encoding='utf8')
+  path=F/(name+'.mcfunction');s=i18n_read_text(path, encoding='utf8')
   if line not in s:put(name,line+'\n'+s)
  prepend('load','scoreboard objectives add it_input dummy\nscoreboard objectives add it_settings trigger\nscoreboard objectives add it_settable dummy')
  prepend('tick','execute as @a[scores={it_settings=1..}] at @s run function ito:settings/save')

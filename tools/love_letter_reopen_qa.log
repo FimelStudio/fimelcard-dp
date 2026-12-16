@@ -1,0 +1,89 @@
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.joml.MemUtil$MemUtilUnsafe (file:/C:/Users/Chen%20Yuru/AppData/Roaming/.minecraft/libraries/org/joml/joml/1.10.8/joml-1.10.8.jar)
+WARNING: Please consider reporting this to the maintainers of class org.joml.MemUtil$MemUtilUnsafe
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[17:28:36] [main/INFO]: Running GameTestMain with cwd 'C:\Users\Chen Yuru\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{97398ff7-0f9a-42e0-8e8d-cd6df2f94945}\Temp\fimel-love-letter-reopen-b6d8682bef9e411eb4dae6eb2d53a131', universe path 'world'
+[17:28:36] [main/INFO]: [STDOUT]: world
+[17:28:39] [main/INFO]: Included folder pack check
+[17:28:40] [main/INFO]: Loaded 1585 recipes
+[17:28:40] [main/INFO]: Loaded 1688 advancements
+[17:28:40] [Server thread/INFO]: Selecting global world spawn...
+[17:28:40] [Server thread/INFO]: Loading 0 persistent chunks...
+[17:28:40] [Server thread/INFO]: Preparing spawn area: 100%
+[17:28:40] [Server thread/INFO]: Time elapsed: 208 ms
+[17:28:40] [Server thread/INFO]: Each test that matches check:test will be run 1 times (total: 1)
+[17:28:40] [Server thread/INFO]: Started game test server
+[17:28:40] [Server thread/INFO]: 1 tests are now running at position -3215051, -59, 2628323!
+[17:28:41] [Server thread/INFO]: Running test environment 'minecraft:default' batch 0 (1 tests)...
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [ ]
+[17:28:41] [Server thread/INFO]: [_]
+[17:28:41] [Server thread/INFO]: qa.p1[embedded] logged in with entity id 3 at (0.0, 0.0, 0.0)
+[17:28:41] [Server thread/INFO]: qa.p1 joined the game
+[17:28:41] [Server thread/INFO]: [STDOUT]: LOVE_LETTER_REOPEN_QA_PASSED: UNO ninth-slot tool, legacy migration, normal item protection, no duplication;  legacy bug reproduced; actual player inventory; opening hand; next card; recovery replenishment; no duplicate tools; foreign item and cross-table protection.
+[17:28:41] [Server thread/INFO]: [+]
+[17:28:41] [Server thread/INFO]: ========= 1 GAME TESTS COMPLETE IN 809.4 ms ======================
+[17:28:41] [Server thread/INFO]: All 1 required tests passed :)
+[17:28:41] [Server thread/INFO]: ====================================================
+[17:28:41] [Server thread/INFO]: Stopping server
+[17:28:41] [Server thread/INFO]: Saving players
+[17:28:41] [Server thread/INFO]: qa.p1 lost connection: Server closed
+[17:28:41] [Server thread/INFO]: qa.p1 left the game
+[17:28:41] [Server thread/INFO]: Saving worlds
+[17:28:41] [Server thread/INFO]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:overworld
+[17:28:42] [Server thread/INFO]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_end
+[17:28:42] [Server thread/INFO]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_nether
+[17:28:42] [Server thread/INFO]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[17:28:42] [Server thread/INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[17:28:42] [Server thread/INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[17:28:42] [Server thread/INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
+[17:28:42] [Server thread/INFO]: Game test server shutting down

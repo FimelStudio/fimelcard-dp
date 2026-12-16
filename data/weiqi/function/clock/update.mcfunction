@@ -1,10 +1,15 @@
 function weiqi:system/context
-data modify storage weiqi:runtime clock.status set value "黑方落子"
-execute if score @s go_turn matches -1 run data modify storage weiqi:runtime clock.status set value "白方落子"
-execute if score @s go_state matches 2 run data modify storage weiqi:runtime clock.status set value "落子中"
-execute if score @s go_state matches 3 run data modify storage weiqi:runtime clock.status set value "确认死活／计分"
+# 原中文：["黑方落子"]
+data modify storage weiqi:runtime clock.status set value "fimel_card.game.20.weiqi.clock.update.value_001"
+# 原中文：["白方落子"]
+execute if score @s go_turn matches -1 run data modify storage weiqi:runtime clock.status set value "fimel_card.game.20.weiqi.clock.update.value_002"
+# 原中文：["落子中"]
+execute if score @s go_state matches 2 run data modify storage weiqi:runtime clock.status set value "fimel_card.game.20.weiqi.clock.update.value_003"
+# 原中文：["确认死活／计分"]
+execute if score @s go_state matches 3 run data modify storage weiqi:runtime clock.status set value "fimel_card.game.20.weiqi.clock.update.value_004"
 execute if score @s go_state matches 4 run data modify storage weiqi:runtime clock.status set from entity @s data.weiqi.result
-execute unless score @s go_bot matches 0 if score @s go_turn = @s go_bot if score @s go_state matches 1 run data modify storage weiqi:runtime clock.status set value "基础人机思考中"
+# 原中文：["基础人机思考中"]
+execute unless score @s go_bot matches 0 if score @s go_turn = @s go_bot if score @s go_state matches 1 run data modify storage weiqi:runtime clock.status set value "fimel_card.game.20.weiqi.clock.update.value_005"
 scoreboard players operation #seconds go_ctx = @s go_btime
 scoreboard players add #seconds go_ctx 19
 scoreboard players operation #seconds go_ctx /= #twenty go_ctx

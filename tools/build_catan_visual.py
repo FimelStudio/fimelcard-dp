@@ -1,5 +1,7 @@
 """卡坦岛：CC0 地形、原创立体棋子、统一拓扑与按桌隔离的事件动画。"""
 from __future__ import annotations
+from i18n import read_text as i18n_read_text
+from i18n import write_text as i18n_write_text, write_bytes as i18n_write_bytes
 
 import argparse
 import copy
@@ -44,7 +46,7 @@ def png(name,image):
 
 def model(name,body):
     source=SOURCE/'models'/(name+'.bbmodel')
-    previous_display=json.loads(source.read_text(encoding='utf-8')).get('display') if source.exists() else None
+    previous_display=json.loads(i18n_read_text(source, encoding='utf-8')).get('display') if source.exists() else None
     if name.split('/')[0] in ('road','settlement','city','dice'):
         from build_tabletop_hand_poses import apply
         apply(body,name.startswith('dice/'))
@@ -52,7 +54,7 @@ def model(name,body):
     body.setdefault('gui_light','front')
     export_model('catan',name,body)
     # Java uses an axis/angle object; Blockbench stores Euler rotations separately.
-    editable=json.loads(source.read_text(encoding='utf-8'))
+    editable=json.loads(i18n_read_text(source, encoding='utf-8'))
     display=body.get('display',previous_display)
     if display is not None:editable['display']=copy.deepcopy(display)
     for element,java in zip(editable['elements'],body.get('elements',[])):
@@ -73,7 +75,7 @@ def original(path):
     with ZipFile(archive) as z:
         raw=z.read(path)
     target=SOURCE/'vendor/originals'/path
-    target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(raw)
+    target.parent.mkdir(parents=True,exist_ok=True);i18n_write_bytes(target, raw)
     USED.add(path)
     return Image.open(BytesIO(raw)).convert('RGBA')
 

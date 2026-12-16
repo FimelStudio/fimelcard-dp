@@ -1,0 +1,29 @@
+# table-pause: begin (tools/build_table_pause_guards.py)
+execute if score @s ct_paused matches 1 run return 0
+execute if entity @s[type=minecraft:item,tag=ct.paused_return] run return 0
+execute on origin if score @s ct_paused matches 1 run return 0
+# table-pause: end
+$execute if predicate {type:"minecraft:int_value_check",value:$(slice),test:0} run data modify entity @e[type=minecraft:marker,tag=sgs.actor,limit=1] data.sgs.allowed append value {code:251}
+scoreboard players operation #ui_code sgs_ctx = #ui_base sgs_ctx
+scoreboard players add #ui_code sgs_ctx 251
+execute store result storage sanguosha:ui cell.command int 1 run scoreboard players get #ui_code sgs_ctx
+# 原中文：["火杀(♦4)\n按杀的次数与范围使用，造成火焰伤害，可通过铁索连环传导。"]
+$execute if predicate {type:"minecraft:int_value_check",value:$(slice),test:0} run data modify storage sanguosha:ui fragment set value {"text":"젠킠풠","font":"card:sanguosha/dialog","color":"white","shadow_color":0,"click_event":{"action":"run_command","command":""},"hover_event":{"action":"show_text","value":{"translate":"fimel_card.game.24.sanguosha.ui.glyph_151.text_001","fallback":"火杀(♦4)\n按杀的次数与范围使用，造成火焰伤害，可通过铁索连环传导。","color":"yellow"}}}
+# 原中文：["火杀(♦4)\n按杀的次数与范围使用，造成火焰伤害，可通过铁索连环传导。"]
+$execute if predicate {type:"minecraft:int_value_check",value:$(slice),test:1} run data modify storage sanguosha:ui fragment set value {"text":"젡킡풡","font":"card:sanguosha/dialog","color":"white","shadow_color":0,"click_event":{"action":"run_command","command":""},"hover_event":{"action":"show_text","value":{"translate":"fimel_card.game.24.sanguosha.ui.glyph_151.text_001","fallback":"火杀(♦4)\n按杀的次数与范围使用，造成火焰伤害，可通过铁索连环传导。","color":"yellow"}}}
+# 原中文：["火杀(♦4)\n按杀的次数与范围使用，造成火焰伤害，可通过铁索连环传导。"]
+$execute if predicate {type:"minecraft:int_value_check",value:$(slice),test:2} run data modify storage sanguosha:ui fragment set value {"text":"젢킢풢","font":"card:sanguosha/dialog","color":"white","shadow_color":0,"click_event":{"action":"run_command","command":""},"hover_event":{"action":"show_text","value":{"translate":"fimel_card.game.24.sanguosha.ui.glyph_151.text_001","fallback":"火杀(♦4)\n按杀的次数与范围使用，造成火焰伤害，可通过铁索连环传导。","color":"yellow"}}}
+# 原中文：["火杀(♦4)\n按杀的次数与范围使用，造成火焰伤害，可通过铁索连环传导。"]
+$execute if predicate {type:"minecraft:int_value_check",value:$(slice),test:3} run data modify storage sanguosha:ui fragment set value {"text":"젣킣풣","font":"card:sanguosha/dialog","color":"white","shadow_color":0,"click_event":{"action":"run_command","command":""},"hover_event":{"action":"show_text","value":{"translate":"fimel_card.game.24.sanguosha.ui.glyph_151.text_001","fallback":"火杀(♦4)\n按杀的次数与范围使用，造成火焰伤害，可通过铁索连环传导。","color":"yellow"}}}
+# 原中文：["火杀(♦4)\n按杀的次数与范围使用，造成火焰伤害，可通过铁索连环传导。"]
+$execute if predicate {type:"minecraft:int_value_check",value:$(slice),test:4} run data modify storage sanguosha:ui fragment set value {"text":"젤키풤","font":"card:sanguosha/dialog","color":"white","shadow_color":0,"click_event":{"action":"run_command","command":""},"hover_event":{"action":"show_text","value":{"translate":"fimel_card.game.24.sanguosha.ui.glyph_151.text_001","fallback":"火杀(♦4)\n按杀的次数与范围使用，造成火焰伤害，可通过铁索连环传导。","color":"yellow"}}}
+# 原中文：["火杀(♦4)\n按杀的次数与范围使用，造成火焰伤害，可通过铁索连环传导。"]
+$execute if predicate {type:"minecraft:int_value_check",value:$(slice),test:5} run data modify storage sanguosha:ui fragment set value {"text":"젥킥풥","font":"card:sanguosha/dialog","color":"white","shadow_color":0,"click_event":{"action":"run_command","command":""},"hover_event":{"action":"show_text","value":{"translate":"fimel_card.game.24.sanguosha.ui.glyph_151.text_001","fallback":"火杀(♦4)\n按杀的次数与范围使用，造成火焰伤害，可通过铁索连环传导。","color":"yellow"}}}
+# 原中文：["火杀(♦4)\n按杀的次数与范围使用，造成火焰伤害，可通过铁索连环传导。"]
+$execute if predicate {type:"minecraft:int_value_check",value:$(slice),test:6} run data modify storage sanguosha:ui fragment set value {"text":"젦킦풦","font":"card:sanguosha/dialog","color":"white","shadow_color":0,"click_event":{"action":"run_command","command":""},"hover_event":{"action":"show_text","value":{"translate":"fimel_card.game.24.sanguosha.ui.glyph_151.text_001","fallback":"火杀(♦4)\n按杀的次数与范围使用，造成火焰伤害，可通过铁索连环传导。","color":"yellow"}}}
+# 原中文：["火杀(♦4)\n按杀的次数与范围使用，造成火焰伤害，可通过铁索连环传导。"]
+$execute if predicate {type:"minecraft:int_value_check",value:$(slice),test:7} run data modify storage sanguosha:ui fragment set value {"text":"젧킧풧","font":"card:sanguosha/dialog","color":"white","shadow_color":0,"click_event":{"action":"run_command","command":""},"hover_event":{"action":"show_text","value":{"translate":"fimel_card.game.24.sanguosha.ui.glyph_151.text_001","fallback":"火杀(♦4)\n按杀的次数与范围使用，造成火焰伤害，可通过铁索连环传导。","color":"yellow"}}}
+function sanguosha:ui/fragment_command with storage sanguosha:ui cell
+execute if score @e[type=minecraft:marker,tag=sgs.current,limit=1] sgs_wait matches 0 if score @s sgs_selected matches 151 run data modify storage sanguosha:ui fragment.color set value "yellow"
+execute if score @e[type=minecraft:marker,tag=sgs.current,limit=1] sgs_wait matches 1 if score @s sgs_seat = @e[type=minecraft:marker,tag=sgs.current,limit=1] sgs_need if data entity @e[type=minecraft:marker,tag=sgs.current,limit=1] data.sgs.prompt.selected[{id:151,zone:"hand"}] run data modify storage sanguosha:ui fragment.color set value "yellow"
+data modify storage sanguosha:ui grid.extra append from storage sanguosha:ui fragment

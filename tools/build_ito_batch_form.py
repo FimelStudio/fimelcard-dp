@@ -1,3 +1,4 @@
+from i18n import read_text as i18n_read_text
 from build_ito import *
 
 def build():
@@ -41,7 +42,7 @@ tellraw @s {text:"[命悬一线] 本轮答案已更新，拿数字牌按Q出牌�
 execute as @e[tag=it.current,limit=1] at @s run function ito:hud/refresh""")
  put('form/validate','function ito:input/focus\nexecute unless entity @e[tag=it.focus,limit=1] run return 0\nscoreboard players set #length it_ctx 0\n$execute store result score #length it_ctx run data get storage ito:form incoming.a$(slot)\nexecute unless score #length it_ctx matches 1..80 run scoreboard players set #batch_bad it_ctx 1')
  put('form/save_field','function ito:input/focus\nexecute unless entity @e[tag=it.focus,limit=1] run return 0\n$data modify entity @e[tag=it.focus,limit=1] data.description set from storage ito:form incoming.a$(slot)')
- f=F/'ui/open.mcfunction';s=f.read_text(encoding='utf8');line='execute if score @e[tag=it.current,limit=1] it_input matches 1 if score @e[tag=it.current,limit=1] it_state matches 2 run return run function ito:form/open'
+ f=F/'ui/open.mcfunction';s=i18n_read_text(f, encoding='utf8');line='execute if score @e[tag=it.current,limit=1] it_input matches 1 if score @e[tag=it.current,limit=1] it_state matches 2 run return run function ito:form/open'
  if line not in s:s=s.replace('execute unless score #valid it_ctx matches 1 run return 0','execute unless score #valid it_ctx matches 1 run return 0\n'+line)
  put('ui/open',s)
 if __name__=='__main__':build()

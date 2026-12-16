@@ -1,0 +1,1 @@
+$execute as @a[tag=ct.player,tag=!ct.rejoining] if data entity @s {UUID:$(uuid)} if score @s ct_id = #session_table ct_ctx if score @s ct_session = #session_id ct_ctx run scoreboard players add #session_online ct_ctx 1

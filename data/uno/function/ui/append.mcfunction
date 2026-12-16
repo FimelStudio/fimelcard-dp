@@ -20,8 +20,15 @@ $execute if score #ui_count un_ctx matches 3 run data modify storage uno:ui glyp
 $execute if score #ui_count un_ctx matches 4.. run data modify storage uno:ui glyph set value "$(glyph4)"
 $data modify storage uno:ui name set value "$(name)"
 data modify storage uno:ui card_font set value "card:uno/dialog"
-data modify storage uno:ui pick_hint set value "点击选择"
+# 原中文：["点击选择"]
+data modify storage uno:ui pick_hint set value "fimel_card.game.11.uno.ui.append.value_001"
 $execute if score @s un_pick matches $(id) run data modify storage uno:ui card_font set value "card:uno/dialog_selected"
-$execute if score @s un_pick matches $(id) run data modify storage uno:ui pick_hint set value "已选中 · 再点取消"
-$execute if score @s un_pick matches $(id) run data modify storage uno:ui selected set value {text:"$(name)",color:"gold"}
+$execute if score @s un_pick matches $(id) run data modify storage uno:ui glyph set value "$(selected)"
+$execute if score @s un_pick matches $(id) if score #ui_count un_ctx matches 2 run data modify storage uno:ui glyph set value "$(selected2)"
+$execute if score @s un_pick matches $(id) if score #ui_count un_ctx matches 3 run data modify storage uno:ui glyph set value "$(selected3)"
+$execute if score @s un_pick matches $(id) if score #ui_count un_ctx matches 4.. run data modify storage uno:ui glyph set value "$(selected4)"
+# 原中文：["已选中 · 再点取消"]
+$execute if score @s un_pick matches $(id) run data modify storage uno:ui pick_hint set value "fimel_card.game.11.uno.ui.append.value_002"
+# 原中文：["$(name)"]
+$execute if score @s un_pick matches $(id) run data modify storage uno:ui selected set value {"translate":"$(name)","fallback":"$(name)",color:"gold"}
 function uno:ui/append_card with storage uno:ui

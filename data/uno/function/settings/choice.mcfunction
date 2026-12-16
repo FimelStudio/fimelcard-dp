@@ -1,5 +1,6 @@
 $execute store result score #ui_setting_current un_ctx run data get storage uno:settings $(key)
-$data modify storage uno:settings option set value {text:" [$(label)] ",color:"aqua"}
+# 原中文：[" [$(label)] "]
+$data modify storage uno:settings option set value {"translate":"fimel_card.game.11.uno.settings.choice.text_001","fallback":" [%1$s] ","with":[$(label)],color:"aqua"}
 $scoreboard players set #ui_setting_code un_ctx $(code)
 scoreboard players operation #ui_setting_code un_ctx += #ui_setting_base un_ctx
 execute store result storage uno:settings code int 1 run scoreboard players get #ui_setting_code un_ctx

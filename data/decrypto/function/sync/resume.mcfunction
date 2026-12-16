@@ -9,4 +9,5 @@ execute if score @s dc_state matches 2 unless data entity @s data.decrypto.sync.
 execute if score @s dc_state matches 5 if score @s dc_round matches 2.. if data entity @s data.decrypto.sync.white.clues if data entity @s data.decrypto.sync.answers{p5:[-1,-1,-1]} run data remove entity @s data.decrypto.sync.answers.p5
 execute if score @s dc_state matches 5 if score @s dc_round matches 2.. if score @s dc_mode matches 4 if data entity @s data.decrypto.sync.black.clues if data entity @s data.decrypto.sync.answers{p7:[-1,-1,-1]} run data remove entity @s data.decrypto.sync.answers.p7
 execute if score @s dc_state matches 5 as @a[tag=dc.audience] run function decrypto:sync/give_guess
+execute if score @s dc_state matches 5 as @a[tag=dc.audience] run function decrypto:timer/coalesce_tools
 function decrypto:title/update_all

@@ -13,6 +13,8 @@ execute as @a[scores={dc_settings=1..}] unless score @s ct_paused matches 1 unle
 scoreboard players add #clock dc_ctx 1
 execute if score #clock dc_ctx matches 10.. as @e[type=minecraft:marker,tag=dc.controller] unless score @s ct_paused matches 1 unless entity @s[tag=ct.paused_return] at @s run function decrypto:system/maintenance
 execute if score #clock dc_ctx matches 10.. run scoreboard players set #clock dc_ctx 0
+tag @a remove dc.notice_opened
+tag @a remove dc.prompt_opened
 # 加密对话框工具按实际丢出者识别，不占用拦截/解密染料。
 execute as @e[type=minecraft:item] unless score @s ct_paused matches 1 unless entity @s[tag=ct.paused_return] at @s if items entity @s contents minecraft:purple_dye[minecraft:custom_data~{decrypto:{tool:'prompt'}}] run function decrypto:prompt/drop
 # 丢弃统计可能在重载或物品规则变化后漏报；附近存在掉落物时主动扫描兜底。
@@ -24,7 +26,6 @@ execute as @e[type=minecraft:marker,tag=dc.controller] unless score @s ct_paused
 execute as @a[tag=dc.player,scores={dc_action=1..}] unless score @s ct_paused matches 1 unless entity @s[tag=ct.paused_return] run function decrypto:action/handle
 # 先处理本 tick 已收到的提交，再推进各桌的共用计时器。
 execute as @e[type=minecraft:marker,tag=dc.controller,scores={dc_timer=1..}] unless score @s ct_paused matches 1 unless entity @s[tag=ct.paused_return] at @s run function decrypto:timer/tick
-execute as @e[type=minecraft:item,tag=!ct.paused_return] if items entity @s contents minecraft:purple_dye[minecraft:custom_data~{decrypto:{tool:'timeout'}}] run function decrypto:timer/drop_notice
 
 # 只有内容超过两行时计时，每5秒刷新显示页。
 execute as @e[type=minecraft:marker,tag=dc.controller,scores={dc_state=1..8,dc_pages=2..}] unless score @s ct_paused matches 1 unless entity @s[tag=ct.paused_return] at @s run function decrypto:title/page_tick

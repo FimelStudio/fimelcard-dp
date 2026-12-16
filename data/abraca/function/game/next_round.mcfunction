@@ -35,5 +35,6 @@ tag @a[tag=ab.first_turn] remove ab.first_turn
 
 function abraca:deck/create
 function abraca:deck/create_secret
-tellraw @a[tag=ab.player] [{text:'[出包魔法师] ',color:'dark_purple'},{text:'第 ',color:'yellow'},{score:{name:'@s',objective:'ab_round'},color:'gold'},{text:' 局开始；塔层继续累计，率先达到目标分数者获胜。',color:'yellow'}]
+# 原中文：["[出包魔法师] ","第 "," 局开始；塔层继续累计，率先达到目标分数者获胜。"]
+tellraw @a[tag=ab.player] [{"translate":"fimel_card.game.04.abraca.game.next_round.text_001","fallback":"[出包魔法师] ",color:'dark_purple'},{"translate":"fimel_card.game.04.abraca.game.next_round.text_002","fallback":"第 ",color:'yellow'},{score:{name:'@s',objective:'ab_round'},color:'gold'},{"translate":"fimel_card.game.04.abraca.game.next_round.text_003","fallback":" 局开始；塔层继续累计，率先达到目标分数者获胜。",color:'yellow'}]
 function abraca:deal/start

@@ -1,1 +1,2 @@
-$tellraw @a[tag=xq.audience] [{text:"[中国象棋] ",color:"gold"},{text:"$(side) $(piece) $(from) → $(to)$(extra)",color:"red"}]
+# 原中文：["[中国象棋] ","$(side) $(piece) $(from) → $(to)$(extra)"]
+$tellraw @a[tag=xq.audience] [{"translate":"fimel_card.game.13.xiangqi.game.announce_text.text_001","fallback":"[中国象棋] ",color:"gold"},{"translate":"fimel_card.game.13.xiangqi.game.announce_text.text_002","fallback":"%1$s %2$s %3$s → %4$s%5$s","with":[{"translate":"$(side)","fallback":"$(side)"},{"translate":"$(piece)","fallback":"$(piece)"},{"translate":"$(from)","fallback":"$(from)"},{"translate":"$(to)","fallback":"$(to)"},{"translate":"$(extra)","fallback":"$(extra)"}],color:"red"}]

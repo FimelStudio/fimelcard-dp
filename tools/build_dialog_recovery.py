@@ -1,4 +1,5 @@
 """情书／UNO常驻Dialog恢复入口，以及花火既有奖励染料的回收与补扫。"""
+from i18n import read_text as i18n_read_text
 from pathlib import Path
 
 PACK = Path(__file__).resolve().parents[1]
@@ -81,14 +82,14 @@ execute unless score #reopen_active {prefix}_ctx matches 1 run return 0
 execute store result storage {game}:reopen table int 1 run scoreboard players get @s {prefix}_table
 function {game}:input/place_reopen with storage {game}:reopen
 ''')
-        # 直接give；按桌号检查已有恢复染料，不固定或覆盖任何背包格。
+        # 恢复入口固定第9格；迁移旧恢复物，不占用手牌格，也不覆盖普通物品。
         tool = 'tool:1b,' if game == 'love_letter' else ''
         item = f'minecraft:purple_dye[minecraft:item_name={{text:"恢复对话框 · 按Q使用",color:"light_purple",italic:false}},minecraft:custom_data={{{game}:{{{tool}reopen:1b,action:9,table:$(table)}}}},minecraft:max_stack_size=1]'
         put('input/place_reopen', f'''
-$execute store result score #reopen_have {prefix}_ctx run clear @s minecraft:purple_dye[minecraft:custom_data~{{{game}:{{reopen:1b,table:$(table)}}}}] 0
-execute if score #reopen_have {prefix}_ctx matches 1.. run return 0
-clear @s minecraft:purple_dye[minecraft:custom_data~{{{tag}}}]
-$give @s {item}
+$execute if items entity @s hotbar.8 minecraft:purple_dye[minecraft:custom_data~{{{game}:{{reopen:1b,table:$(table)}}}}] run return 0
+$clear @s minecraft:purple_dye[minecraft:custom_data~{{{game}:{{reopen:1b,table:$(table)}}}}]
+execute if items entity @s hotbar.8 * run return 0
+$item replace entity @s hotbar.8 with {item}
 ''')
         if game == 'love_letter':
             put('input/reopen', '''
@@ -103,7 +104,7 @@ function love_letter:ui/open
         for name in ['input/give', 'input/tick', 'input/drop', 'input/check_drop', 'player/clear_state', 'targeting/cancel_item']:
             path = root / (name + '.mcfunction')
             if path.exists():
-                write_guarded(path, normalize_recovery(game, name, path.read_text(encoding='utf-8')), encoding='utf-8')
+                write_guarded(path, normalize_recovery(game, name, i18n_read_text(path, encoding='utf-8')), encoding='utf-8')
 
 
 def build_hanabi():
@@ -119,7 +120,7 @@ kill @s
 ''', encoding='utf-8')
     for name in ('tick', 'input/reopen_reward'):
         path = root / (name + '.mcfunction')
-        write_guarded(path, normalize_recovery('hanabi', name, path.read_text(encoding='utf-8')), encoding='utf-8')
+        write_guarded(path, normalize_recovery('hanabi', name, i18n_read_text(path, encoding='utf-8')), encoding='utf-8')
 
 
 if __name__ == '__main__':

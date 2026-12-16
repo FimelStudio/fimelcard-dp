@@ -68,7 +68,8 @@ if __name__ == '__main__':
                 s = path.read_text(encoding='utf-8')
                 assert normalize_recovery(game, name, s) == s, (game, name, 'regeneration is not idempotent')
         s = (root / 'input/place_reopen.mcfunction').read_text(encoding='utf-8')
-        assert '$give @s minecraft:purple_dye' in s and 'item replace' not in s and 'hotbar.' not in s and 'minecraft:item_model' not in s
+        assert '$item replace entity @s hotbar.8 with minecraft:purple_dye' in s and '$give @s' not in s and 'minecraft:item_model' not in s
+        assert 'execute if items entity @s hotbar.8 * run return 0' in s
     base.Fixtures = Fixtures
     base.write_test_pack = write_test_pack
     sys.exit(base.main())

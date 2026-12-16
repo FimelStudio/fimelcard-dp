@@ -15,5 +15,6 @@ execute as @e[tag=ll.current,limit=1] at @s run function love_letter:engine/play
 scoreboard players set @e[tag=ll.current,limit=1] ll_exact 0
 execute if score #ok ll_ctx matches 1 run return run function love_letter:targeting/cancel
 scoreboard players set @s ll_hintwait 40
-title @s actionbar {text:"此目标不可选：已出局、受侍女保护，或此牌不能对自己使用。",color:"yellow"}
+# 原中文：["此目标不可选：已出局、受侍女保护，或此牌不能对自己使用。"]
+title @s actionbar {"translate":"fimel_card.game.17.love_letter.targeting.confirm.text_001","fallback":"此目标不可选：已出局、受侍女保护，或此牌不能对自己使用。",color:"yellow"}
 function love_letter:input/give

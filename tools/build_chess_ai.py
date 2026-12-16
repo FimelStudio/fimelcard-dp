@@ -4,6 +4,7 @@ No search writes the real board, clocks, rights or history. Each tick reconstruc
 the engine cache from this controller's markers. Hard searches the four best
 heuristic candidates and every legal reply (a bounded two-ply beam search).
 """
+from i18n import read_text as i18n_read_text
 from build_table_pause_guards import write_guarded
 from pathlib import Path
 from textwrap import dedent
@@ -210,7 +211,7 @@ def build(root):
         function chess:ai/build_queue
     ''')
     # 原函数最后一行会写回真实易位权；搜索只复用此前的缓存计算。
-    rights = (root/'engine/update_rights.mcfunction').read_text(encoding='utf-8').splitlines()
+    rights = i18n_read_text(root/'engine/update_rights.mcfunction', encoding='utf-8').splitlines()
     put('rights', '\n'.join(line for line in rights if not line.startswith('scoreboard players operation @s ')))
     put('apply_root', '''
         execute store result score #from ch_ctx run data get entity @s data.chess.ai.current.f

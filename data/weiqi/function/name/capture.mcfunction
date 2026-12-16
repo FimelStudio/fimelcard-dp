@@ -1,5 +1,6 @@
 # loot的set_name在玩家上下文提前解析姓名，Dialog不读取未解析的selector。
-data modify storage weiqi:runtime name.value set value {text:"未知玩家"}
+# 原中文：["未知玩家"]
+data modify storage weiqi:runtime name.value set value {"translate":"fimel_card.game.20.weiqi.name.capture.text_001","fallback":"未知玩家"}
 kill @e[type=minecraft:item_display,tag=go.name_resolver,distance=..1,limit=1]
 summon minecraft:item_display ~ ~ ~ {Tags:["go.name_resolver"],view_range:0f,item:{id:"minecraft:paper"}}
 loot replace entity @e[type=minecraft:item_display,tag=go.name_resolver,distance=..1,sort=nearest,limit=1] contents loot weiqi:player_name

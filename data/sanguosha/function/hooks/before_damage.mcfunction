@@ -1,0 +1,3 @@
+execute if data entity @e[type=minecraft:marker,tag=sgs.target,limit=1] data.sgs.hero.skills[{key:"tianxiang"}] if data entity @e[type=minecraft:marker,tag=sgs.target,limit=1] data.sgs.hand[{suit:0}] run function sanguosha:ext/offer_tianxiang
+execute if data entity @e[type=minecraft:marker,tag=sgs.target,limit=1] data.sgs.hero.skills[{key:"tianxiang"}] unless data entity @e[type=minecraft:marker,tag=sgs.target,limit=1] data.sgs.hand[{suit:0}] if data entity @e[type=minecraft:marker,tag=sgs.target,limit=1] data.sgs.hand[{suit:1}] run function sanguosha:ext/offer_tianxiang
+function sanguosha:ext/base_before_damage with storage sanguosha:runtime frame

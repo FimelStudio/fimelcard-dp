@@ -1,5 +1,6 @@
 """从游戏数据源导出发布版新手图鉴；不读取玩家世界。"""
 from __future__ import annotations
+from i18n import read_text as i18n_read_text
 
 import argparse
 import json
@@ -15,7 +16,7 @@ def cost_text(cost: list[int]) -> str:
 
 
 def splendor() -> str:
-    data = json.loads((ROOT/'tools/splendor_cards.json').read_text(encoding='utf-8'))
+    data = json.loads(i18n_read_text(ROOT/'tools/splendor_cards.json', encoding='utf-8'))
     out = ['# 璀璨宝石完整卡牌图鉴', '',
            '本表与 Fimel Card v1.1 的实际牌库一致。发展卡费用按“钻石、蓝宝石、祖母绿、红宝石、缟玛瑙”记录；黄金不印在费用上，只在支付时充当任意颜色。', '',
            '> 📷 **截图位：发展卡牌面标注图**  ',
@@ -48,7 +49,7 @@ def splendor() -> str:
 
 
 def magical_athlete() -> str:
-    roles = json.loads((ROOT/'tools/magical_athlete_characters.json').read_text(encoding='utf-8'))
+    roles = json.loads(i18n_read_text(ROOT/'tools/magical_athlete_characters.json', encoding='utf-8'))
     out = ['# 胡闹运动会完整角色图鉴', '',
            '本表列出 Fimel Card v1.1 的全部 36 名选手。能力中的“主要移动”指自己回合投骰后进行的那次移动；技能、赛道或其他角色造成的额外移动不是主要移动。', '',
            '> 📷 **截图位：36 名立体棋子合照**  ',

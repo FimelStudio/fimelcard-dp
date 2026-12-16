@@ -9,4 +9,5 @@ execute if score #code ca_ctx matches 29 run return run function catan:direct/su
 execute if score @s ca_confirm = #code ca_ctx if score @s ca_cepoch = @e[tag=ca.current,limit=1] ca_epoch run return run function catan:direct/submit
 scoreboard players operation @s ca_confirm = #code ca_ctx
 scoreboard players operation @s ca_cepoch = @e[tag=ca.current,limit=1] ca_epoch
-function catan:hud/notice {"text":{"text":"再次按Q确认；取消选项可撤销。","color":"aqua"}}
+# 原中文：["再次按Q确认；取消选项可撤销。"]
+function catan:hud/notice {"text":{"translate":"fimel_card.game.21.catan.direct.confirm.text_001","fallback":"再次按%1$s确认；取消选项可撤销。","with":[{"keybind":"key.drop"}],"color":"aqua"}}

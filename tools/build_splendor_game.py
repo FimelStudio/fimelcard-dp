@@ -1,4 +1,6 @@
 """璀璨宝石22：牌桌生命周期、玩家入口和规则结果到表现的桥接。"""
+from i18n import read_text as i18n_read_text
+from i18n import write_text as i18n_write_text, write_bytes as i18n_write_bytes
 from pathlib import Path
 import importlib.util
 import json
@@ -140,11 +142,11 @@ function splendor:player/store with storage splendor:runtime
 $data modify entity @e[tag=sp.current,limit=1] data.splendor.p$(side).name set from storage splendor:runtime name.value
 $data modify entity @e[tag=sp.current,limit=1] data.splendor.p$(side).seat set value $(seat)
 ''')
-    source = (PACK / 'data/weiqi/function/name/capture.mcfunction').read_text(encoding='utf-8')
+    source = i18n_read_text(PACK / 'data/weiqi/function/name/capture.mcfunction', encoding='utf-8')
     put('name/capture', source.replace('weiqi:', 'splendor:').replace('go.name_resolver', 'sp.name_resolver'))
     loot = PACK / 'data/splendor/loot_table/player_name.json'
     loot.parent.mkdir(parents=True, exist_ok=True)
-    loot.write_text((PACK / 'data/weiqi/loot_table/player_name.json').read_text(encoding='utf-8'), encoding='utf-8')
+    i18n_write_text(loot, i18n_read_text(PACK / 'data/weiqi/loot_table/player_name.json', encoding='utf-8'), encoding='utf-8')
     put('game/sync', [f'execute store result score @s sp_{score} run data get entity @s data.splendor.{field}' for score, field in [('state','phase'),('epoch','epoch'),('turn','turn')]])
     put('game/action', '''
 execute if score @s ct_paused matches 1 run return 0

@@ -2,7 +2,7 @@
 """胡闹运动会：文本选项即时设置，绑定座位、桌号、布局和一次性窗口。"""
 import json
 from build_magical_athlete_game import put
-from table_chair_settings import SKIN_ROW, CHAIR_ROW
+from table_chair_settings import APPEARANCE_ROW
 
 FIELDS = [(1, 'draft', '角色分队', [(0, '轮流选角'), (1, '随机分队')]),
           (2, 'track', '比赛跑道', [(0, '普通／狂野交替'), (1, '全部普通'), (2, '全部狂野')]),
@@ -58,7 +58,7 @@ $execute if score #set_current ma_ctx matches $(value) run data modify storage m
 $data modify storage magical_athlete:settings $(key)_row.extra append from storage magical_athlete:settings option
 ''')
     put('settings/command','$data modify storage magical_athlete:settings option.click_event set value {action:"run_command",command:"trigger ma_settings set $(code)"}')
-    dialog={'type':'minecraft:notice','title':{'text':'胡闹运动会 · 游戏设置','color':'gold'},'body':[json.loads(SKIN_ROW),json.loads(CHAIR_ROW)]+[{'type':'minecraft:plain_message','width':440,'contents':'__'+key+'__'} for _,key,_,_ in FIELDS]+[{'type':'minecraft:plain_message','width':440,'contents':{'text':'2～6人 · 四场积分赛 · 两人时每队每场派出两位选手。','color':'gray'}}],'action':{'label':{'text':'完成'},'width':140,'action':{'type':'minecraft:run_command','command':'trigger ma_settings set $(close)'}},'pause':False,'can_close_with_escape':True,'after_action':'none'}
+    dialog={'type':'minecraft:notice','title':{'text':'胡闹运动会 · 游戏设置','color':'gold'},'body':[json.loads(APPEARANCE_ROW)]+[{'type':'minecraft:plain_message','width':440,'contents':'__'+key+'__'} for _,key,_,_ in FIELDS]+[{'type':'minecraft:plain_message','width':440,'contents':{'text':'2～6人 · 四场积分赛 · 两人时每队每场派出两位选手。','color':'gray'}}],'action':{'label':{'text':'完成'},'width':140,'action':{'type':'minecraft:run_command','command':'trigger ma_settings set $(close)'}},'pause':False,'can_close_with_escape':True,'after_action':'none'}
     payload=json.dumps(dialog,ensure_ascii=False,separators=(',',':'))
     for _,key,_,_ in FIELDS:payload=payload.replace('"__'+key+'__"','$('+key+'_row)')
     put('settings/root_show','$dialog show @a[tag=ct.settings_actor,tag=ct.player,limit=1] '+payload)

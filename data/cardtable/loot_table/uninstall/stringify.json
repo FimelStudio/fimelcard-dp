@@ -7,13 +7,13 @@
           "type": "minecraft:item",
           "name": "minecraft:paper",
           "modifier": {
+            "type": "minecraft:set_name",
             "entity": "this",
             "name": {
               "nbt": "scan.component",
               "storage": "cardtable:uninstall",
               "interpret": true
-            },
-            "type": "minecraft:set_name"
+            }
           }
         }
       ]

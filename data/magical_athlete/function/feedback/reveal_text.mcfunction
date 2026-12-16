@@ -1,1 +1,2 @@
-$tellraw @a[tag=ma.audience] [{"text":"[胡闹运动会] ","color":"gold"},{"nbt":"data.magical_athlete.p$(actor).name","entity":"@s","interpret":true},{"text":" 派出 $(name)：$(ability)","color":"aqua"}]
+# 原中文：["[胡闹运动会] "," 派出 $(name)：$(ability)"]
+$tellraw @a[tag=ma.audience] [{"translate":"fimel_card.game.23.magical_athlete.feedback.reveal_text.text_002","fallback":"[胡闹运动会] ","color":"gold"},{"nbt":"data.magical_athlete.p$(actor).name","entity":"@s","interpret":true},{"translate":"fimel_card.game.23.magical_athlete.feedback.reveal_text.text_001","fallback":" 派出 %1$s：%2$s","with":[{"translate":"$(name)","fallback":"$(name)"},{"translate":"$(ability)","fallback":"$(ability)"}],"color":"aqua"}]

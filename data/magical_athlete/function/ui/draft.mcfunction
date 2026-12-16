@@ -4,8 +4,10 @@ execute if entity @s[type=minecraft:item,tag=ct.paused_return] run return 0
 execute on origin if score @s ct_paused matches 1 run return 0
 # table-pause: end
 execute unless score @s ma_side = @e[tag=ma.current,limit=1] ma_turn run return 0
-data modify storage magical_athlete:ui title set value "胡闹运动会 · 选择队员"
-data modify storage magical_athlete:ui detail.extra append value {text:"点击选手加入自己的队伍。\n\n",color:"yellow"}
+# 原中文：["胡闹运动会 · 选择队员"]
+data modify storage magical_athlete:ui title set value "fimel_card.game.23.magical_athlete.ui.draft.value_001"
+# 原中文：["点击选手加入自己的队伍。\n\n"]
+data modify storage magical_athlete:ui detail.extra append value {"translate":"fimel_card.game.23.magical_athlete.ui.draft.text_001","fallback":"点击选手加入自己的队伍。\n\n",color:"yellow"}
 execute if data entity @e[tag=ma.current,limit=1] data.magical_athlete{pool:[0]} run function magical_athlete:ui/character {id:0,code:100}
 execute if data entity @e[tag=ma.current,limit=1] data.magical_athlete{pool:[1]} run function magical_athlete:ui/character {id:1,code:101}
 execute if data entity @e[tag=ma.current,limit=1] data.magical_athlete{pool:[2]} run function magical_athlete:ui/character {id:2,code:102}

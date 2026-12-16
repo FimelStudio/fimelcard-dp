@@ -17,7 +17,8 @@ scoreboard players set @s wq_gain 0
 scoreboard players set @s wq_index 0
 scoreboard players set @s wq_state 1
 function wenfei:round/new_epoch
-tellraw @a[tag=wq.audience] [{text:"[问非所答] 第 ",color:"gold"},{score:{name:"@s",objective:"wq_round"}},{text:" / "},{score:{name:"@s",objective:"wq_total"}},{text:" 轮，猜题者："},{selector:"@a[tag=wq.audience,scores={wq_guess=1},limit=1]"}]
+# 原中文：["[问非所答] 第 "," 轮，猜题者："]
+tellraw @a[tag=wq.audience] [{"translate":"fimel_card.game.08.wenfei.round.begin.text_001","fallback":"[问非所答] 第 ",color:"gold"},{score:{name:"@s",objective:"wq_round"}},{text:" / "},{score:{name:"@s",objective:"wq_total"}},{"translate":"fimel_card.game.08.wenfei.round.begin.text_002","fallback":" 轮，猜题者："},{selector:"@a[tag=wq.audience,scores={wq_guess=1},limit=1]"}]
 function wenfei:log {text:"新回合：等待猜题者选择类别"}
 function wenfei:hud/update
 function wenfei:ui/open_all

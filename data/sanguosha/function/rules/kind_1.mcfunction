@@ -1,0 +1,1 @@
+function sanguosha:rules/attack

@@ -25,6 +25,7 @@
     "catan:load",
     "splendor:load",
     "magical_athlete:load",
+    "sanguosha:load",
     "cardtable:system/loaded"
   ]
 }

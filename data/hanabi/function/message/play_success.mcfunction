@@ -1,1 +1,2 @@
-$tellraw @a[tag=hb.audience] [{text:"[花火] ",color:"light_purple"},{selector:"@a[tag=hb.action_actor,limit=1]",color:"yellow"},{text:" 成功打出了 ",color:"green"},{text:"$(name)",color:"white"},{text:"！",color:"green"}]
+# 原中文：["[花火] "," 成功打出了 ","$(name)"]
+$tellraw @a[tag=hb.audience] [{"translate":"fimel_card.game.03.hanabi.message.play_success.text_002","fallback":"[花火] ",color:"light_purple"},{selector:"@a[tag=hb.action_actor,limit=1]",color:"yellow"},{"translate":"fimel_card.game.03.hanabi.message.play_success.text_001","fallback":" 成功打出了 ",color:"green"},{"translate":"fimel_card.game.03.hanabi.message.play_success.text_003","fallback":"%1$s","with":[$(name)],color:"white"},{text:"！",color:"green"}]

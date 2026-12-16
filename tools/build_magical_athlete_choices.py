@@ -1,4 +1,5 @@
 """技能物品使用真实棋子；天才 1～6 直接并排，无翻页。"""
+from i18n import read_text as i18n_read_text
 from build_magical_athlete_game import ROOT,put
 
 
@@ -51,7 +52,7 @@ def build():
     # displays now explicitly use token/; hand/ keeps the hidden-lineup wrapper.
     for name in ('direct/pool_init','visual/racer_init'):
         path=ROOT/(name+'.mcfunction')
-        put(name,path.read_text(encoding='utf-8').replace('card:magical_athlete/racer/','card:magical_athlete/token/'))
+        put(name,i18n_read_text(path, encoding='utf-8').replace('card:magical_athlete/racer/','card:magical_athlete/token/'))
 
 
 if __name__=='__main__':

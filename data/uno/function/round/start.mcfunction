@@ -20,5 +20,6 @@ execute as @e[tag=un.audience] run scoreboard players set @s un_pick -1
 scoreboard players operation @s un_turn = @e[tag=un.audience,sort=random,limit=1] un_seat
 function uno:deck/create
 function uno:system/advance
-tellraw @a[tag=un.audience] [{text:'[UNO] 第 ',color:'gold'},{score:{name:'@s',objective:'un_round'}},{text:' 局：每人七张牌。'}]
+# 原中文：["[UNO] 第 "," 局：每人七张牌。"]
+tellraw @a[tag=un.audience] [{"translate":"fimel_card.game.11.uno.round.start.text_001","fallback":"[UNO] 第 ",color:'gold'},{score:{name:'@s',objective:'un_round'}},{"translate":"fimel_card.game.11.uno.round.start.text_002","fallback":" 局：每人七张牌。"}]
 function uno:log {text:"开始新小局及公共逐张发牌动画"}

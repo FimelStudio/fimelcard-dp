@@ -1,4 +1,5 @@
-$execute if entity @a[tag=lh.player,scores={lh_id=$(table),lh_in_showdown=1,lh_place=$(place)}] run data modify storage liars_holdem:showdown line append value {text:"\n第$(place)名：",color:"white"}
+# 原中文：["\n第$(place)名："]
+$execute if entity @a[tag=lh.player,scores={lh_id=$(table),lh_in_showdown=1,lh_place=$(place)}] run data modify storage liars_holdem:showdown line append value {"translate":"fimel_card.game.02.liars_holdem.showdown.append_place.text_001","fallback":"\n第%1$s名：","with":[{"translate":"$(place)","fallback":"$(place)"}],color:"white"}
 $execute if entity @a[tag=lh.player,scores={lh_id=$(table),lh_in_showdown=1,lh_place=$(place),lh_seat=1}] run data modify storage liars_holdem:showdown line append value {selector:"@a[tag=lh.player,scores={lh_id=$(table),lh_seat=1}]",color:"yellow"}
 $execute if entity @a[tag=lh.player,scores={lh_id=$(table),lh_in_showdown=1,lh_place=$(place),lh_seat=1}] run data modify storage liars_holdem:showdown line append value {text:"　"}
 $execute if entity @a[tag=lh.player,scores={lh_id=$(table),lh_in_showdown=1,lh_place=$(place),lh_seat=2}] run data modify storage liars_holdem:showdown line append value {selector:"@a[tag=lh.player,scores={lh_id=$(table),lh_seat=2}]",color:"yellow"}

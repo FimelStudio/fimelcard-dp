@@ -18,3 +18,4 @@ execute if score @s ct_game matches 20 if score @s go_state matches 4 run return
 execute if score @s ct_game matches 21 if score @s ca_state matches 11 run return run function cardtable:session/finish
 execute if score @s ct_game matches 22 if score @s sp_state matches 4 run return run function cardtable:session/finish
 execute if score @s ct_game matches 23 if score @s ma_state matches 5 run return run function cardtable:session/finish
+execute if score @s ct_game matches 24 if score @s sgs_state matches 3 run return run function cardtable:session/finish

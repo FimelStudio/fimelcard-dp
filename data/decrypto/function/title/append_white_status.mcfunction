@@ -1,6 +1,7 @@
 data modify storage fimel_title:io font set value "minecraft:default_mod"
 data modify storage fimel_title:io neg_font set value "minecraft:default_neg"
-data modify storage fimel_title:io text set value [{text:'    ',bold:false},{text:'己方：',bold:false,color:'aqua'}]
+# 原中文：["己方："]
+data modify storage fimel_title:io text set value [{text:'    ',bold:false},{"translate":"fimel_card.game.06.decrypto.title.append_white_status.text_001","fallback":"己方：",bold:false,color:'aqua'}]
 data modify storage fimel_title:io text append from storage decrypto:hud white.extra[0]
 data modify storage fimel_title:io text append from storage decrypto:hud white.extra[1]
 data modify storage fimel_title:io text append from storage decrypto:hud white.extra[2]

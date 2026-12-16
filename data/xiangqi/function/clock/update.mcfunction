@@ -1,23 +1,37 @@
 function xiangqi:system/context
-data modify storage xiangqi:runtime clock.rlabel set value "红"
-data modify storage xiangqi:runtime clock.blabel set value "黑"
+# 原中文：["红"]
+data modify storage xiangqi:runtime clock.rlabel set value "fimel_card.game.13.xiangqi.clock.update.value_001"
+# 原中文：["黑"]
+data modify storage xiangqi:runtime clock.blabel set value "fimel_card.game.13.xiangqi.clock.update.value_002"
 data modify storage xiangqi:runtime clock.rcolor set value "red"
 data modify storage xiangqi:runtime clock.bcolor set value "gray"
 execute if score @s xq_turn matches 1 run data modify storage xiangqi:runtime clock.rcolor set value "green"
 execute if score @s xq_turn matches -1 run data modify storage xiangqi:runtime clock.bcolor set value "green"
-data modify storage xiangqi:runtime clock.status set value "红方行棋"
-execute if score @s xq_turn matches -1 run data modify storage xiangqi:runtime clock.status set value "黑方行棋"
-execute if score @s xq_state matches 2 run data modify storage xiangqi:runtime clock.status set value "走子中"
+# 原中文：["红方行棋"]
+data modify storage xiangqi:runtime clock.status set value "fimel_card.game.13.xiangqi.clock.update.value_003"
+# 原中文：["黑方行棋"]
+execute if score @s xq_turn matches -1 run data modify storage xiangqi:runtime clock.status set value "fimel_card.game.13.xiangqi.clock.update.value_004"
+# 原中文：["走子中"]
+execute if score @s xq_state matches 2 run data modify storage xiangqi:runtime clock.status set value "fimel_card.game.13.xiangqi.clock.update.value_005"
 execute if score @s xq_state matches 4 run data modify storage xiangqi:runtime clock.status set from entity @s data.xiangqi.result
-execute if score @s xq_bot matches 1 if score @s xq_level matches 1 run data modify storage xiangqi:runtime clock.rlabel set value "红·简单人机"
-execute if score @s xq_bot matches -1 if score @s xq_level matches 1 run data modify storage xiangqi:runtime clock.blabel set value "黑·简单人机"
-execute unless score @s xq_bot matches 0 if score @s xq_level matches 1 if score @s xq_state matches 1 if score @s xq_turn = @s xq_bot run data modify storage xiangqi:runtime clock.status set value "简单人机思考中"
-execute if score @s xq_bot matches 1 if score @s xq_level matches 2 run data modify storage xiangqi:runtime clock.rlabel set value "红·普通人机"
-execute if score @s xq_bot matches -1 if score @s xq_level matches 2 run data modify storage xiangqi:runtime clock.blabel set value "黑·普通人机"
-execute unless score @s xq_bot matches 0 if score @s xq_level matches 2 if score @s xq_state matches 1 if score @s xq_turn = @s xq_bot run data modify storage xiangqi:runtime clock.status set value "普通人机思考中"
-execute if score @s xq_bot matches 1 if score @s xq_level matches 3 run data modify storage xiangqi:runtime clock.rlabel set value "红·困难人机"
-execute if score @s xq_bot matches -1 if score @s xq_level matches 3 run data modify storage xiangqi:runtime clock.blabel set value "黑·困难人机"
-execute unless score @s xq_bot matches 0 if score @s xq_level matches 3 if score @s xq_state matches 1 if score @s xq_turn = @s xq_bot run data modify storage xiangqi:runtime clock.status set value "困难人机思考中"
+# 原中文：["红·简单人机"]
+execute if score @s xq_bot matches 1 if score @s xq_level matches 1 run data modify storage xiangqi:runtime clock.rlabel set value "fimel_card.game.13.xiangqi.clock.update.value_006"
+# 原中文：["黑·简单人机"]
+execute if score @s xq_bot matches -1 if score @s xq_level matches 1 run data modify storage xiangqi:runtime clock.blabel set value "fimel_card.game.13.xiangqi.clock.update.value_007"
+# 原中文：["简单人机思考中"]
+execute unless score @s xq_bot matches 0 if score @s xq_level matches 1 if score @s xq_state matches 1 if score @s xq_turn = @s xq_bot run data modify storage xiangqi:runtime clock.status set value "fimel_card.game.13.xiangqi.clock.update.value_008"
+# 原中文：["红·普通人机"]
+execute if score @s xq_bot matches 1 if score @s xq_level matches 2 run data modify storage xiangqi:runtime clock.rlabel set value "fimel_card.game.13.xiangqi.clock.update.value_009"
+# 原中文：["黑·普通人机"]
+execute if score @s xq_bot matches -1 if score @s xq_level matches 2 run data modify storage xiangqi:runtime clock.blabel set value "fimel_card.game.13.xiangqi.clock.update.value_010"
+# 原中文：["普通人机思考中"]
+execute unless score @s xq_bot matches 0 if score @s xq_level matches 2 if score @s xq_state matches 1 if score @s xq_turn = @s xq_bot run data modify storage xiangqi:runtime clock.status set value "fimel_card.game.13.xiangqi.clock.update.value_011"
+# 原中文：["红·困难人机"]
+execute if score @s xq_bot matches 1 if score @s xq_level matches 3 run data modify storage xiangqi:runtime clock.rlabel set value "fimel_card.game.13.xiangqi.clock.update.value_012"
+# 原中文：["黑·困难人机"]
+execute if score @s xq_bot matches -1 if score @s xq_level matches 3 run data modify storage xiangqi:runtime clock.blabel set value "fimel_card.game.13.xiangqi.clock.update.value_013"
+# 原中文：["困难人机思考中"]
+execute unless score @s xq_bot matches 0 if score @s xq_level matches 3 if score @s xq_state matches 1 if score @s xq_turn = @s xq_bot run data modify storage xiangqi:runtime clock.status set value "fimel_card.game.13.xiangqi.clock.update.value_014"
 scoreboard players operation #seconds xq_ctx = @s xq_rtime
 scoreboard players add #seconds xq_ctx 19
 scoreboard players operation #seconds xq_ctx /= #twenty xq_ctx

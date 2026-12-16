@@ -1,0 +1,9 @@
+{
+  "card_pairs": 616,
+  "minimum_swept_clearance": 0.02412,
+  "sets": 8,
+  "faces": 16,
+  "backs": 8,
+  "gui_routes": 48,
+  "packs": 2
+}

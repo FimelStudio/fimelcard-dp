@@ -10,5 +10,7 @@ execute if score #my_margin dd_ctx matches -6..0 if score @s dd_prediction match
 execute if score #my_margin dd_ctx matches -12..-7 if score @s dd_prediction matches 6 run scoreboard players set #correct_prediction dd_ctx 1
 execute if score #my_margin dd_ctx matches -17..-13 if score @s dd_prediction matches 7 run scoreboard players set #correct_prediction dd_ctx 1
 execute if score #my_margin dd_ctx matches ..-18 if score @s dd_prediction matches 8 run scoreboard players set #correct_prediction dd_ctx 1
-execute if score #correct_prediction dd_ctx matches 1 run tellraw @s {text:"你的比分预测正确。",color:"green"}
-execute unless score #correct_prediction dd_ctx matches 1 run tellraw @s {text:"你的比分预测不正确。",color:"yellow"}
+# 原中文：["你的比分预测正确。"]
+execute if score #correct_prediction dd_ctx matches 1 run tellraw @s {"translate":"fimel_card.game.10.doudizhu.predict.feedback.text_001","fallback":"你的比分预测正确。",color:"green"}
+# 原中文：["你的比分预测不正确。"]
+execute unless score #correct_prediction dd_ctx matches 1 run tellraw @s {"translate":"fimel_card.game.10.doudizhu.predict.feedback.text_002","fallback":"你的比分预测不正确。",color:"yellow"}

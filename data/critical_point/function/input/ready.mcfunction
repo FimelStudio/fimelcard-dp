@@ -11,6 +11,7 @@ tag @e[tag=cp.current] remove cp.current
 execute as @e[type=minecraft:marker,tag=cp.controller,scores={cp_state=2}] if score @s cp_id = #ctx cp_ctx run tag @s add cp.current
 execute unless entity @e[tag=cp.current,limit=1] run return 0
 scoreboard players set @s cp_ready 1
-tellraw @s [{text:'[临界点] ',color:'red'},{text:'已准备进入下一轮。',color:'green'}]
+# 原中文：["[临界点] ","已准备进入下一轮。"]
+tellraw @s [{"translate":"fimel_card.game.07.critical_point.input.ready.text_002","fallback":"[临界点] ",color:'red'},{"translate":"fimel_card.game.07.critical_point.input.ready.text_001","fallback":"已准备进入下一轮。",color:'green'}]
 execute as @e[tag=cp.current,limit=1] at @s run function critical_point:round/check_ready
 tag @e[tag=cp.current] remove cp.current

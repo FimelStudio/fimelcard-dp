@@ -1,6 +1,7 @@
 $scoreboard players set @s $(alive) 0
 $execute as @e[type=minecraft:marker,tag=lh.hand_card,scores={lh_seat=$(seat)}] if score @s lh_id = #ctx_id lh_ctx run kill @s
-execute as @a[tag=lh.player] if score @s lh_id = #ctx_id lh_ctx run tellraw @s [{text:'[赌命德州扑克] ',color:'red'},{text:'一名存活玩家离线，该座位已被淘汰。',color:'yellow'}]
+# 原中文：["[赌命德州扑克] ","一名存活玩家离线，该座位已被淘汰。"]
+execute as @a[tag=lh.player] if score @s lh_id = #ctx_id lh_ctx run tellraw @s [{"translate":"fimel_card.game.02.liars_holdem.system.offline_seat.text_002","fallback":"[赌命德州扑克] ",color:'red'},{"translate":"fimel_card.game.02.liars_holdem.system.offline_seat.text_001","fallback":"一名存活玩家离线，该座位已被淘汰。",color:'yellow'}]
 function cardtable:table/recount_players
 function liars_holdem:util/count_alive
 execute if score @s lh_alive_count matches ..1 run return run function liars_holdem:game/finish

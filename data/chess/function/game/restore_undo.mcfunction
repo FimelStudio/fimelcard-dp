@@ -155,5 +155,7 @@ scoreboard players add @s ch_epoch 1
 function chess:visual/refresh
 function chess:clock/update
 function chess:ui/refresh
-execute if score @s ch_bot matches 0 run tellraw @a[tag=ch.audience] {"text": "[国际象棋] 对手同意悔棋，已撤回最后一步，并恢复该步之前的局面与时钟。", "color": "yellow"}
-execute unless score @s ch_bot matches 0 run tellraw @a[tag=ch.audience] {"text": "[国际象棋] 人机同意悔棋，已恢复到你上次走子之前的局面与时钟。", "color": "yellow"}
+# 原中文：["[国际象棋] 对手同意悔棋，已撤回最后一步，并恢复该步之前的局面与时钟。"]
+execute if score @s ch_bot matches 0 run tellraw @a[tag=ch.audience] {"translate":"fimel_card.game.12.chess.game.restore_undo.text_001","fallback":"[国际象棋] 对手同意悔棋，已撤回最后一步，并恢复该步之前的局面与时钟。", "color": "yellow"}
+# 原中文：["[国际象棋] 人机同意悔棋，已恢复到你上次走子之前的局面与时钟。"]
+execute unless score @s ch_bot matches 0 run tellraw @a[tag=ch.audience] {"translate":"fimel_card.game.12.chess.game.restore_undo.text_002","fallback":"[国际象棋] 人机同意悔棋，已恢复到你上次走子之前的局面与时钟。", "color": "yellow"}

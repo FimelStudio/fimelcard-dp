@@ -1,3 +1,4 @@
+execute if score @s sgs_setnonce matches 1.. run function sanguosha:settings/clear_session
 execute if score @s ma_setnonce matches 1.. run function magical_athlete:settings/clear_session
 execute if score @s sp_setnonce matches 1.. run function splendor:settings/clear_session
 # BEGIN public session member departure
@@ -27,3 +28,5 @@ scoreboard players reset @s ct_id
 scoreboard players reset @s ct_seat
 scoreboard players reset @s ct_voted
 scoreboard players reset @s ct_online
+scoreboard players reset @s ct_pick_kind
+scoreboard players reset @s ct_pick_count
