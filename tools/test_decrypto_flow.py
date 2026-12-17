@@ -160,7 +160,7 @@ scoreboard players set @s ct_paused 0
     for name in ('flow.notice1','flow.notice2'):
         c+=drop('timeout',1,name,{'table':101,'round':2,'token':100})+call('timer/drop_notice','@e[tag='+name+',limit=1]')
     c+=s.score('#guess_open','ce',1,'flow_actual_duplicate_timeout_drops_open_once')+s.score('#notice_open','ce',0,'flow_actual_timeout_keeps_active_guess')
-    c+=drop('guess',1,'flow.guess_after_notice')+['tag @e[tag=flow.guess_after_notice] add dc.guess_drop']+call('input/use_guess',player(1))
+    c+=[f'tag {player(1)} remove dc.ui_opened']+drop('guess',1,'flow.guess_after_notice')+['tag @e[tag=flow.guess_after_notice] add dc.guess_drop']+call('input/use_guess',player(1))
     c+=s.score('#guess_open','ce',2,'flow_guess_dye_after_notice_is_usable')
     s.case('flow_actual_timeout_drops',c)
     # 三人无时限的旧流程在另一桌刷新临时storage后，仍按本桌提示记历史。
@@ -221,6 +221,9 @@ def prepare(target):
         path=root/(name+'.mcfunction')
         path.write_text(f'scoreboard players add {counter} ce 1\n'+path.read_text(encoding='utf8'),encoding='utf8')
     # The form/guess dialog builders run unmodified; only title delivery is suppressed.
+    # 本套旧状态机断言在换轮边界计数；七秒展示在独立presentation测试逐刻验证。
+    p=root/'review/begin.mcfunction'
+    p.write_text(p.read_text(encoding='utf8')+'execute unless entity @s[tag=flow.test_review_delay] run function decrypto:review/finish\n',encoding='utf8')
 
 
 if __name__=='__main__':

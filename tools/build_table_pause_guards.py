@@ -179,6 +179,8 @@ def write_guarded(path, text, *args, **kwargs):
             text = normalize_autopass(parts[pos + 1], name, text)
             from fix_guandan_actions import normalize_actions
             text = normalize_actions(parts[pos + 1], name, text)
+            from build_seated_public_cards import normalize_public
+            text = normalize_public(parts[pos + 1], name, text)
             if name.startswith('settings/'):
                 from table_chair_settings import normalize_settings_file
                 text = normalize_settings_file(path, text)

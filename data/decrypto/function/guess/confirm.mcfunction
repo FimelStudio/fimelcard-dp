@@ -1,3 +1,4 @@
+tag @s remove dc.ui_guess
 scoreboard players set #guess_invalid dc_ctx 0
 execute unless entity @s[scores={dc_g1=1..4,dc_g2=1..4,dc_g3=1..4}] run scoreboard players set #guess_invalid dc_ctx 1
 execute if score @s dc_g1 = @s dc_g2 run scoreboard players set #guess_invalid dc_ctx 1

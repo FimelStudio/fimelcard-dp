@@ -1,3 +1,7 @@
+function decrypto:prompt/reset_instructions
+function decrypto:table/clear
+scoreboard players set @s dc_review 0
+scoreboard players set @s dc_review_end 0
 data remove entity @s data.decrypto.legacy_books
 data remove entity @s data.decrypto.round
 execute if score @s dc_mode matches 4 run return run function decrypto:sync/begin

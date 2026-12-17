@@ -20,6 +20,7 @@ function doudizhu:bot/decomp_variant1
 function doudizhu:bot/decomp_variant2
 function doudizhu:bot/decomp_variant3
 scoreboard players operation #plan_pass dd_ctx = #decomp_best dd_ctx
+execute unless score #bot_team_last dd_ctx matches 1 if score #bot_type dd_ctx matches 1 run function doudizhu:bot/pass_flexibility
 # Losing initiative gets costlier as the holder approaches a finish or
 # repeatedly sheds the same format without either opponent intervening.
 execute unless score #bot_team_last dd_ctx matches 1 run function doudizhu:bot/pass_tempo
