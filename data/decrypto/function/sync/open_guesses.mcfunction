@@ -2,6 +2,7 @@ scoreboard players set @s dc_state 5
 function decrypto:player/audience
 execute unless data entity @s data.decrypto.sync.white.clues unless data entity @s data.decrypto.sync.black.clues run return run function decrypto:sync/resolve
 function decrypto:sync/load_clues
+function decrypto:table/show_telegrams
 # 原中文：["合作队提示："]
 execute if score @s dc_mode matches 3 run tellraw @a[tag=dc.audience] [{"translate":"fimel_card.game.06.decrypto.sync.open_guesses.text_001","fallback":"合作队提示：",color:"red"},{nbt:"data.decrypto.sync.white.clues[]",entity:"@s",interpret:true,separator:{text:" / "}}]
 # 原中文：["红队提示："]

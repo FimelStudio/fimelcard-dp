@@ -9,6 +9,7 @@ execute unless score #guess_phase dc_ctx matches 5..8 run return 0
 execute unless score #guess_phase dc_ctx = @s dc_gp run return 0
 execute unless score @e[type=minecraft:marker,tag=dc.guess_table,limit=1] dc_round = @s dc_gr run return 0
 scoreboard players operation #guess_command dc_ctx %= #guess_hundred dc_ctx
+execute if score #guess_command dc_ctx matches 91 run tag @s remove dc.ui_guess
 execute if score #guess_command dc_ctx matches 91 run return run dialog clear @s
 execute if score #guess_command dc_ctx matches 90 run return run function decrypto:guess/confirm
 execute if score #guess_command dc_ctx matches 11..14 run scoreboard players operation @s dc_g1 = #guess_command dc_ctx

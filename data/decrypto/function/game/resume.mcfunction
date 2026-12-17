@@ -1,3 +1,5 @@
+execute if score @s dc_review matches 1.. run return run function decrypto:review/resume
+execute if score @s dc_state matches 5..8 at @s run function decrypto:table/show_telegrams
 function decrypto:input/migrate_books
 execute if score @s dc_state matches 1..8 at @s run function decrypto:marker/update
 execute if score @s dc_sync matches 1 run return run function decrypto:sync/resume
