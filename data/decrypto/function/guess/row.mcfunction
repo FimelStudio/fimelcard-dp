@@ -1,6 +1,7 @@
 # 原中文：["$(row)．"]
-$data modify storage decrypto:guess row set value {type:"minecraft:plain_message",width:320,contents:{"translate":"fimel_card.game.06.decrypto.guess.row.text_001","fallback":"%1$s．","with":[{"translate":"$(row)","fallback":"$(row)"}],color:"gold",extra:[]}}
+data modify storage decrypto:guess row set value {type:"minecraft:plain_message",width:320,contents:{text:"",color:"gold",extra:[]}}
 $data modify storage decrypto:guess row.contents.extra append from storage decrypto:guess clues[$(index)]
+execute unless data storage decrypto:guess row.contents.extra[0] run data remove storage decrypto:guess row.contents.extra
 data modify storage decrypto:guess dialog.body append from storage decrypto:guess row
 data modify storage decrypto:guess row.contents set value {text:"",extra:[]}
 scoreboard players add #guess_command dc_ctx 1

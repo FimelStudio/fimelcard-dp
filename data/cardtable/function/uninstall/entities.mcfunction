@@ -765,3 +765,12 @@ execute as @e[type=minecraft:item] if items entity @s contents *[minecraft:custo
 execute as @e[type=minecraft:item] if items entity @s contents *[minecraft:custom_data~{weiqi:{}}] run kill @s
 execute as @e[type=minecraft:item] if items entity @s contents *[minecraft:custom_data~{wenfei:{}}] run kill @s
 execute as @e[type=minecraft:item] if items entity @s contents *[minecraft:custom_data~{xiangqi:{}}] run kill @s
+kill @e[type=!minecraft:player,tag=dc.telegraph]
+kill @e[type=!minecraft:player,tag=dc.review_display]
+kill @e[type=!minecraft:player,tag=dc.visual_new]
+kill @e[type=!minecraft:player,tag=ab.public_card]
+kill @e[type=!minecraft:player,tag=ab.public_controller]
+kill @e[type=!minecraft:player,tag=dc.note_opened]
+kill @e[type=!minecraft:player,tag=dc.prompt_informed]
+kill @e[type=!minecraft:player,tag=dc.ui_opened]
+kill @e[type=!minecraft:player,tag=dc.ui_guess]

@@ -1,3 +1,4 @@
+function abraca:public/reset
 function abraca:settings/init
 execute if score @s ct_joined > @s ct_capacity run return fail
 # 原中文：["[出包魔法师] ","需要2至5名玩家入座；五人局请使用八座桌。"]

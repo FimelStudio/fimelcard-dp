@@ -1,0 +1,2 @@
+scoreboard players operation @s ct_id = #pub_table it_ctx
+$data merge entity @s {Tags:["it.visual"],data:{public_card:{seat:$(seat),slot:$(slot),model:"card:ito/table/$(number)"}},item:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"card:ito/table/$(number)"}},item_display:"none",Rotation:[$(yaw)f,0f],brightness:{block:15,sky:15},view_range:1f,shadow_radius:0f,transformation:{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:[0.43f,0.43f,0.43f]}}
