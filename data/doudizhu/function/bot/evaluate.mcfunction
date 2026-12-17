@@ -50,6 +50,7 @@ execute if score #have16 dd_ctx matches 1 if score #have17 dd_ctx matches 1 unle
 scoreboard players operation #bot_cost dd_ctx += #bot_damage dd_ctx
 execute if score #type dd_ctx matches 11..13 run scoreboard players add #bot_cost dd_ctx 64
 execute if score #type dd_ctx matches 14 run scoreboard players add #bot_cost dd_ctx 96
+execute if score #type dd_ctx matches 13..14 if score #bot_enemy_min dd_ctx matches 6.. run scoreboard players add #bot_cost dd_ctx 48
 function doudizhu:bot/resource_cost
 execute if score #bot_type dd_ctx matches 1.. if score #bot_enemy_min dd_ctx matches 1 if score #type dd_ctx matches 1 run function doudizhu:bot/emergency
 execute if score #bot_type dd_ctx matches 1.. if score #bot_enemy_min dd_ctx matches 2 if score #type dd_ctx matches 2 run function doudizhu:bot/emergency
@@ -62,3 +63,4 @@ function doudizhu:bot/tactics
 execute if score #bot_team_last dd_ctx matches 1 unless score #n dd_ctx = #bot_total dd_ctx run scoreboard players add #bot_cost dd_ctx 24
 execute if score #bot_friend dd_ctx matches 1 unless score #n dd_ctx = #bot_total dd_ctx run scoreboard players add #bot_cost dd_ctx 96
 execute if score #n dd_ctx = #bot_total dd_ctx run scoreboard players set #bot_cost dd_ctx -100000
+execute if score #n dd_ctx = #bot_total dd_ctx run function doudizhu:bot/finish_value

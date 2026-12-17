@@ -374,3 +374,21 @@ const fullReply=simulate([...Array.from({length:15},(_,i)=>i+3),3,4,5,6,7],{...t
 assert.ok(fullReply.chosen.length>0);assert.ok(fullReply.commands<60000,'20张跟单拆分评估必须有界');
 console.log('PASS: rising enemy tempo triggers pair/straight splits; bomb singles/pairs compete with whole bombs, public streaks reset correctly and full-hand reply work is bounded.');
 console.log('PASS: former bomb/split/friend early-return gates cannot hide provable finishes or immediate defensive replies.');
+
+const brokenBombs=[15,16,17,3,5,6,7,8,9,10,11,12,13];
+const controlFinish=[4,9,10,11,12,13,14,14,14,14];
+assert.deepEqual(simulate(controlFinish,{type:2,len:2,high:5,enemy:6,discards:brokenBombs}).chosen,[14,14,14,14],'最大炸弹接对子，顺子控住再走小4');
+assert.deepEqual(simulate([4,6,14,14,14,14],{enemy:8,discards:[15,16,17]}).chosen,[4],'安全保留最大炸弹回手，不直接四带二');
+assert.deepEqual(simulate([4,6,14,14,14,14],{enemy:1,discards:[15,16,17]}).chosen,[4,6,14,14,14,14],'敌人可能直接走完时立即四带二获胜');
+assert.deepEqual(simulate([3,3,5,5,7,7,9,9,11,11],{type:1,len:1,high:4,enemy:12}).chosen,[5],'全对子也会拆小对子争牌权');
+const pairRoad=[3,3,5,5,7,7,9,9];
+assert.deepEqual(simulate(pairRoad,{lord:2,history:{2:{dd_ai_shape:2,dd_ai_chain:3,dd_ai_pass:8}}}).chosen,[3],'地主连续打对又让单时，用拆单改变牌路');
+assert.deepEqual(simulate(pairRoad,{lord:2}).chosen,[3,3],'缺乏证据时不假定地主全是对子');
+const noControls=[3,4,5,6,7,8,9,10,11,12,13,15,15,15,15,16,17];
+for(const lord of [2,3])assert.deepEqual(simulate([3,3,5,5,7,14],{lord,last:lord===2?3:2,type:1,len:1,high:4,enemy:8,discards:noControls,history:{[lord]:{dd_ai_pass:4}}}).chosen,[14],'地主让过队友的牌，自己可安全领路时仍会接管');
+assert.deepEqual(simulate(bombHand,{type:2,len:2,high:15,enemy:17}).chosen,[],'对方余牌很多且没有收尾计划时保留炸弹');
+console.log('PASS: multi-control runouts, safe bomb recapture for doubling, all-pair flexibility, public pair-road inference and active partner takeover.');
+
+assert.deepEqual(simulate([6,14,14,14,14],{type:1,len:1,high:9,enemy:7,discards:[15,16,17,4]}).chosen,[14,14,14,14],'送小单被接后用保留炸弹回手');
+assert.deepEqual(simulate([4,9,10,11,12,13],{enemy:6,discards:brokenBombs.concat([14,14,14,14])}).chosen,[9,10,11,12,13],'炸上对子后继续大顺，最后小4直接走完');
+assert.deepEqual(simulate([4,6,14,14,14,14],{enemy:8}).chosen,[4,6,14,14,14,14],'未排除更大炸弹或王炸时直接获胜，不冒险追倍数');

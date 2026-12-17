@@ -65,6 +65,8 @@ def build():
         'execute unless score #bot_seat dd_ctx = #bot_lord dd_ctx unless score @s dd_seat = #bot_lord dd_ctx run scoreboard players operation #bot_mate_count dd_ctx = #bot_count dd_ctx',
         'execute unless score #bot_seat dd_ctx = #bot_lord dd_ctx unless score @s dd_seat = #bot_lord dd_ctx run scoreboard players operation #bot_mate_shape dd_ctx = @s dd_ai_shape',
         'execute if score @s dd_seat = #bot_lord dd_ctx run scoreboard players operation #bot_lord_pass dd_ctx = @s dd_ai_pass',
+        'execute if score @s dd_seat = #bot_lord dd_ctx run scoreboard players operation #bot_lord_shape dd_ctx = @s dd_ai_shape',
+        'execute if score @s dd_seat = #bot_lord dd_ctx run scoreboard players operation #bot_lord_chain dd_ctx = @s dd_ai_chain',
         'execute if score @s dd_seat = @e[tag=dd.current,limit=1] dd_last run scoreboard players operation #bot_last_count dd_ctx = #bot_count dd_ctx',
         'execute if score @s dd_seat = @e[tag=dd.current,limit=1] dd_last run scoreboard players operation #bot_last_chain dd_ctx = @s dd_ai_chain',
     ])
@@ -75,6 +77,8 @@ def build():
         'scoreboard players set #bot_mate_count dd_ctx 99',
         'scoreboard players set #bot_mate_shape dd_ctx 0',
         'scoreboard players set #bot_lord_pass dd_ctx 0',
+        'scoreboard players set #bot_lord_shape dd_ctx 0',
+        'scoreboard players set #bot_lord_chain dd_ctx 0',
         'scoreboard players set #bot_last_count dd_ctx 99',
         'scoreboard players set #bot_last_chain dd_ctx 0',
         'execute as @e[tag=dd.actor] if score @s dd_id = #bot_table dd_ctx unless score @s dd_seat = #bot_seat dd_ctx run function doudizhu:bot/seat_context',
@@ -222,6 +226,8 @@ def build():
     build_planner()
     from build_doudizhu_policy import build as build_policy
     build_policy()
+    from build_doudizhu_routes import build as build_routes
+    build_routes()
 
 
 if __name__ == '__main__':
