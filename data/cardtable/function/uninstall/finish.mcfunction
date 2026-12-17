@@ -1374,6 +1374,8 @@ scoreboard objectives remove xq_ui_tmp
 scoreboard objectives remove xq_undo
 scoreboard objectives remove xq_variant
 scoreboard objectives remove xq_weight
+scoreboard objectives remove dc_review
+scoreboard objectives remove dc_review_end
 scoreboard objectives remove ct_ctx
 data remove storage cardtable:uninstall queue
 data remove storage cardtable:uninstall scan

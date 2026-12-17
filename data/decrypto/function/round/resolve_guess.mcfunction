@@ -1,3 +1,4 @@
+execute if score @s dc_review matches 1.. run return 0
 execute unless score @s dc_sync matches 1 run function decrypto:round/load_clues
 function decrypto:player/audience
 scoreboard players operation #phase dc_ctx = @s dc_state
@@ -56,7 +57,7 @@ execute unless score @s dc_state matches 1..8 run return 0
 execute if score #phase dc_ctx matches 5 run scoreboard players set @s dc_state 6
 execute if score #phase dc_ctx matches 6 if score @s dc_mode matches 4 run function decrypto:round/start_black
 execute if score #phase dc_ctx matches 7 run scoreboard players set @s dc_state 8
-execute if score #phase dc_ctx matches 8 run function decrypto:round/next
-execute if score #phase dc_ctx matches 6 if score @s dc_mode matches 3 run function decrypto:round/next
+execute if score #phase dc_ctx matches 8 run function decrypto:review/begin
+execute if score #phase dc_ctx matches 6 if score @s dc_mode matches 3 run function decrypto:review/begin
 execute if score #phase dc_ctx matches 5 run function decrypto:round/open_guess
 execute if score #phase dc_ctx matches 7 run function decrypto:round/open_guess

@@ -1,3 +1,4 @@
+function abraca:public/reset
 scoreboard players operation #ctx ab_ctx = @s ab_id
 scoreboard players add @s ab_round 1
 function abraca:log {text:"无人达到目标分数，重置牌局并开始下一局"}

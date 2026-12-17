@@ -1,0 +1,1 @@
+$summon minecraft:text_display ~ ~1.62 ~ {Tags:["dc.review_display","dc.game_entity","dc.visual_new"],text:$(text),billboard:"center",alignment:"center",line_width:360,background:1073741824,shadow:1b,view_range:24f,brightness:{block:15,sky:15},transformation:{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],scale:[0.42f,0.42f,0.42f],right_rotation:[0f,0f,0f,1f]}}

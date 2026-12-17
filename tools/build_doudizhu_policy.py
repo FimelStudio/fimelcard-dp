@@ -25,6 +25,7 @@ def build():
         'scoreboard players operation #bot_cost dd_ctx += #bot_damage dd_ctx',
         'execute if score #type dd_ctx matches 11..13 run scoreboard players add #bot_cost dd_ctx 64',
         'execute if score #type dd_ctx matches 14 run scoreboard players add #bot_cost dd_ctx 96',
+        'execute if score #type dd_ctx matches 13..14 if score #bot_enemy_min dd_ctx matches 6.. run scoreboard players add #bot_cost dd_ctx 48',
         'function doudizhu:bot/resource_cost',
         'execute if score #bot_type dd_ctx matches 1.. if score #bot_enemy_min dd_ctx matches 1 if score #type dd_ctx matches 1 run function doudizhu:bot/emergency',
         'execute if score #bot_type dd_ctx matches 1.. if score #bot_enemy_min dd_ctx matches 2 if score #type dd_ctx matches 2 run function doudizhu:bot/emergency',
@@ -36,7 +37,8 @@ def build():
         'function doudizhu:bot/tactics',
         'execute if score #bot_team_last dd_ctx matches 1 unless score #n dd_ctx = #bot_total dd_ctx run scoreboard players add #bot_cost dd_ctx 24',
         'execute if score #bot_friend dd_ctx matches 1 unless score #n dd_ctx = #bot_total dd_ctx run scoreboard players add #bot_cost dd_ctx 96',
-        'execute if score #n dd_ctx = #bot_total dd_ctx run scoreboard players set #bot_cost dd_ctx -100000']
+        'execute if score #n dd_ctx = #bot_total dd_ctx run scoreboard players set #bot_cost dd_ctx -100000',
+        'execute if score #n dd_ctx = #bot_total dd_ctx run function doudizhu:bot/finish_value']
     put('evaluate',evaluate)
     put('shape_reply',[
         '# Few single/pair replies: compare real residual decompositions before',
@@ -82,6 +84,8 @@ def build():
         'execute if score #bot_enemy_min dd_ctx matches 1 if score #type dd_ctx matches 1 unless score #bot_feed_single dd_ctx matches 1 run function doudizhu:bot/emergency'])
     put('tactics',[
         '# Cooperation/evidence only; no fixed-point top-card or AA/KK bonuses.',
+        'execute unless score #bot_seat dd_ctx = #bot_lord dd_ctx if score #bot_type dd_ctx matches 0 if score #bot_lord_shape dd_ctx matches 2 if score #bot_lord_chain dd_ctx matches 2.. if score #bot_lord_pass dd_ctx matches 1.. if score #type dd_ctx matches 1 run scoreboard players remove #bot_cost dd_ctx 48',
+        'execute unless score #bot_seat dd_ctx = #bot_lord dd_ctx if score #bot_type dd_ctx matches 0 if score #bot_lord_shape dd_ctx matches 2 if score #bot_lord_chain dd_ctx matches 2.. if score #bot_lord_pass dd_ctx matches 1.. if score #type dd_ctx matches 2 run scoreboard players add #bot_cost dd_ctx 16',
         'execute unless score #bot_seat dd_ctx = #bot_lord dd_ctx if score #type dd_ctx matches 1 if score #bot_lord_pass dd_ctx matches 11.. unless score #high dd_ctx < #bot_lord_pass dd_ctx run scoreboard players remove #bot_cost dd_ctx 8',
         'execute if score #bot_type dd_ctx matches 0 if score #bot_next dd_ctx = #bot_mate dd_ctx if score #bot_mate_count dd_ctx matches 1 if score #type dd_ctx matches 1 run scoreboard players remove #bot_cost dd_ctx 140',
         'execute if score #bot_type dd_ctx matches 0 if score #bot_next dd_ctx = #bot_mate dd_ctx if score #bot_mate_count dd_ctx matches 2 if score #bot_mate_shape dd_ctx matches 2 if score #type dd_ctx matches 2 run scoreboard players remove #bot_cost dd_ctx 95',
@@ -111,6 +115,7 @@ def build():
         'scoreboard players set #runout_turns dd_ctx 20',
         *['function doudizhu:bot/decomp_variant'+str(i) for i in (1,2,3)],
         'scoreboard players operation #plan_pass dd_ctx = #decomp_best dd_ctx',
+        'execute unless score #bot_team_last dd_ctx matches 1 if score #bot_type dd_ctx matches 1 run function doudizhu:bot/pass_flexibility',
         '# Losing initiative gets costlier as the holder approaches a finish or',
         '# repeatedly sheds the same format without either opponent intervening.',
         'execute unless score #bot_team_last dd_ctx matches 1 run function doudizhu:bot/pass_tempo',
@@ -122,6 +127,12 @@ def build():
         'scoreboard players operation #plan_best dd_ctx = #plan_pass dd_ctx',
         'scoreboard players set #bot_found dd_ctx 0',
         'tag @e[tag=dd.hand] remove dd.plan_pick'])
+    put('pass_flexibility',[
+        'scoreboard players set #natural_singles dd_ctx 0',
+        'scoreboard players set #natural_pairs dd_ctx 0',
+        *[f'execute if score #have{r} dd_ctx matches 1 run scoreboard players add #natural_singles dd_ctx 1' for r in range(3,18)],
+        *[f'execute if score #have{r} dd_ctx matches 2 run scoreboard players add #natural_pairs dd_ctx 1' for r in range(3,16)],
+        'execute if score #natural_singles dd_ctx matches 0 if score #natural_pairs dd_ctx matches 3.. run scoreboard players add #plan_pass dd_ctx 56'])
     put('pass_tempo',[
         'scoreboard players operation #tempo_turns dd_ctx = #bot_last_count dd_ctx',
         'scoreboard players operation #tempo_turns dd_ctx += #bot_len dd_ctx',

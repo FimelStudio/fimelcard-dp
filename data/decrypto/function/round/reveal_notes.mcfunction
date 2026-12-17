@@ -8,5 +8,6 @@ execute if score @s dc_round matches 1 run scoreboard players set @s dc_state 6
 execute unless score @s dc_round matches 1 run scoreboard players set @s dc_state 5
 # 将已公开提示保存在本桌控制器，避免持续显示读取到另一桌的临时存储。
 data modify entity @s data.decrypto.active_clues set from storage decrypto:round white
+function decrypto:table/show_legacy
 function decrypto:hud/clues
 function decrypto:round/open_guess
