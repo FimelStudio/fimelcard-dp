@@ -46,3 +46,9 @@ scoreboard players reset @s dc_g2
 scoreboard players reset @s dc_g3
 scoreboard players reset @s dc_gserial
 scoreboard players reset @s dc_hint
+
+tag @s remove dc.prompt_informed
+
+tag @s remove dc.ui_opened
+
+tag @s remove dc.ui_guess

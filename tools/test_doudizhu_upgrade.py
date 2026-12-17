@@ -175,7 +175,7 @@ class Suite(Base):
                 'data modify storage cardtable:settings close set value 100000',
                 f'execute as {TABLE} run function cardtable:settings/render_10']
             if mode==0:c+=self.check('data storage cardtable:settings field12.extra[1]','double_settings_has_buttons')
-            else:c+=self.check('data storage cardtable:settings field12.text',f'double_settings_unavailable_{mode}')
+            else:c+=self.check('data storage cardtable:settings field12{translate:"fimel_card.game.10.doudizhu.table.settings.render_10.text_020"}',f'double_settings_unavailable_{mode}')
             c+=self.score('#double_settings_ui','dd_ctx',1,f'settings_macro_{mode}')
             self.case(f'ui_settings_{mode}',c)
         # Native AI execution must select a legal, nonempty move within the command budget.
@@ -236,6 +236,25 @@ class Suite(Base):
                 c+=self.score('#type','dd_ctx',1,'native_single_first_'+label)
                 c+=self.score('#high','dd_ctx',3,'native_clear_low_'+label)
             self.case('ai_'+label,c)
+        # Public control routes and optional bomb banking execute real command functions.
+        for label,hand,kind,high,lord,last,discards,want_type,want_high in [
+            ('control_route',[4,9,10,11,12,13,14,14,14,14],2,5,1,2,[15,16,17,3,5,6,7,8,9,10,11,12,13],13,14),
+            ('bank_bomb',[4,6,14,14,14,14],0,0,1,1,[15,16,17],1,4),
+            ('flex_pairs',[3,3,5,5,7,7,9,9,11,11],1,4,1,2,[],1,5),
+            ('infer_road',[3,3,5,5,7,7,9,9],0,0,2,1,[],1,3),
+            ('partner_route',[3,3,5,5,7,14],1,4,2,3,[3,4,5,6,7,8,9,10,11,12,13,15,15,15,15,16,17],1,14)]:
+            c=self.fixture()+[f'scoreboard players set {TABLE} dd_type {kind}',f'scoreboard players set {TABLE} dd_len {2 if kind==2 else 1 if kind else 0}',
+                f'scoreboard players set {TABLE} dd_high {high}',f'scoreboard players set {TABLE} dd_lord {lord}',f'scoreboard players set {TABLE} dd_last {last}',
+                'scoreboard players set #bot_probe dd_ctx 0']
+            if label in ('infer_road','partner_route'):
+                c += [f'scoreboard players set {actor(2)} dd_ai_shape 2',f'scoreboard players set {actor(2)} dd_ai_chain 3',f'scoreboard players set {actor(2)} dd_ai_pass 8']
+            for rank in hand:c += [f'execute positioned 8 64 8 summon minecraft:marker run function guandan_test:ai_card {{rank:{rank},owner:1}}']
+            for rank in discards:c += [f'execute positioned 8 64 8 summon minecraft:marker run function guandan_test:ai_card {{rank:{rank},owner:-1}}']
+            for owner in (2,3):
+                for _ in range(8):c += [f'execute positioned 8 64 8 summon minecraft:marker run function guandan_test:ai_card {{rank:0,owner:{owner}}}']
+            c += [f'execute as {actor(1)} run function doudizhu:bot/search',f'execute as {actor(1)} run function doudizhu:rules/classify']
+            c += self.score('#type','dd_ctx',want_type,'route_kind_'+label)+self.score('#high','dd_ctx',want_high,'route_high_'+label)
+            self.case(label,c)
         # Actual macro compilation, without substituting the dialog payload.
         c=self.fixture()+['data merge storage doudizhu:double {one:71,two:72,four:74,seconds:10,grid:{text:"手牌预览"}}',
             f'execute as {actor(1)} run function doudizhu:double/show with storage doudizhu:double']

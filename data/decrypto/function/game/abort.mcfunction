@@ -1,3 +1,6 @@
+function decrypto:table/clear
+scoreboard players reset @s dc_review
+scoreboard players reset @s dc_review_end
 function decrypto:game/cleanup_drops
 scoreboard players operation #ctx dc_ctx = @s dc_id
 execute as @a[tag=dc.player] if score @s dc_id = #ctx dc_ctx run function decrypto:player/clear_state

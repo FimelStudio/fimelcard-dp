@@ -1831,3 +1831,7 @@ tag @s remove dd.plan2
 tag @s remove dd.plan3
 tag @s remove dd.plan_pick
 tag @s remove dd.plan4
+tag @s remove dc.note_opened
+tag @s remove dc.prompt_informed
+tag @s remove dc.ui_opened
+tag @s remove dc.ui_guess

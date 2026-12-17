@@ -23,7 +23,7 @@ execute if score #book_team dc_ctx matches 1 run data remove entity @s data.decr
 execute if score #book_team dc_ctx matches 2 run data remove entity @s data.decrypto.legacy_books.black
 kill @e[type=minecraft:item,tag=dc.submitted_book,limit=1]
 # 原中文：["[谍报风云] ","三条提示已提交。"]
-tellraw @a[tag=dc.submitter,limit=1] [{"translate":"fimel_card.game.06.decrypto.input.accept_book.text_002","fallback":"[谍报风云] ",color:"aqua"},{"translate":"fimel_card.game.06.decrypto.input.accept_book.text_001","fallback":"三条提示已提交。",color:"green"}]
+execute unless score @s dc_sync matches 1 run tellraw @a[tag=dc.submitter,limit=1] [{"translate":"fimel_card.game.06.decrypto.input.accept_book.text_002","fallback":"[谍报风云] ",color:"aqua"},{"translate":"fimel_card.game.06.decrypto.input.accept_book.text_001","fallback":"三条提示已提交。",color:"green"}]
 execute if score @s dc_sync matches 1 run return run function decrypto:sync/save_clues
 scoreboard players set @s dc_clue 0
 data modify storage decrypto:input name set from storage decrypto:input clues[0]

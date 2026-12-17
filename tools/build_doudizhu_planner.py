@@ -124,6 +124,8 @@ def build():
              'execute if score #plan_replies dd_ctx matches 0 if score #decomp_turns dd_ctx matches 1 run scoreboard players set #plan_score dd_ctx -50000',
              'execute if score #plan_replies dd_ctx matches 1.. if score #bot_enemy_min dd_ctx matches 1 if score #type dd_ctx matches 1 unless score #bot_feed_single dd_ctx matches 1 run scoreboard players add #plan_score dd_ctx 192',
              'execute if score #plan_replies dd_ctx matches 1.. if score #bot_enemy_min dd_ctx matches 2 if score #type dd_ctx matches 2 run scoreboard players add #plan_score dd_ctx 192',
+             'execute if score #bot_team_last dd_ctx matches 1 if score #bot_mate_count dd_ctx matches 3.. if score #plan_replies dd_ctx matches 0 if score #decomp_turns dd_ctx matches 1..3 if score #decomp_low dd_ctx matches ..8 unless score #plan_score dd_ctx matches ..-40000 run scoreboard players remove #plan_score dd_ctx 140',
+             'function doudizhu:bot/route_score',
              'execute unless score #plan_score dd_ctx < #plan_best dd_ctx run return 0',
              'scoreboard players operation #plan_best dd_ctx = #plan_score dd_ctx',
              'tag @e[tag=dd.hand] remove dd.plan_pick',
