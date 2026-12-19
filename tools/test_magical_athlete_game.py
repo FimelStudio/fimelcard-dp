@@ -15,6 +15,16 @@ TABLE = '@e[type=minecraft:marker,tag=mg.table,scores={ct_id=101},limit=1]'
 OTHER = TABLE.replace('101', '202')
 
 
+def athlete_keys():
+    """Match the original Chinese meaning even if translation IDs are renumbered."""
+    catalog = json.loads((PACK / 'tools/i18n/catalog.json').read_text(encoding='utf-8'))
+    return {(r['context'], r['zh_cn']): r['key'] for r in catalog if r['namespace'] == 'magical_athlete'}
+
+
+def translated(value):
+    return {'translate': str(value), 'fallback': str(value)}
+
+
 def person(side=1, table=101):
     return f'@e[type=minecraft:marker,tag=mg.person,scores={{mg_pid={table*10+side}}},limit=1]'
 
