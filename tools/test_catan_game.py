@@ -150,16 +150,16 @@ data merge entity @s {NoGravity:1b,Invisible:1b,Invulnerable:1b}
             'data modify storage catan:action input set value {actor:1,code:1,target:-1}',
             f'execute store result storage catan:action input.epoch int 1 run scoreboard players get {C} ca_epoch']+self.call('game/action')
         c+=self.score('#error','ca_ctx',5,'guidance_bad_intersection_engine_refused')
-        c+=stored('error','村庄须放在空交点，且与已有村庄／城市至少隔一个空交点。','guidance_intersection_explained')
+        c+=stored('error','fimel_card.game.21.catan.game.illegal.value_013','guidance_intersection_explained')
         c+=self.data(C,'data.catan.p1.resources',[0,0,0,0,0],'guidance_bad_intersection_no_charge')+self.score(C,'ca_state',1,'guidance_bad_intersection_same_phase')
         c+=[f'data modify entity {C} data.catan.phase set value 4']+self.call('game/sync')
         c+=[f'execute as {person(1)} at @s run function catan:input/context','data modify storage catan:action input set value {actor:1,code:23,target:-1}',f'execute store result storage catan:action input.epoch int 1 run scoreboard players get {C} ca_epoch']+self.call('game/action')
         c+=self.score('#error','ca_ctx',6,'guidance_insufficient_resources_engine_refused')
-        c+=stored('error','本次支付或领取所需的资源不足。请检查自己的资源、银行库存或交易报价。','guidance_insufficient_resources_explained')
+        c+=stored('error','fimel_card.game.21.catan.game.illegal.value_007','guidance_insufficient_resources_explained')
         c+=self.data(C,'data.catan.p1.resources',[0,0,0,0,0],'guidance_no_resources_unchanged')+self.data(C,'data.catan.p1.fresh',[0,0,0,0,0],'guidance_no_resources_no_card_draw')
         for mode in (1,2,3,4):
-            c += [f'scoreboard players set {person(1)} ca_mode {mode}',f'execute as {person(1)} run function catan:input/miss_note']
-            c += self.check('data storage catan:ui miss',f'guidance_miss_mode_{mode}_explained')
+            c += ['data remove storage catan:hud incoming',f'scoreboard players set {person(1)} ca_mode {mode}',f'execute as {person(1)} run function catan:input/miss_note']
+            c += self.check('data storage catan:hud incoming{translate:"fimel_card.game.21.catan.input.miss_note.text_001",color:"red"}',f'guidance_miss_mode_{mode}_explained')
         c+=self.data(C,'data.catan.p1.resources',[0,0,0,0,0],'guidance_miss_no_charge')
         self.case('guidance_errors',c)
         self.finish()

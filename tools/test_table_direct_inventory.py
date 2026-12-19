@@ -4,6 +4,7 @@ import re
 import shutil
 from pathlib import Path
 from test_catan_engine import Suite, TABLE, run, PACK
+from test_magical_athlete_game import athlete_keys, translated
 
 A='@e[type=minecraft:chest_minecart,tag=di.actor,limit=1]'
 B='@e[type=minecraft:chest_minecart,tag=di.bag,limit=1]'
@@ -49,8 +50,16 @@ def build():
     c+=call('magical_athlete','direct/use_choice {code:9999,epoch:1,table:101}')+has(0,'minecraft:paper[minecraft:custom_data~{magical_athlete:{code:206}}]','ma_second_page_first_character')
     c+=[f'item replace entity {A} container.0 with minecraft:stone 32',f'scoreboard players set {A} ma_depoch -1']+call('magical_athlete','direct/sync')+has(0,'minecraft:stone','ma_preserves_foreign_hotbar_item')
     c+=set('magical_athlete','phase',3)+set('magical_athlete','p1.hand',[6,7])+set('magical_athlete','p1.selected',[0,1])+[f'execute as {TABLE} run function magical_athlete:game/sync',f'scoreboard players set {A} ma_depoch -1']+call('magical_athlete','direct/sync')
-    c+=has(0,'minecraft:paper[minecraft:custom_name={text:"〔本场已提交〕炼金术士：主要移动掷出1或2，可改走4格。",color:"aqua",italic:false}]','ma_current_lineup_label',True)
-    c+=has(2,'minecraft:paper[minecraft:custom_name={text:"〔已使用〕香蕉：超越你的运动员完成移动后绊倒。",color:"aqua",italic:false}]','ma_used_role_kept_and_labeled',True)
+    keys=athlete_keys()
+    for slot,state,name,ability,label in (
+        (0,'本场已提交','炼金术士','主要移动掷出1或2，可改走4格。','ma_current_lineup_label'),
+        (2,'已使用','香蕉','超越你的运动员完成移动后绊倒。','ma_used_role_kept_and_labeled'),
+    ):
+        args=[keys['direct/roster_data',state],keys['ui/load',name],keys['ui/load',ability]]
+        title={'translate':keys['items','〔$(state)〕$(name)：$(ability)'],'fallback':'〔%1$s〕%2$s：%3$s',
+               'with':[translated(arg) for arg in args],'color':'aqua','italic':False}
+        component=json.dumps(title,ensure_ascii=False,separators=(',',':'))
+        c+=has(slot,f'minecraft:paper[minecraft:custom_name={component},minecraft:custom_data~{{magical_athlete:{{roster:1b,char:{slot}}}}}]',label,True)
     c+=has(7,'minecraft:paper[minecraft:custom_data~{magical_athlete:{roster:1b,char:7}}]','ma_unused_role_kept_during_race',True)
     c+=set('magical_athlete','pending',{'kind':'ready','owner':1,'pawn':0,'options':[0]})+[f'execute as {TABLE} run function magical_athlete:game/sync']+call('magical_athlete','direct/sync')
     c+=has(7,'minecraft:paper[minecraft:custom_data~{magical_athlete:{dice:1b}}]','ma_acting_player_has_die')+s.score(A,'ma_dice_expected',1,'ma_acting_die_counted')
@@ -87,6 +96,8 @@ def build():
 
 
 def prepare(target):
+    # Localized controls call shared macros before replacing the hotbar item.
+    shutil.copytree(PACK/'data/cardtable/function/i18n',target/'data/cardtable/function/i18n')
     for ns in ('catan','magical_athlete'):
         shutil.copytree(PACK/f'data/{ns}/function',target/f'data/{ns}/function',dirs_exist_ok=True)
         shutil.copytree(PACK/f'data/{ns}/loot_table',target/f'data/{ns}/loot_table',dirs_exist_ok=True)

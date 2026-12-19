@@ -12,9 +12,9 @@ scoreboard players operation #nonce ca_ctx = #encoded ca_ctx
 scoreboard players operation #nonce ca_ctx /= #factor ca_ctx
 execute unless score #nonce ca_ctx = @s ca_nonce run return 0
 scoreboard players reset @s ca_nonce
-execute unless score @s ca_ui_load = #ui_load ca_ctx run return run function catan:ui/stale
-execute unless score @s ca_ui_table = @s ca_table run return run function catan:ui/stale
-execute unless score @s ca_seen = @e[tag=ca.current,limit=1] ca_epoch run return run function catan:ui/stale
+execute unless score @s ca_ui_load = #ui_load ca_ctx run return run function catan:ui/stale_dialog
+execute unless score @s ca_ui_table = @s ca_table run return run function catan:ui/stale_dialog
+execute unless score @s ca_seen = @e[tag=ca.current,limit=1] ca_epoch run return run function catan:ui/stale_dialog
 scoreboard players operation #code ca_ctx = #encoded ca_ctx
 scoreboard players operation #code ca_ctx %= #factor ca_ctx
 function catan:ui/dispatch

@@ -321,7 +321,7 @@ def write_private(rp,name,model):
 
 
 def resources():
-    put('direct/resource_controls',[tool(i,900+i,name+'〔Q选择〕','card:catan/resource/'+slug) for i,(name,slug,item) in enumerate(RES)] + [tool(5,998,'撤销一张待弃资源〔Q〕','minecraft:arrow'),'execute if score @s ca_edit matches 3 run '+tool(6,352,'确认兑换〔Q两次〕','minecraft:lime_dye'),'execute if score @s ca_edit matches 4 run '+tool(6,353,'确认垄断〔Q两次〕','minecraft:lime_dye'),'execute if score @s ca_edit matches 5 run '+tool(6,354,'确认丰收〔Q两次〕','minecraft:lime_dye')])
+    put('direct/resource_controls',[tool(i,900+i,name+'〔Q选择〕','card:catan/resource/'+slug) for i,(name,slug,item) in enumerate(RES)] + ['execute if score @s ca_edit matches 1 run '+tool(5,998,'撤销一张待弃资源〔Q〕','minecraft:arrow'),'execute if score @s ca_edit matches 3 run '+tool(6,352,'确认兑换〔Q〕','minecraft:lime_dye'),'execute if score @s ca_edit matches 4 run '+tool(6,353,'确认垄断〔Q〕','minecraft:lime_dye'),'execute if score @s ca_edit matches 5 run '+tool(6,354,'确认丰收〔Q〕','minecraft:lime_dye')])
     put('direct/resource_code','scoreboard players operation #resource ca_ctx = #code ca_ctx\nscoreboard players remove #resource ca_ctx 900\nexecute store result storage catan:direct id int 1 run scoreboard players get #resource ca_ctx\nfunction catan:direct/resource with storage catan:direct')
     put('direct/resource','''
 $scoreboard players set #resource ca_ctx $(id)
@@ -342,7 +342,7 @@ execute if score @s ca_step matches 0 run return run function catan:direct/plent
 scoreboard players operation @s ca_b = #resource ca_ctx
 scoreboard players set @s ca_step 0
 ''' + notice('两张资源已选好，可以同种；使用“确认丰收”按Q两次提交。','aqua'))
-    put('direct/plenty_first','scoreboard players operation @s ca_a = #resource ca_ctx\nscoreboard players set @s ca_step 1\n'+notice('已选择第一张，再选择第二张资源，可以相同。'))
+    put('direct/plenty_first','scoreboard players operation @s ca_a = #resource ca_ctx\nscoreboard players set @s ca_b -1\nscoreboard players set @s ca_step 1\n'+notice('已选择第一张，再选择第二张资源，可以相同。'))
     put('direct/discard_begin','''
 execute store result storage catan:ui side int 1 run scoreboard players get @s ca_side
 function catan:ui/private with storage catan:ui
@@ -351,12 +351,15 @@ execute unless score @s ca_dphase matches 1 run function catan:direct/discard_re
 scoreboard players set @s ca_dphase 1
 scoreboard players set @s ca_edit 1
 ''')
-    put('direct/discard_reset',[f'scoreboard players set @s ca_g{i} 0' for i in range(5)])
+    # 选择顺序属于这桌的这个座位，不写入规则引擎的资源库存。
+    put('direct/discard_reset',[f'scoreboard players set @s ca_g{i} 0' for i in range(5)] + [
+        f'execute if score @s ca_side matches {i} run data modify entity @e[tag=ca.current,limit=1] data.ca_discard.p{i} set value []' for i in range(1,5)])
     put('direct/discard_add','''
 execute store result storage catan:ui side int 1 run scoreboard players get @s ca_side
 function catan:ui/private with storage catan:ui
 execute if data storage catan:ui hand{discard_due:0} run return run function catan:direct/no_discard
 scoreboard players set @s ca_edit 1
+data modify storage catan:direct side set from storage catan:ui side
 execute store result storage catan:direct id int 1 run scoreboard players get #resource ca_ctx
 function catan:direct/discard_one with storage catan:direct
 ''')
@@ -364,7 +367,7 @@ function catan:direct/discard_one with storage catan:direct
 $execute store result score #owned ca_ctx run data get storage catan:ui hand.resources[$(id)]
 $execute if score @s ca_g$(id) >= #owned ca_ctx run return run function catan:direct/no_resource
 $scoreboard players add @s ca_g$(id) 1
-$scoreboard players set @s ca_lastres $(id)
+$data modify entity @e[tag=ca.current,limit=1] data.ca_discard.p$(side) append value {id:$(id)}
 function catan:direct/discard_progress
 ''')
     put('direct/discard_progress',['scoreboard players set #selected ca_ctx 0']+[f'scoreboard players operation #selected ca_ctx += @s ca_g{i}' for i in range(5)]+['execute store result score #due ca_ctx run data get storage catan:ui hand.discard_due','execute store result storage catan:direct selected int 1 run scoreboard players get #selected ca_ctx','execute store result storage catan:direct due int 1 run scoreboard players get #due ca_ctx','function catan:direct/discard_note with storage catan:direct','execute if score #selected ca_ctx = #due ca_ctx run function catan:direct/discard_commit'])
@@ -372,13 +375,17 @@ function catan:direct/discard_progress
     put('direct/discard_commit','scoreboard players operation @s ca_seen = @e[tag=ca.current,limit=1] ca_epoch\nfunction catan:ui/send_discard\nfunction catan:direct/discard_reset')
     put('direct/undo','''
 execute unless score @s ca_edit matches 1 run return run function catan:direct/cancel
-scoreboard players set #removed ca_ctx 0
-'''+ '\n'.join(f'execute if score #removed ca_ctx matches 0 if score @s ca_g{i} matches 1.. run function catan:direct/undo_one {{id:{i}}}' for i in reversed(range(5)))+'''
 execute store result storage catan:ui side int 1 run scoreboard players get @s ca_side
+function catan:direct/undo_pop with storage catan:ui
 function catan:ui/private with storage catan:ui
 function catan:direct/discard_progress
 ''')
-    put('direct/undo_one','$scoreboard players remove @s ca_g$(id) 1\nscoreboard players set #removed ca_ctx 1')
+    put('direct/undo_pop','''
+$execute unless data entity @e[tag=ca.current,limit=1] data.ca_discard.p$(side)[-1] run return 0
+$function catan:direct/undo_one with entity @e[tag=ca.current,limit=1] data.ca_discard.p$(side)[-1]
+$data remove entity @e[tag=ca.current,limit=1] data.ca_discard.p$(side)[-1]
+''')
+    put('direct/undo_one','$execute if score @s ca_g$(id) matches 1.. run scoreboard players remove @s ca_g$(id) 1')
     put('direct/no_resource',notice('该种资源的待弃数量已达到你实际持有的数量。','red'))
     put('direct/no_discard',notice('你本次无需弃牌，请等待其他玩家。'))
 
@@ -402,7 +409,14 @@ function catan:direct/bank_note with storage catan:direct
     put('direct/bank_note','$function catan:hud/notice {text:{text:"$(give_name) $(ratio) 张 → $(get_name) 1张；确认兑换按Q两次。",color:"aqua"}}')
     put('direct/trade_begin','''
 execute if data entity @e[tag=ca.current,limit=1] data.catan.trade run return run function catan:ui/trade_response
-'''+ '\n'.join(f'execute unless score @s ca_side matches {i} if data entity @e[tag=ca.current,limit=1] data.catan.p{i}.name run function catan:direct/partner_tool {{side:{i}}}' for i in range(1,5))+'\n'+notice('手持目标玩家的交易物品按Q，打开单页报价编辑器。'))
+execute if entity @e[tag=ca.current,scores={ca_anim=1..},limit=1] run return run function catan:direct/busy
+execute if entity @e[tag=ca.current,scores={ca_vtimer=1..},limit=1] run return run function catan:direct/busy
+execute unless entity @e[tag=ca.current,scores={ca_state=4},limit=1] run return run function catan:direct/phase_note
+function catan:direct/look
+execute if score #look_side ca_ctx matches 1..4 run return run function catan:direct/look_trade
+scoreboard players set @s ca_edit 0
+function catan:ui/partners
+''')
     put('direct/partner_tool','''
 $execute unless score @s ca_side = @e[tag=ca.current,limit=1] ca_turn unless score @e[tag=ca.current,limit=1] ca_turn matches $(side) run return 0
 $data modify storage catan:direct partner set from entity @e[tag=ca.current,limit=1] data.catan.p$(side)
@@ -472,10 +486,6 @@ def looking():
         guard='execute unless entity @s[tag=ca.actor] run return 0'
         body=body.replace(guard,guard+'\nexecute if entity @e[tag=ca.current,scores={ca_state=7},limit=1] run return run function catan:direct/steal_look')
         put(name,body)
-    path=ROOT/'direct/trade_begin.mcfunction';body=i18n_read_text(path, encoding='utf-8')
-    first='execute if data entity @e[tag=ca.current,limit=1] data.catan.trade run return run function catan:ui/trade_response'
-    body=body.replace(first,first+'\nfunction catan:direct/look\nexecute if score #look_side ca_ctx matches 1..4 run return run function catan:direct/look_trade')
-    put('direct/trade_begin',body)
     put('direct/look','''
 kill @e[tag=ca.look_ray]
 tag @a[tag=ca.look_actor] remove ca.look_actor

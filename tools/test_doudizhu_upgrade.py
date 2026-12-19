@@ -240,6 +240,10 @@ class Suite(Base):
         for label,hand,kind,high,lord,last,discards,want_type,want_high in [
             ('control_route',[4,9,10,11,12,13,14,14,14,14],2,5,1,2,[15,16,17,3,5,6,7,8,9,10,11,12,13],13,14),
             ('bank_bomb',[4,6,14,14,14,14],0,0,1,1,[15,16,17],1,4),
+            ('bank_twos_pair',[15,15,15,15,5,5],0,0,1,1,[16],13,15),
+            ('rocket_guard',[6,7,16,17],0,0,1,1,[],1,7),
+            ('intact_twos',[15,15,15,15,16],0,0,1,1,list(range(3,15)),13,15),
+            ('unknown_rocket',[15,15,15,15,5,5],0,0,1,1,[],11,15),
             ('flex_pairs',[3,3,5,5,7,7,9,9,11,11],1,4,1,2,[],1,5),
             ('infer_road',[3,3,5,5,7,7,9,9],0,0,2,1,[],1,3),
             ('partner_route',[3,3,5,5,7,14],1,4,2,3,[3,4,5,6,7,8,9,10,11,12,13,15,15,15,15,16,17],1,14)]:
@@ -251,7 +255,7 @@ class Suite(Base):
             for rank in hand:c += [f'execute positioned 8 64 8 summon minecraft:marker run function guandan_test:ai_card {{rank:{rank},owner:1}}']
             for rank in discards:c += [f'execute positioned 8 64 8 summon minecraft:marker run function guandan_test:ai_card {{rank:{rank},owner:-1}}']
             for owner in (2,3):
-                for _ in range(8):c += [f'execute positioned 8 64 8 summon minecraft:marker run function guandan_test:ai_card {{rank:0,owner:{owner}}}']
+                for _ in range((3 if label=='bank_twos_pair' else 1 if label=='rocket_guard' else 8) if owner==2 else 8):c += [f'execute positioned 8 64 8 summon minecraft:marker run function guandan_test:ai_card {{rank:0,owner:{owner}}}']
             c += [f'execute as {actor(1)} run function doudizhu:bot/search',f'execute as {actor(1)} run function doudizhu:rules/classify']
             c += self.score('#type','dd_ctx',want_type,'route_kind_'+label)+self.score('#high','dd_ctx',want_high,'route_high_'+label)
             self.case(label,c)

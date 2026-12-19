@@ -1,2 +1,1 @@
-$scoreboard players remove @s ca_g$(id) 1
-scoreboard players set #removed ca_ctx 1
+$execute if score @s ca_g$(id) matches 1.. run scoreboard players remove @s ca_g$(id) 1
