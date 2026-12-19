@@ -57917,7 +57917,7 @@
     "namespace": "magical_athlete",
     "context": "direct/roster_data",
     "zh_cn": "本场已提交",
-    "en_us": "Racer Submitted"
+    "en_us": "Selected for This Race"
   },
   {
     "key": "fimel_card.game.23.magical_athlete.direct.roster_notice.text_001",
@@ -58496,7 +58496,7 @@
     "namespace": "magical_athlete",
     "context": "feedback/event_text",
     "zh_cn": " 的 $(name)：被绊倒，下次行动需先起身",
-    "en_us": " $(name): Stumbled, need to get up first for next action",
+    "en_us": "'s $(name) tripped and must spend their next action getting up.",
     "space_before": true
   },
   {
@@ -58504,7 +58504,7 @@
     "namespace": "magical_athlete",
     "context": "feedback/event_text",
     "zh_cn": "$(name)：被绊倒，下次行动需先起身",
-    "en_us": "$(name): Got tripped, need to get up first next time"
+    "en_us": "$(name) tripped and must spend their next action getting up."
   },
   {
     "key": "fimel_card.game.23.magical_athlete.feedback.event_text.text_004",
@@ -58606,21 +58606,21 @@
     "namespace": "magical_athlete",
     "context": "feedback/move",
     "zh_cn": "前进",
-    "en_us": "forward"
+    "en_us": "moves forward"
   },
   {
     "key": "fimel_card.game.23.magical_athlete.feedback.move.value_003",
     "namespace": "magical_athlete",
     "context": "feedback/move",
     "zh_cn": "后退",
-    "en_us": "backward"
+    "en_us": "moves back"
   },
   {
     "key": "fimel_card.game.23.magical_athlete.feedback.move_message.text_001",
     "namespace": "magical_athlete",
     "context": "feedback/move_message",
     "zh_cn": " 的「$(name)」$(direction)：$(from) → $(to) 格",
-    "en_us": " \"$(name)\" $(direction): $(from) → $(to) format",
+    "en_us": "'s $(name) $(direction) ($(from) → $(to)).",
     "space_before": true
   },
   {
@@ -58831,7 +58831,7 @@
     "namespace": "magical_athlete",
     "context": "feedback/source_text",
     "zh_cn": " 的「$(caster_name)」对 ",
-    "en_us": " \"$(caster_name)\" pair ",
+    "en_us": "'s $(caster_name) targets ",
     "space_before": true,
     "space_after": true
   },
@@ -58840,7 +58840,7 @@
     "namespace": "magical_athlete",
     "context": "feedback/source_text",
     "zh_cn": " 的「$(target_name)」发动了「$(ability_name)」能力。",
-    "en_us": " \"$(target_name)\" activated the \"$(ability_name)\" ability.",
+    "en_us": "'s $(target_name) with the $(ability_name) ability.",
     "space_before": true
   },
   {
@@ -60811,7 +60811,7 @@
     "namespace": "magical_athlete",
     "context": "visual/info_points",
     "zh_cn": "$(points)分（本场$(race_points)）",
-    "en_us": "$(points) points ($(race_points) in this game)"
+    "en_us": "$(points) pts ($(race_points) this race)"
   },
   {
     "key": "fimel_card.game.23.magical_athlete.visual.info_round.text_001",
