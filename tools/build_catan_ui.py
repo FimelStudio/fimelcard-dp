@@ -93,7 +93,7 @@ data modify storage catan:ui button_width set value 145
 function catan:ui/private with storage catan:ui
 execute as @e[tag=ca.current,limit=1] run function catan:ui/public
 function catan:ui/phase
-function catan:ui/guidance
+execute if data storage catan:ui trade_error run data modify storage catan:ui phase set from storage catan:ui trade_error
 data modify storage catan:ui turn_name set value {text:"—",color:"gray"}
 function catan:ui/turn_name with storage catan:ui
 ''')
@@ -116,7 +116,8 @@ function catan:ui/turn_name with storage catan:ui
     put('ui/public_player','''
 $data modify storage catan:ui person set from entity @s data.catan.p$(side)
 $data modify storage catan:ui person.side set value $(side)
-$data modify storage catan:ui person.color_label set value "$(label)"
+$data modify storage catan:ui person.color_label set value $(label)
+data modify storage catan:ui person.color_label set from storage catan:ui person.color_label.translate
 $data modify storage catan:ui person.color set value "$(color)"
 function catan:ui/public_append with storage catan:ui person
 ''')
@@ -167,7 +168,7 @@ function catan:ui/public_append with storage catan:ui person
     put('ui/guidance_discard', ['$data modify storage catan:ui guidance set value {text:"你须弃 $(guide_due) 张：第9格 Q → 选择弃牌，用 ＋／− 选满后确认。",color:"red"}','$data modify storage catan:ui hud_guidance set value {text:"你须弃 $(guide_due) 张 · 第9格 Q 菜单",color:"red"}'])
     put('ui/guidance_roads', ['$data modify storage catan:ui guidance set value {text:"还可免费修 $(guide_free) 路：第1格 Q 瞄准边；无处可建时在菜单放弃。",color:"aqua"}','$data modify storage catan:ui hud_guidance set value {text:"免费修路余 $(guide_free) 次 · 第1格 Q 选边",color:"aqua"}'])
     put('ui/guidance_trade', ['$execute if score @s ca_side matches $(to) if entity @e[tag=ca.current,scores={ca_state=4},limit=1] run data modify storage catan:ui guidance set value {text:"你收到交易报价：第9格 Q → 查看交易请求，检查价格后同意／拒绝。",color:"aqua"}','$execute if score @s ca_side matches $(to) if entity @e[tag=ca.current,scores={ca_state=4},limit=1] run data modify storage catan:ui hud_guidance set value {text:"收到报价 · 第9格 Q 查看交易请求",color:"aqua"}'])
-    put('ui/show','$dialog show @s {type:"minecraft:multi_action",title:{text:"$(title)",color:"gold"},body:[{type:"minecraft:plain_message",width:470,contents:{text:"$(phase)",color:"yellow"}},{type:"minecraft:plain_message",width:470,contents:{text:"当前行动：",color:"gray",extra:[$(turn_name)]}},{type:"minecraft:plain_message",width:470,contents:$(guidance)},{type:"minecraft:plain_message",width:470,contents:$(private)},{type:"minecraft:plain_message",width:470,contents:$(public)},{type:"minecraft:plain_message",width:470,contents:$(note)}],columns:$(columns),actions:$(buttons),exit_action:{label:{text:"返回棋盘"}},pause:false,after_action:"none"}')
+    put('ui/show','$dialog show @s {type:"minecraft:multi_action",title:{text:"$(title)",color:"gold"},body:[{type:"minecraft:plain_message",width:470,contents:{text:"$(phase)",color:"yellow"}},{type:"minecraft:plain_message",width:470,contents:{text:"当前行动：",color:"white",extra:[$(turn_name)]}},{type:"minecraft:plain_message",width:470,contents:$(note)},{type:"minecraft:plain_message",width:470,contents:$(private)},{type:"minecraft:plain_message",width:470,contents:$(public)}],columns:$(columns),actions:$(buttons),exit_action:{label:{text:"返回棋盘"}},pause:false,after_action:"none"}')
     op=['function catan:input/context','execute unless entity @s[tag=ca.actor] run return 0','function catan:ui/begin']
     turn='if score @s ca_side = @e[tag=ca.current,limit=1] ca_turn '
     normal=turn+'if entity @e[tag=ca.current,scores={ca_state=4,ca_anim=0},limit=1]'
@@ -196,13 +197,14 @@ scoreboard players operation #nonce ca_ctx = #encoded ca_ctx
 scoreboard players operation #nonce ca_ctx /= #factor ca_ctx
 execute unless score #nonce ca_ctx = @s ca_nonce run return 0
 scoreboard players reset @s ca_nonce
-execute unless score @s ca_ui_load = #ui_load ca_ctx run return run function catan:ui/stale
-execute unless score @s ca_ui_table = @s ca_table run return run function catan:ui/stale
-execute unless score @s ca_seen = @e[tag=ca.current,limit=1] ca_epoch run return run function catan:ui/stale
+execute unless score @s ca_ui_load = #ui_load ca_ctx run return run function catan:ui/stale_dialog
+execute unless score @s ca_ui_table = @s ca_table run return run function catan:ui/stale_dialog
+execute unless score @s ca_seen = @e[tag=ca.current,limit=1] ca_epoch run return run function catan:ui/stale_dialog
 scoreboard players operation #code ca_ctx = #encoded ca_ctx
 scoreboard players operation #code ca_ctx %= #factor ca_ctx
 function catan:ui/dispatch
 ''')
+    put('ui/stale_dialog',['function cardtable:dialog/close','function catan:ui/stale'])
     put('ui/stale',['tellraw @s {text:"[卡坦岛] 局面已更新，请重新操作。",color:"gray"}','function catan:ui/open'])
     dispatch=[]
     for codes,panel in [('300',1),('501..504',2),('600..603',4),('1000..1141',3),('350..354',3),('360..361',5)]:
@@ -241,7 +243,7 @@ data modify storage catan:action input set value {actor:0,code:0,target:-1,a:-1,
 execute store result storage catan:action input.actor int 1 run scoreboard players get @s ca_side
 execute store result storage catan:action input.epoch int 1 run scoreboard players get @s ca_seen
 ''')
-    put('ui/submit',['dialog clear @s','execute as @e[tag=ca.current,limit=1] at @s run function catan:game/action'])
+    put('ui/submit',['execute as @e[tag=ca.current,limit=1] at @s run function catan:game/action'])
     put('ui/simple',['function catan:ui/prepare','$data modify storage catan:action input.code set value $(code)','function catan:ui/submit'])
     place=['function catan:ui/prepare','execute store result storage catan:action input.target int 1 run scoreboard players get @s ca_pick','data modify storage catan:action input.code set value 0','execute if score @s ca_mode matches 1 run data modify storage catan:action input.code set value 12','execute if score @s ca_mode matches 2 run data modify storage catan:action input.code set value 21','execute if score @s ca_mode matches 3 run data modify storage catan:action input.code set value 20','execute if score @s ca_mode matches 4 run data modify storage catan:action input.code set value 22','execute if entity @e[tag=ca.current,scores={ca_state=1},limit=1] run data modify storage catan:action input.code set value 1','execute if entity @e[tag=ca.current,scores={ca_state=2},limit=1] run data modify storage catan:action input.code set value 2','function catan:ui/submit']
     put('ui/place',place)
@@ -306,7 +308,7 @@ execute store result storage catan:action input.epoch int 1 run scoreboard playe
         if name=='send_bank':s += [f'execute store result storage catan:action input.{path} int 1 run scoreboard players get @s ca_{obj}' for path,obj in [('target','pay'),('a','receive'),('b','batch')]]
         if name in ('send_monopoly','send_plenty'):
             s += [f'data modify storage catan:action input.target set value {2 if name=="send_monopoly" else 3}']+[f'execute store result storage catan:action input.{x} int 1 run scoreboard players get @s ca_{x}' for x in ('a','b')]
-        put('ui/'+name,s+['function catan:ui/submit'])
+        put('ui/'+name,s+['function catan:ui/trade_submit' if name=='send_trade' else 'function catan:ui/submit'])
     dev=['function catan:ui/begin','scoreboard players set @s ca_panel 4','data modify storage catan:ui title set value "卡坦岛 · 开发牌"','data modify storage catan:ui columns set value 2']
     dev += [f'data modify storage catan:ui old{i} set from storage catan:ui hand.dev[{i}]' for i in range(5)]
     dev += [f'data modify storage catan:ui new{i} set from storage catan:ui hand.fresh[{i}]' for i in range(5)]
@@ -326,7 +328,16 @@ execute store result storage catan:action input.epoch int 1 run scoreboard playe
     put('ui/trade_names',['$data modify storage catan:ui trade.from_name set from entity @e[tag=ca.current,limit=1] data.catan.p$(from).name','$data modify storage catan:ui trade.to_name set from entity @e[tag=ca.current,limit=1] data.catan.p$(to).name','$scoreboard players set #ui_trade_to ca_ctx $(to)'])
     trade_parts=[{'text':'FROM_NAME'},text(' → '),{'text':'TO_NAME'},text('\n\n')]+resources('g','发起者给予：','yellow')+[text('\n\n')]+resources('w','发起者索取：','aqua')
     put('ui/trade_note',component_line('note',trade_parts).replace('{"text":"FROM_NAME"}','$(from_name)').replace('{"text":"TO_NAME"}','$(to_name)'))
-    for name,code in [('accept',41),('refuse',42)]:put('ui/'+name,['function catan:ui/prepare',f'data modify storage catan:action input.code set value {code}','execute store result storage catan:action input.target int 1 run scoreboard players get @s ca_trade_id','function catan:ui/submit'])
+    for name,code in [('accept',41),('refuse',42)]:put('ui/'+name,['function catan:ui/prepare',f'data modify storage catan:action input.code set value {code}','execute store result storage catan:action input.target int 1 run scoreboard players get @s ca_trade_id','function catan:ui/trade_submit'])
+    put('ui/trade_submit','''
+scoreboard players set #error ca_ctx 0
+function catan:ui/submit
+execute unless score #error ca_ctx matches 6 unless score #error ca_ctx matches 8 run return run function cardtable:dialog/close
+data modify storage catan:ui trade_error set from storage catan:runtime error
+execute if score @s ca_panel matches 3 run function catan:ui/editor
+execute if score @s ca_panel matches 5 run function catan:ui/trade_response
+data remove storage catan:ui trade_error
+''')
     print('Catan private dialogs generated')
 
 
