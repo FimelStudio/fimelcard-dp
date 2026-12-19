@@ -16,4 +16,4 @@ execute store result storage catan:action input.want[2] int 1 run scoreboard pla
 execute store result storage catan:action input.want[3] int 1 run scoreboard players get @s ca_w3
 execute store result storage catan:action input.want[4] int 1 run scoreboard players get @s ca_w4
 execute store result storage catan:action input.target int 1 run scoreboard players get @s ca_partner
-function catan:ui/submit
+function catan:ui/trade_submit

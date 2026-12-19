@@ -9,7 +9,7 @@ function catan:direct/control {slot:3,action:903,label:{"translate":"fimel_card.
 # 原中文：["矿石〔Q选择〕"]
 function catan:direct/control {slot:4,action:904,label:{"translate":"fimel_card.game.21.catan.direct.resource_controls.label_005","fallback":"矿石〔%1$s选择〕","with":[{"keybind":"key.drop"}]},model:"card:catan/resource/ore"}
 # 原中文：["撤销一张待弃资源〔Q〕"]
-function catan:direct/control {slot:5,action:998,label:{"translate":"fimel_card.game.21.catan.direct.resource_controls.label_006","fallback":"撤销一张待弃资源〔%1$s〕","with":[{"keybind":"key.drop"}]},model:"minecraft:arrow"}
+execute if score @s ca_edit matches 1 run function catan:direct/control {slot:5,action:998,label:{"translate":"fimel_card.game.21.catan.direct.resource_controls.label_006","fallback":"撤销一张待弃资源〔%1$s〕","with":[{"keybind":"key.drop"}]},model:"minecraft:arrow"}
 # 原中文：["确认兑换〔Q〕"]
 execute if score @s ca_edit matches 3 run function catan:direct/control {slot:6,action:352,label:{"translate":"fimel_card.game.21.catan.direct.resource_controls.label_007","fallback":"确认兑换〔%1$s〕","with":[{"keybind":"key.drop"}]},model:"minecraft:lime_dye"}
 # 原中文：["确认垄断〔Q〕"]
