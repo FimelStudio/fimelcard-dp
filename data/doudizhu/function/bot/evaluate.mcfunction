@@ -60,6 +60,7 @@ execute unless score #bot_cover dd_ctx matches 1 if score #bot_type dd_ctx match
 execute unless score #bot_cover dd_ctx matches 1 unless score #bot_type dd_ctx matches 1..2 run function doudizhu:bot/shape_fast
 execute unless score #bot_cover dd_ctx matches 1 if score #bot_type dd_ctx matches 1..2 unless score #type dd_ctx = #bot_type dd_ctx run function doudizhu:bot/shape_fast
 function doudizhu:bot/tactics
+function doudizhu:bot/control_candidate
 execute if score #bot_team_last dd_ctx matches 1 unless score #n dd_ctx = #bot_total dd_ctx run scoreboard players add #bot_cost dd_ctx 24
 execute if score #bot_friend dd_ctx matches 1 unless score #n dd_ctx = #bot_total dd_ctx run scoreboard players add #bot_cost dd_ctx 96
 execute if score #n dd_ctx = #bot_total dd_ctx run scoreboard players set #bot_cost dd_ctx -100000

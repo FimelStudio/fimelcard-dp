@@ -392,3 +392,21 @@ console.log('PASS: multi-control runouts, safe bomb recapture for doubling, all-
 assert.deepEqual(simulate([6,14,14,14,14],{type:1,len:1,high:9,enemy:7,discards:[15,16,17,4]}).chosen,[14,14,14,14],'送小单被接后用保留炸弹回手');
 assert.deepEqual(simulate([4,9,10,11,12,13],{enemy:6,discards:brokenBombs.concat([14,14,14,14])}).chosen,[9,10,11,12,13],'炸上对子后继续大顺，最后小4直接走完');
 assert.deepEqual(simulate([4,6,14,14,14,14],{enemy:8}).chosen,[4,6,14,14,14,14],'未排除更大炸弹或王炸时直接获胜，不冒险追倍数');
+
+// Complete plans retain bomb value and protection rather than splitting controls.
+for(const enemy of [1,3,8]){
+ const opts={enemy,discards:[16]};
+ assert.deepEqual(simulate([15,15,15,15,5,5],opts).chosen,[15,15,15,15],'最大炸弹加对子：先炸再一手走对子');
+ assert.deepEqual(simulate([5,5],{...opts,discards:[16,15,15,15,15]}).chosen,[5,5]);
+}
+assert.deepEqual(simulate([15,15,15,15,5,5],{enemy:3}).chosen,[15,15,15,15,5,5],'未排除王炸时不放弃立即获胜');
+for(const lord of [1,2]){
+ assert.deepEqual(simulate([6,7,16,17],{lord,enemy:1}).chosen,[7],'对手报单时先尝试较大的弱单，保留王炸');
+ assert.deepEqual(simulate([6,16,17],{lord,enemy:1,discards:[7]}).chosen,[16,17],'7未被接管后出王炸，再用6结束');
+ assert.deepEqual(simulate([6],{lord,enemy:1,discards:[7,16,17]}).chosen,[6]);
+}
+for(const discards of [[],Array.from({length:12},(_,i)=>i+3)]){
+ assert.deepEqual(simulate([15,15,15,15,16],{enemy:8,discards}).chosen,[15,15,15,15],'四个2加小王保留完整炸弹，不拆两次对2');
+ assert.deepEqual(simulate([16],{enemy:8,discards:[...discards,15,15,15,15]}).chosen,[16]);
+}
+console.log('PASS: bomb-plus-pair multiplier finish, rocket protection across turns and intact quad-plus-joker finish; uncertain rocket still favors immediate victory.');
